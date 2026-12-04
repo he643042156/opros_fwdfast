@@ -14,7 +14,7 @@
 | 补丁 | `wp12c19t_bond_release_reopen_align.patch`（2 hunk，12 行） |
 | 交付模块 | `bonding.ko` = `f684d450…`/1,280,216 B = **C19R enslave 对齐 + D-3 release 恢复** 并集构建 |
 | QEMU | pos0 PASS（释放后 0x1003）；neg0 阴性对照 PASS（0x1002）；pos1 mode-1 PASS（LAG enabled→disabled + 0x1003）；合并门 0 FAIL |
-| 真板 | Boot #41：G1 61/61、G2 36/36、D-3 mode-0/mode-1 均**无 OOB 协助**恢复管理、清理 PASS |
+| 真板 | Boot #41：G1 61/61、G2 36/36；D-3 mode-0 **无 OOB 协助**恢复管理；mode-1 内核恢复 flags 0x1003（OOB 只读取证），管理路径异常归因 C19 teardown；清理 PASS |
 | FIT | `xg-md-fwdfast-p0-wp12c41-mem.itb` = `00663149…`/127,489,079 B；唯一成员差异 `bonding.ko` |
 
 ## 1. REA 证据基座
@@ -169,7 +169,7 @@ sha256sum $K/Module.symvers     # 8d6da9db…
 | 并集源码 `bond_main.c` | `1aec161644ebffb901819089378d1aacb0bc6c9a5e5b932f9e74f5f8afada731`（6,659 行） |
 | 并集 `bonding.ko` | **`f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac`**，1,280,216 B |
 | staging | `$S/wp12c19t/bonding.ko`（权威副本） |
-| QEMU-only 构建（仅 D-3，无 C19R） | `dc2f6b67…`/1,280,704 B（第一次构建，发现缺 C19R 后废弃，保留为过程证据） |
+| QEMU-only 构建（仅 D-3，无 C19R） | `dc2f6b67…`/1,280,704 B（第一次构建，发现缺 C19R 后废弃；中间产物已被并集构建覆盖，失败现象见 §5 文字记录） |
 | 构建日志 | `$S/wp12c19t/build_bonding_union.log`，sha256 `2a034e03…`；`BUILD_RC=0` |
 | 补丁前源码 | `16005e43…`（构建后已回退；`$K` 保持 stock） |
 | `Image.gz` | 未触碰，`14d27265…` |
@@ -204,7 +204,7 @@ RouterOS ether3/ether4 = 内核 eth2/eth3 = GSW3/4。
 自校验 `qemu/SHA256SUMS.qemu`。
 
 > 说明：pos0 第一次运行使用仅 D-3（缺 C19R）模块，官方 add 因 stock -EPERM 失败——该负结果
-> 证明交付模块必须为并集，已保留为过程证据并重建。另：QEMU 前端串口登录有已知竞态，
+> 证明交付模块必须为并集，随后重建为并集件。另：QEMU 前端串口登录有已知竞态，
 > 改用官方 SSH CLI 后稳定；该调整仅影响 QEMU 夹具，不涉及板级验收通道。
 
 ## 6. 真板 Boot #41（D-3 gate）

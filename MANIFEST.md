@@ -30,7 +30,7 @@
 |---|---|---|
 | `kernel/patches/wp12c19t_bond_release_reopen_align.patch` | **新增** D-3 S-1 补丁（release 恢复 UP，2 hunk） | `3d7718bcfe79bc615069aa1e29bf823916af0968797e0732c32b30a22c20afd6` |
 | `kernel/PATCHES.md` | 追加 §5.1 D-3 补丁与并集构建说明 | `23f106d8abf0ab8b7dd417d0148460f9554295cdd5a08334d91d9c326d969f3a` |
-| `docs/notes/wp12c19t_bond_release_align_notes.md` | **新增** D-3 REA/补丁/豁免/QEMU/真板报告 | `b81750dda9c6e3492305c77ba0c560187b0af576ff062ca9d7faa9673f193c00` |
+| `docs/notes/wp12c19t_bond_release_align_notes.md` | **新增** D-3 REA/补丁/豁免/QEMU/真板报告 | `aec7e2485c9333d851f0c7ad6e34b25761885ed0f423af83178f836fa3951f2e` |
 | `docs/board/reports/board24_wp12c41/wp12c41_board41_report.md` | **新增** Boot #41 板级报告（三次启动、D-3、C19 teardown） | `8aba6f9aab0377f41e0d489ea49d379f9c0baed49f174079b7d82b4756d96ad9` |
 | `docs/board/BOARD_BOOT_LEDGER.md` | 追加 Boot #41 条目 | `cd80520368f39196560f1aa35399ef533cf1162328b3cef1ac2eb8410f5e7b7a` |
 | `docs/RESEARCH-STATE.md` | 更新为 Boot #41 终态（D-3 CLOSED、wedge 关闭为待证） | `6fb49f489d79d018bc755db3f8237dc54ba08594d75dad9aa5a95fef6f8d8b04` |
