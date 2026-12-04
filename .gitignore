@@ -1,0 +1,25 @@
+# Build artifacts — never commit
+*.o
+*.ko
+*.a
+*.mod
+*.mod.c
+*.cmd
+.*.cmd
+*.d
+.*.d
+.tmp_versions/
+modules.order
+Module.symvers
+*.gz
+*.itb
+*.cpio
+*.log
+__pycache__/
+*.pyc
+.cache.mk
+.tmp_*
+
+# Fixture exception: the QEMU DTB is a checked-in test fixture with a pinned sha256
+*.dtb
+!harness/fixtures/virt-qemu-2g2c.dtb

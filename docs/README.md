@@ -1,0 +1,51 @@
+# docs/ — 工程记录索引（纯文本）
+
+本目录保留移植过程的工程记录、设计/实现说明、板级报告与豁免登记。**不含**原始串口
+日志、QEMU 控制台转储、镜像/initrd、官方 RouterOS 二进制或 `.mem` 二进制。
+
+## 顶层
+
+| 文件 | 内容 |
+|---|---|
+| `AGENT_RULES.md` | 项目代理规则（R-01 REA-first、R-03 冻结、R-10 证据纪律、S-1 对齐等） |
+| `NOTES_WP7_REALDEV.md` | realdev 长跑记录（WP1–WP12 主线） |
+| `SWITCH_OFFLOAD_CAPABILITY_MATRIX.md` | 交换机卸载能力矩阵（2026-12-03 快照） |
+| `RESEARCH-STATE.md` | **交付时状态快照**（Boot #38/#39/#40、C5/C6/C19、wedge、Airoha 文档待办） |
+
+## `notes/` — 设计/实现笔记
+
+- 根：`wp12_integration_notes.md`、`wp12c_*`、`wp12d_bridge_switch_rea.md`、
+  `wp12c19r_bond_align_notes.md`；
+- `notes/kernel/`：wp12d–wp12y 内核构建/对齐笔记；
+- `notes/switch/`：能力位图、寄存器、LAG/C1/C2/C4/C5/C6/C8、写守卫、`.mem` 菜单等；
+- `notes/ppp/`：PPPoE/PPP 生命周期、server 角色、SNPMODE、teardown/wedge REA；
+- `notes/gsw/`、`notes/imq/`、`notes/cls_fw/`、`notes/cls_linear/`、`notes/pppoefp/`；
+- `notes/qemu/`：QEMU harness、CHR 差分、官方 diff；
+- `notes/airoha_binding/`：EN7581 后端设计、ffsw salvage、板级 DTS 事实、airoha_eth 清单。
+
+## `exemptions/` — S-1 / 基线豁免
+
+- `wp12e_baseline_exemptions.md`：正式基线豁免登记册（B.7-1…B.7-5）；
+- `wp12ai_classb_s1_design.md`：Class B 与 S-1 设计对齐记录。
+
+## `handoff/` — 交接
+
+- `HANDOFF_20261203_0735.md`、`AGENT_RULES_20261203.md`、`wp12_docmerge_report.md`。
+
+## `board/` — 板级记录
+
+- `BOARD_BOOT_LEDGER.md`：Boot 总账（文本）；
+- `reports/`：各 Boot 波次报告（按 board 目录保留原名）；
+- `entries/`：Boot #37/#39 等总账条目。
+
+## `campaign/` — 战役记录
+
+- `KNOWN_GAPS_REGISTRY`、`P_REGISTER`、`wp12m_delta`、`wp12x_delta`。
+
+## 排除说明
+
+- 原始串口/控制台日志、`evidence/` 目录、`logs/` 目录：属于运行证据，体量大且可能含
+  环境细节，不随仓库提供；
+- 官方 RouterOS 二进制、`.mem` 原件、FIT/initrd：红线禁止；
+- 旧版 `BOARD_BOOT_LEDGER.md.bak_*`：历史备份，不随仓库提供；
+- 文档中的绝对路径（`/home/free/...`）保留为实验环境出处，不构成仓库依赖。
