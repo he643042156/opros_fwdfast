@@ -2,8 +2,8 @@
 
 - 仓库名：`opros_fwdfast`（用户 2026-12-04 命名指令）
 - 交付快照时间：2026-12-04（CST，服务器 `ax3lab`）
-- 快照点：**Boot #40 真机矩阵完成、C19 用户裁定落盘、文档终态更新后**（2026-12-04）
-- 文件总数：**408**；总字节：**9,534,136**（约 9.1 MiB；磁盘约 10.6 MB）
+- 快照点：**Boot #41 D-3 修复完成、QEMU/真板验收与文档终态更新后**（2026-12-04）
+- 文件总数：**411**；总字节：**9,571,789**（约 9.1 MiB；磁盘约 10.6 MB）
   —— 统计 **不含本文件 `MANIFEST.md` 与两份 `SHA256SUMS` 清单（顶层与 `modules/`）**
   （由交付流程生成）。`modules/` 的 166 个文件也不含其自身的 `SHA256SUMS.modules`。
 
@@ -12,29 +12,31 @@
 | 分节 | 文件数 | 字节数 |
 |---|---:|---:|
 | `base/` | 2 | 3,037 |
-| `kernel/` | 38 | 1,503,095 |
+| `kernel/` | 39 | 1,505,452 |
 | `modules/` | 166 | 2,943,297 |
 | `ponwrt/` | 6 | 612,092 |
 | `build/` | 22 | 122,764 |
 | `harness/` | 51 | 617,342 |
-| `docs/` | 121 | 3,719,216 |
-| 顶层（`README.md`、`.gitignore`） | 2 | 13,293 |
-| **合计** | **408** | **9,534,136** |
+| `docs/` | 123 | 3,754,034 |
+| 顶层（`README.md`、`.gitignore`） | 2 | 13,771 |
+| **合计** | **411** | **9,571,789** |
 
-文档分节：`docs/notes` 82（kernel 12 / switch 39 / ppp 7 / gsw 2 / qemu 5 / 其余分类）、
-`docs/board` 23（reports 21）、`docs/campaign` 6、`docs/exemptions` 2、`docs/handoff` 3。
+文档分节：`docs/notes` 83（kernel 12 / switch 39 / ppp 7 / gsw 2 / qemu 5 / 其余分类）、
+`docs/board` 24（reports 22）、`docs/campaign` 6、`docs/exemptions` 2、`docs/handoff` 3。
 
-### 1.1 本次追加快照（Boot #40 收口，2026-12-04）变更文件
+### 1.1 本次追加快照（Boot #41 收口，2026-12-04）变更文件
 
 | 文件 | 变更 | sha256 |
 |---|---|---|
-| `docs/RESEARCH-STATE.md` | 重写为 Boot #40 终态（C19 CLOSED、wedge 不可复现、T9/T8、D-3） | `762f24bb761a9122ca2d96927e8abfc82d159f95e402252270148dcdfd398ba5` |
-| `docs/NOTES_WP7_REALDEV.md` | 追加 `## WP12 — Boot #39/#40 …` 小节（至 Boot #40 终态） | `9ef853e3aca5de8b2d16429fdfd0c8cbc9218a0e688ce76d2829888c8538d359` |
-| `docs/board/BOARD_BOOT_LEDGER.md` | 追加 Boot #40 条目（T 矩阵、SysRq、D-3、C19 裁定） | `e46856407aee5f6b3c5225fd370d498a46220dbf69d826f5daf14b94eb500a40` |
-| `docs/SWITCH_OFFLOAD_CAPABILITY_MATRIX.md` | 替换为 2026-12-04 最终矩阵（与 Windows 两副本同哈希） | `a58abb4e233f04f1ce09a161b3d2158ae25c997d872e4d253b6b171e7a62a673` |
-| `docs/board/reports/board23_wp12c40/wp12c40_board40_report.md` | **新增** Boot #40 板级报告（286 行，原文） | `433e9f005b2158f7553090e0033d444546c80f376feeecfe0abbe538b2e9502a` |
-| `README.md` | §6 更新为 Boot #40 终态与 D-3/T8/T9 待办 | `98a2875b7a33d966126d9a58c1199258ecffc9e28419ab72e8804c57410b3c0e` |
-| `docs/README.md` | 索引指向 2026-12-04 最终矩阵与终态快照 | `59606e3de6535f4cde177c8596f8e1434a5544781803fa811a93ec875577d15f` |
+| `kernel/patches/wp12c19t_bond_release_reopen_align.patch` | **新增** D-3 S-1 补丁（release 恢复 UP，2 hunk） | `3d7718bcfe79bc615069aa1e29bf823916af0968797e0732c32b30a22c20afd6` |
+| `kernel/PATCHES.md` | 追加 §5.1 D-3 补丁与并集构建说明 | `23f106d8abf0ab8b7dd417d0148460f9554295cdd5a08334d91d9c326d969f3a` |
+| `docs/notes/wp12c19t_bond_release_align_notes.md` | **新增** D-3 REA/补丁/豁免/QEMU/真板报告 | `b81750dda9c6e3492305c77ba0c560187b0af576ff062ca9d7faa9673f193c00` |
+| `docs/board/reports/board24_wp12c41/wp12c41_board41_report.md` | **新增** Boot #41 板级报告（三次启动、D-3、C19 teardown） | `8aba6f9aab0377f41e0d489ea49d379f9c0baed49f174079b7d82b4756d96ad9` |
+| `docs/board/BOARD_BOOT_LEDGER.md` | 追加 Boot #41 条目 | `cd80520368f39196560f1aa35399ef533cf1162328b3cef1ac2eb8410f5e7b7a` |
+| `docs/RESEARCH-STATE.md` | 更新为 Boot #41 终态（D-3 CLOSED、wedge 关闭为待证） | `6fb49f489d79d018bc755db3f8237dc54ba08594d75dad9aa5a95fef6f8d8b04` |
+| `docs/NOTES_WP7_REALDEV.md` | 追加 §5 Boot #41；D-3 标记 CLOSED | `ac48705d6b07662d23df01e02983380d6a591e7681c0f32884a34289eeb9dc68` |
+| `README.md` | §6 更新为 Boot #41/D-3 CLOSED/wedge 待证 | `035e9ca20afc973c7b1f60a6c5466eee3d60812b1a615d55b6ec67571a310e24` |
+| `docs/README.md` | 索引更新（Boot #41、D-3 CLOSED、wp12c19t 笔记） | `8a543a1cf08e23d4caca63df187f1000e5aa3dc204a0810629a3b9c96a92f119` |
 
 说明：`MANIFEST.md` 与 `SHA256SUMS` 由交付流程重新生成（哈希随生成内容而定，以
 `sha256sum -c` 复核）。Boot #34–#40 的完整证据树（串口日志、原始 JSON、`attempts/`）
@@ -51,15 +53,15 @@
 | 模式门后源码 `modules/en7581_fp_work_lag/en7581_gsw.c` | `3678fccdfd1356a8a16545c77cc9debcb3a7dd2c2f209263188a1802c0d13b05` |
 | 最终后端 `en7581_fp.ko`（外部产物） | `2b03144e305af68ebfc10df7450149b02c4987ae3dd0c99296a1f67288d797e7` |
 | 最终 `switch.ko`（外部产物） | `678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039` |
-| patched `bonding.ko`（外部产物） | `6b806fa7a9f7042e00a60587d8cf0fb05a8ac4a449c9f4bca2c403019e14c59d` |
+| patched `bonding.ko`（外部产物，C19R+D-3 并集） | `f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac` |
 | QEMU DTB fixture | `7c1859f68ea7ea73b70d207f0d8b630ec03554ceec5218d3190d0fdc2e049d14` |
 | 能力矩阵 `docs/SWITCH_OFFLOAD_CAPABILITY_MATRIX.md`（2026-12-04 最终） | `a58abb4e233f04f1ce09a161b3d2158ae25c997d872e4d253b6b171e7a62a673` |
-| Boot #40 FIT（外部产物，不在仓库） | `accb420a5c89b75b1644377d8506d9a6da41ba9d5dea3084450468ad976d8eb3` |
-| Boot #40 initrd（外部产物，不在仓库） | `d30f688cdf6f7360303df4784e728709897688fa185aef5448e5e84617bb59bd` |
-| Boot #40 报告 `docs/board/reports/board23_wp12c40/wp12c40_board40_report.md` | `433e9f005b2158f7553090e0033d444546c80f376feeecfe0abbe538b2e9502a` |
-| 终态快照 `docs/RESEARCH-STATE.md` | `762f24bb761a9122ca2d96927e8abfc82d159f95e402252270148dcdfd398ba5` |
-| NOTES `docs/NOTES_WP7_REALDEV.md` | `9ef853e3aca5de8b2d16429fdfd0c8cbc9218a0e688ce76d2829888c8538d359` |
-| Boot 总账 `docs/board/BOARD_BOOT_LEDGER.md` | `e46856407aee5f6b3c5225fd370d498a46220dbf69d826f5daf14b94eb500a40` |
+| Boot #41 FIT（外部产物，不在仓库） | `006631497988ed200e01bad2abb9c534e27fd438e7911a37a923c54cebea8886` |
+| Boot #41 initrd（外部产物，不在仓库） | `4df645fe25735e30981654636af96b97f42807a499eac8835eb82c4eb96354f3` |
+| Boot #41 报告 `docs/board/reports/board24_wp12c41/wp12c41_board41_report.md` | `8aba6f9aab0377f41e0d489ea49d379f9c0baed49f174079b7d82b4756d96ad9` |
+| 终态快照 `docs/RESEARCH-STATE.md` | `6fb49f489d79d018bc755db3f8237dc54ba08594d75dad9aa5a95fef6f8d8b04` |
+| NOTES `docs/NOTES_WP7_REALDEV.md` | `ac48705d6b07662d23df01e02983380d6a591e7681c0f32884a34289eeb9dc68` |
+| Boot 总账 `docs/board/BOARD_BOOT_LEDGER.md` | `cd80520368f39196560f1aa35399ef533cf1162328b3cef1ac2eb8410f5e7b7a` |
 
 ## 3. 验证记录
 
@@ -68,6 +70,7 @@
 | 内核主补丁 dry-run | `patch -p1 --dry-run --batch --forward -d <PONWRT-build_dir-kernel> < kernel/patches/0001-*.patch` | **rc=0**；116 个 `checking file`；`FAILED`/`Hunk` = **0**（日志 `kernel/patches/0001-dryrun-ponwrt-builddir.log`） |
 | PONWRT 树补丁 | `git apply --check --verbose` 于 base commit 的干净 clone | **rc=0**；14 个文件全部通过（日志 `ponwrt/evidence/ponwrt-apply-check.log`） |
 | bonding 对齐补丁 dry-run | `patch -p1 --dry-run --batch -d $K < kernel/patches/wp12c19r_bond_enslave_align.patch` | **rc=0**；`checking file drivers/net/bonding/bond_main.c`（日志 `kernel/patches/wp12c19r-bond-dryrun.log`） |
+| bonding D-3 补丁 dry-run + 并集构建 | `patch -p1 --dry-run --batch -d $K < kernel/patches/wp12c19t_bond_release_reopen_align.patch`（正向/反向均 rc=0）；并集构建 `bonding.ko=f684d450…`，`Module.symvers=8d6da9db…` | **通过** |
 | 全仓库哈希 | `sha256sum -c SHA256SUMS` | **0 fail**（生成后复核） |
 | 模块树哈希 | `cd modules && sha256sum -c SHA256SUMS.modules` | **0 fail**（生成后复核） |
 | 构建产物扫描 | `find ... -name '*.o' -o -name '*.ko' -o -name '*.cmd' ...` | **0** |
@@ -78,7 +81,7 @@
 
 ## 4. credscan 记录（零容忍）
 
-扫描范围：仓库全部 408 个文件（另有本次增量复核，见 §4.4）。模式包括 `password`、`passwd`、`token`、`secret`、
+扫描范围：仓库全部 411 个文件（另有本次增量复核，见 §4.4）。模式包括 `password`、`passwd`、`token`、`secret`、
 `credential`、`ROS_PASSWORD`、`SSHPASS`、`sshpass -p`、`BEGIN ... PRIVATE KEY`、
 `ADMIN_PW`、`PPP_PASS` 等。
 
@@ -106,6 +109,7 @@
 - **仓库内不存在任何实际凭据值、私钥、令牌、密钥文件**；
 - `PRIVATE KEY` 标记扫描：**0**；`*.pem` / `*.key` / `id_rsa*`：**0**；
 - 凭据读取/派生/硬编码文件已在提交前全部排除；
+- 本次 Boot #41 增量：**新增文件**（patch/notes/report）同一模式扫描 **0 命中**；修改文件（ledger/NOTES/README/MANIFEST 等）的命中均为既有 `$ROS_USER`/`$ROS_PASSWORD` 占位符、`token` 术语或本文档的扫描说明，**无任何凭据值**。
 - 复核命令示例：
 
 ```bash

@@ -1,0 +1,29 @@
+--- a/drivers/net/bonding/bond_main.c
++++ b/drivers/net/bonding/bond_main.c
+@@ -2398,6 +2398,7 @@
+ 	struct sockaddr_storage ss;
+ 	int old_flags = bond_dev->flags;
+ 	netdev_features_t old_features = bond_dev->features;
++	bool slave_was_up = slave_dev->flags & IFF_UP;
+ 
+ 	/* slave is not a slave or master is not master of this slave */
+ 	if (!(slave_dev->flags & IFF_SLAVE) ||
+@@ -2564,6 +2565,18 @@
+ 	bond_xdp_set_features(bond_dev);
+ 	kobject_put(&slave->kobj);
+ 
++	/* S-1 alignment to official RouterOS 5.6.3 bonding.ko
++	 * (__bond_release_one @0x104dd8, corpus sha 8f7d06d2...): official
++	 * snapshots the slave IFF_UP at entry (line 26), dev_close()es the
++	 * slave (line 116), and reopens it when it was up (line 124); the
++	 * reopen is not gated by the all/unregister path.  Stock 6.18 leaves
++	 * the released slave administratively down, which breaks RouterOS
++	 * /interface bonding remove when a management port was a member.
++	 * Mirror only the reopen side effect.
++	 */
++	if (slave_was_up)
++		dev_open(slave_dev, NULL);
++
+ 	return 0;
+ }
+ 

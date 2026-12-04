@@ -2636,8 +2636,23 @@ not shape; `IT-QOS-01` stays PARTIAL.
 
 ### 4. 遗留/待证
 
-1. D-3 `bond_release` 官方对齐（下一 bonding patch）。
+1. D-3 `bond_release` 官方对齐 — **CLOSED（Boot #41，见 §5）**。
 2. 后端硬挂确切机制（PTGC 写 vs 工作队列/RTNL 竞态）：仅 #39-2 正例；需可稳定复现的触发或厂商文档。
 3. T9 H-A/H-B：受官方 SA 学习关闭阻断；需 Airoha 文档或受控 PSC 学习实验（超出本波授权）。
 4. T8 诊断内核：需重建 roscompat+18 模块；未来重建应设 `MAGIC_SYSRQ_DEFAULT_ENABLE=0xffff`。
 5. T3 非管理口流量：因端口关闭语义不可按原设计执行。
+
+### 5. Boot #41（D-3 修复，2026-12-04）
+
+- 补丁：`wp12c19t_bond_release_reopen_align.patch`（官方 `__bond_release_one @0x104dd8`
+  行 26 快照 IFF_UP / 行 116 `dev_close` / 行 123–125 条件 `dev_open`，不受 `all` 门控）；
+  与 C19R 并集 `bonding.ko=f684d450…`/1,280,216 B。
+- 镜像 `00663149…`/127,489,079 B（唯一成员差异 6.18.60 bonding.ko；kernel/fdt 同 #40）。
+- QEMU：pos0 恢复 0x1003；neg0 阴性对照 0x1002；pos1 0x1003 + LAG enabled/disabled；
+  合并门 0 FAIL。
+- 真板（三次启动；#41-1 夹具缺陷安全中止、#41-2 mode-0 PASS/mode-1 管理路径异常、
+  **#41-3 最终**）：G0 24/24、G1 61/61、G2 36/36、cleanup 24/24；mode-0 mgmt
+  drop 32.0→back 43.2（无 OOB）、释放后 0x1003；mode-1 OOB flags 0x1003×2、
+  LAG enabled→disabled、0 crash；管理路径未恢复归因 **C19 teardown**（最后离开成员
+  未重放 standalone 配置，后续项）；G6 `write-sect 0/0`、`/export` 0/0，断电 ≥32 s。
+- 用户决定（2026-12-04）：wedge 微机制调查关闭为“待证”；SysRq 双通道已证。

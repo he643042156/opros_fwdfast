@@ -1,4 +1,4 @@
-# RESEARCH-STATE — 交付后终态（Boot #40 完成，2026-12-04）
+# RESEARCH-STATE — 交付后终态（Boot #41 完成，2026-12-04）
 
 本文件是仓库的“当前状态快照”，优先级高于各历史报告中的旧结论。历史文档保留原样，
 以保留审计链；冲突时以本文件 + 最新 Boot 记录为准。
@@ -15,9 +15,10 @@
 | 最终后端 | `en7581_fp_work_lag`，模式门后源码 `en7581_gsw.c` = `3678fccd…` |
 | 最终后端 `.ko` | `en7581_fp.ko` = `2b03144e305af68ebfc10df7450149b02c4987ae3dd0c99296a1f67288d797e7`（1,354,936 B） |
 | 最终 switch | `switch_work_c6/switch.ko` = `678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039` |
-| patched bonding | `bonding.ko` = `6b806fa7a9f7042e00a60587d8cf0fb05a8ac4a449c9f4bca2c403019e14c59d` |
-| Boot #40 FIT | `xg-md-fwdfast-p0-wp12c40-mem.itb` = `accb420a5c89b75b1644377d8506d9a6da41ba9d5dea3084450468ad976d8eb3`（127,488,943 B） |
-| Boot #40 initrd | `d30f688c…`（110,252,724 B；唯一成员差异 `ros/en7581_fp.ko`） |
+| patched bonding | `bonding.ko` = `f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac`（1,280,216 B；C19R enslave + D-3 release 并集） |
+| Boot #41 FIT | `xg-md-fwdfast-p0-wp12c41-mem.itb` = `006631497988ed200e01bad2abb9c534e27fd438e7911a37a923c54cebea8886`（127,489,079 B） |
+| Boot #41 initrd | `4df645fe25735e30981654636af96b97f42807a499eac8835eb82c4eb96354f3`（110,252,860 B；唯一成员差异 `bonding.ko`） |
+| 上一镜像（Boot #40） | FIT `accb420a…`/127,488,943 B；initrd `d30f688c…`/110,252,724 B |
 
 ## 2. 已闭环（真机证明）
 
@@ -39,8 +40,11 @@
   `priv_flags` 位 31）调用 `switch_bond_add/set_state/del`；**默认 mode 0（balance-rr）
   官方从不编程 trunk 块**。官方 `bond_netdev_event` 无 CHANGEUPPER 分支。
 - **内核对齐**：`wp12c19r_bond_enslave_align.patch`（build-time，见 `kernel/PATCHES.md`）
-  使 stock 6.18 在 enslave up 从设备时按官方语义 `dev_close` 后继续；patched
-  `bonding.ko=6b806fa7…` 已上板（Boot #39/#40），官方路径回归 G2 36/36 不受影响。
+  使 stock 6.18 在 enslave up 从设备时按官方语义 `dev_close` 后继续；
+  `wp12c19t_bond_release_reopen_align.patch` 使 release 后按官方语义恢复 up；
+  并集 `bonding.ko=f684d450…` 已上板（Boot #41），官方路径回归 G2 36/36 不受影响。
+  Boot #41 mode-1（后端活动）暴露 C19 teardown 残留：最后离开成员的端口未重放
+  standalone 配置 → lan4 不转发（内核 flags/IP/路由均正常）；已记录为后续项。
 - **官方模式门**：`wp12c19s_wedge/fix/wp12c19s_c19_mode_gate.patch` 已应用，源
   `en7581_gsw.c=3678fccd…` → `en7581_fp.ko=2b03144e…`/1,354,936 B。mode 0 后端静默
   （与官方一致）；mode∈{1,2,4} 才进入 C19 后端。
@@ -78,6 +82,8 @@
   敏感——用 Boot #39 镜像 + 简化触发**故意复现未成功**（DIAG 轮板卡存活、peer 可达）。
 - **交付配置判定**：模式门后（官方语义）在本轮全部对抗性变体中不可复现；**唯一正例
   仍是 #39-2**，其现场保留为后续 REA/差分的第一手证据。
+- **用户决定（2026-12-04）**：wedge 微机制调查**关闭为“待证”**，本波不再投入；SysRq
+  双通道（OOB `/proc/sysrq-trigger` 与串口 BREAK+'h'）已证，作为未来窗口的第一动作。
 - **SysRq 取证通道已证**：健康态 OOB `echo h > /proc/sysrq-trigger` 与串口 BREAK+'h'
   均在串口打印 HELP（**两通道 PASS**）；本轮无 wedge 窗口，`l`/`t` 未执行；协议与工具
   就绪，作为未来正例的第一动作。诊断例外 `echo 1 > /proc/sys/kernel/sysrq`（RAM）。
@@ -111,12 +117,20 @@ SA 学习功能探针无法观测；H-A/H-B 保留。需 Airoha 文档或受控 
   roscompat + 全部 18 个模块（接受二进制变化），并设
   `CONFIG_MAGIC_SYSRQ_DEFAULT_ENABLE=0xffff`。
 
-### 3.3 D-3 — bonding 拆除对齐缺口（最后一个已知 bonding 奇偶差）
+### 3.3 D-3 — CLOSED：`bond_release` 恢复 UP 已对齐（Boot #41 真硅）
 
-stock 6.18 `bond_release` 移除 bond 后不恢复从设备 up；官方 5.6.3 会 `dev_open`。
-Boot #40 T1 首轮 lan4 因此滞留 DOWN（`flags 0x1002`），经 OOB `ip link set eth4 up`
-恢复（测试基建，如实登记）；后续恢复改用官方 `disabled=yes/:delay/disabled=no` 翻转。
-**修复待用户决定**（建议 S-1 扩展对齐 `bond_release`）。
+stock 6.18 `bond_release` 移除 bond 后不恢复从设备 up；官方 5.6.3 `__bond_release_one
+@0x104dd8`（行 26 快照 IFF_UP、行 116 `dev_close`、行 123–125 条件 `dev_open`，且不受
+`all/unregister` 门控）会恢复。S-1 补丁 `wp12c19t_bond_release_reopen_align.patch`
+（与 C19R 并集构建 `bonding.ko=f684d450…`）已上板：
+- **mode-0**（模式门后端静默）：释放后 eth3/eth4 `0x1003`，管理路径 +32.0 s 下降、
+  **+43.2 s 自行恢复（无 OOB 协助）**；PASS。
+- **mode-1**（后端活动）：LAG enabled→disabled、0 crash；释放后 OOB flags
+  eth3/eth4 均 `0x1003`（eth4 state UP、IP/路由在）→ 内核恢复成立；管理路径异常
+  归因 C19 teardown（见 §2.2），不改变 D-3 结论。
+- QEMU：pos0 0x1003、neg0 对照 0x1002、pos1 0x1003 + LAG、合并门 0 FAIL。
+证据：`docs/board/reports/board24_wp12c41/wp12c41_board41_report.md`、
+`docs/notes/wp12c19t_bond_release_align_notes.md`。
 
 ### 3.4 Airoha EN7581 厂商文档
 
@@ -158,12 +172,25 @@ lan3 入 bond 即 `dev_close(eth3)`，lan2↔lan3 短接线在绑定态无法承
 - 终态：板卡断电（每轮 relay `c1 10` ≥32 s，ping 100% 丢包；最后 DIAG 32.3 s）；单飞锁
   释放；`Module.symvers=8d6da9db…`；零 git（R-09）。
 
+## 4.1 Boot #41 结果速览（2026-12-04，三次启动）
+
+- 镜像 `00663149…`/127,489,079 B；唯一成员差异 6.18.60 `bonding.ko`→`f684d450…`；
+  kernel/fdt 与 #40 逐字节相同。
+- 轮次：#41-1 夹具缺陷安全中止（scheduler 非一次性）；#41-2 mode-0 PASS / mode-1
+  管理路径异常；**#41-3 最终**（测试前官方 CLI 配 ether3 OOB 地址；mode-1 无协助
+  窗口 120 s；+180 s 官方端口重初始化仅清理用）。
+- G0 24/24；G1 61/61（板侧 bonding `f684d450…`）；G2 36/36；cleanup 24/24。
+- D-3：mode-0 PASS（drop 32.0→back 43.2，0x1003）；mode-1 内核 PASS（OOB 0x1003 ×2，
+  LAG enabled/disabled，0 crash），唯一 FAIL=`mode1_mgmt_recovered_no_oob`（C19 teardown）。
+- G6：`write-sect 0/0`、`/export` 对 #28 基线 0/0、residue/tmp 全清；串口 136,211 B
+  `3b4ef641…`；断电 `c1 10` ≥32 s；板卡 OFF；锁释放。
+
 ## 5. 已知未闭环 / 待证清单
 
 | 项 | 状态 | 说明 |
 |---|---|---|
-| D-3 `bond_release` 对齐 | **待用户决定** | 软件 LAG 拆除后管理口可能滞留 DOWN |
-| 后端硬挂确切机制 | **待证** | 唯一正例 #39-2；最小必要组合已收敛；强时序敏感 |
+| D-3 `bond_release` 对齐 | **CLOSED** | Boot #41：mode-0/mode-1 释放后 flags 0x1003；mode-0 管理路径无协助恢复；mode-1 管理路径异常归因 C19 teardown |
+| 后端硬挂确切机制 | **CLOSED（待证）** | 用户 2026-12-04 决定关闭调查；唯一正例 #39-2；SysRq 双通道已证 |
 | T9 H-A/H-B（trunk 写效果） | **不可执行** | 官方 SA 学习关闭，无 write-effective 证据 |
 | T8 调试内核（NMI/lockdep） | **推迟** | PERF_EVENTS 配置增量 ABI 不兼容；需重建 18 模块 |
 | Airoha EN7581 厂商文档 | **待获取** | 未公开寄存器/trunking 结论只能标假设 |

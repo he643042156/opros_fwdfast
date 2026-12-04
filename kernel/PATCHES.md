@@ -168,6 +168,29 @@ rc=0
 > `sha256 = 8d6da9db5ce4ff59b5532d0db282842a2d023a1846e6c8a7a08d148c90476b7f`，
 > 不符则从备份恢复。
 
+### 5.1 D-3 release 恢复（`patches/wp12c19t_bond_release_reopen_align.patch`）
+
+`patches/wp12c19t_bond_release_reopen_align.patch`（sha256 `3d7718bcfe79bc615069aa1e29bf823916af0968797e0732c32b30a22c20afd6`）
+在 `__bond_release_one()` 入口快照从设备 `IFF_UP`，并在 `dev_close()` / `kobject_put()`
+之后按快照 `dev_open()`。官方 RouterOS 5.6.3 `__bond_release_one @0x104dd8`
+（语料 sha `8f7d06d2…`，行 26/116/123–125）即此语义，且恢复不受 `all/unregister`
+门控（`bond_uninit @0x10537c` 同样命中）；stock 6.18 释放后成员滞留 DOWN，
+导致 RouterOS 删除 bond 时管理口掉线（Boot #40 T1，`0x1002`）。
+
+**交付 `bonding.ko` 必须同时包含 C19R（enslave）与 D-3（release）两个补丁**（按此顺序）：
+
+```bash
+cd $K
+patch -p1 < <repo>/kernel/patches/wp12c19r_bond_enslave_align.patch
+patch -p1 < <repo>/kernel/patches/wp12c19t_bond_release_reopen_align.patch
+make -C $K M=$K/drivers/net/bonding ARCH=arm64 \
+     CROSS_COMPILE=aarch64-openwrt-linux-musl- modules
+# 并集产物 sha256 f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac
+# 1,280,216 B
+patch -R -p1 < <repo>/kernel/patches/wp12c19t_bond_release_reopen_align.patch
+patch -R -p1 < <repo>/kernel/patches/wp12c19r_bond_enslave_align.patch
+```
+
 ## 6. 板级 DTS
 
 `dts/en7581-xg-040g-md-fp.dts` 已包含在主补丁中（新增文件）；这里再显式保存一份便于审阅。

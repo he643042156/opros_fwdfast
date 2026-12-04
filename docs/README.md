@@ -10,12 +10,12 @@
 | `AGENT_RULES.md` | 项目代理规则（R-01 REA-first、R-03 冻结、R-10 证据纪律、S-1 对齐等） |
 | `NOTES_WP7_REALDEV.md` | realdev 长跑记录（WP1–WP12 主线） |
 | `SWITCH_OFFLOAD_CAPABILITY_MATRIX.md` | 交换机卸载能力矩阵（2026-12-04 最终，`a58abb4e…`） |
-| `RESEARCH-STATE.md` | **交付后终态快照**（Boot #40 完成、C19 软件 LAG 裁定、T 矩阵、D-3/T8/T9 待办） |
+| `RESEARCH-STATE.md` | **交付后终态快照**（Boot #41 完成、D-3 CLOSED、C19 软件 LAG 裁定、wedge 微机制关闭为待证） |
 
 ## `notes/` — 设计/实现笔记
 
 - 根：`wp12_integration_notes.md`、`wp12c_*`、`wp12d_bridge_switch_rea.md`、
-  `wp12c19r_bond_align_notes.md`；
+  `wp12c19r_bond_align_notes.md`、`wp12c19t_bond_release_align_notes.md`；
 - `notes/kernel/`：wp12d–wp12y 内核构建/对齐笔记；
 - `notes/switch/`：能力位图、寄存器、LAG/C1/C2/C4/C5/C6/C8、写守卫、`.mem` 菜单等；
 - `notes/ppp/`：PPPoE/PPP 生命周期、server 角色、SNPMODE、teardown/wedge REA；

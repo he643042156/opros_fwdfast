@@ -207,16 +207,18 @@ crash reparse: raw=1 remaining=0 -> PASS
    T4A/T4B/T5/T7 全部 **SURVIVED**。唯一
    硬挂正例仍为 Boot #39-2（mode-0 + 未门控后端 + 交互触发）；交付的官方模式门配置下
    不可复现（强时序敏感，后端内部微故障**待证**）。T9 因官方 SA 学习关闭**不可执行**；
-   T8 诊断内核**推迟**。
+   T8 诊断内核**推迟**。**Boot #41（2026-12-04）已完成 D-3 修复**：mode-0/mode-1 释放后从设备 flags 0x1003；mode-0 管理路径无协助恢复；wedge 微机制调查按用户决定关闭为“待证”。
 2. **C19 — CLOSED（2026-12-04 用户裁定）**：EN7581 硬件 LAG 卸载不可用（未证实可用）→
    交付官方同型**软件 LAG**。模式门 `en7581_fp.ko=2b03144e…` 已上板；mode-1 真硅建组
    `LAG group 0 enabled: ports 3+4` 且板卡存活；trunk 块 `0x100–0x120` 读恒 0，T9 无
    write-effective 证据，H-A/H-B 保留。最终能力矩阵 `docs/SWITCH_OFFLOAD_CAPABILITY_MATRIX.md`
    为 `a58abb4e…`（与 Windows 两副本逐字节相同）。
-3. **D-3 bonding 拆除对齐缺口**：stock 6.18 `bond_release` 移除后不恢复从设备 up（官方
-   5.6.3 会 `dev_open`）；Boot #40 T1 首轮 lan4 滞留 DOWN，经 OOB 恢复（如实登记）。
-   修复**待用户决定**（建议 S-1 扩展对齐）。
-4. **后端硬挂确切机制**：唯一正例 #39-2；真硅差分把最小必要组合收敛为
+3. **D-3 bonding 拆除对齐 — CLOSED（Boot #41）**：`wp12c19t_bond_release_reopen_align.patch`
+   使 stock 6.18 `bond_release` 按官方 5.6.3 `__bond_release_one @0x104dd8` 语义恢复
+   IFF_UP 从设备；并集 `bonding.ko=f684d450…` 已在真硅验证 mode-0/mode-1 释放后
+   flags 0x1003，mode-0 管理路径无协助恢复。mode-1 管理路径异常归因 C19 teardown
+   （后续项，见能力矩阵/报告）。
+4. **后端硬挂确切机制 — CLOSED（待证，用户 2026-12-04 决定关闭调查）**：唯一正例 #39-2；真硅差分把最小必要组合收敛为
    **mode-0 balance-rr enslave + C19 后端活动**；后端内部卡点（PTGC 写/工作队列/RTNL
    竞态）**待证**；T6 已排除基础端口关闭路径作为独立充分原因（H1 独立排除）。
 5. **T9 H-A/H-B**：官方/冻结配置关闭 SA 学习（ATU `count=0`；PSC `SA_DIS`；官方无 learn

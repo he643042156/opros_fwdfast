@@ -982,3 +982,24 @@ dirs `07_rate_test/` and `08_cleanup_diff/` are empty — that evidence lives in
 - **C19 裁定落盘**：用户 2026-12-04 裁定“硬件 LAG 卸载不可用 → 软件 LAG 官方奇偶交付”；两副本矩阵更新（`a58abb4e…` 相同）；NOTES 追加 WP12 小节；hash 登记 b19/b20/b21/b39 更新为 `2b03144e…`。
 - **终态**：板子**断电**（最后 DIAG 断电 32.3 s；ping 100% 丢包）；单飞锁释放；`Module.symvers=8d6da9db…`；零 git（R-09）；Windows 模块镜像树未写；串口日志 11 轮均存 `attempts/<TEST>/90_cleanup/serial_boot40_final.log`。
 - **遗留**：① D-3 `bond_release` 对齐；② 后端硬挂确切机制（唯一正例 #39-2，需稳定复现或厂商文档）；③ T9 H-A/H-B（官方学习关闭阻断）；④ T8 需重建 roscompat+18 模块；⑤ T3 端口关闭语义不可按原设计。
+---
+
+## Boot #41 备注（2026-12-04，板级子代理，WP12c41，D-3 `bond_release` 恢复 UP 对齐；三次启动）
+
+- **目的**：把 C19R+D-3 并集 `bonding.ko=f684d450…`/1,280,216 B 上板（Boot #40 镜像唯一成员替换），以官方 CLI 验收 `/interface bonding` 删除后从设备 admin UP 恢复（D-3），覆盖 mode-0（模式门后端静默）与 mode-1（后端活动）。
+- **镜像**：`xg-md-fwdfast-p0-wp12c41-mem.itb` = **`006631497988ed200e01bad2abb9c534e27fd438e7911a37a923c54cebea8886`**，**127,489,079 B**（TFTP `tftp_bytes` 同值）；initrd `4df645fe…`/110,252,860 B，唯一成员差异 `ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko`（`6b806fa7…`→`f684d450…`）；kernel/fdt 与 #40 逐字节相同；`en7581_fp=2b03144e…`、`switch=678f0e0d…`、`.mem=5a566ab8…`、5.6.3 bonding `a316a3a9…` 均不变。
+- **轮次**：
+  - **#41-1**（02:48:42→03:03:53Z）：**夹具缺陷安全中止**——D-3 scheduler 未设一次性，每 30 s 重复 add/remove；mode-0 首周期有效，mode-1 被后续周期污染；证据 `attempts/41-1_fixture_defect/`。
+  - **#41-2**（03:06:05→03:21:13Z）：一次性修复；G1 61/61、G2 36/36；**mode-0 D-3 PASS**（drop 32.0→back 43.7，flags 0x1003，无 OOB）；mode-1 LAG enabled/disabled、无 crash，管理路径未恢复；OOB 未配 ether3 地址 → admin 状态留待 #41-3；存档 `attempts/41-2_mgmt_anomaly/`。
+  - **#41-3**（03:21:48→03:31:57Z，最终验收）：测试前官方 CLI 配 ether3 `192.168.70.1/24`（OOB 只读取证）；mode-1 无协助窗口 120 s；+180 s 预置官方端口重初始化（仅清理用）。
+- **G0（PASS 24/24）**：外部 flock、板卡断电不可达、relay `c1 10`、FIT/initrd/工具身份、无并发 boot driver。
+- **G1（PASS 61/61）**：`#140`；18 模块 Live；板侧 `en7581_fp=2b03144e…`、`switch=678f0e0d…`、**6.18.60 bonding=`f684d450…`/1,280,216 B**、5.6.3 bonding `a316a3a9…` 未动；8 参数正确；`LAG ready`；`.mem=5a566ab8…`；write-sect **0/0**；0 crash。
+- **G2（PASS 36/36）**：unicast-fdb 快速空返回；五打印；0x89FE ATU 命中；wp12v_ioctl；`/export` 对 #28 基线 **0/0**；20 条 reject；0 crash。
+- **D-3 mode-0（PASS）**：官方 CLI `add name=b41-d3-m0 slaves=lan3,lan4; :delay 10s; remove`；mgmt +32.0 s 下降、**+43.2 s 自行恢复（无 OOB）**；释放后 `eth3/eth4=0x1003`；RouterOS print `0 R lan3`/`1 R lan4`；serial `Enslaving as`×2→`Releasing`×2→`Released all slaves`；后端零 LAG 行；0 crash。
+- **D-3 mode-1（内核 PASS；管理路径异常）**：`mode=active-backup`；后端 `LAG member 3 present`→`LAG group 0 enabled: ports 3+4`；释放 `LAG group 0 disabled (member 3 left); remaining member restored`；0 crash；**OOB flags：`eth3=0x1003`、`eth4=0x1003`**，eth4 `state UP`/`LOWER_UP`、`inet 192.168.50.136/24`、路由在 → **D-3 内核恢复成立**。管理路径 +32.0 s 下降、120 s 无协助窗口内未恢复（back=None）；因内核接口/IP/路由正常，判定为**交换端口不转发**；+180 s 预置官方 `disabled=yes/:delay/disabled=no` 恢复（ping 2/2），仅用于 G6、不参与 D-3 判定。
+- **异常（C19 teardown，D-3 之外）**：`en7581_gsw_bond_del()` 对最后离开的成员只 `lag_flush_member`、不再 `lag_port_reprogram`（`lag_group_used` 已 false）；若冻结核心释放前已将端口置非转发，SSP/PCR 停留非转发。mode-0 受官方模式门保护不受影响。后端 `.ko` 为冻结件（`2b03144e…`，禁止改动），列入后续修复（建议无条件 `lag_port_reprogram(port)`，幂等）。
+- **G6（cleanup 24/24 PASS）**：`write-sect 0/0`；`/export terse` 对 #28 基线 **0/0**；bond/scheduler/script/address 全清；residue/tmp 全清；串口 136,211 B，sha256 **`3b4ef6412bcaa9b58b1c92c032f81d205c9d90bf19a726f738d0bbe9d93fe0f6`**；0 Oops/panic/BUG/soft lockup（既有 packet_hook `dev_add_pack` WARN 同型）；relay `c1 10` 断电 ≥32 s、ping 100% 丢包；锁释放；**板卡 OFF**。
+- **D3 机器结果**：`30_d3/d3_result.json` 35 checks，34 PASS，唯一 FAIL=`mode1_mgmt_recovered_no_oob`（上述 C19 异常）；D-3 的 admin UP 检查（mode0/mode1）全部 PASS。
+- **证据树**：`$S/board24_wp12c41/`（`00_preflight`、`10_g1`、`20_g2`、`30_d3`、`90_cleanup`、`build`、`tools`、`logs`、`attempts/41-1_fixture_defect`、`attempts/41-2_mgmt_anomaly`）；报告 `wp12c41_board41_report.md`；`SHA256SUMS.b41`（34 项自校验）。
+- **终态**：板卡**断电**（`c1 10`，32 s）；单飞锁释放；`Module.symvers=8d6da9db…`；`Image.gz=14d27265…`；零 git（本波不在板级写仓库）。
+- **遗留**：① C19 teardown 最后成员端口重放（后续后端窗口）；② mode-0 管理路径恢复约 11 s（用户态行为，内核已按官方语义）。
