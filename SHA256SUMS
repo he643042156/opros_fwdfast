@@ -142,7 +142,7 @@ ac30899c59c027c0cdb8cddb5068993c5dcb26b5c1f99c5df8c578f6d5630860  ./docs/notes/w
 41ab1b24c981d4efffa6998f32a090bb3feadbcc9f9cc79e59aa7b65d2f240b7  ./docs/README.md
 5ba95f48c5768f13b6b447d09e06dae416a46891e5df7ec3370da975309a95a4  ./docs/RESEARCH-STATE.md
 da0a8e4a0af04066732c50e4f5374ba2d8b0e6ee6fc0a835093c6498b3462dd9  ./docs/SWITCH_OFFLOAD_CAPABILITY_MATRIX.md
-fbe2eda2281f223fbebf6eb7492957c7887190d84753b46f84d7166890cef84d  ./.gitignore
+e632aab59a98092b321c2f194cc8c0d19f29b36262f39a659c241ad046a5917e  ./.gitignore
 7c1859f68ea7ea73b70d207f0d8b630ec03554ceec5218d3190d0fdc2e049d14  ./harness/fixtures/virt-qemu-2g2c.dtb
 03e720991b8fc7dce00ea07a16bcb3e1328cbdb082582fd5e6d56cca628109aa  ./harness/gate/Makefile
 64a3e267a1709eecaeeb5a1ea13dcd4e5119655887cee2d745bec2260f3b06f0  ./harness/gate/Makefile.lab-original
