@@ -28,12 +28,12 @@
 
 | 文件 | 变更 | sha256 |
 |---|---|---|
-| `docs/RESEARCH-STATE.md` | 重写为 Boot #40 终态（C19 CLOSED、wedge 不可复现、T9/T8、D-3） | `e9ee181beee41fa1445adfc99e89c23a41d153f62cd9f68cb41e397a2bfb4cbe` |
+| `docs/RESEARCH-STATE.md` | 重写为 Boot #40 终态（C19 CLOSED、wedge 不可复现、T9/T8、D-3） | `762f24bb761a9122ca2d96927e8abfc82d159f95e402252270148dcdfd398ba5` |
 | `docs/NOTES_WP7_REALDEV.md` | 追加 `## WP12 — Boot #39/#40 …` 小节（至 Boot #40 终态） | `9ef853e3aca5de8b2d16429fdfd0c8cbc9218a0e688ce76d2829888c8538d359` |
 | `docs/board/BOARD_BOOT_LEDGER.md` | 追加 Boot #40 条目（T 矩阵、SysRq、D-3、C19 裁定） | `e46856407aee5f6b3c5225fd370d498a46220dbf69d826f5daf14b94eb500a40` |
 | `docs/SWITCH_OFFLOAD_CAPABILITY_MATRIX.md` | 替换为 2026-12-04 最终矩阵（与 Windows 两副本同哈希） | `a58abb4e233f04f1ce09a161b3d2158ae25c997d872e4d253b6b171e7a62a673` |
 | `docs/board/reports/board23_wp12c40/wp12c40_board40_report.md` | **新增** Boot #40 板级报告（286 行，原文） | `433e9f005b2158f7553090e0033d444546c80f376feeecfe0abbe538b2e9502a` |
-| `README.md` | §6 更新为 Boot #40 终态与 D-3/T8/T9 待办 | `f9e8541d7a72499ddac44ef2f08258c73848ca1177d49c05ae6633c8aec05ecd` |
+| `README.md` | §6 更新为 Boot #40 终态与 D-3/T8/T9 待办 | `98a2875b7a33d966126d9a58c1199258ecffc9e28419ab72e8804c57410b3c0e` |
 | `docs/README.md` | 索引指向 2026-12-04 最终矩阵与终态快照 | `59606e3de6535f4cde177c8596f8e1434a5544781803fa811a93ec875577d15f` |
 
 说明：`MANIFEST.md` 与 `SHA256SUMS` 由交付流程重新生成（哈希随生成内容而定，以
@@ -57,7 +57,7 @@
 | Boot #40 FIT（外部产物，不在仓库） | `accb420a5c89b75b1644377d8506d9a6da41ba9d5dea3084450468ad976d8eb3` |
 | Boot #40 initrd（外部产物，不在仓库） | `d30f688cdf6f7360303df4784e728709897688fa185aef5448e5e84617bb59bd` |
 | Boot #40 报告 `docs/board/reports/board23_wp12c40/wp12c40_board40_report.md` | `433e9f005b2158f7553090e0033d444546c80f376feeecfe0abbe538b2e9502a` |
-| 终态快照 `docs/RESEARCH-STATE.md` | `e9ee181beee41fa1445adfc99e89c23a41d153f62cd9f68cb41e397a2bfb4cbe` |
+| 终态快照 `docs/RESEARCH-STATE.md` | `762f24bb761a9122ca2d96927e8abfc82d159f95e402252270148dcdfd398ba5` |
 | NOTES `docs/NOTES_WP7_REALDEV.md` | `9ef853e3aca5de8b2d16429fdfd0c8cbc9218a0e688ce76d2829888c8538d359` |
 | Boot 总账 `docs/board/BOARD_BOOT_LEDGER.md` | `e46856407aee5f6b3c5225fd370d498a46220dbf69d826f5daf14b94eb500a40` |
 
@@ -151,8 +151,9 @@ sha256sum -c SHA256SUMS.modules
 
 ## 7. 快照与后续
 
-- 本快照为 **Boot #40 完成后的终态（2026-12-04）**：真机 11 次启动（每轮 G1 61/61、
-  cleanup 24/24），T6/T1/T1LIVE/T2/T4A/T4B/T5/T7 全部 SURVIVED；T9 不可执行；T8 推迟
+- 本快照为 **Boot #40 完成后的终态（2026-12-04）**：真机 11 次启动（10 个 T 轮每轮
+  G1 61/61、cleanup 24/24；另有 1 次 SysRq DIAG 轻量身份检查），T6/T1/T1LIVE/T2/T4A/
+  T4B/T5/T7 全部 SURVIVED；T9 不可执行；T8 推迟
   （`-dbg` FIT DO-NOT-BOOT）；D-3 待用户决定。
 - `en7581_fp_work_lag` 在 2026-12-04 07:42 CST 完成模式门构建后无 mtime 变化；
   `en7581_gsw.c` sha 与 Boot #40 Phase P 记录一致（`3678fccd…`）。

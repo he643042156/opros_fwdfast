@@ -64,8 +64,10 @@
 ### 2.3 lan4-enslave wedge — 交付配置下不可复现（微故障待证）
 
 - **唯一正例**：Boot #39-2（mode-0 balance-rr enslave + **未门控** C19 后端 + 交互触发）。
-- **Boot #40 真机矩阵（11 次启动；含一次 SysRq DIAG）**：T6/T1/T1LIVE/T2/T4A/T4B/T5/T7
-  **全部 SURVIVED**；每轮 G1 **61/61**、cleanup **24/24**；T6 轮 G2 **36/36**。
+- **Boot #40 真机矩阵（11 次启动：10 个 T 轮 + 1 次 SysRq DIAG）**：T6/T1/T1LIVE/T2/T4A/
+  T4B/T5/T7 **全部 SURVIVED**；**10 个 T 轮每轮 G1 61/61、cleanup 24/24**；T6 轮 G2
+  **36/36**。SysRq DIAG 轮为轻量身份检查（`diag_result.json`；两处 OOB 读取时序假 FAIL，
+  Boot #39 镜像身份由 FIT sha `606301b2…`/U-Boot `tftp_bytes` 钉死），非完整 G1。
   - **T6（纯 lan4 `disabled=yes; :delay 1s; disabled=no`）SURVIVED**（串口证 eth4
     link down/up）→ **基础端口关闭路径单独不构成硬挂（H1 作为独立充分条件被排除）**。
   - T1LIVE 复刻 #39-2 的同一交互触发通道仍存活 → 触发通道不是变量。
@@ -150,8 +152,9 @@ lan3 入 bond 即 `dev_close(eth3)`，lan2↔lan3 短接线在绑定态无法承
 | DIAG | SysRq；Boot #39 镜像故意复现 | 双通道 `h` PASS；复现**未成功**（无 wedge 窗口） |
 | T8 | 诊断内核（NMI/lockdep） | **DEFERRED**；`-dbg` FIT DO-NOT-BOOT |
 
-- 每轮 G0 preflight **24/24**、G1 **61/61**、cleanup **24/24**；每轮 `write-sect 0/0`，
-  `/export` 对 Boot #28 基线 0/0（板可达轮次）。
+- 10 个 T 轮每轮 G0 preflight **24/24**、G1 **61/61**、cleanup **24/24**；SysRq DIAG
+  轮为轻量身份检查（不含完整 G1）；每轮 `write-sect 0/0`，`/export` 对 Boot #28 基线
+  0/0（板可达轮次）。
 - 终态：板卡断电（每轮 relay `c1 10` ≥32 s，ping 100% 丢包；最后 DIAG 32.3 s）；单飞锁
   释放；`Module.symvers=8d6da9db…`；零 git（R-09）。
 
