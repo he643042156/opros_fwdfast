@@ -12,6 +12,11 @@
   `/home/free/xg-040g-md/fwdfast_rea/git/routeros-fwdfast`（branch
   `fwdfast-restore-20261126`，HEAD `f501041`）保持不动；本仓库不是它的 fork，也不依赖它。
 - **性质**：从 PONWRT 基线到当前状态的“可复现快照 + 工程记录”，不是上游项目。
+- **GitHub 镜像（R-10 追溯）**：用户 **2026-12-04** 指令新增第二远端
+  `github`（`git@github.com:he643042156/opros_fwdfast.git`）作为 GitHub 侧镜像/备份；
+  首次同步 `main` = `55ec420b18ee74f9462618aa8cd527d33e598304`（与 GitLab `origin`
+  `refs/heads/main` 同一提交）；本说明提交随后一并推送至两端。`origin`（GitLab）仍为
+  主远端、远端配置未改。
 
 ## 1. 复现声明（先读）
 
