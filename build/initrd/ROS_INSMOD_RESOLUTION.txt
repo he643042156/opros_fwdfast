@@ -1,0 +1,16 @@
+# ros.insmod resolution — compat_init.c load_module_list(): path = "/ros" + item
+# items all start with "/" so the raw fallback (ip[0] != '/') never applies.
+# staged DTB bootargs: 11 items, 155 B (limit insb[256]).
+# format: item -> resolved initramfs path -> sha256 in final initrd
+/packet_hook.ko -> /ros/packet_hook.ko -> 07aac382dd29dcb3db542c1c206f14dc341cd45ba826a7090b36c0deb8c08e99
+/switch.ko -> /ros/switch.ko -> 360c0511aac089c1a345cf9b388906e33b532b6cafeb806d8ed8218b0646e7ba
+/phy_helper.ko -> /ros/phy_helper.ko -> 6551c65fe088bb57533a4886d567edee6e9968623dc9815731be3e6f56b5c7ac
+/air_en8811h.ko -> /ros/air_en8811h.ko -> 302d0b76611c2e01d144432b2af5a90c432b89bce3b29041c4bfaa0d58b0c5c0
+/en7581_fp.ko -> /ros/en7581_fp.ko -> 932d8fb9cf88b08642f5becfb44507c6c4c4331e7d5eabb15abd82e259af3097
+/xt_misc.ko -> /ros/xt_misc.ko -> 2c93920e0f70d9105710223ce7bb2f7a48cbeeb24680185df9a970d745ba26ee
+/cls_fw.ko -> /ros/cls_fw.ko -> e17669891e25b58349572ac51fff42b32476c669edf8cf8d1bd3e86db329ff1c
+/ebtables.ko -> /ros/ebtables.ko -> 50f3ae641e3957e5af36729226fcfeb5c909df75bb9f9a50a11aad9dbf970420
+/ebtable_filter.ko -> /ros/ebtable_filter.ko -> 667ecae126781b3d229220577ad0ed050b5163ef261a7acfe84cdf863d89e041
+/ebtable_nat.ko -> /ros/ebtable_nat.ko -> a7bbea5c542a42663eada571f870f712516c786352fbb8c402a38b80c7280f69
+/portinfo.ko -> /ros/portinfo.ko -> 7f2d43efa97506db8482652c90536e59a76e3d2add21cfde978a63c88234362a
+# separate init load: load_roscompat() -> /roscompat.ko -> 409e7665656f578b1d3e2f998cb07c8f50e8fa1f0e41805a8f85acf34d61ed78

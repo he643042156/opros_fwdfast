@@ -1,0 +1,28 @@
+#!/bin/bash
+# WP3 staging-only build of the PON project's portinfo_eth5 board variant.
+# The PON project sources are copied unmodified; the Makefile is staged here.
+set -u
+K=${KDIR:-/home/free/xg-040g-md/fwdfast_rea/ros-kernel/linux-6.18.60-realdev}
+T=${TOOLCHAIN:-/home/free/xg-040g-md/src/ponwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-14.4.0_musl}
+S=${STAGE:-/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp3-modules}
+B="$S/src/portinfo-build"
+export PATH=$T/bin:$PATH
+export STAGING_DIR=$T
+export LC_ALL=C
+mkdir -p "$B/portinfo-board" "$B/portinfo" "$S/logs"
+cp /home/free/xg-040g-md/pon/compat/portinfo-board/portinfo_eth5.c "$B/portinfo-board/"
+cp /home/free/xg-040g-md/pon/compat/portinfo/portinfo.c "$B/portinfo/"
+printf 'obj-m += portinfo_eth5.o\n' > "$B/portinfo-board/Makefile"
+make -C "$K" M="$B/portinfo-board" ARCH=arm64 \
+	CROSS_COMPILE=aarch64-openwrt-linux-musl- modules \
+	> "$S/logs/build_portinfo_eth5.log" 2>&1
+rc=$?
+echo "portinfo_eth5 rc=$rc"
+if [ -f "$B/portinfo-board/portinfo_eth5.ko" ]; then
+	cp "$B/portinfo-board/portinfo_eth5.ko" "$S/portinfo_eth5.ko"
+	echo "ko=$(stat -c %s "$S/portinfo_eth5.ko")"
+	sha256sum "$S/portinfo_eth5.ko"
+else
+	grep -E "error:" "$S/logs/build_portinfo_eth5.log" | head -10
+fi
+exit $rc

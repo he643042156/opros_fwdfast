@@ -1,0 +1,42 @@
+/dts-v1/;
+/ {
+    description = "xg-md-fwdfast-p0-wp12c39-mem";
+    #address-cells = <1>;
+    images {
+        kernel {
+            description = "k";
+            data = /incbin/("/home/free/xg-040g-md/fwdfast_rea/ros-kernel/linux-6.18.60-realdev/arch/arm64/boot/Image.gz");
+            type = "kernel";
+            arch = "arm64";
+            os = "linux";
+            compression = "gzip";
+            load = <0x82000000>;
+            entry = <0x82000000>;
+        };
+        fdt {
+            description = "d";
+            data = /incbin/("/srv/tftp/xg-md/xg-md-fp-p0-wp9dbg.dtb");
+            type = "flat_dt";
+            arch = "arm64";
+            compression = "none";
+            load = <0x8fc00000>;
+        };
+        ramdisk {
+            description = "r";
+            data = /incbin/("/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board22_wp12c39/build/initrd-fp-p0-wp12c39-mem.cpio");
+            type = "ramdisk";
+            arch = "arm64";
+            os = "linux";
+            compression = "none";
+            load = <0x90000000>;
+        };
+    };
+    configurations {
+        default = "conf";
+        conf {
+            kernel = "kernel";
+            fdt = "fdt";
+            ramdisk = "ramdisk";
+        };
+    };
+};
