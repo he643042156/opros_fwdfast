@@ -232,7 +232,7 @@ a8650844a33ac4ee7213a541320627959460482393beef2ef06f9747d0e5fdbc  ./kernel/PATCH
 e4d864787ed69c0d5afff0c47ccc9a29115be564b5c62435012e77589068e33e  ./kernel/patches/rsync-raw-delta-list.txt
 faf90e0eb1cd567bb800cfd01a7a533efe2f5bbbd44004b6d876b0177505c670  ./kernel/patches/wp12c19r-bond-dryrun.log
 177dfc0a8d1e6f84a276bd13b2cbb9ce4fb72135f6b15b8237b945d967d849ca  ./kernel/patches/wp12c19r_bond_enslave_align.patch
-6f3c4bfb83530bf72b0989e15b14def7c2d8dafe490ce3a19cde5a4b9c4800a6  ./MANIFEST.md
+1db276a68d698b46b1fd81bcd44e323fd68685b40994e730ef334ab109c61d05  ./MANIFEST.md
 48d2f8c16acd5a0388419bb28ae66f165287e2aa8527007f8c6790be0b2c1ed1  ./modules/alder_eth/alder_adpt_hppe.c
 5b3132c1b3e48eb293810f81cb5bf98bc9a8e3107575eb2a18a520796ba3d492  ./modules/alder_eth/alder_clk.c
 caceda95c6f9acaeec162e4bda380c560e350dfe475f67276e1c2bd363b69938  ./modules/alder_eth/alder_compat.h

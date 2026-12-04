@@ -3,7 +3,7 @@
 - 仓库名：`opros_fwdfast`（用户 2026-12-04 命名指令）
 - 交付快照时间：2026-12-04（CST，服务器 `ax3lab`）
 - 快照点：Boot #40 Phase P 完成、`en7581_fp_work_lag` 静止后（源码 07:41 构建、07:42 后无变化）
-- 文件总数：**407**；总字节：**9,483,675**（约 9.5 MB；磁盘 11 MB）
+- 文件总数：**407**；总字节：**9,483,781**（约 9.5 MB；磁盘 11 MB）
   —— 统计 **不含本文件 `MANIFEST.md` 与两份 `SHA256SUMS` 清单（顶层与 `modules/`）**
   （由交付流程生成）。`modules/` 的 166 个文件也不含其自身的 `SHA256SUMS.modules`。
 
@@ -18,8 +18,8 @@
 | `build/` | 22 | 122,764 |
 | `harness/` | 51 | 617,342 |
 | `docs/` | 120 | 3,670,181 |
-| 顶层（`README.md`、`.gitignore`） | 2 | 11,867 |
-| **合计** | **407** | **9,483,675** |
+| 顶层（`README.md`、`.gitignore`） | 2 | 11,973 |
+| **合计** | **407** | **9,483,781** |
 
 文档分节：`docs/notes` 82（kernel 12 / switch 39 / ppp 7 / gsw 2 / qemu 5 / 其余分类）、
 `docs/board` 22（reports 20）、`docs/campaign` 6、`docs/exemptions` 2、`docs/handoff` 3。
