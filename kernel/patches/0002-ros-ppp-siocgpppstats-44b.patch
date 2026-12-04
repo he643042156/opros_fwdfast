@@ -1,0 +1,16 @@
+--- a/drivers/net/ppp/ppp_generic.c
++++ b/drivers/net/ppp/ppp_generic.c
+@@ -1561,7 +1561,12 @@
+ 	switch (cmd) {
+ 	case SIOCGPPPSTATS:
+ 		ppp_get_stats(ppp, &stats);
+-		if (copy_to_user(addr, &stats, sizeof(stats)))
++		/* RouterOS 7.26beta7 official 5.6.3 ppp_generic responds with
++		 * exactly struct pppstat (44 B); the in-tree 76 B
++		 * struct ppp_stats overruns the daemon's 44 B ifr_data
++		 * (SIOCGPPPSTATS 76B->44B, K1).
++		 */
++		if (copy_to_user(addr, &stats, sizeof(struct pppstat)))
+ 			break;
+ 		err = 0;
+ 		break;

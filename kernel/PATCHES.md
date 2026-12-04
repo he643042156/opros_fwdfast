@@ -230,3 +230,25 @@ patch -R -p1 < <repo>/kernel/patches/wp12c19r_bond_enslave_align.patch
   （`14d27265…`），FDT/ramdisk 不变。
 - 待证：官方 5.6.3 的 DELLINK 通知是否也为 compact（NEWLINK 已实测；DELLINK 走同一
   构造函数，未单独实测，#141 上 compact DELLINK 被 `net` 接受），登记为 T-7。
+
+## 8. PPP `SIOCGPPPSTATS` 44 B 对齐补丁（`patches/0002-ros-ppp-siocgpppstats-44b.patch`，Boot #43）
+
+- patch sha256：`422700654356c0bc25c5c376f1a7eae51019f1db308c537254232ae11054b153`
+- 变更：`drivers/net/ppp/ppp_generic.c` 的 `ppp_net_siocdevprivate()`
+  `SIOCGPPPSTATS` 分支把 `copy_to_user` 长度由 `sizeof(struct ppp_stats)`
+  （76 B）改为 `sizeof(struct pppstat)`（44 B）；局部仍为 76 B
+  `struct ppp_stats`，`ppp_get_stats()` 仍写满 76 B（无内核栈越界）。
+- 官方证据（S-1）：官方 7.26beta7 arm64 NPK `ppp_generic.ko`
+  `970e0d3458c031ec76b51b666649e9f87cf9656fc8a57201cedcbdd910d0e77c`
+  （44,440 B）在 `ppp_net_ioctl` 的 `0x2ff8` 执行 `mov x2,#0x2c`；
+  `ppp_get_stats` 亦只 memset 44 B。GPL 5.6.3 源树为 76 B 语义
+  （官方二进制 vs 源树分歧 G4 待证）。
+- 根因链：官方守护进程 `FUN_0006dc38` 的 44 B `ifr_data` 后紧邻保存的
+  `r4/r5/r6/LR`；76 B 写穿把 LR 覆盖为 `vjstat` 的 0 → `pop {r4,r5,r6,pc}`
+  PC=0 → SIGSEGV；libumsg `siglongjmp` 放大为 ~900 次/s 环。
+- 验证：QEMU strict canary 44 B、`SIOCGPPPCSTATS` 80 B、T1/T10/TA asff=0
+  （阳性对照 segv=1）、`server remove` 0.87 s、merge gate fail=0；
+  Boot #43 板级 `server remove` 0.17 s、asff=0、G2 36/36、G6
+  `write-sect 0/0`、`/export` 0/0。
+- 回退：`patch -R` → 重建 `ppp_generic.ko` → 替换 initrd 两处 6.18.60
+  成员（官方 5.6.3 成员不动）。

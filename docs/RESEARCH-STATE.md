@@ -1,4 +1,4 @@
-# RESEARCH-STATE — 交付后终态（S-10 战役完成，Boot #42，2026-12-04）
+# RESEARCH-STATE — 交付后终态（S-10 战役完成 + K1 PPP 生命周期闭环，Boot #43，2026-12-04）
 
 本文件是仓库的“当前状态快照”，优先级高于各历史报告中的旧结论。历史文档保留原样，
 以保留审计链；冲突时以本文件 + 最新 Boot 记录（`docs/board/BOARD_BOOT_LEDGER.md`）
@@ -22,8 +22,11 @@
 | Boot #42 FIT | `xg-md-fwdfast-p0-wp12c42-mem.itb` = `96ea3aa1bc6806151d8e960127020ac203f46e3cff46354cc1f1a3c73e202e3d`（127,519,283 B） |
 | Boot #42 initrd | `d33ff97e11e386e96fd76e92b4af570bec7a49ae84fa80e2eae93a268da4ab90`（110,283,060 B） |
 | Boot #42 fdt / kernel 成员 | fdt `61c47d1d795671114a56c814cfc4c75f46567ffdaf395da9b7b7a4232caa60e2`；kernel `6b8e4630…`（成员证明 A/B 一致） |
+| Boot #43 FIT | `xg-md-fwdfast-p0-wp12c43-mem.itb` = `13b17800ca148e9334ca095e120fabd49415bff11bd773a787842a3485c09bad`（127,519,347 B；唯一变化为两处 6.18.60 ppp_generic 成员） |
+| Boot #43 initrd | `fc1a9c7118dc45fb103152c77bb6ebd10657ad8802f715e627b16e6f90deba8e`（110,283,124 B；member diff changed=2 / unchanged=1564） |
+| K1 ppp_generic | `ppp_generic.ko` = `6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb`（556,816 B；`SIOCGPPPSTATS` 44 B，对齐官方 `970e0d34…`/44,440 B；补丁 `42270065…`） |
 | 上一镜像（Boot #41） | FIT `00663149…`/127,489,079 B；initrd `4df645fe…`/110,252,860 B；kernel `#140` `14d27265…` |
-| 验收台账 | `cli_test_726/results.jsonl` = `0df2f2496f185773efb787102ce13a267946574455d7a0b966980d68d28caa5c`（701,999 B；append-only） |
+| 验收台账 | `cli_test_726/results.jsonl` = `7bdb95de95c126492119f8b9cb35dd80390769cd769457162454b9152475bffc`（705,746 B；BOOT43 +4 行全 PASS；append-only；仓库快照 `docs/campaign/ledger/results.jsonl`） |
 
 ### 1.1 内核基线 `#140` → `#141` 的由来
 
@@ -187,11 +190,36 @@ arm64 NPK 同一（`29d3e0c2…`）实测：官方 NPK 确实随包提供
 不是平台改判；本战役不恢复，登记后续波次。是否投入由用户决定；在模块决策前不排板
 重跑。证据：`board25_wp12c42/` 的 `chr_survey.*`、`chr_module_parity.json`。
 
+
+### 5.1 K1 PPP 生命周期修复（Boot #43，2026-12-04）
+
+- **根因（CONFIRMED）**：官方 ppp 守护进程 `FUN_0006dc38` 的 `ifr_data` 数据区只有
+  44 B（`B+0x20..B+0x4b`），其后是保存的 `r4/r5/r6/LR`。我方 6.18.60
+  `ppp_generic`（GPL 5.6.3 源树语义）对 `SIOCGPPPSTATS` 复制 76 B
+  `struct ppp_stats`，LR 槽被 `vjstat` 的 0 覆盖 → `pop {r4,r5,r6,pc}`
+  弹出 PC=0 → SIGSEGV；libumsg 的 `siglongjmp` 放大为 ~900 次/s 常驻环。
+  官方 7.26beta7 arm64 NPK `ppp_generic.ko`（`970e0d34…`/44,440 B）在
+  `ppp_net_ioctl` 只复制 `0x2c`，CHR 因此干净。
+- **修复（S-1）**：`ppp_net_siocdevprivate()` 的 `SIOCGPPPSTATS` 分支
+  `copy_to_user(..., sizeof(struct pppstat))`（44 B）；保留 76 B 局部与
+  `ppp_get_stats()` 的 76 B 语义（无内核栈越界）。补丁
+  `kernel/patches/0002-ros-ppp-siocgpppstats-44b.patch`（`42270065…`），
+  豁免条目 `docs/exemptions/wp12c43_ppp_generic_k1_exemption.md`。
+- **验证**：QEMU strict canary 恰写 44 B（`SIOCGPPPCSTATS` 仍 80 B）、
+  T1/T10/TA `arm64_force_sig_fault`=0（阳性对照 segv=1）、活会话下
+  `server remove` 0.87 s、merge gate fail=0；Boot #43 板级 `server remove`
+  0.17 s、asff=0、`ppp`/`ppp-worker` S/0 tick、G2 36/36、G6
+  `write-sect 0/0` 与 `/export` 0/0。
+- **制品**：FIT `13b17800…`/127,519,347 B（kernel/fdt 与 Boot #42 逐字节相同，
+  ramdisk 仅两处 ppp 成员变化）；板级 initrd `fc1a9c71…`/110,283,124 B。
+- **开放/待证**：G4 官方模块与 GPL 5.6.3 源树在该函数上的差异来源；统计数值
+  语义 parity（我方 `dev->tstats` vs 官方 vendor 内部计数）。
+
 ## 6. 未闭环 / 开放项（2026-12-04 终态）
 
 | 项 | 状态 | 说明 |
 |---|---|---|
-| PPPoE 生命周期家族（`XG040G-PPP-LIFECYCLE-001`） | **开放** | `TC-INTERFACE-PPPOE-CLIENT/SERVER-MONITOR` 板级 E：server 侧出现动态会话对象，但 `pppoe-client print detail`/`/ppp active print detail` 在 compat PPP lifecycle 家族中挂起（Boot #19/#22/#42 同型）；QEMU PASS 与 KG-05 历史 PASS 仅作引用 |
+| PPPoE 生命周期家族（`XG040G-PPP-LIFECYCLE-001`） | **CLOSED（K1，Boot #43）** | 根因 CONFIRMED：6.18.60 `ppp_generic` 对 `SIOCGPPPSTATS` 复制 76 B `struct ppp_stats`，写穿官方 ppp 守护进程 44 B `ifr_data`（覆盖保存的 r4/r5/r6/LR → `pop` PC=0）；官方 5.6.3 只复制 44 B。K1 改为 `sizeof(struct pppstat)`；QEMU T1/T10/TA asff=0、canary 44 B、server remove 0.87 s；Boot #43 板级 server remove 0.17 s、asff=0、client/server monitor 与 active print 全响应；台账 4 行 BOOT43 全 PASS。证据 `docs/notes/ppp/wp12s10_ppp_got_trigger.md`、`wp12s10_ppp_lifecycle_wedge_rea.md`、`docs/board/reports/board26_wp12c43/` |
 | SCEP RA renew（`TC-CERTIFICATE-SCEP-SERVER-RA-RENEW`） | **NOT-CLOSED** | 命令行为异常，原因待证；其余 SCEP 子项 PASS |
 | OVPN server export（`TC-INTERFACE-OVPN-SERVER-SERVER-EXPORT-CLIENT-CONFIGURATION`） | **E** | 多组语法探测返回 `ovpn server name is required`；未获得可执行路径 |
 | IT-BR-01（bridge RX burst） | **E1 H / 拓扑受限** | E1 洁净拓扑需改线/移动 peer（lan2↔lan3 短接在位、peer 在 ether3），无法远程执行；E2 ATU dump、E3 `fp_allowed`/`fp_bridge_active`/`/proc/net/ptype`、E5 MemFree/Slab/`/proc/net/dev` 前后快照已采集；peer busybox `nc` 不支持 `-u -b`，400 帧突发未发出（部分可执行） |
@@ -204,7 +232,7 @@ arm64 NPK 同一（`29d3e0c2…`）实测：官方 NPK 确实随包提供
 | Airoha EN7581 厂商文档 | **待获取** | 未公开寄存器/trunking 结论只能标假设/待证 |
 | 构建逐字节可复现 | **有条件** | 同工具链/配置/路径；哈希为实验基线 |
 | QEMU DTB fixture 源 | **假设/待证** | `.dts` 源未保存 |
-| 旧 `XG040G-PPP-LIFECYCLE-001` 内核杠杆 | **无官方杠杆** | 官方用户态内部 stop 链不触发；内核侧禁止伪造；需 fd 级 kprobe 或新思路 |
+| 旧 `XG040G-PPP-LIFECYCLE-001` 内核杠杆 | **已由 K1 取代** | 机制不是 stop 链，而是 `SIOCGPPPSTATS` 76 B 栈覆写；K1 以官方二进制 44 B 语义修复（见 §5.1）。P-42 的 fd/close 结果面事实保留，不再作为开放根因 |
 
 ## 7. 状态口径
 

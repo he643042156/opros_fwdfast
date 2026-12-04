@@ -2,9 +2,10 @@
 
 - 仓库名：`opros_fwdfast`（用户 2026-12-04 命名指令）
 - 交付快照时间：2026-12-04（CST，服务器 `ax3lab`）
-- 快照点：**S-10 PARTIAL 闭环战役完成、Boot #42 终态**（内核 `#141`、latest-by-id
-  PARTIAL = 0、四个修复门硬件 PROVEN、7 个模块恢复缺口登记）
-- 文件总数：**424**；总字节：**9,977,210**（约 9.5 MiB；磁盘约 11 MB）
+- 快照点：**S-10 PARTIAL 闭环战役完成 + K1 PPP 生命周期修复（Boot #43）终态**
+  （内核 `#141`、latest-by-id PARTIAL = 0、四个修复门硬件 PROVEN、
+  7 个模块恢复缺口登记、`XG040G-PPP-LIFECYCLE-001` CLOSED）
+- 文件总数：**431**；总字节：**10,777,920**（约 10.3 MiB；磁盘约 11 MB）
   —— 统计 **不含本文件 `MANIFEST.md` 与两份 `SHA256SUMS` 清单（顶层与 `modules/`）**
   （由交付流程生成）。`modules/` 的 168 个文件也不含其自身的 `SHA256SUMS.modules`。
 
@@ -13,17 +14,17 @@
 | 分节 | 文件数 | 字节数 |
 |---|---:|---:|
 | `base/` | 2 | 3,037 |
-| `kernel/` | 40 | 1,509,322 |
+| `kernel/` | 41 | 1,511,318 |
 | `modules/` | 168 | 2,959,881 |
 | `ponwrt/` | 6 | 612,092 |
 | `build/` | 22 | 122,764 |
 | `harness/` | 51 | 617,342 |
-| `docs/` | 133 | 4,137,629 |
-| 顶层（`README.md`、`.gitignore`） | 2 | 15,143 |
-| **合计** | **424** | **9,977,210** |
+| `docs/` | 139 | 4,935,926 |
+| 顶层（`README.md`、`.gitignore`） | 2 | 15,560 |
+| **合计** | **431** | **10,777,920** |
 
-文档分节：`docs/notes` 84（含 `wp12c19u_bond_del_reprogram_notes.md`）、
-`docs/board` 25（reports 23）、`docs/campaign` 14、`docs/exemptions` 2、
+文档分节：`docs/notes` 86（含 `wp12c19u_bond_del_reprogram_notes.md`、
+`notes/ppp/wp12s10_*`）、`docs/board` 26（reports 24）、`docs/campaign` 16、`docs/exemptions` 3、
 `docs/handoff` 3、`docs/` 顶层 5。
 
 ### 1.1 本次追加快照（S-10 战役收口，2026-12-04）变更文件
@@ -54,6 +55,27 @@
 | 同目录 `wp12s10_itbr02_fix_design.md` | **新增** IT-BR-02 修复设计/实施（S-1） | `f5115906798dbba3e1e77155398ff54db81433ccb4f026e42f1809928e5f6176` |
 | 同目录 `wp12s10_dhcp_ipv6_fix.md` | **新增** IT-DHCP-01/IPv6-01 根因与 QEMU 复验 | `432d17cb790956081f546b1c077d97ed3f9347be9d836c31056a81e054043e6f` |
 | 同目录 `wp12s10_rerun_campaign_plan.md` | **新增** A 类 58 行重跑计划与 QEMU 预验证 | `73b0d281d820011c465cc7b440b85faa55717990f406d468aaceb71e2ea2e62c` |
+
+### 1.2 本次追加快照（K1 PPP 生命周期修复 / Boot #43，2026-12-04）
+
+| 文件 | 变更 | sha256 |
+|---|---|---|
+| `kernel/patches/0002-ros-ppp-siocgpppstats-44b.patch` | **新增** K1 `SIOCGPPPSTATS` 44 B 对齐补丁 | `422700654356c0bc25c5c376f1a7eae51019f1db308c537254232ae11054b153` |
+| `kernel/PATCHES.md` | 追加 §8（K1 补丁、官方证据、根因、验证、回退） | `0f06325c8ea8b75b482bcef0b856c1a09721b7100b0dd98284766aa537314ca8` |
+| `docs/exemptions/wp12c43_ppp_generic_k1_exemption.md` | **新增** K1 S-1 豁免条目 | `84f6dcddf853b84b6ed3d611839a8be5f2d385dee06912b28f50dd96a2b4b453` |
+| `docs/notes/ppp/wp12s10_ppp_lifecycle_wedge_rea.md` | **新增** 根因 REA（K1 权威输入） | `77bc67abb82ce6a50c6365adbc1e9abd975b868f24840565ce725991d9b17f4b` |
+| `docs/notes/ppp/wp12s10_ppp_got_trigger.md` | **新增** 触发器定位/确定性复现（K1 权威输入） | `e85681d7c98545f00ca0d897c587fe3c941adef48be5e2e7d6dea3ea8ba9441d` |
+| `docs/board/reports/board26_wp12c43/wp12c43_board43_report.md` | **新增** Boot #43 波次报告（QEMU+板级+台账+仓库） | `95acca9358a141903453ddd43b3b7d0835121c26e1e4b34d3c9afebd2ffdcfcd` |
+| `docs/board/BOARD_BOOT_LEDGER.md` | 追加 Boot #43 条目 | `74eecc458b369cc3a89776c1a618ae57317b48fef45d74f3dd102349e761b8bc` |
+| `docs/RESEARCH-STATE.md` | Boot #43/K1 终态：PPPoE 家族 CLOSED、5.1 小节、基线表 | `8227b4ace49af97d403d8142f8e8933a73d8f2ae491be6b1b81415b6355cb05e` |
+| `docs/README.md` | 索引更新（K1、Boot #43、ledger 快照） | `a60d19934b1db0ecc929ba3a60c897da3f4796497f109f725b3a970f342475b2` |
+| `docs/campaign/ledger/results.jsonl` | **新增** 台账全量快照（BOOT43 +4 行） | `7bdb95de95c126492119f8b9cb35dd80390769cd769457162454b9152475bffc` |
+| `docs/campaign/ledger/README.md` | **新增** 台账快照说明（来源/哈希/追加行） | `7692339e9173625899facf953f03e84956961c8d7f8781a9b99d7eaa88519f25` |
+
+制品（不入仓库，哈希登记）：K1 `ppp_generic.ko` =
+`6f9851ac…`/556,816 B；Boot #43 FIT =
+`13b17800…`/127,519,347 B；板级 initrd = `fc1a9c71…`/110,283,124 B；
+QEMU initrd = `59376287…`/113,585,792 B。
 
 说明：Boot #42 的完整证据树（串口日志、原始 JSON、`attempts/`、pcap）仍在实验室服务器
 `$S/board25_wp12c42/` 与 `$S/partial_closure/`；仓库按既有结构仅保留文本报告。
@@ -129,7 +151,9 @@
 ### 4.3 结论
 
 - 本次增量扫描 **35 行命中，全部为上述占位符/术语/说明**；
-- `grep '-----BEGIN'` 在全部新增文件中 **0 命中**；
+- `grep '-----BEGIN'` 除本 MANIFEST 自身的模式说明行外 **0 命中**；无任何私钥块；
+- K1/Boot #43 增量扫描（11 个新增/修改文件 + ledger 快照）：13 行术语/说明命中，
+  全部为占位符/文档文本；**0 真实凭据**（ledger 不含 PPP 测试口令，`password=` 0 处）；
   `(password|secret|token|key)[:=]<12+ 字符值` 形态 **0 命中**；
 - `PRIVATE KEY` 实际材料：**0**；`*.pem` / `*.key` / `id_rsa*`：**0**；
 - **本次增量 0 凭据命中（零容忍通过）**。
@@ -160,15 +184,19 @@ sha256sum -c SHA256SUMS.modules
 
 ## 7. 快照与后续
 
-- 本快照为 **S-10 战役完成后的终态（2026-12-04）**：Boot #42 同一 FIT 4 次启动，
-  G0 25/25、G1 64/64、G2 36/36；latest-by-id PARTIAL = 0（台账追加 61 行：
-  PASS 43 / E 15 / NOT-CLOSED 1 / PARTIAL-by-design 1 / H 1）；四个修复门硬件 PROVEN；
-  7 个模块恢复缺口（mesh/ovpn/macsec）登记为后续工作项。
+- 本快照为 **S-10 战役完成 + K1 PPP 生命周期闭环（Boot #43，2026-12-04）终态**：
+  Boot #42 同一 FIT 4 次启动（G0 25/25、G1 64/64、G2 36/36）；Boot #43 K1 两次
+  启动（G0、G1 fails=0、G2 36/36、PPPoE 生命周期全 PASS、G6 25/25）；
+  latest-by-id PARTIAL = 0（台账 BOOT43 追加 4 行全 PASS）；四个修复门硬件
+  PROVEN；7 个模块恢复缺口（mesh/ovpn/macsec）登记为后续工作项。
 - 内核基线由 `#140`（`14d27265…`）提升为 `#141`（`6b8e4630…`），唯一增量是
   IT-BR-02 的 `0001-ros-compact-link-notify.patch`；`#140` 已从 Boot #41 FIT 提取保存，
   可按 §3 回退。
 - 模块终态：`en7581_fp=5b900d15…`、`packet_hook=b6f4d15f…`、
-  `bonding=f684d450…`、`switch=678f0e0d…`。
-- 未闭环事项（PPPoE 生命周期家族、SCEP RA renew、OVPN server export、IT-BR-01 E1
-  拓扑、SSH/TELNET 凭据交互、ACME/备份恢复、T8、T9、Airoha 文档）详见
+  `bonding=f684d450…`、`switch=678f0e0d…`、`ppp_generic=6f9851ac…`（K1）。
+- K1 制品：Boot #43 FIT `13b17800…`/127,519,347 B、initrd `fc1a9c71…`/
+  110,283,124 B、补丁 `42270065…`；官方 5.6.3 ppp_generic `970e0d34…` 未动。
+- 未闭环事项（SCEP RA renew、OVPN server export、IT-BR-01 E1 拓扑、SSH/TELNET
+  凭据交互、ACME/备份恢复、T8、T9、Airoha 文档；PPPoE 生命周期家族已由 K1
+  关闭）详见
   `docs/RESEARCH-STATE.md` §6 与 `docs/board/BOARD_BOOT_LEDGER.md`。

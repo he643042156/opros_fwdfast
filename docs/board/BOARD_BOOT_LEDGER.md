@@ -1010,3 +1010,45 @@ dirs `07_rate_test/` and `08_cleanup_diff/` are empty — that evidence lives in
 - Ledger rows appended: 61 (E=15, H=1, NOT-CLOSED=1, PARTIAL-by-design=1, PASS=43); results.jsonl 72c5106678386ab0 → 0df2f2496f185773.
 - Deliverable: `$S/board25_wp12c42/wp12c42_board42_report.md`.
 - Board RAM-only; `write-sect 0/0`; powered off; lock released.
+
+## Boot #43 — wp12c43 K1 PPP lifecycle fix (2026-12-04)
+
+- **目的**：实施 CONFIRMED 根因的 K1 修复——6.18.60 `ppp_generic` 对
+  `SIOCGPPPSTATS` 只复制 `struct pppstat`（44 B），对齐官方 5.6.3 二进制
+  `970e0d34…` 的 `mov x2,#0x2c`；QEMU 预验后 RAM-only 上板复核。
+- **镜像**：`xg-md-fwdfast-p0-wp12c43-mem.itb` sha256
+  `13b17800ca148e9334ca095e120fabd49415bff11bd773a787842a3485c09bad`，
+  127,519,347 B（kernel **#141** `6b8e4630…`、fdt `61c47d1d…`、
+  en7581_fp `5b900d15…`、packet_hook `b6f4d15f…` 两路径、bonding `f684d450…`、
+  switch `678f0e0d…`、**ppp_generic `6f9851ac…`/556,816 B 两处 6.18.60 路径**；
+  官方 5.6.3 ppp_generic `970e0d34…`/44,440 B 未动）；initrd
+  `fc1a9c71…`/110,283,124 B，成员差分 `added=[] removed=[] changed=2
+  unchanged=1564`；FIT 成员证明 kernel/fdt 与 Boot #42 逐字节相同，
+  ramdisk = 新 initrd。
+- **轮次**：尝试 1（14:18:44–14:24:41Z）为**判据缺陷**——`session_live`
+  查找 `pppoe-client print detail` 中 RouterOS 不输出的
+  `link established/status=connected`；实际上会话已活（active uptime 1m32s）
+  且全部生命周期检查 PASS（server remove 0.16 s、asff 0、post prints
+  0.15–0.17 s），仅行状态被误标 E；证据保留 `attempts/43-1_live_predicate/`。
+  尝试 2（14:26:14–14:30:34Z，修正判据为 `/ppp active` 含
+  `service=pppoe`+`10.99.0.100`）为**验收轮**。
+- **门结果**：G0 preflight PASS；G1 **fails=0**（`#141`、18 模块 Live、
+  ppp 双副本 K1、官方 5.6.3 未动、write-sect 0/0、0 crash）；G2 官方奇偶
+  **36/36**；PPPoE 生命周期全 PASS：会话建立后 uptime=1s 识别、
+  `/ppp active print` 0.16 s、client/server monitor 0.16 s、PPP ping 5/5、
+  stats 连贯（字节 0→944）、**`server remove`（活会话）rc=0 / 0.17 s**、
+  之后 client/active print 0.16/0.17 s（active 空表）、`/export` 3.33 s；
+  asff kprobe **T1/T10/TA = 0**（阳性对照 segv=1）；`ppp`/`ppp-worker`
+  均 **S**、3 s stime 增量 **0 tick**。OOB 已武装（板 `ether3 192.168.70.1/24`，
+  peer→板 dbgsh 返回 `OOB_ARMED`）。
+- **G6 cleanup（25/25 PASS）**：write-sect **0/0**；`/export terse` 对 #28
+  基线 **0/0**；residue/tmp/kprobe 清理；串口 0 Oops/panic/BUG/Unknown
+  symbol/ENOEXEC/unable/OOM、1 次 `Starting kernel`；relay `D0 01` 断电
+  ≥32 s、`c1 10`、ping 100% loss；**板卡 OFF**；单飞锁释放。
+- **台账**：追加 4 行 `batch=BOOT43` 全 PASS（`TC-INTERFACE-PPPOE-CLIENT-MONITOR`、
+  `TC-INTERFACE-PPPOE-SERVER-MONITOR`、`TC-PPP-ACTIVE`、
+  `XG040G-PPP-LIFECYCLE-001`）；`results.jsonl` `0df2f249…` →
+  `7bdb95de…`（+4 行）。
+- **交付**：`$S/board26_wp12c43/wp12c43_board43_report.md`；补丁
+  `$S/ppp_lifecycle/patches/K1_ppp_siocgpppstats_44b.patch`（`42270065…`）；
+  仓库 commit/push 见报告 §6。
