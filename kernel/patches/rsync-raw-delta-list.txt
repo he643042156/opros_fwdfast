@@ -1,0 +1,219 @@
+*deleting   .config.bak-20261127-preC1C4
+>fcsT...... .tmp_vmlinux.nm-sort
+>fcsT...... .tmp_vmlinux1
+>fcsT...... .tmp_vmlinux1.kallsyms.S
+>fcsT...... .tmp_vmlinux1.syms
+>fcsT...... .tmp_vmlinux2
+>fcsT...... .tmp_vmlinux2.kallsyms.S
+>fcsT...... .tmp_vmlinux2.syms
+>fcsT...... .vmlinux.export.c
+>fcsT...... modules.builtin
+>fcsT...... modules.builtin.modinfo
+skipping non-regular file "Documentation/Changes"
+skipping non-regular file "arch/arm/boot/dts/allwinner/sun8i-a23-ippo-q8h-v1.2.dts"
+skipping non-regular file "arch/arm/boot/dts/allwinner/sun8i-a23-ippo-q8h-v5.dts"
+skipping non-regular file "arch/arm/boot/dts/allwinner/sun8i-a33-et-q8-v1.6.dts"
+skipping non-regular file "arch/arm/boot/dts/allwinner/sun8i-a33-ippo-q8h-v1.2.dts"
+*deleting   arch/arm64/boot/dts/airoha/en7581-xg-040g-md-fp.dts
+>fcsT...... arch/arm64/boot/dts/dtbs-list
+>fcsT...... arch/arm64/boot/dts/airoha/Makefile
+>fcsT...... arch/arm64/boot/dts/airoha/dtbs-list
+skipping non-regular file "arch/arm64/boot/dts/renesas/r9a07g054l2-smarc-cru-csi-ov5645.dtso"
+skipping non-regular file "arch/arm64/tools/syscall_64.tbl"
+>fc.T...... arch/arm64/kernel/asm-offsets.s
+>fc.T...... arch/arm64/kernel/vdso/vdso.so
+>fcsT...... arch/arm64/kernel/vdso/vdso.so.dbg
+skipping non-regular file "arch/powerpc/configs/kvm_guest.config"
+>fcsT...... drivers/misc/roscompat/roscompat_fastpath.c
+>fcsT...... drivers/misc/roscompat/roscompat_misc.c
+>fcsT...... drivers/net/Kconfig
+>fcsT...... drivers/net/Makefile
+>fcsT...... drivers/net/bonding/bond_main.c
+>f+++++++++ drivers/net/dsa/mt7530-ffsw.c
+>fcsT...... drivers/net/dsa/mt7530-mmio.c
+>fcsT...... drivers/net/dsa/mt7530.c
+>fcsT...... drivers/net/dsa/mt7530.h
+>fcsT...... drivers/net/ethernet/airoha/airoha_eth.c
+cd+++++++++ drivers/net/ffsw/
+>f+++++++++ drivers/net/ffsw/Kconfig
+>f+++++++++ drivers/net/ffsw/Makefile
+>f+++++++++ drivers/net/ffsw/ffsw.h
+>f+++++++++ drivers/net/ffsw/ffsw_abi.h
+>f+++++++++ drivers/net/ffsw/ffsw_core.c
+>f+++++++++ drivers/net/ffsw/ffsw_fastpath.c
+>f+++++++++ drivers/net/ffsw/ffsw_mt7530.c
+>f+++++++++ drivers/net/ffsw/ffsw_nl_proto.h
+>f+++++++++ drivers/net/ffsw/ffsw_switchdev.c
+>f+++++++++ drivers/net/ffsw/mt7530-ffsw.c
+cd+++++++++ drivers/net/fwdfast/
+>f+++++++++ drivers/net/fwdfast/Kconfig
+>f+++++++++ drivers/net/fwdfast/Makefile
+>f+++++++++ drivers/net/fwdfast/fwdfast.h
+>f+++++++++ drivers/net/fwdfast/fwdfast_abi.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_abi.h
+>f+++++++++ drivers/net/fwdfast/fwdfast_abi_test.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_addrlist.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_bridge.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_fastpath.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_flow.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_gre.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_hooks.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_interval.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_interval.h
+>f+++++++++ drivers/net/fwdfast/fwdfast_l2.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_log.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_main.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_mpls.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_netlink.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_nfct.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_nfct_test.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_nss.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_nss.h
+>f+++++++++ drivers/net/fwdfast/fwdfast_nss_test.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_ptp.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_ptp_test.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_rps.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_skb.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_sniffer.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_switch.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_switch.h
+>f+++++++++ drivers/net/fwdfast/fwdfast_switchdev.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_switchdev.h
+>f+++++++++ drivers/net/fwdfast/fwdfast_trafflow.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_tunnel.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_virtio_test.c
+>f+++++++++ drivers/net/fwdfast/fwdfast_vrrp.c
+>fcsT...... drivers/net/ppp/ppp_generic.c
+>fcsT...... drivers/net/ppp/pppoe.c
+>fcsT...... drivers/net/wireguard/device.h
+>fcsT...... drivers/net/wireguard/netlink.c
+>fcsT...... drivers/net/wireguard/peer.h
+>fcsT...... drivers/net/wireguard/socket.c
+skipping non-regular file "include/dt-bindings/clock/qcom,dispcc-sm8150.h"
+skipping non-regular file "include/dt-bindings/clock/qcom,dispcc-sm8350.h"
+skipping non-regular file "include/dt-bindings/clock/qcom,sm8650-dispcc.h"
+skipping non-regular file "include/dt-bindings/input/linux-event-codes.h"
+*deleting   include/linux/ros_fastpath.h
+>f+++++++++ include/linux/fwdfast_hooks.h
+>fcsT...... include/linux/if_pppox.h
+>fcsT...... include/linux/netdevice.h
+>fcsT...... include/linux/skbuff.h
+>f+++++++++ include/net/mpls_fp.h
+>fcsT...... include/net/sch_generic.h
+>fcsT...... include/uapi/linux/pkt_sched.h
+>fcsT...... include/uapi/linux/ppp-ioctl.h
+>fcsT...... include/uapi/linux/netfilter/xt_DSCP.h
+>fcsT...... include/uapi/linux/netfilter/xt_TCPMSS.h
+>fcsT...... include/uapi/linux/netfilter/xt_connmark.h
+>fcsT...... include/uapi/linux/netfilter_ipv4/ipt_TTL.h
+>fcsT...... include/uapi/linux/netfilter_ipv6/ip6t_HL.h
+*deleting   net/bridge/fast_path.c
+*deleting   net/bridge/ctl.h
+*deleting   net/bridge/br_dhcp_snooping.c
+>fcsT...... net/bridge/Makefile
+>fcsT...... net/bridge/br.c
+>fcsT...... net/bridge/br_device.c
+>fcsT...... net/bridge/br_fdb.c
+>fcsT...... net/bridge/br_forward.c
+>fcsT...... net/bridge/br_if.c
+>fcsT...... net/bridge/br_input.c
+>fcsT...... net/bridge/br_ioctl.c
+>fcsT...... net/bridge/br_mrp.c
+>fcsT...... net/bridge/br_multicast.c
+>fcsT...... net/bridge/br_netlink.c
+>fcsT...... net/bridge/br_private.h
+>fcsT...... net/bridge/br_stp_if.c
+>fcsT...... net/bridge/br_vlan.c
+>fcsT...... net/bridge/netfilter/nft_reject_bridge.c
+>fcsT...... net/core/dev.c
+>fcsT...... net/core/gen_estimator.c
+>fcsT...... net/ipv4/fib_semantics.c
+>fcsT...... net/ipv4/nexthop.c
+>fcsT...... net/ipv6/addrconf.c
+>fcsT...... net/mpls/af_mpls.c
+>fcsT...... net/netfilter/Kconfig
+>fcsT...... net/netfilter/Makefile
+>fcsT...... net/netfilter/core.c
+>fcsT...... net/netfilter/nf_conntrack_core.c
+>fcsT...... net/netfilter/xt_DSCP.c
+>fcsT...... net/netfilter/xt_HL.c
+>fcsT...... net/netfilter/xt_TCPMSS.c
+>fcsT...... net/netfilter/xt_connmark.c
+>f+++++++++ net/netfilter/xt_fastpath.c
+>fcsT...... net/netfilter/xt_mark.c
+>fcsT...... net/sched/Kconfig
+>fcsT...... net/sched/sch_generic.c
+>fcsT...... net/sched/sch_htb.c
+skipping non-regular file "scripts/kernel-doc"
+skipping non-regular file "scripts/dtc/include-prefixes/arc"
+skipping non-regular file "scripts/dtc/include-prefixes/arm"
+skipping non-regular file "scripts/dtc/include-prefixes/arm64"
+skipping non-regular file "scripts/dtc/include-prefixes/dt-bindings"
+skipping non-regular file "scripts/dtc/include-prefixes/microblaze"
+skipping non-regular file "scripts/dtc/include-prefixes/mips"
+skipping non-regular file "scripts/dtc/include-prefixes/nios2"
+skipping non-regular file "scripts/dtc/include-prefixes/openrisc"
+skipping non-regular file "scripts/dtc/include-prefixes/powerpc"
+skipping non-regular file "scripts/dtc/include-prefixes/riscv"
+skipping non-regular file "scripts/dtc/include-prefixes/sh"
+skipping non-regular file "scripts/dtc/include-prefixes/xtensa"
+skipping non-regular file "scripts/dummy-tools/nm"
+skipping non-regular file "scripts/dummy-tools/objcopy"
+skipping non-regular file "tools/include/linux/pci_ids.h"
+skipping non-regular file "tools/perf/arch/arm64/entry/syscalls/syscall_64.tbl"
+skipping non-regular file "tools/perf/pmu-events/arch/riscv/sifive/bullet-07/firmware.json"
+skipping non-regular file "tools/perf/pmu-events/arch/riscv/sifive/bullet-07/instruction.json"
+skipping non-regular file "tools/perf/pmu-events/arch/riscv/sifive/bullet-07/memory.json"
+skipping non-regular file "tools/perf/pmu-events/arch/riscv/sifive/bullet-0d/cycle-and-instruction-count.json"
+skipping non-regular file "tools/perf/pmu-events/arch/riscv/sifive/bullet-0d/firmware.json"
+skipping non-regular file "tools/perf/pmu-events/arch/riscv/sifive/bullet-0d/instruction.json"
+skipping non-regular file "tools/perf/pmu-events/arch/riscv/sifive/bullet-0d/memory.json"
+skipping non-regular file "tools/perf/pmu-events/arch/riscv/sifive/bullet-0d/watchpoint.json"
+skipping non-regular file "tools/perf/pmu-events/arch/riscv/sifive/p550/firmware.json"
+skipping non-regular file "tools/perf/pmu-events/arch/riscv/sifive/p550/instruction.json"
+skipping non-regular file "tools/perf/pmu-events/arch/riscv/sifive/p550/microarch.json"
+skipping non-regular file "tools/perf/pmu-events/arch/riscv/sifive/p650/cycle-and-instruction-count.json"
+skipping non-regular file "tools/perf/pmu-events/arch/riscv/sifive/p650/firmware.json"
+skipping non-regular file "tools/perf/pmu-events/arch/riscv/sifive/p650/instruction.json"
+skipping non-regular file "tools/perf/pmu-events/arch/riscv/sifive/p650/watchpoint.json"
+skipping non-regular file "tools/testing/selftests/bpf/disasm.c"
+skipping non-regular file "tools/testing/selftests/bpf/disasm.h"
+skipping non-regular file "tools/testing/selftests/bpf/json_writer.c"
+skipping non-regular file "tools/testing/selftests/bpf/json_writer.h"
+skipping non-regular file "tools/testing/selftests/drivers/net/dsa/bridge_locked_port.sh"
+skipping non-regular file "tools/testing/selftests/drivers/net/dsa/bridge_mdb.sh"
+skipping non-regular file "tools/testing/selftests/drivers/net/dsa/bridge_mld.sh"
+skipping non-regular file "tools/testing/selftests/drivers/net/dsa/bridge_vlan_aware.sh"
+skipping non-regular file "tools/testing/selftests/drivers/net/dsa/bridge_vlan_mcast.sh"
+skipping non-regular file "tools/testing/selftests/drivers/net/dsa/bridge_vlan_unaware.sh"
+skipping non-regular file "tools/testing/selftests/drivers/net/dsa/local_termination.sh"
+skipping non-regular file "tools/testing/selftests/drivers/net/dsa/no_forwarding.sh"
+skipping non-regular file "tools/testing/selftests/drivers/net/dsa/tc_actions.sh"
+skipping non-regular file "tools/testing/selftests/drivers/net/dsa/tc_taprio.sh"
+skipping non-regular file "tools/testing/selftests/drivers/net/mlxsw/spectrum-2/port_range_scale.sh"
+skipping non-regular file "tools/testing/selftests/drivers/net/mlxsw/spectrum-2/rif_counter_scale.sh"
+skipping non-regular file "tools/testing/selftests/net/tcp_ao/icmps-accept.c"
+skipping non-regular file "tools/testing/selftests/powerpc/copyloops/copy_mc_64.S"
+skipping non-regular file "tools/testing/selftests/powerpc/copyloops/copyuser_64.S"
+skipping non-regular file "tools/testing/selftests/powerpc/copyloops/copyuser_power7.S"
+skipping non-regular file "tools/testing/selftests/powerpc/copyloops/mem_64.S"
+skipping non-regular file "tools/testing/selftests/powerpc/copyloops/memcpy_64.S"
+skipping non-regular file "tools/testing/selftests/powerpc/copyloops/memcpy_power7.S"
+skipping non-regular file "tools/testing/selftests/powerpc/mce/vas-api.h"
+skipping non-regular file "tools/testing/selftests/powerpc/nx-gzip/include/vas-api.h"
+skipping non-regular file "tools/testing/selftests/powerpc/primitives/word-at-a-time.h"
+skipping non-regular file "tools/testing/selftests/powerpc/primitives/asm/asm-compat.h"
+skipping non-regular file "tools/testing/selftests/powerpc/primitives/asm/asm-const.h"
+skipping non-regular file "tools/testing/selftests/powerpc/primitives/asm/extable.h"
+skipping non-regular file "tools/testing/selftests/powerpc/primitives/asm/feature-fixups.h"
+skipping non-regular file "tools/testing/selftests/powerpc/primitives/asm/ppc_asm.h"
+skipping non-regular file "tools/testing/selftests/powerpc/primitives/linux/wordpart.h"
+skipping non-regular file "tools/testing/selftests/powerpc/stringloops/memcmp_32.S"
+skipping non-regular file "tools/testing/selftests/powerpc/stringloops/memcmp_64.S"
+skipping non-regular file "tools/testing/selftests/powerpc/stringloops/strlen_32.S"
+skipping non-regular file "tools/testing/selftests/powerpc/vphn/vphn.c"
+skipping non-regular file "tools/testing/selftests/powerpc/vphn/asm/vphn.h"
+skipping non-regular file "tools/testing/selftests/vDSO/vdso_standalone_test_x86.c"
+skipping non-regular file "tools/testing/selftests/vfio/lib/drivers/dsa/registers.h"
+skipping non-regular file "tools/testing/selftests/vfio/lib/drivers/ioat/hw.h"
+skipping non-regular file "tools/testing/selftests/vfio/lib/drivers/ioat/registers.h"

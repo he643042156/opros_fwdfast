@@ -1,0 +1,5 @@
+commit f6977f2947eb355b106470354feae3d14868fbdd
+Author: pbs05 <27010143+pbs05@users.noreply.github.com>
+Date:   Mon Nov 16 20:20:54 2026 +0800
+Subject: ci: show the tag in release workflow runs
+remote https://github.com/pbs05/ponwrt.git

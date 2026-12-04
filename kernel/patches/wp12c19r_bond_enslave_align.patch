@@ -1,0 +1,27 @@
+--- a/drivers/net/bonding/bond_main.c
++++ b/drivers/net/bonding/bond_main.c
+@@ -1906,16 +1906,15 @@
+ 	if (slave_dev->features & NETIF_F_HW_ESP)
+ 		slave_dbg(bond_dev, slave_dev, "is esp-hw-offload capable\n");
+ 
+-	/* Old ifenslave binaries are no longer supported.  These can
+-	 * be identified with moderate accuracy by the state of the slave:
+-	 * the current ifenslave will set the interface down prior to
+-	 * enslaving it; the old ifenslave will not.
++	/* S-1 alignment to official RouterOS 5.6.3 bonding.ko (bond_enslave
++	 * @0x1033fc): an IFF_UP slave is closed here and enslavement proceeds;
++	 * the dev_open() later in this function reopens it.  RouterOS net never
++	 * downs the ports before writing +ifname to .../bonding/slaves, so the
++	 * stock -EPERM made every /interface bonding add fail at enslavement.
++	 * Keep only the official side effect.
+ 	 */
+-	if (slave_dev->flags & IFF_UP) {
+-		SLAVE_NL_ERR(bond_dev, slave_dev, extack,
+-			     "Device can not be enslaved while up");
+-		return -EPERM;
+-	}
++	if (slave_dev->flags & IFF_UP)
++		dev_close(slave_dev);
+ 
+ 	/* set bonding device ether type by slave - bonding netdevices are
+ 	 * created with ether_setup, so when the slave type is not ARPHRD_ETHER
