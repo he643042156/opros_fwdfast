@@ -464,3 +464,61 @@ if (port_dev == dev_net(dev)->loopback_dev) {
 ---
 
 *本登记册由 WP12e/B.7 子 agent 生成并自校验；所有结论以服务器规范化源与官方二进制证据为准。*
+
+---
+
+## 附录 C — S-10 补充登记（2026-12-04，Boot #42）
+
+> 本附录为 S-10 战役后的追加登记，不修改前文 B.7-1…B.7-5 的既有结论；
+> 三处改动均以官方 5.6.3 / 7.26beta7 二进制 REA 证据为准（R-01/R-10/S-1）。
+
+### C.1 S-10-1 — IT-BR-02：内核 compact link 通知（S-1，冻结通用路径）
+
+- **条目**：`net/core/rtnetlink.c:rtmsg_ifinfo_build_skb()` 通知路径
+  `ext_filter_mask 0 → 0x80000000u`（补丁
+  `kernel/patches/0001-ros-compact-link-notify.patch`，`603e548e…`）。内核基线由
+  `#140` 提升为 `#141`。
+- **官方证据**：官方 5.6.3 CHR 精确内核（`BOOTAA64.EFI` `57e5555c…`，Linux 5.6.3 #2
+  SMP 2026-11-19）实测 `RTM_NEWLINK` 通知无条件为 156 B compact 记录；官方 `net`
+  的 ifaces 严格解析器 `FUN_0002b62c` 要求 `nlmsg_len==0x9c`、attr1 type==1 等，
+  标准属性通知被丢弃。
+- **我方分歧**：`#140` 通知为标准属性集（1508–1920 B，首 attr `IFLA_IFNAME`），
+  导致桥重建后地址被判 `"interface down"`（`I - INVALID`）。
+- **S-1 理由**：为对齐官方二进制行为，允许修改通用 rtnetlink 通知路径；影响面仅
+  通知构造（dump 不变），板级生产消费者为 RouterOS 用户态（预期即 compact）。
+- **回退**：反向应用补丁 → 重建 `Image.gz`；FIT 内核成员换回 `Image.gz.k140`
+  （`14d27265…`）。
+- **验收**：QEMU `#141` V0/V1/V2/V4/V5 自愈、V2 5/5、合并门 0 FAIL；真板 Boot #42
+  V1/V2/V5 PASS。证据：`wp12s10_itbr02_fix_design.md`（`f5115906…`）§5–§6。
+
+### C.2 S-10-2 — C19 teardown：`lag_port_reprogram` SSP 翻译（我方后端缺陷修复）
+
+- **条目**：`en7581_fp_work_lag/en7581_gsw.c` 的 `lag_port_reprogram()` 按冻结核心
+  `switch_port_sync_stp()` 同一规则翻译 SSP（`stp_state 0 → 3`；bond 非 active 且有
+  isolation 组时 `→1`），并对每个离开成员无条件重放（补丁
+  `modules/en7581_fp_work_lag/patches/wp12c19u_bond_del_reprogram.patch`，
+  `ccbd0cf3…`）。
+- **性质**：不是基线豁免，而是我方后端缺陷修复（Boot #41 lan4 不转发）；登记以便
+  追溯。源码 `907427d7…` → `en7581_fp.ko=5b900d15…`/1,355,264 B。
+- **官方对齐**：release 的 `dev_close()` 先由 `switch_port_stop()` 清 `stp_state`，
+  工作队列在 RTNL 之后运行；原实现把 0 直接写进 SSP（DISABLED）。冻结核心自身
+  `switch_port_sync_stp()` 的 0→forwarding 规则是唯一正确翻译。
+- **验收**：QEMU C19 42/0 + teardown mode-1/mode-0 PASS；真板 Boot #42 mode-0 +
+  mode-1×2 PASS（SSP `0xffff`、PCR matrix `0x40`、flags `0x1003`、~43 s 自愈）。
+  证据：`docs/notes/wp12c19u_bond_del_reprogram_notes.md`（`f146404a…`）。
+
+### C.3 S-10-3 — packet_hook DHCP RX tap（我方移植缺口修复）
+
+- **条目**：`packet_hook/main.c` 恢复官方 5.6.3 的 DHCP 收包路径：包类型注册
+  `ETH_P_IP`（非 `ETH_P_ALL`）、NETLINK 27 group 3 的 RX UDP tap、
+  `packet_hook_send_raw` 的 L2 起点与原生 id（补丁
+  `modules/packet_hook/patches/wp12s10_packet_hook_rx_tap.patch`，`65e2a256…`，
+  182 行）。
+- **性质**：我方移植缺口修复（IT-DHCP-01 真实缺陷），非基线豁免；源码
+  `23aa51b2…` → `packet_hook.ko=b6f4d15f…`/1,308,744 B。
+- **官方证据**：`packet_hook.ko` 5.6.3 `FUN_0010117c`（UDP tap 规则）、
+  `FUN_00100de0`（send_raw）、`init_module 0x122700`（`ETH_P_IP` packet_type）；
+  `dhcp` 7.26beta7 `0x478bc`（`createPacketHookListener(cb,4)`）。
+- **验收**：QEMU DHCP client `bound` + 四步 pcap；真板 Boot #42 server/client
+  lease `bound`、`/log` assigned/got IP。证据：
+  `wp12s10_dhcp_ipv6_fix.md`（`432d17cb…`）。

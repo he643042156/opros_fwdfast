@@ -3,8 +3,8 @@
 ## 1. 快照来源与时间
 
 - 来源：实验服务器 `/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod`
-- 快照时间：**2026-12-04 09:45 CST 左右**（服务器时间）
-- 方式：按既有 mirror recipe rsync（排除 `*.o`、`*.ko`、`*.a`、`*.mod`、`*.mod.c`、
+- 快照时间：**2026-12-04 S-10 战役终态（Boot #42）**（服务器时间）
+- 方式：按既有 mirror recipe 同步（排除 `*.o`、`*.ko`、`*.a`、`*.mod`、`*.mod.c`、
   `*.cmd`、`.*.cmd`、`*.d`、`.tmp_versions`、`modules.order`、`Module.symvers`、
   `*.tar.gz`、`*.log`、`__pycache__`、`*.pyc`）。
 - 快照后复核：无符号链接、无构建产物泄漏；逐树 `sha256` 清单见 `SHA256SUMS.modules`。
@@ -13,9 +13,9 @@
 
 | 目录 | 角色 | 文件数 |
 |---|---|---:|
-| `en7581_fp_work_lag/` | **最终 EN7581 后端**（含 Boot #40 模式门） | 27 |
+| `en7581_fp_work_lag/` | **最终 EN7581 后端**（模式门 + C19 teardown 修复；含 `patches/`） | 28 |
 | `switch_work_c6/` | **冻结 switch 框架 + C6 FDB 删除修复** | 9 |
-| `packet_hook/` | 内核静态键 hook / 快速路径 ABI | 22 |
+| `packet_hook/` | 内核静态键 hook / 快速路径 ABI（含 `patches/`） | 23 |
 | `phy_helper/` | PHY helper 导出 | 21 |
 | `xt_misc/` | xtables 兼容目标 | 2 |
 | `mpls_fp/` | MPLS fastpath | 2 |
@@ -31,30 +31,58 @@
 | `romon/` | RoMON | 2 |
 | `alder_eth/` | IPQ9574 参考驱动（**仅参考，不用于 EN7581 板**） | 36 |
 | `include/` | 公共 ABI 头（`fwdfast.h`） | 1 |
-| `kernel/` | 内核 ABI 头/补丁辅助（`ros_fastpath.h`、DTS 助手） | 9 |
+| `kernel/` | 内核 ABI 头/补丁辅助（`ros_fastpath.h`、DTS 助手） | 8 |
+| 根（`Makefile.lab`、`build_*.sh`、`verify.sh`、说明） | 构建/验证脚本 | 7 |
 
-合计 164 个文件，约 3.3 MB（不含构建产物）。
+合计 168 个文件，约 2.9 MB（不含构建产物）。
 
 > **警告：绝不从旧基线 `en7581_fp/` 重建。** 该目录是历史基线，已被 `en7581_fp_work_lag/`
 > 取代；本仓库 **有意不包含** `en7581_fp/` 以及 `en7581_fp_work_c*`、`en7581_fp_merge` 等
 > 中间工作树，避免误构建。最终后端只有一个：`en7581_fp_work_lag/`。
 
-## 3. 最终后端快照状态（与 Boot #40 Phase P 对齐）
+## 3. 最终源码快照状态（与 Boot #42 对齐）
 
-Boot #40 波次在 2026-12-04 07:41 CST 对 `en7581_fp_work_lag` 应用模式门补丁并重建：
+### 3.1 EN7581 后端（C19 teardown 修复）
+
+Boot #42 前的 `wp12c19u` 波次修复了 Boot #41 暴露的 C19 teardown 缺陷：release 的
+`dev_close()` 使 `switch_port_stop()` 清空 `port->stp_state`，而 `lag_port_reprogram()`
+把 `stp_state & 3 = 0` 直接写进 SSP（DISABLED），导致最后离开成员端口不转发。
+修复（`patches/wp12c19u_bond_del_reprogram.patch`，sha256
+`ccbd0cf38671f0be2289046d338fc8cafab787083e968e286c51b65162f11c52`）：
+① `lag_port_reprogram()` 按冻结核心 `switch_port_sync_stp()` 同一规则翻译 SSP
+（`0→3`；仍处于 bond 且非 active 且有 isolation 组时 `→1`）；
+② `bond_add(active=0)` 对**每个**离开成员无条件 `lag_port_reprogram(port)`
+（含最后成员/组已空），幂等。
 
 | 项 | 值 |
 |---|---|
-| 模式门补丁 | `lag_bond_mode_offloaded()` 插入 `en7581_gsw.c`（仅 active-backup/xor/802.3ad 进入 C19 notifier） |
-| 模式门后源码 `en7581_gsw.c` sha256 | `3678fccdfd1356a8a16545c77cc9debcb3a7dd2c2f209263188a1802c0d13b05` |
+| 修复后源码 `en7581_gsw.c` sha256 | `907427d75272376ac4a85704616392b0c41952ed51b94a4d774819e9be896bed`（141,732 B） |
 | 快照内 `en7581_gsw.c` 实测 sha256 | 同上（一致） |
-| 模式门后 `en7581_fp.ko` sha256 | `2b03144e305af68ebfc10df7450149b02c4987ae3dd0c99296a1f67288d797e7` |
-| `.ko` 大小 | 1,354,936 B |
-| Phase P QEMU | **PASS**（`20_p2_qemu`: C3 12/0, C19 37/0, C1 47/0, C2 11/0, C4 11/0, C5 9/0, P4 23/0, Q1 34/0；crash reparse raw=1 remaining=0） |
-| 快照时树状态 | 07:42 构建后无 mtime 变化（至 09:35 仍静默），可安全快照 |
+| 修复后 `en7581_fp.ko` sha256 | `5b900d15a6c4d38b86903bd75bb66cc7370cf257115282e17c1b758dcb813ce0` |
+| `.ko` 大小 | 1,355,264 B |
+| QEMU（#141 合并门） | **PASS**（C19 42/0、C3 12/0、C1 47/0、C2 11/0、C4 11/0、C5 9/0、P4 23/0、Q1 34/0；teardown mode-1/mode-0 PASS；0 FAIL） |
+| 真板 Boot #42 | mode-0 + mode-1×2 PASS：SSP3/4 `0xffff`（FID1=3）、PCR matrix `0x40`、flags `0x1003`、~32 s 掉线后 ~43 s 自愈 |
 
-该快照即为 Boot #40 上板所用模块源码。Boot #40 若产生后续模块修订，将另行提交，
-本快照不自动包含。
+### 3.2 packet_hook（DHCP RX tap 修复）
+
+`patches/wp12s10_packet_hook_rx_tap.patch`（sha256
+`65e2a256c8c351e3f620ef7ee58d0d1b370cad3b3b414045f755ef8c0080927e`，182 行）
+按 5.6.3 官方二进制 REA 恢复 DHCP 收包路径：包类型注册 `ETH_P_IP`（非 `ETH_P_ALL`）、
+NETLINK 27 group 3 的厂商 RX UDP tap、`packet_hook_send_raw` 的 L2 起点与原生 id
+字节序。
+
+| 项 | 值 |
+|---|---|
+| 修复后源码 `main.c` sha256 | `23aa51b2e518ededa0cc0dd908038ac5f20e142da554d961fe80155f9e6c3547`（22,965 B） |
+| 修复后 `packet_hook.ko` sha256 | `b6f4d15f812e7e6af33368b5f411f5c8224d2a6543be13d41243859763035a76` |
+| `.ko` 大小 | 1,308,744 B（initrd 内两处路径同哈希） |
+| QEMU | DHCP client `status=bound`、lease `bound`、四步 DISCOVER→OFFER→REQUEST→ACK pcap |
+| 真板 Boot #42 | server（lan2）+ client（lan3，物理短接）：client `bound 192.168.99.150/24`、lease `bound`、`/log` assigned/got IP → **PASS** |
+
+### 3.3 快照说明
+
+该快照即为 Boot #42 上板所用模块源码（`en7581_fp=5b900d15…`、`packet_hook=b6f4d15f…`、
+`switch=678f0e0d…`、`bonding=f684d450…`）。后续模块修订将另行提交，本快照不自动包含。
 
 ## 4. 构建
 
@@ -84,8 +112,9 @@ packet_hook → phy_helper → switch_work_c6 → cls_linear → cls_fw → imq 
 | 产物 | sha256 | 大小 |
 |---|---|---|
 | `switch_work_c6/switch.ko` | `678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039` | 549,336 B |
-| `en7581_fp_work_lag/en7581_fp.ko` | `2b03144e305af68ebfc10df7450149b02c4987ae3dd0c99296a1f67288d797e7` | 1,354,936 B |
-| patched `bonding.ko`（见 kernel/PATCHES.md） | `6b806fa7a9f7042e00a60587d8cf0fb05a8ac4a449c9f4bca2c403019e14c59d` | 1,280,080 B |
+| `en7581_fp_work_lag/en7581_fp.ko` | `5b900d15a6c4d38b86903bd75bb66cc7370cf257115282e17c1b758dcb813ce0` | 1,355,264 B |
+| `packet_hook/packet_hook.ko` | `b6f4d15f812e7e6af33368b5f411f5c8224d2a6543be13d41243859763035a76` | 1,308,744 B |
+| patched `bonding.ko`（见 kernel/PATCHES.md） | `f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac` | 1,280,216 B |
 
 ### 4.3 板侧加载顺序
 
@@ -103,7 +132,8 @@ packet_hook → phy_helper → switch → en7581_fp
 - in-tree 单模块（如 bonding）可能改写 `Module.symvers`，构建前备份、构建后恢复。
 - 不要在本仓库内保留 `*.ko`/`*.o`/`*.cmd`；它们被 `.gitignore` 与 credscan/artifact 检查排除。
 - 旧基线 `en7581_fp/` 不在仓库中；不要从任何历史工作树复制模块冒充最终后端。
+- 模块源码内的 `patches/` 保存该模块的独立可回退修复补丁（源码树已含修复后内容）。
 
 ## 6. 清单
 
-`SHA256SUMS.modules` 覆盖本目录全部 164 个文件；仓库根 `SHA256SUMS` 覆盖全仓库。
+`SHA256SUMS.modules` 覆盖本目录全部 168 个文件；仓库根 `SHA256SUMS` 覆盖全仓库。

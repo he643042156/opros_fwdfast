@@ -7,15 +7,16 @@
 
 | 文件 | 内容 |
 |---|---|
-| `AGENT_RULES.md` | 项目代理规则（R-01 REA-first、R-03 冻结、R-10 证据纪律、S-1 对齐等） |
-| `NOTES_WP7_REALDEV.md` | realdev 长跑记录（WP1–WP12 主线） |
+| `AGENT_RULES.md` | 项目代理规则（R-01 REA-first、R-03 冻结、R-10 证据纪律、S-1 对齐、S-10 PARTIAL 清零等） |
+| `NOTES_WP7_REALDEV.md` | realdev 长跑记录（WP1–WP12 主线；含 Boot #42/S-10 终态与 WireGuard 私钥语义更正） |
 | `SWITCH_OFFLOAD_CAPABILITY_MATRIX.md` | 交换机卸载能力矩阵（2026-12-04 最终，`a58abb4e…`） |
-| `RESEARCH-STATE.md` | **交付后终态快照**（Boot #41 完成、D-3 CLOSED、C19 软件 LAG 裁定、wedge 微机制关闭为待证） |
+| `RESEARCH-STATE.md` | **交付后终态快照**（S-10 战役完成、Boot #42、内核 `#141`、latest-by-id PARTIAL = 0、四个硬件修复门、7 个模块恢复缺口） |
 
 ## `notes/` — 设计/实现笔记
 
 - 根：`wp12_integration_notes.md`、`wp12c_*`、`wp12d_bridge_switch_rea.md`、
-  `wp12c19r_bond_align_notes.md`、`wp12c19t_bond_release_align_notes.md`；
+  `wp12c19r_bond_align_notes.md`、`wp12c19t_bond_release_align_notes.md`、
+  `wp12c19u_bond_del_reprogram_notes.md`（C19 teardown 修复，Boot #42 验收）；
 - `notes/kernel/`：wp12d–wp12y 内核构建/对齐笔记；
 - `notes/switch/`：能力位图、寄存器、LAG/C1/C2/C4/C5/C6/C8、写守卫、`.mem` 菜单等；
 - `notes/ppp/`：PPPoE/PPP 生命周期、server 角色、SNPMODE、teardown/wedge REA；
@@ -34,13 +35,17 @@
 
 ## `board/` — 板级记录
 
-- `BOARD_BOOT_LEDGER.md`：Boot 总账（文本）；
-- `reports/`：各 Boot 波次报告（按 board 目录保留原名）；
+- `BOARD_BOOT_LEDGER.md`：Boot 总账（文本，至 Boot #42；`d5807fba…`）；
+- `reports/`：各 Boot 波次报告（按 board 目录保留原名；含
+  `board24_wp12c41/`、`board25_wp12c42/`）；
 - `entries/`：Boot #37/#39 等总账条目。
 
 ## `campaign/` — 战役记录
 
-- `KNOWN_GAPS_REGISTRY`、`P_REGISTER`、`wp12m_delta`、`wp12x_delta`。
+- `KNOWN_GAPS_REGISTRY`、`P_REGISTER`、`wp12m_delta`、`wp12x_delta`；
+- `campaign/wp12s10_partial_closure_20261204/`：S-10 PARTIAL 闭环战役全量文本交付
+  （清点 `wp12s10_partial_inventory.md`、改判登记、IT-BR-01/02 REA/判别/修复设计、
+  DHCP/IPv6 修复、重跑计划）。
 
 ## 排除说明
 

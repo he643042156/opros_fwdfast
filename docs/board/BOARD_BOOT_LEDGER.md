@@ -1003,3 +1003,10 @@ dirs `07_rate_test/` and `08_cleanup_diff/` are empty — that evidence lives in
 - **证据树**：`$S/board24_wp12c41/`（`00_preflight`、`10_g1`、`20_g2`、`30_d3`、`90_cleanup`、`build`、`tools`、`logs`、`attempts/41-1_fixture_defect`、`attempts/41-2_mgmt_anomaly`）；报告 `wp12c41_board41_report.md`；`SHA256SUMS.b41`（34 项自校验）。
 - **终态**：板卡**断电**（`c1 10`，32 s）；单飞锁释放；`Module.symvers=8d6da9db…`；`Image.gz=14d27265…`；零 git（本波不在板级写仓库）。
 - **遗留**：① C19 teardown 最后成员端口重放（后续后端窗口）；② mode-0 管理路径恢复约 11 s（用户态行为，内核已按官方语义）。
+
+## Boot #42 — wp12c42 total-assault campaign (2026-12-04)
+
+- FIT `xg-md-fwdfast-p0-wp12c42-mem.itb` sha256 `96ea3aa1bc6806151d8e960127020ac203f46e3cff46354cc1f1a3c73e202e3d` (kernel #141 `6b8e4630…`, en7581_fp `5b900d15…`, packet_hook `b6f4d15f…` both paths, bonding `f684d450…`, switch `678f0e0d…`, fdt `61c47d1d…`); initrd `d33ff97e…`.
+- Ledger rows appended: 61 (E=15, H=1, NOT-CLOSED=1, PARTIAL-by-design=1, PASS=43); results.jsonl 72c5106678386ab0 → 0df2f2496f185773.
+- Deliverable: `$S/board25_wp12c42/wp12c42_board42_report.md`.
+- Board RAM-only; `write-sect 0/0`; powered off; lock released.

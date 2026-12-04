@@ -2656,3 +2656,42 @@ not shape; `IT-QOS-01` stays PARTIAL.
   LAG enabled→disabled、0 crash；管理路径未恢复归因 **C19 teardown**（最后离开成员
   未重放 standalone 配置，后续项）；G6 `write-sect 0/0`、`/export` 0/0，断电 ≥32 s。
 - 用户决定（2026-12-04）：wedge 微机制调查关闭为“待证”；SysRq 双通道已证。
+
+## WP12 — Boot #42：S-10 总攻终态（2026-12-04）
+
+- **基线**：内核 `6.18.60 #141`（`Image.gz 6b8e4630…`；唯一增量
+  `kernel/patches/0001-ros-compact-link-notify.patch` `603e548e…`，IT-BR-02 S-1 对齐；
+  `#140` `14d27265…` 已从 Boot #41 FIT 提取保存，可回退）。
+- **FIT**：`xg-md-fwdfast-p0-wp12c42-mem.itb` = `96ea3aa1…` / 127,519,283 B；
+  成员 kernel `6b8e4630…`、fdt `61c47d1d…`、ramdisk `d33ff97e…`（A/B 一致）。
+- **模块集**：`en7581_fp=5b900d15…`/1,355,264（C19 teardown 修复，
+  `wp12c19u_bond_del_reprogram.patch` `ccbd0cf3…`）、`packet_hook=b6f4d15f…`/1,308,744
+  （DHCP RX tap 修复，`wp12s10_packet_hook_rx_tap.patch` `65e2a256…`，182 行）、
+  `bonding=f684d450…`、`switch=678f0e0d…`。
+- **修复门硬件 PROVEN**：IT-BR-02（#141 compact 通知，V1/V2/V5 PASS）、C19 teardown
+  （mode-0 + mode-1×2 PASS；SSP `0xffff` FID1=3、PCR matrix `0x40`、flags `0x1003`、
+  ~32 s 掉线后 ~43 s 自愈）、IT-DHCP-01（lease `bound`、四步 pcap）、IT-IPV6-01
+  （`DAc` connected 路由 + 双向 ping6 3/3，判据修正）。
+- **S-10 台账终态**：清点 97 个 latest-by-id PARTIAL（A 60 / B 34 / C 3）；
+  Boot #42 追加 61 行（PASS 43 / E 15 / NOT-CLOSED 1 / PARTIAL-by-design 1 / H 1，
+  其中含 1 行 C19-TEARDOWN 验证 PASS）；**latest-by-id PARTIAL = 0**（1136 对象）；
+  `results.jsonl` 最终 `0df2f249…`；G0 25/25、G1 64/64、G2 36/36；板卡 OFF、锁释放。
+- **7 个真实模块恢复缺口**：mesh×3、OVPN client×3、macsec×1；官方 7.26beta7 NPK 随包
+  提供 5.6.3 `mesh.ko`/`ovpn.ko`/`macsec.ko`，我方无 6.18.60 对应件且
+  `CONFIG_OVPN`/`CONFIG_MACSEC` 未开；本战役不恢复，登记后续波次（用户决策待定）。
+- **开放项**：PPPoE 生命周期家族（板级 monitor E）、SCEP RA renew NOT-CLOSED、
+  OVPN server export E、IT-BR-01 E1 拓扑受限（E2/E3/E5 已采集）、SSH/TELNET 凭据交互 E、
+  ACME/备份恢复 E。详见 `docs/RESEARCH-STATE.md` 与
+  `docs/board/reports/board25_wp12c42/wp12c42_board42_report.md`。
+
+### S-10 附注（2026-12-04）：WireGuard「私钥不导出」语义更正（R-10 留档）
+
+- **更正对象**：此前闭环交接中的简写“private-key non-export = 官方行为”**不成立**，自 2026-12-04 起作废。
+- 路径变量：`$S=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12`；`$P=/home/free/xg-040g-md/fwdfast_rea/work/pseudocode_user/nova__bin__net`。
+- **REA 证据**（官方 `net` sha256 `fc7ab1e5a2ac23ad363a9239bd15ca71440932f12adda264653d894be9029c95`，Ghidra 12.2）：
+  - `FUN_000df344 @0xdf344` 的 `wg-export` 分支（param_4==1）在私钥已配置时写 `PrivateKey = <接口私钥>`（`$P/functions/0xdf344.c:142`；xref `$S/partial_closure/rea_wg/xref_privatekey_prefix.json`）。
+  - `FUN_000dd2f0 @0xdd2f0` 的客户端配置生成：私钥为空时写固定占位 `PrivateKey = AAAA…AEA=`（`0xdd2f0.c:52`），私钥已配置时写真实私钥（`0xdd2f0.c:55`）；`FUN_000df344` 的 param_4==4 分支调用它并返回 conf/qr（`0xdf344.c:44-77`）。
+  - `FUN_000deffc @0xdeffc` 接受 `config-file`/`config-string`（`0xdeffc.c:47`），`FUN_000d77b4 @0xd77b4` 解析 `PrivateKey`/`ListenPort`（`0xd77b4.c:141/145`）。
+- **我方口径**：不执行 `wg-export` / 完整 `wg-import` / `show-client-config`，是 **R-10/PON R10 证据纪律下的有意设计偏离**（私钥材料不得进入验收证据/仓库/文档/脚本），**不是官方 parity**；三行保留 `PARTIAL-by-design`，`ops=0`。
+- **依据交付**：`$S/partial_closure/wp12s10_partial_inventory.md`（sha256 `067365e644bd8f0506004f51e6b7ad6c1ac8bfb404964fc263fa87be14b34935`）§3.1–§3.4；改判登记册 `$S/partial_closure/wp12s10_reclass_register.md` §3。
+- **R-10**：负结果/更正结果留档，不删除、不改写旧记录；本附注只追加。

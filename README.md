@@ -1,6 +1,6 @@
 # opros_fwdfast — XG-040G-MD（Airoha EN7581）RouterOS 数据面移植复现仓库
 
-> 一句话：本仓库把“从 PONWRT 原始树到当前 **6.18.60 realdev #140 + 最终模块集**”所需的
+> 一句话：本仓库把“从 PONWRT 原始树到当前 **6.18.60 realdev #141 + 最终模块集**”所需的
 > 全部代码、补丁、构建/验证工具与工程记录收拢在一个独立仓库中，供第三方按序复现。
 
 ## 0. 命名与仓库关系（R-10 可追溯）
@@ -90,11 +90,14 @@ make -j$(nproc)          # PONWRT README 的标准构建
 ```bash
 cd build_dir/target-aarch64_cortex-a53_musl/linux-airoha_an7581/linux-6.18.60
 patch -p1 -E < <repo>/kernel/patches/0001-xg040g-md-realdev-vs-ponwrt.patch
+patch -p1    < <repo>/kernel/patches/0001-ros-compact-link-notify.patch
 cp <repo>/kernel/config/xg-040g-md-realdev.config .config
 ```
 
 主补丁为 116 个源码文件（5 新增、51 删除、60 修改），已对 PONWRT 侧参考树
 `patch -p1 --dry-run` 验证 **rc=0 / 0 FAILED**（日志在 `kernel/patches/`）。
+第二个补丁是 IT-BR-02 的 S-1 对齐（官方 5.6.3 的 compact link 通知），把内核
+基线从 `#140` 提升为 `#141`，详见 `kernel/PATCHES.md` §7。
 
 ### 3.6 Step 5 — 构建内核
 
@@ -106,9 +109,10 @@ make ARCH=arm64 CROSS_COMPILE=aarch64-openwrt-linux-musl- -j$(nproc) Image.gz
 
 | 项 | 值 |
 |---|---|
-| 版本 | 6.18.60，`#140`（`.version=140`，构建计数器） |
-| `Image.gz` | 17,210,138 B，sha256 `14d272659463982a4a84d2da1a46055e3d69b9bcdd88dd1bd61848d057e92e73` |
+| 版本 | 6.18.60，`#141`（`.version=141`，构建计数器） |
+| `Image.gz` | 17,210,142 B，sha256 `6b8e4630bafb55866d84892e691b968b6c369879eb8eee0c320da38231cae007` |
 | `.config` | sha256 `7c5050306fa792d1ba1e61dc566f210c104f33a8ad6feae6d527977f2613da98` |
+| 上一基线 `#140`（可回退） | 17,210,138 B，sha256 `14d272659463982a4a84d2da1a46055e3d69b9bcdd88dd1bd61848d057e92e73`（从 Boot #41 FIT 提取保存） |
 
 > 逐字节一致要求同工具链、同配置、同路径；不同 GCC/binutils 版本不保证相同哈希。
 
@@ -126,8 +130,9 @@ en7581_fp_work_lag → 其余`。预期最终产物：
 
 | 产物 | sha256 |
 |---|---|
-| `switch_work_c6/switch.ko` | `678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039` |
-| `en7581_fp_work_lag/en7581_fp.ko`（模式门后） | `2b03144e305af68ebfc10df7450149b02c4987ae3dd0c99296a1f67288d797e7` |
+| `switch_work_c6/switch.ko` | `678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039`（549,336 B） |
+| `en7581_fp_work_lag/en7581_fp.ko`（模式门 + C19 teardown 修复） | `5b900d15a6c4d38b86903bd75bb66cc7370cf257115282e17c1b758dcb813ce0`（1,355,264 B） |
+| `packet_hook/packet_hook.ko`（DHCP RX tap 修复） | `b6f4d15f812e7e6af33368b5f411f5c8224d2a6543be13d41243859763035a76`（1,308,744 B） |
 
 **警告**：只从 `modules/en7581_fp_work_lag/` 重建；旧基线 `en7581_fp/` 以及各
 `en7581_fp_work_c*` 中间树 **有意未收录**，不要从任何历史工作树复制模块。
@@ -138,16 +143,19 @@ en7581_fp_work_lag → 其余`。预期最终产物：
 cp $KDIR/Module.symvers /tmp/Module.symvers.bak      # 保护基线 8d6da9db...
 cd $KDIR
 patch -p1 < <repo>/kernel/patches/wp12c19r_bond_enslave_align.patch
+patch -p1 < <repo>/kernel/patches/wp12c19t_bond_release_reopen_align.patch
 make -C $KDIR M=$KDIR/drivers/net/bonding ARCH=arm64 \
      CROSS_COMPILE=aarch64-openwrt-linux-musl- modules
-# drivers/net/bonding/bonding.ko
-# sha256 6b806fa7a9f7042e00a60587d8cf0fb05a8ac4a449c9f4bca2c403019e14c59d
+# drivers/net/bonding/bonding.ko（C19R + D-3 并集）
+# sha256 f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac
+# 1,280,216 B
+patch -R -p1 < <repo>/kernel/patches/wp12c19t_bond_release_reopen_align.patch
 patch -R -p1 < <repo>/kernel/patches/wp12c19r_bond_enslave_align.patch
 cp /tmp/Module.symvers.bak $KDIR/Module.symvers
 ```
 
-该补丁 **只在此构建步骤应用**；内核树本身保持 clean（`$K` 中 `bond_main.c` 不含
-IFF_UP→dev_close 对齐）。原因与证据见 `kernel/PATCHES.md` §5。
+这两个补丁 **只在此构建步骤应用**；内核树本身保持 clean（`$K` 中 `bond_main.c` 不含
+IFF_UP→dev_close / release 恢复对齐）。原因与证据见 `kernel/PATCHES.md` §5。
 
 ### 3.9 Step 8 — initrd / FIT
 
@@ -167,10 +175,11 @@ export INITRD=<your patched initrd.cpio>
 <repo>/harness/qemu/wp12c19r_run.sh start
 ```
 
-预期 Boot #40 Phase P 门禁结果（已记录）：
+预期 Boot #42 合并门禁结果（已记录；同一镜像含 #141 + C19U 后端 + DHCP 修复）：
 
 ```
-C3 12/0  C19 37/0  C1 47/0  C2 11/0  C4 11/0  C5 9/0  P4 23/0  Q1 34/0
+merge gate PASS (12 checks): C3 12/0  C19 42/0  C1 47/0  C2 11/0  C4 11/0
+                             C5 9/0   P4 23/0  Q1 34/0
 crash reparse: raw=1 remaining=0 -> PASS
 ```
 
@@ -180,10 +189,12 @@ crash reparse: raw=1 remaining=0 -> PASS
 
 | 产物 | 期望 |
 |---|---|
-| 内核 | `Image.gz` `14d27265…`，6.18.60 `#140` |
-| 最终后端 | `en7581_fp.ko` `2b03144e…`（1,354,936 B） |
+| 内核 | `Image.gz` `6b8e4630…`，6.18.60 `#141`（上一基线 `#140` `14d27265…` 可回退） |
+| 最终后端 | `en7581_fp.ko` `5b900d15…`（1,355,264 B） |
+| packet_hook | `packet_hook.ko` `b6f4d15f…`（1,308,744 B） |
 | 最终 switch | `switch.ko` `678f0e0d…`（549,336 B） |
-| patched bonding | `bonding.ko` `6b806fa7…`（1,280,080 B） |
+| patched bonding | `bonding.ko` `f684d450…`（1,280,216 B；C19R + D-3） |
+| Boot #42 FIT | `96ea3aa1…` / 127,519,283 B（外部产物，不在仓库） |
 | 模块源码 | 每个目录的 `sha256` 清单见 `modules/SHA256SUMS.modules` |
 
 ## 5. 外部输入（**不包含**，必须由用户提供）
@@ -202,22 +213,27 @@ crash reparse: raw=1 remaining=0 -> PASS
 
 ## 6. 已知未闭环（诚实声明）
 
-1. **Boot #40 真机矩阵已完成（2026-12-04）**：11 次启动（10 个 T 轮 + 1 次 SysRq DIAG）；
-   10 个 T 轮每轮 G1 61/61、cleanup 24/24（DIAG 轮为轻量身份检查）；T6/T1/T1LIVE/T2/
-   T4A/T4B/T5/T7 全部 **SURVIVED**。唯一
-   硬挂正例仍为 Boot #39-2（mode-0 + 未门控后端 + 交互触发）；交付的官方模式门配置下
-   不可复现（强时序敏感，后端内部微故障**待证**）。T9 因官方 SA 学习关闭**不可执行**；
-   T8 诊断内核**推迟**。**Boot #41（2026-12-04）已完成 D-3 修复**：mode-0/mode-1 释放后从设备 flags 0x1003；mode-0 管理路径无协助恢复；wedge 微机制调查按用户决定关闭为“待证”。
+1. **Boot #42 / S-10 总攻已完成（2026-12-04）**：同一 FIT（`96ea3aa1…`）4 次启动，
+   G0 25/25、G1 64/64、G2 36/36；最新-by-id PARTIAL 清零（追加 61 行：
+   PASS 43 / E 15 / NOT-CLOSED 1 / PARTIAL-by-design 1 / H 1）。四个修复门真机 PROVEN：
+   IT-BR-02（内核 `#141` compact 通知，V1/V2/V5 PASS）、C19 teardown
+   （`en7581_fp=5b900d15…`，mode-0 + mode-1×2 PASS，SSP `0xffff`/PCR matrix `0x40`）、
+   IT-DHCP-01（`packet_hook=b6f4d15f…`，lease `bound` + 四步 pcap）、IT-IPV6-01
+   （`DAc` connected 路由 + 双向 ping6 3/3；判据修正）。板卡 OFF、`write-sect 0/0`、
+   `/export` 对 Boot #28 基线 0/0。
 2. **C19 — CLOSED（2026-12-04 用户裁定）**：EN7581 硬件 LAG 卸载不可用（未证实可用）→
-   交付官方同型**软件 LAG**。模式门 `en7581_fp.ko=2b03144e…` 已上板；mode-1 真硅建组
-   `LAG group 0 enabled: ports 3+4` 且板卡存活；trunk 块 `0x100–0x120` 读恒 0，T9 无
-   write-effective 证据，H-A/H-B 保留。最终能力矩阵 `docs/SWITCH_OFFLOAD_CAPABILITY_MATRIX.md`
-   为 `a58abb4e…`（与 Windows 两副本逐字节相同）。
-3. **D-3 bonding 拆除对齐 — CLOSED（Boot #41）**：`wp12c19t_bond_release_reopen_align.patch`
-   使 stock 6.18 `bond_release` 按官方 5.6.3 `__bond_release_one @0x104dd8` 语义恢复
-   IFF_UP 从设备；并集 `bonding.ko=f684d450…` 已在真硅验证 mode-0/mode-1 释放后
-   flags 0x1003，mode-0 管理路径无协助恢复。mode-1 管理路径异常归因 C19 teardown
-   （后续项，见能力矩阵/报告）。
+   交付官方同型**软件 LAG**。模式门 + C19U 后端 `en7581_fp.ko=5b900d15…` 已上板；
+   mode-1 真硅建组 `LAG group 0 enabled: ports 3+4`、释放后 `0xffff`/matrix `0x40`
+   且管理路径 ~43 s 自愈；trunk 块 `0x100–0x120` 读恒 0，T9 无 write-effective 证据，
+   H-A/H-B 保留。最终能力矩阵 `docs/SWITCH_OFFLOAD_CAPABILITY_MATRIX.md` 为
+   `a58abb4e…`（与 Windows 两副本逐字节相同）。
+3. **D-3 bonding 拆除对齐 — CLOSED（Boot #41，`bonding.ko=f684d450…`）**：
+   `wp12c19t_bond_release_reopen_align.patch` 使 stock 6.18 `bond_release` 按官方
+   5.6.3 `__bond_release_one @0x104dd8` 语义恢复 IFF_UP 从设备；mode-0/mode-1 释放后
+   flags 0x1003。Boot #41 暴露的 lan4 不转发已由 C19U teardown 修复（Boot #42 闭环）。
+   **S-10 模块缺口**：mesh×3、OVPN client×3、macsec×1 是真实的 6.18.60 模块恢复缺口
+   （官方 7.26beta7 NPK 随包提供 5.6.3 对应 `.ko`；我方无 6.18.60 版本且
+   `CONFIG_OVPN`/`CONFIG_MACSEC` 未开），本战役不恢复，用户决策待定。
 4. **后端硬挂确切机制 — CLOSED（待证，用户 2026-12-04 决定关闭调查）**：唯一正例 #39-2；真硅差分把最小必要组合收敛为
    **mode-0 balance-rr enslave + C19 后端活动**；后端内部卡点（PTGC 写/工作队列/RTNL
    竞态）**待证**；T6 已排除基础端口关闭路径作为独立充分原因（H1 独立排除）。

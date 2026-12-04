@@ -1,0 +1,65 @@
+--- a/en7581_gsw.c
++++ b/en7581_gsw.c
+@@ -3960,14 +3960,15 @@
+  * frozen core has just cleared port->bond / port->bond_active and moved the
+  * port out of its isolation group, so replay the same per-port primitives
+  * the backend uses everywhere else: PCR matrix from the isolation snapshot,
+- * PPBV1/PVC/PSC from the cached state, SSP from port->stp_state.  All three
+- * are idempotent.
++ * PPBV1/PVC/PSC from the cached state, SSP from the core's own stp_state
++ * translation.  All three are idempotent.
+  */
+ static void lag_port_reprogram(struct switch_port *port)
+ {
+ 	struct en7581_fp *fp = en7581_fp;
+ 	unsigned long flags;
+ 	unsigned long snap[2];
++	u32 state;
+ 	u8 id;
+ 
+ 	if (!fp || !port || !port->dev || !port->mac)
+@@ -3977,12 +3978,26 @@
+ 
+ 	id = port->id & 0x7;
+ 
++	/* Mirror switch_core.c switch_port_sync_stp(): stp_state 0 means
++	 * "no explicit STP configuration" and must reach the chip as
++	 * forwarding (3).  The 6.18 release path closes the slave first
++	 * (switch_port_stop() clears stp_state) and its workqueue runs only
++	 * after RTNL is dropped, so a raw stp_state & 3 here wrote
++	 * MT7530_STP_DISABLED (0) into SSP and left the port non-forwarding
++	 * after every bond teardown.  A member that is still bonded but not
++	 * active keeps the core's blocking rule while it has an isolation
++	 * group.
++	 */
++	state = port->stp_state ? port->stp_state : 3;
++	if (port->bond && !port->bond_active)
++		state = port->iso_prev ? 1 : state;
++
+ 	spin_lock_irqsave(&fp->gsw_lock, flags);
+ 	memcpy(snap, port->mac->iso_bitmap + 0x10, sizeof(snap));
+ 	gsw_port_matrix(fp, (u32)snap[0]);
+ 	gsw_port_pvid_program(fp, id);
+ 	gsw_rmw(fp, MT7530_SSP_P(id), FID_PST_MASK(EN7581_GSW_FID_BRIDGED),
+-		FID_PST(EN7581_GSW_FID_BRIDGED, port->stp_state & 0x3));
++		FID_PST(EN7581_GSW_FID_BRIDGED, state & 0x3));
+ 	spin_unlock_irqrestore(&fp->gsw_lock, flags);
+ }
+ 
+@@ -4080,6 +4095,16 @@
+ 				": LAG group 0 disabled (member %u left); remaining member restored\n",
+ 				port->id);
+ 		}
++
++		/* Every departing member returns to standalone semantics,
++		 * including the last one and the case where the group was
++		 * already disabled: the frozen core cleared port->bond before
++		 * this callback and the slave was closed, so this replay is
++		 * what turns the bonded blocking/disabled SSP back into the
++		 * standalone forwarding state.  Idempotent with the
++		 * remaining-member replay above.
++		 */
++		lag_port_reprogram(port);
+ 	}
+ 	mutex_unlock(&lag_lock);
+ }

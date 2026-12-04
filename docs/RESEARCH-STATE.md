@@ -1,210 +1,220 @@
-# RESEARCH-STATE — 交付后终态（Boot #41 完成，2026-12-04）
+# RESEARCH-STATE — 交付后终态（S-10 战役完成，Boot #42，2026-12-04）
 
 本文件是仓库的“当前状态快照”，优先级高于各历史报告中的旧结论。历史文档保留原样，
-以保留审计链；冲突时以本文件 + 最新 Boot 记录为准。
+以保留审计链；冲突时以本文件 + 最新 Boot 记录（`docs/board/BOARD_BOOT_LEDGER.md`）
+为准。
 
 ## 1. 平台与基线
 
 | 项 | 值 |
 |---|---|
 | 板卡 | Nokia XG-040G-MD（Airoha EN7581 / AN7581） |
-| 官方用户态 | RouterOS 7.26beta7 arm64 |
-| 内核 | Linux 6.18.60 realdev，`#140`（`.version=140`） |
-| 内核 `Image.gz` | `14d272659463982a4a84d2da1a46055e3d69b9bcdd88dd1bd61848d057e92e73` |
+| 官方用户态 | RouterOS 7.26beta7 arm64（build 2026-11-19） |
+| 内核 | Linux 6.18.60 realdev，**`#141`**（`.version=141`） |
+| 内核 `Image.gz` | `6b8e4630bafb55866d84892e691b968b6c369879eb8eee0c320da38231cae007`（17,210,142 B） |
+| 上一内核（`#140`，回退用） | `14d272659463982a4a84d2da1a46055e3d69b9bcdd88dd1bd61848d057e92e73`（17,210,138 B；从 Boot #41 FIT 提取，存 `wp12s10_evidence/Image.gz.k140`） |
 | PONWRT 基线 | `f6977f2947eb355b106470354feae3d14868fbdd` |
-| 最终后端 | `en7581_fp_work_lag`，模式门后源码 `en7581_gsw.c` = `3678fccd…` |
-| 最终后端 `.ko` | `en7581_fp.ko` = `2b03144e305af68ebfc10df7450149b02c4987ae3dd0c99296a1f67288d797e7`（1,354,936 B） |
-| 最终 switch | `switch_work_c6/switch.ko` = `678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039` |
+| 最终后端 | `en7581_fp_work_lag`；源码 `en7581_gsw.c` = `907427d75272376ac4a85704616392b0c41952ed51b94a4d774819e9be896bed` |
+| 最终后端 `.ko` | `en7581_fp.ko` = `5b900d15a6c4d38b86903bd75bb66cc7370cf257115282e17c1b758dcb813ce0`（1,355,264 B；C19 teardown 修复） |
+| 最终 packet_hook | 源码 `main.c` = `23aa51b2e518ededa0cc0dd908038ac5f20e142da554d961fe80155f9e6c3547`；`packet_hook.ko` = `b6f4d15f812e7e6af33368b5f411f5c8224d2a6543be13d41243859763035a76`（1,308,744 B；DHCP RX tap 修复） |
+| 最终 switch | `switch_work_c6/switch.ko` = `678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039`（549,336 B） |
 | patched bonding | `bonding.ko` = `f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac`（1,280,216 B；C19R enslave + D-3 release 并集） |
-| Boot #41 FIT | `xg-md-fwdfast-p0-wp12c41-mem.itb` = `006631497988ed200e01bad2abb9c534e27fd438e7911a37a923c54cebea8886`（127,489,079 B） |
-| Boot #41 initrd | `4df645fe25735e30981654636af96b97f42807a499eac8835eb82c4eb96354f3`（110,252,860 B；唯一成员差异 `bonding.ko`） |
-| 上一镜像（Boot #40） | FIT `accb420a…`/127,488,943 B；initrd `d30f688c…`/110,252,724 B |
+| Boot #42 FIT | `xg-md-fwdfast-p0-wp12c42-mem.itb` = `96ea3aa1bc6806151d8e960127020ac203f46e3cff46354cc1f1a3c73e202e3d`（127,519,283 B） |
+| Boot #42 initrd | `d33ff97e11e386e96fd76e92b4af570bec7a49ae84fa80e2eae93a268da4ab90`（110,283,060 B） |
+| Boot #42 fdt / kernel 成员 | fdt `61c47d1d795671114a56c814cfc4c75f46567ffdaf395da9b7b7a4232caa60e2`；kernel `6b8e4630…`（成员证明 A/B 一致） |
+| 上一镜像（Boot #41） | FIT `00663149…`/127,489,079 B；initrd `4df645fe…`/110,252,860 B；kernel `#140` `14d27265…` |
+| 验收台账 | `cli_test_726/results.jsonl` = `0df2f2496f185773efb787102ce13a267946574455d7a0b966980d68d28caa5c`（701,999 B；append-only） |
 
-## 2. 已闭环（真机证明）
+### 1.1 内核基线 `#140` → `#141` 的由来
 
-### 2.1 C5 / C6 — 真机 Boot #38 证明
+Boot #42 起基线内核为 **`#141`**，唯一增量是 IT-BR-02 的 S-1 对齐补丁
+`kernel/patches/0001-ros-compact-link-notify.patch`（`603e548e42a5baa91a085892b548e3dde3c7a514daa84dda9935280736a8be38`）：
+官方 5.6.3 内核的 `RTM_NEWLINK/RTM_DELLINK` 通知**无条件**使用 156 B 私有 compact
+记录（`IFLA_ADDRESS` + 定长 16 B `IFLA_IFNAME` + attr 255），我方 6.18.60 在 995 补丁
+中只覆盖了带 ext-mask 的 dump，通知仍为标准属性集，被官方 `net` 的 ifaces 严格解析器
+（`FUN_0002b62c`）丢弃，导致桥重建后地址被判 `"interface down"`（`I - INVALID`）。
+补丁把 `rtmsg_ifinfo_build_skb()` 的 `ext_filter_mask` 由 0 改为 `0x80000000u`，仅影响
+通知路径（dump 不变），与官方 5.6.3 实测一致。`#140` 的 `Image.gz` 已从 Boot #41 FIT
+逐字节提取保存，可随时回退（反向应用补丁并换回内核成员）。
 
-- **C6（FDB 删除）**：真硅 **PASS 34/34**。`bridge host add` 后 ATU 快照 count 10→11，
-  `02:dd:57:38:c6:01 VID 1 port_mask 0x04 static 1`；`bridge host remove` 后条目消失、
-  count 回 10；重复一轮仍成立；`0x89FE` 独立交叉命中 port=2。
-- **C5（ATU 全表 dump）**：真硅 **PASS 26/26**。debugfs `en7581_gsw/atu` 三次读取
-  0.043/0.043/0.044 s，`count=10 table=2048 truncated=0`，`seq` 递增；无
-  `ATU search failed`、无 soft lockup。
-- 证据：`docs/board/reports/board21_wp12c38/wp12c38_board38_report.md`。
-- 注意：C5 的“硅上 `-ETIMEDOUT` 逃逸路径”无法在健康硅上强制，其有界性由墙钟 + 源码
-  上限 + QEMU C5.7 三重证据给出（标记 **假设/待证**，见 F-38-06）。
+## 2. S-10 PARTIAL 闭环战役 — 终态
 
-### 2.2 C19 — CLOSED：软件 LAG 官方奇偶交付（2026-12-04 用户裁定）
+### 2.1 清点与分类（服务器侧，2026-12-04）
 
-- **官方语义（C-R3 REA）**：官方 5.6.3 bonding 仅对 **mode∈{1,2,4}**（且从设备
-  `priv_flags` 位 31）调用 `switch_bond_add/set_state/del`；**默认 mode 0（balance-rr）
-  官方从不编程 trunk 块**。官方 `bond_netdev_event` 无 CHANGEUPPER 分支。
-- **内核对齐**：`wp12c19r_bond_enslave_align.patch`（build-time，见 `kernel/PATCHES.md`）
-  使 stock 6.18 在 enslave up 从设备时按官方语义 `dev_close` 后继续；
-  `wp12c19t_bond_release_reopen_align.patch` 使 release 后按官方语义恢复 up；
-  并集 `bonding.ko=f684d450…` 已上板（Boot #41），官方路径回归 G2 36/36 不受影响。
-  Boot #41 mode-1（后端活动）暴露 C19 teardown 残留：最后离开成员的端口未重放
-  standalone 配置 → lan4 不转发（内核 flags/IP/路由均正常）；已记录为后续项。
-- **官方模式门**：`wp12c19s_wedge/fix/wp12c19s_c19_mode_gate.patch` 已应用，源
-  `en7581_gsw.c=3678fccd…` → `en7581_fp.ko=2b03144e…`/1,354,936 B。mode 0 后端静默
-  （与官方一致）；mode∈{1,2,4} 才进入 C19 后端。
-- **Boot #40 真硅**：
-  - **T4B（mode-1，lag_enable=Y）：后端在硅上真实生效**——`LAG member 3 present` →
-    `LAG group 0 enabled: ports 3+4 (bond 1)` → 释放 `LAG group 0 disabled`，板卡存活；
-  - **T4A（mode-1，lag_enable=0）**：后端静默，存活（对照）；
-  - **T1/T1LIVE/T7/T5/T2（mode-0 + 模式门）**：后端零 LAG 行，全部存活；T1LIVE 与
-    #39-2 使用同一交互式 SSH 触发通道仍安全 → 触发通道非变量。
-- **硬件 LAG 结论（用户裁定，2026-12-04）**：**EN7581 硬件 LAG 卸载不可用（未证实
-  可用）**。trunk 块 `0x100–0x120` 读恒 0；写入被接受（`errno=0`）但读回仍 0
-  （Boot #38/#39 P1 与 Boot #40 T9 同证）。T9 短接线 SA 学习功能探针**不可执行**：
-  官方/冻结配置关闭 SA 学习（ATU `count=0` 共 13 次 dump；PSC `SA_DIS` 强制置位；
-  官方 port 菜单无 learn 控件），无法观测 PTGC0 写的转发效果 → **H-A/H-B 歧义保留**。
-  官方 net 从不编程该块；无任何 write-effective 证据。Airoha EN7581 GSW 文档待获得
-  （H-C/H-A2 暂不可解）。
-- **交付**：官方同型软件 LAG + 显式能力声明；能力矩阵两份副本最终
-  **`a58abb4e…`**（`doc/20261203_2159/` 与 `doc/20261203_workload/`，逐字节相同；
-  仓库内为 LF 文本，同哈希）。
+| 项 | 数值 |
+|---|---:|
+| 台账物理行数 / 唯一 Gate（latest-by-id） | 1140 / 1135（清点时） |
+| 原始 PARTIAL 行 / latest-by-id PARTIAL（对象） | 98 / **97** |
+| A 类 RE-RUN | **60**（其中 IT-BR-01/02 由并行根因/设计轨负责） |
+| B 类 RECLASSIFY | **34**（b1 官方行为/平台不适用 27；b2 环境受限 4；b3 安全/私钥 3） |
+| C 类 SUPERSEDED | **3**（`IT-QOS-01`、`IT-VPN-01`、`TC-CERTIFICATE-ISSUED-REVOKE`；底层行为已被后续证据关闭，只补注不回写原始行） |
+| 未分类-待证 | **0** |
 
-### 2.3 lan4-enslave wedge — 交付配置下不可复现（微故障待证）
+- 清点/分类/逐行处置：`docs/campaign/campaign/wp12s10_partial_closure_20261204/wp12s10_partial_inventory.md`
+  （`067365e6…`）。
+- 正式改判登记：同目录 `wp12s10_reclass_register.md`（`703c08c1…`）。
+- 来源台账（只读基线）：`$C=/home/free/xg-040g-md/fwdfast_rea/work/cli_test_726`；
+  清点时 `results.jsonl` = `72c51066…`（B/C 类注记追加后）。
 
-- **唯一正例**：Boot #39-2（mode-0 balance-rr enslave + **未门控** C19 后端 + 交互触发）。
-- **Boot #40 真机矩阵（11 次启动：10 个 T 轮 + 1 次 SysRq DIAG）**：T6/T1/T1LIVE/T2/T4A/
-  T4B/T5/T7 **全部 SURVIVED**；**10 个 T 轮每轮 G1 61/61、cleanup 24/24**；T6 轮 G2
-  **36/36**。SysRq DIAG 轮为轻量身份检查（`diag_result.json`；两处 OOB 读取时序假 FAIL，
-  Boot #39 镜像身份由 FIT sha `606301b2…`/U-Boot `tftp_bytes` 钉死），非完整 G1。
-  - **T6（纯 lan4 `disabled=yes; :delay 1s; disabled=no`）SURVIVED**（串口证 eth4
-    link down/up）→ **基础端口关闭路径单独不构成硬挂（H1 作为独立充分条件被排除）**。
-  - T1LIVE 复刻 #39-2 的同一交互触发通道仍存活 → 触发通道不是变量。
-  - mode-0 的 scheduler/静默/was_up=0/首从 lan4 各变体均存活；mode-1 后端活跃（T4B）
-    亦存活 → **后端存在本身不触发硬挂**。
-- **最小必要组合（真硅差分）**：`mode-0 balance-rr` 的 enslave 序列 + **C19 后端活动**；
-  后端内部确切卡点（PTGC 写 vs 工作队列/RTNL 竞态 vs 时序交互）**待证**；强时序/状态
-  敏感——用 Boot #39 镜像 + 简化触发**故意复现未成功**（DIAG 轮板卡存活、peer 可达）。
-- **交付配置判定**：模式门后（官方语义）在本轮全部对抗性变体中不可复现；**唯一正例
-  仍是 #39-2**，其现场保留为后续 REA/差分的第一手证据。
-- **用户决定（2026-12-04）**：wedge 微机制调查**关闭为“待证”**，本波不再投入；SysRq
-  双通道（OOB `/proc/sysrq-trigger` 与串口 BREAK+'h'）已证，作为未来窗口的第一动作。
-- **SysRq 取证通道已证**：健康态 OOB `echo h > /proc/sysrq-trigger` 与串口 BREAK+'h'
-  均在串口打印 HELP（**两通道 PASS**）；本轮无 wedge 窗口，`l`/`t` 未执行；协议与工具
-  就绪，作为未来正例的第一动作。诊断例外 `echo 1 > /proc/sys/kernel/sysrq`（RAM）。
-- 证据：`docs/board/reports/board22_wp12c39/`（正例）与
-  `docs/board/reports/board23_wp12c40/`（矩阵/SysRq）。
+### 2.2 QEMU 预验证（S-5，55 个 Gate）
 
-### 2.4 Boot #40 Phase P（服务器侧）与 QEMU
+| 判定 | 数量 | 说明 |
+|---|---:|---|
+| PASS（含修正轮） | 37 | 硬件无关层（CLI 语义、证书/SCEP、密钥、netfilter/VRF/路由发布、桥/绑定监视、PPPoE 活会话） |
+| REPRODUCED（真实缺陷） | 2 | `IT-DHCP-01`、`IT-IPV6-01`（后者最终判为环境/判据问题，见 §3.4） |
+| PASS-QEMU（配置/FIB 层） | 2 | `IT-RT-01`、`TC-ROUTING-BGP-VPN` |
+| CONFIG-ONLY | 1 | `IT-MPLS-01`（数据面需对端） |
+| ENV-BLOCKED | 1 | `TC-CERTIFICATE-ENABLE-SSL-CERTIFICATE`（ACME 环境） |
+| NOT-CLOSED | 1 | `TC-CERTIFICATE-SCEP-SERVER-RA-RENEW` |
+| B1-DENIED（官方 device-mode） | 1 | `TC-TOOL-TRAFFIC-GENERATOR-INJECT-PCAP` |
+| 平台/模块缺口（HANG/BLOCKED） | 7 | mesh×3、OVPN client×3、macsec×1（见 §5） |
+| PASS-LOAD-REBOOT | 1 | `TC-SYSTEM-BACKUP-LOAD`（命令行为通过，恢复校验不可执行） |
+| QEMU-LIMITED（归板级） | 1 | `TC-INTERFACE-ETHERNET-RESET-MAC-ADDRESS` |
+| 板级专用/未跑 | 4 | OVPN server export + SSH/SSH-EXEC/TELNET |
 
-- **P1 模式门构建 PASS**：source `3678fccd…`、`en7581_fp.ko=2b03144e…`、8 参数不变、
-  `Module.symvers=8d6da9db…`。
-- **P2 QEMU 回归 PASS，0 FAIL**：C3 12/0、C19 37/0、C1 47/0、C2 11/0、C4 11/0、C5 9/0、
-  P4 23/0、Q1 34/0；官方 CLI mode-0 后端零 LAG、mode-1 `LAG member`/`LAG group 0
-  enabled`；唯一 crash 行为既有 packet_hook `dev_add_pack` WARN（历史同型）。
-- **P3 FIT PASS**：`accb420a…`/127,488,943 B；kernel/fdt 与 Boot #39 逐字节相同，唯一
-  成员差异 `ros/en7581_fp.ko`；布局门通过，TFTP 实传同值。
+证据：`$S/partial_closure/qemu_rerun_evidence/`（transcripts + `results_qemu.jsonl` +
+`SUMMARY_FINAL.json`；证据树留在服务器，仓库只收录文本报告）。
 
-## 3. 待证 / 未闭环
+### 2.3 Boot #42 真机终态（2026-12-04，同一 FIT 共 4 次启动）
 
-### 3.1 T9（trunk 块功能探针）— 不可执行
+- G0 preflight **25/25**、G1 **64/64**、G2 **36/36**，0 FAIL；每次 RAM-only、
+  `write-sect 0/0`、断电 ≥32 s。
+- 台账追加 **61 行**：**PASS 43 / E 15 / NOT-CLOSED 1 / PARTIAL-by-design 1 / H 1**。
+  - A 类 60 行本体：PASS 42 / E 15 / NOT-CLOSED 1 / PARTIAL-by-design 1 / H 1；
+  - 另 1 行 PASS 为 C19-TEARDOWN 修复验证行（追加进台账）；
+  - 叠加本战役之前的 **34 行 B 类改判 + 3 行 C 类 SUPERSEDED**。
+- **latest-by-id PARTIAL = 0**（全台账清零，1136 个对象）；`results.jsonl`
+  `72c51066…` → `0df2f249…`；`BOARD_BOOT_LEDGER.md` 最终 `d5807fba…`。
+- 终态：板卡 **OFF**（relay `D0 01`→`c1 10`，hold ≥32 s，ping 100% 丢包）；单飞锁释放；
+  `Module.symvers=8d6da9db…`；官方二进制零改动；零 git（板级波次）。
+- 报告：`docs/board/reports/board25_wp12c42/wp12c42_board42_report.md`（`c2ef0663…`）。
 
-官方/冻结配置关闭 SA 学习（ATU `count=0`；PSC `SA_DIS`；官方无 learn 控件），短接线
-SA 学习功能探针无法观测；H-A/H-B 保留。需 Airoha 文档或受控 PSC 学习实验（超出既有
-授权窗口）。
+> 口径：`PARTIAL-by-design` 不是 PASS；`E`/`H`/`NOT-CLOSED` 均按原义保留，
+> 不以“PARTIAL 清零”掩盖负结果。
 
-### 3.2 T8 调试内核 — 推迟（ABI 原因，DO-NOT-BOOT）
+## 3. 四个修复门（Boot #42 硬件 PROVEN）
 
-- 最小 NMI 集需 `PERF_EVENTS=y`（arm64 `HAVE_HARDLOCKUP_DETECTOR_PERF` 条件）。
-- `-dbg` 构建产物：`Image.gz=5070fff6…`、FIT `b9506a64…`；QEMU 预验证同生产模块集启动
-  时 `roscompat` 在 `mod_sysfs_setup` Oops → init panic（配置增量 ABI 不兼容）。
-- **T8/Phase D 推迟**；`-dbg` FIT 已标注 **DO-NOT-BOOT**。未来需一次性重建
-  roscompat + 全部 18 个模块（接受二进制变化），并设
-  `CONFIG_MAGIC_SYSRQ_DEFAULT_ENABLE=0xffff`。
+### 3.1 IT-BR-02 — 内核 compact link 通知对齐（`#141`）
 
-### 3.3 D-3 — CLOSED：`bond_release` 恢复 UP 已对齐（Boot #41 真硅）
+- 补丁 `0001-ros-compact-link-notify.patch`（`603e548e…`，1 行逻辑 + 注释）；
+  内核 `#141`、`Image.gz=6b8e4630…`。
+- 板级 V1/V2/V5 全部 PASS：桥 `R`（RUNNING）、测试地址无 `I`、connected `DAc`、
+  `ping 2/2`；全程只下发一次 `set vlan-filtering=yes`（无 E3）；桥重建后 ifindex
+  变化属预期。
+- 判据修正：原检查扫描全部地址命中 compat 预置的 `lab 10.0.2.15/24`（interface `*2`，
+  重建后带 `I`）；reparse 将判据限定到测试地址 `192.168.181.1/24` 后 PASS（原文保留）。
+- 设计/证据：`docs/campaign/campaign/wp12s10_partial_closure_20261204/wp12s10_itbr02_fix_design.md`
+  （`f5115906…`）；判别实验 `wp12s10_itbr02_discriminator.md`（`c02cb454…`）；
+  根因 `wp12s10_itbr02_vlan_addr_rea.md`（`e2260eb5…`）。
 
-stock 6.18 `bond_release` 移除 bond 后不恢复从设备 up；官方 5.6.3 `__bond_release_one
-@0x104dd8`（行 26 快照 IFF_UP、行 116 `dev_close`、行 123–125 条件 `dev_open`，且不受
-`all/unregister` 门控）会恢复。S-1 补丁 `wp12c19t_bond_release_reopen_align.patch`
-（与 C19R 并集构建 `bonding.ko=f684d450…`）已上板：
-- **mode-0**（模式门后端静默）：释放后 eth3/eth4 `0x1003`，管理路径 +32.0 s 下降、
-  **+43.2 s 自行恢复（无 OOB 协助）**；PASS。
-- **mode-1**（后端活动）：LAG enabled→disabled、0 crash；释放后 OOB flags
-  eth3/eth4 均 `0x1003`（eth4 state UP、IP/路由在）→ 内核恢复成立；管理路径异常
-  归因 C19 teardown（见 §2.2），不改变 D-3 结论。
-- QEMU：pos0 0x1003、neg0 对照 0x1002、pos1 0x1003 + LAG、合并门 0 FAIL。
-证据：`docs/board/reports/board24_wp12c41/wp12c41_board41_report.md`、
-`docs/notes/wp12c19t_bond_release_align_notes.md`。
+### 3.2 C19 teardown — 后端最后成员端口重放（`en7581_fp=5b900d15…`）
 
-### 3.4 Airoha EN7581 厂商文档
+- 补丁 `modules/en7581_fp_work_lag/patches/wp12c19u_bond_del_reprogram.patch`
+  （`ccbd0cf3…`，3 hunk / 65 行）：`lag_port_reprogram()` 按冻结核心
+  `switch_port_sync_stp()` 同一规则翻译 SSP（stp_state 0 → forwarding 3；仍处于
+  bond 且非 active 且有 isolation 组时 → 1）；`bond_add(active=0)` 对每个离开成员
+  无条件 `lag_port_reprogram(port)`（含最后成员/组已空），幂等。
+- 源码 `en7581_gsw.c=907427d7…` → `en7581_fp.ko=5b900d15…`/1,355,264 B。
+- 板级 mode-0 + mode-1 R1/R2 全 PASS：管理掉线 32.1 s 后 **43.0–45.1 s 自行恢复**
+  （无任何 +180 s 重初始化）；SSP3/4 `0xffff`（FID1=3）、PCR3/4 `0x00400000`
+  （matrix=0x40）、eth3/4 flags `0x1003`、内核 IP/路由在；串口
+  `LAG group 0 disabled (member 3 left); remaining member restored`；0 crash。
+  Boot #41 的 lan4 不转发缺陷在真硅上闭环。
+- 说明：QEMU 夹具的 gate 内嵌后端源码；生产 `.ko` 与 gate 同一源文件构建，未做
+  “生产 ko 精确二进制”QEMU 重放（沿用 C19T 方法学，登记为 U-3）。
+- 报告/证据：`docs/notes/wp12c19u_bond_del_reprogram_notes.md`（`f146404a…`）。
 
-交换/寄存器与 trunking 机制的厂商文档仍 **待获取/待核实**。现有 MT7531 公开 RM 只能
-部分参考（`0x6000–0x61ff` 为 Port 6 SGMII，不是通用 trunk 块），不能替代 EN7581 事实。
-在该文档到位前，涉及 PTC/PTGC 与未公开寄存器的结论一律标 **假设/待证**。
+### 3.3 IT-DHCP-01 — packet_hook RX UDP tap 恢复（`packet_hook=b6f4d15f…`）
 
-### 3.5 T3（非管理口流量）— 不可按原设计执行
+- 补丁 `modules/packet_hook/patches/wp12s10_packet_hook_rx_tap.patch`
+  （`65e2a256…`，182 行；独立可回退）。修复版源码 `main.c=23aa51b2…` →
+  `packet_hook.ko=b6f4d15f…`/1,308,744 B（两处路径同哈希）。
+- 根因三处（均为 5.6.3 官方二进制 REA 恢复）：
+  1. 包类型注册为 `ETH_P_ALL` 被 6.18 `ptype_head()` 拒绝（官方注册 `ETH_P_IP`）；
+  2. 缺厂商 RX UDP tap（NETLINK 27 group 3 投递，DHCP 68/67、MNDP、RoMON 规则）；
+  3. `packet_hook_send_raw` 发 L3 且头部 id 字节序错误（官方为 L2 起点 + 原生 id）。
+- 板级：server（lan2，192.168.99.1/24）+ client（lan3，物理短接），client
+  `status=bound address=192.168.99.150/24`；lease `status=bound`；`/log` 出现
+  `assigned …` 与 `got IP address …`；动态地址出现在 lan3 → **PASS**。
+  QEMU 侧另有完整 DISCOVER→OFFER→REQUEST→ACK pcap。
+- 报告：`docs/campaign/campaign/wp12s10_partial_closure_20261204/wp12s10_dhcp_ipv6_fix.md`
+  （`432d17cb…`）。
 
-lan3 入 bond 即 `dev_close(eth3)`，lan2↔lan3 短接线在绑定态无法承载流量；按拓扑事实
-记录，未做未授权的环回风暴实验。管理口流量有/无已由 T1/T2 覆盖。
+### 3.4 IT-IPV6-01 — 判据修正（非我栈缺陷）
 
-### 3.6 其他
+- 官方语义：RouterOS 自管 connected 路由以 `DAc` 出现（地址以
+  `IFA_F_NOPREFIXROUTE` 方式下发，内核不产生 `proto kernel` 前缀路由）。
+- 板级 ether3 `fd00:91::1/64` + peer eth4 `fd00:91::2/64`：等待 ≥5 s 后
+  `/ipv6 route` 出现 `DAc fd00:91::/64 gateway=ether3`；peer→板 ping6 3/3、
+  板→peer `/ping` 3/3。按已接受的修正判据（不再要求 `proto kernel`）**PASS**。
+- 原判据来自立即采样竞态与对官方语义的误解；QEMU CHR 基线同证（同会话立即出现
+  `DAc fd00:91::/64`）。负结果与更正过程按 R-10 留档。
 
-- C5 硅上 `-ETIMEDOUT` 逃逸：无法在健康硅强制（**假设/待证**；三重间接证据）。
-- 构建逐字节可复现：**有条件**（同工具链/配置/路径）。
-- QEMU DTB fixture：`.dts` 源未保存（**假设/待证**）。
-- PONWRT 最小构建路径：`target/linux/prepare`/`compile` 未单独留证（**假设/待证**）。
+## 4. 已闭环项（摘要，详见历史报告）
 
-## 4. Boot #40 结果速览（2026-12-04，11 次启动）
-
-| 轮次 | 关键条件 | 结果 |
+| 项 | 终态 | 证据入口 |
 |---|---|---|
-| T6 | 纯 lan4 disable/enable（官方 CLI） | **SURVIVED**；G2 36/36；H1 独立充分性排除 |
-| T1 | mode-0 + 模式门；scheduler `set slaves=lan3,lan4` | **SURVIVED**（后端零 LAG） |
-| T1LIVE | mode-0 + 模式门；#39-2 同交互 SSH 通道 | **SURVIVED**（peer 全程可达） |
-| T4B | mode-1 + lag_enable=Y | **SURVIVED**；`LAG group 0 enabled: ports 3+4 (bond 1)` |
-| T4A | mode-1 + lag_enable=0 | **SURVIVED**（后端静默） |
-| T7 | was_up=0（预禁用 lan4） | **SURVIVED** |
-| T5 | 首从=lan4 | **SURVIVED**（后端零 LAG） |
-| T2 | 静默关闭（无管理流量） | **SURVIVED** |
-| T9 ×2 | 短接线 SA 学习探针 | **NOT EXECUTABLE**（官方 SA 学习关闭；H-A/H-B 保留） |
-| DIAG | SysRq；Boot #39 镜像故意复现 | 双通道 `h` PASS；复现**未成功**（无 wedge 窗口） |
-| T8 | 诊断内核（NMI/lockdep） | **DEFERRED**；`-dbg` FIT DO-NOT-BOOT |
+| C5 ATU 全表 dump / C6 FDB 删除 | Boot #38 真硅 PASS（C5 26/26；C6 34/34） | `docs/board/reports/board21_wp12c38/` |
+| C19 LAG（软件 LAG 官方奇偶） | 用户裁定硬件 LAG 卸载不可用；模式门 + C19R/D-3/C19U 已交付；Boot #40/#41/#42 真硅 | `docs/board/reports/board24_wp12c41/`、`board25_wp12c42/` |
+| D-3 `bond_release` 恢复 UP | Boot #41 真硅 CLOSED（mode-0/mode-1 flags `0x1003`） | `docs/notes/wp12c19t_bond_release_align_notes.md` |
+| IT-QOS-01 | 前役 CLOSED（Boot #5–#21 战役） | `docs/notes/imq/`、`docs/board/` |
+| WireGuard genl（E4）+ WG 路由（F1 nha flag / F2 NHA_SOME_DST） | 已闭环 | `docs/notes/kernel/` |
+| xt_misc 23/23 + E3；bridge2 进程归因；VRF 官方对齐；B.4/B.5/B.6/B.7 | 已闭环/登记 | `docs/exemptions/wp12e_baseline_exemptions.md` |
+| IT-BR-01（bridge RX burst） | E1 拓扑受限（H）；E2/E3/E5 已采集（见 §6） | `wp12s10_itbr01_rx_burst_rea.md`（`8f840355…`） |
 
-- 10 个 T 轮每轮 G0 preflight **24/24**、G1 **61/61**、cleanup **24/24**；SysRq DIAG
-  轮为轻量身份检查（不含完整 G1）；每轮 `write-sect 0/0`，`/export` 对 Boot #28 基线
-  0/0（板可达轮次）。
-- 终态：板卡断电（每轮 relay `c1 10` ≥32 s，ping 100% 丢包；最后 DIAG 32.3 s）；单飞锁
-  释放；`Module.symvers=8d6da9db…`；零 git（R-09）。
+## 5. 7 个真实模块恢复缺口（未来工作项，用户决策待定）
 
-## 4.1 Boot #41 结果速览（2026-12-04，三次启动）
+CHR 7.26beta7（`chr-7.26beta7-arm64.img`，内核 5.6.3 #2 SMP 2026-11-19）与 XG 官方
+arm64 NPK 同一（`29d3e0c2…`）实测：官方 NPK 确实随包提供
+`squashfs-root/lib/modules/5.6.3/misc/mesh.ko`、
+`squashfs-root/bndl/ppp/lib/modules/5.6.3/misc/ovpn.ko`、
+`squashfs-root/lib/modules/5.6.3/kernel/drivers/net/macsec.ko`、
+`squashfs-root/lib/modules/5.6.3/drivers/net/qca_nss_macsec.ko`。
+我方 6.18.60 initrd 仅有 5.6.3 vendor 件，无 6.18.60 `mesh.ko`/`ovpn.ko`；
+`.config` 中 `# CONFIG_MACSEC is not set`、`# CONFIG_OVPN is not set`。
 
-- 镜像 `00663149…`/127,489,079 B；唯一成员差异 6.18.60 `bonding.ko`→`f684d450…`；
-  kernel/fdt 与 #40 逐字节相同。
-- 轮次：#41-1 夹具缺陷安全中止（scheduler 非一次性）；#41-2 mode-0 PASS / mode-1
-  管理路径异常；**#41-3 最终**（测试前官方 CLI 配 ether3 OOB 地址；mode-1 无协助
-  窗口 120 s；+180 s 官方端口重初始化仅清理用）。
-- G0 24/24；G1 61/61（板侧 bonding `f684d450…`）；G2 36/36；cleanup 24/24。
-- D-3：mode-0 PASS（drop 32.0→back 43.2，0x1003）；mode-1 内核 PASS（OOB 0x1003 ×2，
-  LAG enabled/disabled，0 crash），唯一 FAIL=`mode1_mgmt_recovered_no_oob`（C19 teardown）。
-- G6：`write-sect 0/0`、`/export` 对 #28 基线 0/0、residue/tmp 全清；串口 136,211 B
-  `3b4ef641…`；断电 `c1 10` ≥32 s；板卡 OFF；锁释放。
+| Gate | 行为 | 处置 |
+|---|---|---|
+| `TC-INTERFACE-MACSEC-MONITOR` | `add` 挂起 | genuine module-recovery gap |
+| `TC-INTERFACE-MESH` | `add name=…` 静默挂起 | 同上 |
+| `TC-INTERFACE-MESH-PORT` | 前置 mesh 阻断 | 同上 |
+| `TC-INTERFACE-MESH-TRACEROUTE` | 前置 mesh 阻断 | 同上 |
+| `TC-INTERFACE-OVPN-CLIENT` | `add` 静默挂起 | 同上 |
+| `TC-INTERFACE-OVPN-CLIENT-IMPORT-OVPN-CONFIGURATION` | 前置 client 阻断 | 同上 |
+| `TC-INTERFACE-OVPN-CLIENT-MONITOR` | 前置 client 阻断 | 同上 |
 
-## 5. 已知未闭环 / 待证清单
+结论：这是**真实的 6.18.60 模块恢复缺口**（mesh/ovpn 移植、`CONFIG_MACSEC` 启用），
+不是平台改判；本战役不恢复，登记后续波次。是否投入由用户决定；在模块决策前不排板
+重跑。证据：`board25_wp12c42/` 的 `chr_survey.*`、`chr_module_parity.json`。
+
+## 6. 未闭环 / 开放项（2026-12-04 终态）
 
 | 项 | 状态 | 说明 |
 |---|---|---|
-| D-3 `bond_release` 对齐 | **CLOSED** | Boot #41：mode-0/mode-1 释放后 flags 0x1003；mode-0 管理路径无协助恢复；mode-1 管理路径异常归因 C19 teardown |
-| 后端硬挂确切机制 | **CLOSED（待证）** | 用户 2026-12-04 决定关闭调查；唯一正例 #39-2；SysRq 双通道已证 |
-| T9 H-A/H-B（trunk 写效果） | **不可执行** | 官方 SA 学习关闭，无 write-effective 证据 |
-| T8 调试内核（NMI/lockdep） | **推迟** | PERF_EVENTS 配置增量 ABI 不兼容；需重建 18 模块 |
-| Airoha EN7581 厂商文档 | **待获取** | 未公开寄存器/trunking 结论只能标假设 |
-| C5 `-ETIMEDOUT` 硅上逃逸 | **假设/待证** | 健康硅无法强制，三重间接证据 |
-| `0x89FE sub-11` / `0x89F1` 等官方协议面 | 见历史文档 | 部分为基线豁免，见 `docs/exemptions/` |
-| 构建逐字节可复现 | **有条件** | 需同工具链/同配置/同路径；哈希为实验基线 |
+| PPPoE 生命周期家族（`XG040G-PPP-LIFECYCLE-001`） | **开放** | `TC-INTERFACE-PPPOE-CLIENT/SERVER-MONITOR` 板级 E：server 侧出现动态会话对象，但 `pppoe-client print detail`/`/ppp active print detail` 在 compat PPP lifecycle 家族中挂起（Boot #19/#22/#42 同型）；QEMU PASS 与 KG-05 历史 PASS 仅作引用 |
+| SCEP RA renew（`TC-CERTIFICATE-SCEP-SERVER-RA-RENEW`） | **NOT-CLOSED** | 命令行为异常，原因待证；其余 SCEP 子项 PASS |
+| OVPN server export（`TC-INTERFACE-OVPN-SERVER-SERVER-EXPORT-CLIENT-CONFIGURATION`） | **E** | 多组语法探测返回 `ovpn server name is required`；未获得可执行路径 |
+| IT-BR-01（bridge RX burst） | **E1 H / 拓扑受限** | E1 洁净拓扑需改线/移动 peer（lan2↔lan3 短接在位、peer 在 ether3），无法远程执行；E2 ATU dump、E3 `fp_allowed`/`fp_bridge_active`/`/proc/net/ptype`、E5 MemFree/Slab/`/proc/net/dev` 前后快照已采集；peer busybox `nc` 不支持 `-u -b`，400 帧突发未发出（部分可执行） |
+| SSH/TELNET 凭据交互（`TC-SYSTEM-SSH`/`SSH-EXEC`/`TELNET`） | **E** | 涉及凭据交互，按 PON R10 不把凭据写入证据/仓库；板级环境无法闭环 |
+| ACME / 备份恢复（`TC-CERTIFICATE-ENABLE-SSL-CERTIFICATE`、`TC-SYSTEM-BACKUP-LOAD`） | **E** | 无 ACME 服务；备份恢复校验不可执行（命令行为本身 PASS-LOAD-REBOOT） |
+| 模块缺口 7 行（mesh/ovpn/macsec） | **如 §5** | 未来模块恢复波次，用户决策待定 |
+| 后端硬挂确切机制（唯一正例 Boot #39-2） | **CLOSED（待证）** | 用户 2026-12-04 决定关闭调查；SysRq 双通道已证 |
+| T9 trunk 块功能探针（H-A/H-B） | **不可执行** | 官方/冻结配置关闭 SA 学习，无 write-effective 证据 |
+| T8 调试内核（NMI/lockdep） | **推迟** | `PERF_EVENTS` 配置增量 ABI 不兼容；需重建 roscompat + 18 模块；`-dbg` FIT DO-NOT-BOOT |
+| Airoha EN7581 厂商文档 | **待获取** | 未公开寄存器/trunking 结论只能标假设/待证 |
+| 构建逐字节可复现 | **有条件** | 同工具链/配置/路径；哈希为实验基线 |
+| QEMU DTB fixture 源 | **假设/待证** | `.dts` 源未保存 |
+| 旧 `XG040G-PPP-LIFECYCLE-001` 内核杠杆 | **无官方杠杆** | 官方用户态内部 stop 链不触发；内核侧禁止伪造；需 fd 级 kprobe 或新思路 |
 
-## 6. 状态口径
+## 7. 状态口径
 
 - **PROVEN**：真机实测通过；
 - **IMPLEMENTED**：已实现且 QEMU 通过、待真机；
 - **CLOSED / 裁定**：用户已裁定交付口径（C19 = 软件 LAG 官方奇偶）；
-- **GAP/BLOCKED**：缺口/官方用户态门控；
+- **GAP/BLOCKED**：缺口/官方用户态门控/模块缺口；
+- **E / H / NOT-CLOSED / PARTIAL-by-design**：按台账原义保留，不得表述为 PASS；
 - **假设/待证**：证据不足，不得对外表述为已验证。
 
 最终能力矩阵见 `docs/SWITCH_OFFLOAD_CAPABILITY_MATRIX.md`（2026-12-04 最终，
-`a58abb4e…`）；C1–C6/C19/P4/Q1 的状态以本文件与矩阵第 23 行/§2 W2/§3.4/§4 为准。
+`a58abb4e…`）。本文件与 `docs/board/BOARD_BOOT_LEDGER.md`（`d5807fba…`）冲突时，
+以本文件 + 最新 Boot 记录为准；历史报告保留原样以维持审计链。

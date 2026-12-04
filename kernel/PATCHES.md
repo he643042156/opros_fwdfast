@@ -1,4 +1,4 @@
-# kernel/ — 内核树补丁（PONWRT build_dir 内核 → 6.18.60 realdev #140）
+# kernel/ — 内核树补丁（PONWRT build_dir 内核 → 6.18.60 realdev #140 → #141）
 
 ## 1. 文件清单
 
@@ -9,6 +9,7 @@
 | `patches/0001-dryrun-ponwrt-builddir.log` | 对 PONWRT 侧参考树的 `patch --dry-run` 记录（rc=0） |
 | `patches/rsync-raw-delta-list.txt` | 生成前的 rsync 校验和差异原始清单（含构建产物行，供审计） |
 | `patches/wp12c19r_bond_enslave_align.patch` | **build-time** 补丁：`bond_enslave` IFF_UP 行为对齐官方 5.6.3；**不在内核树内**，仅在构建 patched `bonding.ko` 时应用 |
+| `patches/0001-ros-compact-link-notify.patch` | **内核树内**补丁（`#141`）：`rtmsg_ifinfo_build_skb()` 通知路径使用官方 5.6.3 的 compact link 记录；IT-BR-02 S-1 对齐（见 §7） |
 | `config/xg-040g-md-realdev.config` | `$K` 的有效 `.config`（`sha256 7c5050306fa792d1ba1e61dc566f210c104f33a8ad6feae6d527977f2613da98`） |
 | `dts/en7581-xg-040g-md-fp.dts` | 板级 DTS（主补丁新增） |
 | `dts/en7581.dtsi` / `dts/Makefile.airoha` | airoha DTS 公共文件与 Makefile 快照 |
@@ -101,6 +102,9 @@ patch -p1 --dry-run --batch --forward \
 cd <PONWRT>/build_dir/target-aarch64_cortex-a53_musl/linux-airoha_an7581/linux-6.18.60
 patch -p1 -E < <repo>/kernel/patches/0001-xg040g-md-realdev-vs-ponwrt.patch
 
+# 1.5) IT-BR-02 S-1 对齐（#140 → #141）：compact link 通知
+patch -p1 < <repo>/kernel/patches/0001-ros-compact-link-notify.patch
+
 # 2) 有效配置
 cp <repo>/kernel/config/xg-040g-md-realdev.config .config
 
@@ -116,10 +120,11 @@ make ARCH=arm64 CROSS_COMPILE=aarch64-openwrt-linux-musl- -j$(nproc) Image.gz
 | 项 | 值 |
 |---|---|
 | 内核版本 | 6.18.60 |
-| 构建计数器 | `.version = 140`（即 uname 的 `#140`；是本机构建计数，不是语义版本） |
-| `Image.gz` | 17,210,138 B |
-| `Image.gz sha256` | `14d272659463982a4a84d2da1a46055e3d69b9bcdd88dd1bd61848d057e92e73` |
+| 构建计数器 | `.version = 141`（即 uname 的 `#141`；是本机构建计数，不是语义版本） |
+| `Image.gz` | 17,210,142 B |
+| `Image.gz sha256` | `6b8e4630bafb55866d84892e691b968b6c369879eb8eee0c320da38231cae007` |
 | `.config sha256` | `7c5050306fa792d1ba1e61dc566f210c104f33a8ad6feae6d527977f2613da98` |
+| 上一基线 `#140` | 17,210,138 B；`14d272659463982a4a84d2da1a46055e3d69b9bcdd88dd1bd61848d057e92e73`（未含 §7 补丁；从 Boot #41 FIT 提取保存，可回退） |
 
 > 哈希按“同工具链、同配置、同源码”复现；不同 GCC/binutils 版本或不同构建路径不保证逐字节一致。
 > 本仓库给出的哈希是实验服务器基线的验收值。
@@ -195,3 +200,33 @@ patch -R -p1 < <repo>/kernel/patches/wp12c19r_bond_enslave_align.patch
 
 `dts/en7581-xg-040g-md-fp.dts` 已包含在主补丁中（新增文件）；这里再显式保存一份便于审阅。
 `dts/Makefile.airoha` 是 `arch/arm64/boot/dts/airoha/Makefile` 的补丁后内容。
+
+## 7. IT-BR-02 内核 compact link 通知补丁（`patches/0001-ros-compact-link-notify.patch`，#141）
+
+- patch sha256：`603e548e42a5baa91a085892b548e3dde3c7a514daa84dda9935280736a8be38`
+- 变更：`net/core/rtnetlink.c:rtmsg_ifinfo_build_skb()` 调用
+  `rtnl_fill_ifinfo()` 时把 `ext_filter_mask` 由 `0` 改为 `0x80000000u`
+  （1 行逻辑 + 注释）。只影响 **RTM_NEWLINK / RTM_DELLINK 通知**路径
+  （`rtmsg_ifinfo_event()` 唯一调用方）；dump 路径不变（无 mask 标准、带 mask compact）。
+- 官方证据（S-1）：官方 5.6.3 CHR 精确内核（`BOOTAA64.EFI`
+  `57e5555c7b9065093be64266021d870b73b5a1ab84a65e1daf645a1a26d275c3`，Linux 5.6.3 #2 SMP
+  2026-11-19）实测 `RTM_NEWLINK` 通知**无条件**为 156 B 私有 compact 记录
+  （`IFLA_ADDRESS`(10) + 定长 16 B `IFLA_IFNAME` + attr 255/92）；官方 `net` 的
+  ifaces 严格解析器 `FUN_0002b62c` 要求 `nlmsg_len==0x9c`、offset 0x22 type==1、
+  0x2e==3、0x42==0xff，标准属性通知被直接丢弃。
+- 我方 `#140` 分歧：995 补丁只覆盖带 ext-mask 的 dump，通知为标准属性集
+  （1508/1876/1912/1920 B，首 attr 为 `IFLA_IFNAME` type 3），导致桥重建后
+  `Iface+0x2c` link 位不更新、地址被判 `"interface down"`（`I - INVALID`，IT-BR-02）。
+- 验证：
+  - QEMU `#141`：V0/V1/V2/V4/V5 自愈（地址无 `I`、桥 `R`、connected `DAc`、
+    ping 2/2 0% loss，均未使用 E3）；V2 连续 5 轮 5/5；合并回归 gate 0 FAIL；
+    模块以同一 vermagic 加载；无新增 Oops/panic/BUG（`dev_add_pack` WARN 为 #140 既有）。
+  - 真板 Boot #42：V1/V2/V5 PASS；全程只下发一次 `set vlan-filtering=yes`（无 E3）。
+- S-1 豁免理由：官方 5.6.3 内核对通知无条件发 compact 记录，而我方通知为标准属性，
+  官方 `net` 只接受 compact 形式；为对齐官方二进制行为，允许修改通用 rtnetlink
+  通知路径。影响面仅 `rtmsg_ifinfo_build_skb()`；板级生产消费者为 RouterOS 用户态
+  （其预期即 compact）。
+- 回退：反向应用本补丁 → 重建 `Image.gz`；FIT 内核成员换回 `Image.gz.k140`
+  （`14d27265…`），FDT/ramdisk 不变。
+- 待证：官方 5.6.3 的 DELLINK 通知是否也为 compact（NEWLINK 已实测；DELLINK 走同一
+  构造函数，未单独实测，#141 上 compact DELLINK 被 `net` 接受），登记为 T-7。

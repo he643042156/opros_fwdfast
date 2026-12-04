@@ -26,6 +26,8 @@
 #include <linux/etherdevice.h>
 #include <linux/if_arp.h>
 #include <linux/if_ether.h>
+#include <linux/ip.h>
+#include <linux/udp.h>
 #include <linux/sprintf.h>
 #include <linux/ros_fastpath.h>
 #include "packet_hook.h"
@@ -317,18 +319,48 @@ void packet_hook_send_raw(u32 group, u32 id, struct sk_buff *skb)
 {
 	struct sk_buff *nskb;
 	__be32 *hdr;
+	void *start;
+	int start_off;
 	int len;
 
 	if (!ph_nl_sk || !netlink_has_listeners(ph_nl_sk, group))
 		return;
-	len = skb->len;
+	if (!skb || !skb->data)
+		return;
+	start = skb->data;
+	/*
+	 * Vendor 0x100de0 payload start (disassembly: ldrh mac_header at
+	 * skb+0xbe, ldrh network_header at skb+0xbc, ldr features at dev+0x218
+	 * and tst #0x10): when the skb carries a proper 14-byte Ethernet
+	 * header (network_header - mac_header == ETH_HLEN) and the device does
+	 * not advertise NETIF_F_IPV6_CSUM, the broadcast starts at the MAC
+	 * header, so userspace receives the complete L2 frame.  Otherwise it
+	 * starts at the network header.  The DHCP daemons parse the L2 frame
+	 * (dhcp FUN_00046d5c reads the IPv4 header at frame + 0xe), so the L2
+	 * start is required for DHCP service.
+	 */
+	if (skb_mac_header_was_set(skb) &&
+	    skb_network_header(skb) - skb_mac_header(skb) == ETH_HLEN) {
+		if (skb->dev && (skb->dev->features & NETIF_F_IPV6_CSUM))
+			start = skb_network_header(skb);
+		else
+			start = skb_mac_header(skb);
+	} else if (skb->dev && (skb->dev->features & NETIF_F_IPV6_CSUM)) {
+		start = skb_network_header(skb);
+	}
+	start_off = (int)((u8 *)start - skb->data);
+	if (start_off >= (int)skb->len)
+		return;
+	len = (int)skb->len - start_off;
+	if (len <= 0)
+		return;
 	nskb = alloc_skb(len + 8, GFP_ATOMIC);
 	if (!nskb)
 		return;
 	hdr = skb_put(nskb, 8);
-	hdr[0] = cpu_to_be32(group == 5 ? (id | 0x80000000U) : id);
+	hdr[0] = group == 5 ? (id | 0x80000000U) : id;
 	hdr[1] = 0;
-	if (skb_copy_bits(skb, 0, skb_put(nskb, len), len) < 0) {
+	if (skb_copy_bits(skb, start_off, skb_put(nskb, len), len) < 0) {
 		kfree_skb(nskb);
 		return;
 	}
@@ -404,11 +436,88 @@ static void packet_hook_netlink_rx(struct sk_buff *skb)
 
 static void netif_receive_try_fp_func(struct sk_buff *skb);
 
+
+/*
+ * NETLINK 27 RX taps - reconstructed from packet_hook.ko FUN_0010117c
+ * (0x10117c), which the vendor reaches from packet_hook_rx (0x101488)
+ * through custom_packet_hook_rx (0x101148) -> FUN_00101550 (0x101550) ->
+ * FUN_00101480 (0x101480).
+ *
+ * The vendor forwards RouterOS control-plane IPv4/UDP datagrams to the
+ * userspace daemon groups of NETLINK protocol 27:
+ *	dport 5678  MNDP                     -> group 2
+ *	dport 20561 RoMON (payload[1] 0/4/5) -> group 1
+ *	dport 67    DHCPv4 client -> server  -> group 3
+ *	dport 68    DHCPv4 server -> client  -> group 3
+ * The DHCP daemons (/pckg/dhcp/nova/bin/dhcp and its dhcpclient argv0)
+ * bind nl_groups=0x4, i.e. group 3, and expect the complete L3 datagram
+ * behind the 8-byte {ifindex, priority} prefix produced by
+ * packet_hook_send_raw().
+ *
+ * The vendor additionally emits group 5 (header id high bit set) for a
+ * DHCP request whose 5.6.3 sk_buff +0x87 bit1 is set.  That sk_buff field
+ * has not been identified yet (待证); group 5 has no DHCP listener, so the
+ * omission does not affect DHCP service.
+ *
+ * ADAPTED: headers are parsed with skb_header_pointer() instead of the
+ * vendor skb_clone()/pskb_pull_tail() sequence, so this receive path never
+ * modifies or consumes the caller skb.  packet_hook_send_raw() copies the
+ * L3 payload exactly like the vendor helper.
+ */
+static void fp_packet_hook_udp_tap(struct sk_buff *skb)
+{
+	struct iphdr iph_buf;
+	struct udphdr udph_buf;
+	const struct iphdr *iph;
+	const struct udphdr *udph;
+	unsigned int ihl;
+	u8 p1_buf, *p1;
+	int net_off;
+
+	if (!skb || !skb->dev || skb->len < 0x1c)
+		return;
+	if (skb->protocol != htons(ETH_P_IP))
+		return;
+	net_off = skb_network_offset(skb);
+	iph = skb_header_pointer(skb, net_off, sizeof(iph_buf), &iph_buf);
+	if (!iph || iph->version != 4 || iph->protocol != IPPROTO_UDP)
+		return;
+	ihl = (unsigned int)iph->ihl * 4;
+	if (ihl < sizeof(struct iphdr))
+		return;
+	udph = skb_header_pointer(skb, net_off + ihl, sizeof(udph_buf),
+				  &udph_buf);
+	if (!udph)
+		return;
+	switch (ntohs(udph->dest)) {
+	case 5678:			/* MNDP neighbour discovery */
+		packet_hook_send(2, skb->dev->ifindex, skb);
+		break;
+	case 20561:			/* RoMON */
+		p1 = skb_header_pointer(skb,
+					net_off + ihl + sizeof(udph_buf) + 1,
+					1, &p1_buf);
+		if (p1 && skb_mac_header_was_set(skb) &&
+		    skb->data - skb_mac_header(skb) == ETH_HLEN &&
+		    (*p1 == 0 || *p1 == 4 || *p1 == 5))
+			packet_hook_send(1, skb->dev->ifindex, skb);
+		break;
+	case 67:			/* DHCPv4 client -> server */
+	case 68:			/* DHCPv4 server -> client */
+		packet_hook_send(3, skb->dev->ifindex, skb);
+		break;
+	default:
+		break;
+	}
+}
+
 static int packet_hook_rx(struct sk_buff *skb, struct net_device *dev,
 			  struct packet_type *pt, struct net_device *orig_dev)
 {
 	/* ETH_P_ALL observer: the fast path itself is driven by drivers or
-	 * by netif_receive_try_fp (when the kernel provides a call site). */
+	 * by netif_receive_try_fp (when the kernel provides a call site).
+	 * Vendor 0x101488 also runs the NETLINK 27 userspace packet tap. */
+	fp_packet_hook_udp_tap(skb);
 	return 0;
 }
 
@@ -419,6 +528,7 @@ void custom_packet_hook_rx(struct sk_buff *skb)
 
 	if (!dev || skb->len < 0x1c)
 		return;
+	fp_packet_hook_udp_tap(skb);
 	if (skb_to_fp_buf(skb, &fpb) < 0)
 		return;
 	/*
@@ -451,8 +561,19 @@ static void netif_receive_try_fp_func(struct sk_buff *skb)
 	fast_path_rx_noinvalidate_nostats(dev, &fpb);
 }
 
+/*
+ * Vendor init_module (0x122700) registers this packet_type for
+ * htons(ETH_P_IP): .data 0x11a888 holds 8 (little-endian u16) and
+ * 0x11a898 holds packet_hook_rx (0x101488).  The IPv4-only registration
+ * is also why the vendor RX tap does not test the EtherType.
+ *
+ * ADAPTED: the former ETH_P_ALL registration never took effect on 6.18 -
+ * ptype_head() rejects an ETH_P_ALL packet_type that has neither a device
+ * nor an af_packet_net (it returns NULL, so dev_add_pack() warns and
+ * drops the handler).
+ */
 static struct packet_type ph_packet_type __read_mostly = {
-	.type = htons(ETH_P_ALL),
+	.type = htons(ETH_P_IP),
 	.func = packet_hook_rx,
 };
 
