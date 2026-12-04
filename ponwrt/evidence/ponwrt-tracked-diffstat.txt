@@ -1,0 +1,4 @@
+ target/linux/airoha/an7581/config-6.18 | 132 ++++++++++++++++++++++++++++++++-
+ target/linux/airoha/image/an7581.mk    |   1 +
+ target/linux/airoha/modules.mk         |  18 +++++
+ 3 files changed, 150 insertions(+), 1 deletion(-)
