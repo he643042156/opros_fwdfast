@@ -9,8 +9,8 @@
 |---|---|
 | `AGENT_RULES.md` | 项目代理规则（R-01 REA-first、R-03 冻结、R-10 证据纪律、S-1 对齐等） |
 | `NOTES_WP7_REALDEV.md` | realdev 长跑记录（WP1–WP12 主线） |
-| `SWITCH_OFFLOAD_CAPABILITY_MATRIX.md` | 交换机卸载能力矩阵（2026-12-03 快照） |
-| `RESEARCH-STATE.md` | **交付时状态快照**（Boot #38/#39/#40、C5/C6/C19、wedge、Airoha 文档待办） |
+| `SWITCH_OFFLOAD_CAPABILITY_MATRIX.md` | 交换机卸载能力矩阵（2026-12-04 最终，`a58abb4e…`） |
+| `RESEARCH-STATE.md` | **交付后终态快照**（Boot #40 完成、C19 软件 LAG 裁定、T 矩阵、D-3/T8/T9 待办） |
 
 ## `notes/` — 设计/实现笔记
 

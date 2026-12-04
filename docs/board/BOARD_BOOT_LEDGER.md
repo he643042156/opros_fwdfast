@@ -955,3 +955,30 @@ dirs `07_rate_test/` and `08_cleanup_diff/` are empty — that evidence lives in
 - **证据树**：`$S/board22_wp12c39/`（`00_preflight`、`10_g1`、`20_g2`、`30_probes`、`50_g5`、`90_cleanup`、`build`、`tools`、`attempt1_boot39_1`、`attempt2_boot39_2`、`attempt3_boot39_3`）；报告 `wp12c39_board39_report.md`；`SHA256SUMS.board22` 自校验。
 - **终态**：板子**断电**（`c1 10`，≥32 s；ping 100% 丢包）；单飞锁释放；`Module.symvers`=`8d6da9db…`；零构建、零 git（R-09）；Windows 镜像树未写。
 - **遗留/下一步**：① **REA** 官方 bond_enslave 的 `dev_set_mac_address`/`dev_open`/错误尾与冻结 switch_core 的 CHANGEUPPER/rx_handler 路径；② **QEMU 差分**（管理口带流量 vs 无流量）；③ S-1 扩展评估官方 `bond_release`（D-3）/错误尾（D-4）；④ 重试前需不依赖 lan4 的官方 CLI 控制通道（板级镜像无串口 Login）；⑤ 探针脚本先在 QEMU/离线桩跑通全路径（本轮连续脚本缺陷的流程改进）。
+
+
+---
+
+## Boot #40 备注（2026-12-04，板级子代理，WP12c40，官方 C19 模式门上板；T 矩阵；SysRq 诊断；十一次启动（含一次 SysRq 诊断启动））
+
+- **目的**：把 C19 官方模式门件 `en7581_fp.ko=2b03144e…`/1,354,936 上板（其余与 Boot #39 相同：patched bonding `6b806fa7…`、switch `678f0e0d…`、kernel `14d27265…`），执行 C-R3 `boot40_test_plan` 的 T 矩阵（真硅差分），并完成主 agent 追加的 SysRq 双通道诊断。
+- **镜像**：`xg-md-fwdfast-p0-wp12c40-mem.itb` = **`accb420a5c89b75b1644377d8506d9a6da41ba9d5dea3084450468ad976d8eb3`**，127,488,943 B（服务器 + U-Boot `tftp_bytes` 同值）；initrd `d30f688c…`/110,252,724 B，唯一成员差异 `ros/en7581_fp.ko`（`ed6d7b80…`→`2b03144e…`）；kernel/fdt 与 #39 逐字节相同；官方 5.6.3 bonding 未动（`a316a3a9…`/164,416）。
+- **轮次**（每项独立启动、独立断电）：
+  - **T6**（00:09:26→00:16:59Z）：官方 `ethernet set lan4 disabled=yes;:delay 1s;disabled=no`；G2 36/36；**SURVIVED_PORT_TOGGLE**（串口 eth4 link down/up）→ 基础端口关闭路径单独不挂。
+  - **T1**（00:17:24→00:30:00Z）：mode-0+模式门，scheduler `set slaves=lan3,lan4`；**SURVIVED**（后端零 LAG 行）。首轮恢复受 D-3 影响，经 OOB `ip link set eth4 up` 恢复管理（测试基建，如实登记）。
+  - **T4B**（00:30:33→00:40:22Z）：mode-1 lag_enable=Y；**SURVIVED**，真硅 `LAG member 3 present` → `LAG group 0 enabled: ports 3+4 (bond 1)` → 释放 `LAG group 0 disabled`；`lag_enable_runtime_1` 为提示符前缀谓词假 FAIL（原始为 Y）。
+  - **T4A**（00:40:35→00:50:24Z）：mode-1 lag_enable=0；**SURVIVED**（后端静默）。
+  - **T1LIVE**（00:50:31→01:00:03Z）：与 #39-2 同一交互 SSH 触发通道（客户端 25 s 超时）；**SURVIVED**（peer 全程可达，恢复后管理返回）→ 触发通道非变量。
+  - **T9 a1**（01:00:03→01:07:34Z）：busybox `ip neigh replace` 不支持 → 无刺激；**INCONCLUSIVE**（脚本缺陷）。
+  - **T9 a2**（01:07:52→01:15:47Z）：官方 `/ip address`+`/ip arp`+官方 ping（`sent=2` 出帧已证）；ATU `count=0`×13（官方 SA 学习关闭；PSC `SA_DIS`；官方无 learn 控件）；probe 写 `0x108=0x3221` 接受、读回 0 → **功能探针不可执行，H-A/H-B 歧义保留**。
+  - **T7**（01:16:31→01:28:18Z）：was_up=0（+30 s 禁 lan4 → +60 s `set slaves=lan3,lan4`）；**SURVIVED**。
+  - **T5**（01:28:20→01:38:27Z）：首从=lan4（pre-armed）；**SURVIVED**（后端零 LAG）。
+  - **T2**（01:38:28→01:48:14Z）：静默关闭（无管理流量）；**SURVIVED**。
+  - **DIAG/SysRq**（01:49:53→01:59:25Z）：Boot #39 未门控镜像；健康态 OOB `h` 与串口 BREAK `h` 均打印 HELP（两通道 PASS）；故意复现 #39-2 **未成功**（peer 可达、板卡存活）→ 无 wedge 窗口，l/t 未执行；断电 32.3 s。诊断例外 `echo 1 > /proc/sys/kernel/sysrq`（RAM）。
+- **G0/G1/G2/cleanup**：每轮 preflight 24/24、G1 **61/61**、cleanup **24/24**；T6 轮 G2 **36/36**；每轮 `write-sect 0/0`、`/export` 对 #28 基线 0/0（板可达轮次）。
+- **归因**：唯一正例仍为 #39-2（mode-0 + 未门控后端 + 交互触发）；模式门后 mode-0 全变体与 mode-1 后端活跃均存活；基础端口翻转、stock D-5、管理流量-at-close、was_up=1、首从/端口4 均排除为充分原因。**最小必要组合 = mode-0 balance-rr enslave + C19 后端活动**；后端内部确切卡点 待证（强时序敏感；#39 镜像简化复现阴性）。
+- **D-3 真硅新发现**：stock 6.18 `bond_release` 不移除后恢复从设备 up（官方 5.6.3 恢复）；T1 首轮 lan4 滞留 DOWN；后续恢复用官方 disable/enable 翻转。建议 S-1 扩展对齐。
+- **T8 诊断内核**：`Image.gz=5070fff6…`、`-dbg` FIT `b9506a64…`；QEMU 预验证 roscompat `mod_sysfs_setup` Oops→init panic（PERF_EVENTS 配置增量 ABI 不兼容）→ **T8/Phase D 推迟**；`-dbg` FIT 标注 DO-NOT-BOOT。
+- **C19 裁定落盘**：用户 2026-12-04 裁定“硬件 LAG 卸载不可用 → 软件 LAG 官方奇偶交付”；两副本矩阵更新（`a58abb4e…` 相同）；NOTES 追加 WP12 小节；hash 登记 b19/b20/b21/b39 更新为 `2b03144e…`。
+- **终态**：板子**断电**（最后 DIAG 断电 32.3 s；ping 100% 丢包）；单飞锁释放；`Module.symvers=8d6da9db…`；零 git（R-09）；Windows 模块镜像树未写；串口日志 11 轮均存 `attempts/<TEST>/90_cleanup/serial_boot40_final.log`。
+- **遗留**：① D-3 `bond_release` 对齐；② 后端硬挂确切机制（唯一正例 #39-2，需稳定复现或厂商文档）；③ T9 H-A/H-B（官方学习关闭阻断）；④ T8 需重建 roscompat+18 模块；⑤ T3 端口关闭语义不可按原设计。

@@ -202,19 +202,33 @@ crash reparse: raw=1 remaining=0 -> PASS
 
 ## 6. 已知未闭环（诚实声明）
 
-1. **Boot #40 真机矩阵未完成**：Phase P（模式门 + 模块 + QEMU）已 PASS；G1 真机采集在
-   交付时仍在进行，最终矩阵未出。本仓库不预判结果。
-2. **C19**：bonding 对齐已修且 QEMU 证明；EN7581 的 PTC/PTGC trunk 块探测不可读写。
-   用户 2026-12-04 原则性批准软件 LAG 重定位，最终形态在 Boot #40 收口。
-3. **lan4-enslave wedge 根因**：待证，候选排序 H1（端口关闭序列 GSW/MDIO 寄存器访问）>
-   H2（QDMA/FE 数据面等待）> H3（控制台锁/中断风暴）。需 Boot #40 调试内核证据。
-4. **Airoha EN7581 厂商文档**：待获取；未公开寄存器/trunking 结论只能标 **假设/待证**。
-5. **构建逐字节可复现**：有条件（同工具链/配置/路径）；哈希是实验服务器基线。
-6. **QEMU DTB fixture**：`virt-qemu-2g2c.dtb` 的 `.dts` 源未保存；若需重建需按 2G/2C
+1. **Boot #40 真机矩阵已完成（2026-12-04）**：11 次启动（10 个 T 轮 + 1 次 SysRq DIAG），
+   每轮 G1 61/61、cleanup 24/24；T6/T1/T1LIVE/T2/T4A/T4B/T5/T7 全部 **SURVIVED**。唯一
+   硬挂正例仍为 Boot #39-2（mode-0 + 未门控后端 + 交互触发）；交付的官方模式门配置下
+   不可复现（强时序敏感，后端内部微故障**待证**）。T9 因官方 SA 学习关闭**不可执行**；
+   T8 诊断内核**推迟**。
+2. **C19 — CLOSED（2026-12-04 用户裁定）**：EN7581 硬件 LAG 卸载不可用（未证实可用）→
+   交付官方同型**软件 LAG**。模式门 `en7581_fp.ko=2b03144e…` 已上板；mode-1 真硅建组
+   `LAG group 0 enabled: ports 3+4` 且板卡存活；trunk 块 `0x100–0x120` 读恒 0，T9 无
+   write-effective 证据，H-A/H-B 保留。最终能力矩阵 `docs/SWITCH_OFFLOAD_CAPABILITY_MATRIX.md`
+   为 `a58abb4e…`（与 Windows 两副本逐字节相同）。
+3. **D-3 bonding 拆除对齐缺口**：stock 6.18 `bond_release` 移除后不恢复从设备 up（官方
+   5.6.3 会 `dev_open`）；Boot #40 T1 首轮 lan4 滞留 DOWN，经 OOB 恢复（如实登记）。
+   修复**待用户决定**（建议 S-1 扩展对齐）。
+4. **后端硬挂确切机制**：唯一正例 #39-2；真硅差分把最小必要组合收敛为
+   **mode-0 balance-rr enslave + C19 后端活动**；后端内部卡点（PTGC 写/工作队列/RTNL
+   竞态）**待证**；T6 已排除基础端口关闭路径作为独立充分原因（H1 独立排除）。
+5. **T9 H-A/H-B**：官方/冻结配置关闭 SA 学习（ATU `count=0`；PSC `SA_DIS`；官方无 learn
+   控件），短接线功能探针**不可执行**；需 Airoha 文档或受控学习实验。
+6. **T8 调试内核推迟**：最小 NMI 集需 `PERF_EVENTS=y`，配置增量与生产模块 ABI 不兼容
+   （QEMU `roscompat` 在 `mod_sysfs_setup` Oops → init panic）；`-dbg` FIT `b9506a64…`
+   已标 **DO-NOT-BOOT**；未来需一次性重建 roscompat + 18 个模块。
+7. **Airoha EN7581 厂商文档**：待获取；未公开寄存器/trunking 结论只能标 **假设/待证**。
+8. **构建逐字节可复现**：有条件（同工具链/配置/路径）；哈希是实验服务器基线。
+9. **QEMU DTB fixture**：`virt-qemu-2g2c.dtb` 的 `.dts` 源未保存；若需重建需按 2G/2C
    重新生成并更新 `DTB_SHA`（**假设/待证**）。
-7. **PONWRT 最小构建路径**：`target/linux/prepare`/`compile` 为 **假设/待证**；实验
+10. **PONWRT 最小构建路径**：`target/linux/prepare`/`compile` 为 **假设/待证**；实验
    基线使用完整 `make -j$(nproc)`。
-8. 若 Boot #40 产生后续模块修订，将以追加 commit 形式进入仓库，不重写本快照历史。
 
 ## 7. 验证与纪律
 

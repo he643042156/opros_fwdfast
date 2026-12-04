@@ -47,7 +47,7 @@
 | 20 | **寄存器读写透传** | `0x89F8/0x89F9`（121 个调用文件） | — | `+0x168/+0x170` | **PROVEN** | 无缺口；**但需守卫**（见第 2 节） |
 | 21 | **一次性寄存器探针** | 无（官方无此能力） | 无 | debugfs `en7581_gsw/probe` | **PROVEN** | 无缺口（我方独有诊断设施） |
 | 22 | **端口隔离位图** | `0x89FE sub 10`（仅 per-port 路径；switch0 路径显式 `-EINVAL`） | `port_bridge_flags` | `+0x58 set_isolation` **NULL** | **判为死槽** | **GAP-4**：`switch_core.c:401-411` 中 `set_isolation` 分支被 `set_switched` 早返回遮蔽，填入即死代码。隔离语义已由 `set_switched` 的位图路径承载 |
-| 23 | **LAG / 链路聚合** | `/interface/bonding`（**不走 switch 菜单**）；vendor `bonding.ko` 经 `__symbol_get("switch_bond_add")` | DSA 软化成功（不真聚合） | `+0xf0/+0xf8/+0x100` **NULL**，`bond_count=0` | **GAP（可做）** | **GAP-5**：三个 bond 槽已由 `switch_dev.c:985/1013/1042` 导出，stock 6.18 `bonding` **不调用**。缺口 = 后端加一个 `NETDEV_CHANGEUPPER` notifier。收益 = **一个 2 端口 LAG**（仅 lan2/3/4；lan1 走 `gdm4` 绕开交换机，端口 6 是 CPU） |
+| 23 | **LAG / 链路聚合** | `/interface/bonding`（**不走 switch 菜单**）；官方 bonding 仅对 mode∈{1,2,4}（且从设备 `priv_flags` 位 31）调 `switch_bond_add/set_state/del`；**默认 mode 0（balance-rr）官方从不编程 trunk** | DSA 软化成功（不真聚合） | C19 后端已实现（`+0xf0/+0xf8/+0x100`）；Boot #40 真硅：mode-1 建组成功（`LAG group 0 enabled: ports 3+4`）且板卡存活；mode 0 被官方模式门静默 | **软件 LAG 官方奇偶交付（最终，2026-12-04 用户裁定）** | **硬件 LAG 卸载在 EN7581 不可用（未证实可用）**：trunk 块 `0x100–0x120` 读恒 0、写后读回仍 0（Boot #38/#39 P1 与 Boot #40 T9 同证，H-A/H-B 歧义保留）；T9 短接线 SA 学习功能探针**不可执行**——官方/冻结配置关闭 SA 学习（ATU `count=0`，PSC `SA_DIS` 强制置位；官方 port 菜单无 learn 控件），无法观测 PTGC0 写的转发效果；官方 net 从不编程该块。Boot #40 模式门（mode∈{1,2,4}）修复 #39-2 的 mode-0+后端硬挂（T1/T1LIVE 同一触发通道存活）。Airoha EN7581 GSW 文档待获得（H-C/H-A2 暂不可解） |
 | 24 | **桥 VLAN 硬件卸载** | 官方 net 拒绝（variant>0xd），vendor switch.ko 对 `PORT_VLAN` 返 `0xffffffa1` | DSA 完整支持 | `port_add_vlan` 等已实现但无人调用 | **BLOCKED** | **GAP-6**：需改冻结 `switch_dev.c` 的 `PORT_VLAN` 拒绝（S-1）。**官方与 DSA 都不走这条路**，属"超出官方奇偶" |
 | 25 | **风暴控制（BC/MC/未知DA）** | `net` 被能力位图 bit8 拒绝（`storm rate not supported`） | 无（`storm` 零实现） | 无 | **BLOCKED** | **GAP-7**：寄存器 `BSR 0x201C+0x100p` 手册有定义但板级**未证存在**；`net` 在发 ioctl 前自我拒绝 |
 | 26 | **IGMP/MLD snooping** | 无 | 无（靠外部 bridge） | 无 | **BLOCKED** | **GAP-8**：`ISC 0x18`/`IMC 0x1C`/`MISR 0xD0` 手册有定义、板级未证 |
@@ -69,7 +69,7 @@
 | 窗口 | 范围 | 板级结论 | 我方是否已守 |
 |---|---|---|---|
 | W1 ARL | `0x0000–0x00ff` | **PRESENT**（写→读回闭环 + VLAN/FDB 功能实证） | 否（在用） |
-| W2 LAG | `0x0100–0x0130` | **UNKNOWN**（全树零访问） | 否 |
+| W2 LAG | `0x0100–0x0130` | **读恒 0；写被接受（`errno=0`）但读回仍 0**；官方模式门（mode∈{1,2,4}）之外不编程；Boot #40 T9 功能探针因官方 SA 学习关闭（ATU `count=0`）不可执行 → H-A/H-B 歧义保留 | 否（仅在官方模式集合下由 C19 后端写） |
 | W3 Scheduler | `0x1000–0x10ff` | **ERLCR/GERLCR PRESENT**（`0x00fa878f` 读回一致）；**MMSCR UNKNOWN** | 否（在用 ERLCR） |
 | W4 per-port ARL | `0x2000–0x20ff` | **6 个寄存器 PRESENT**；**STAG/BSR `0x2020–0x2030` UNKNOWN** | 否 |
 | W5 MAC | `0x3000–0x30ff` | PMCR/PMSR/DBG_CNT **PRESENT**；PMEEECR/PINT/LPDET/GMACCR + `0x3060/64` **UNKNOWN** | `0x3080–0x309f` 已守 |
@@ -116,7 +116,7 @@
 
 | 项 | 价值 | 规模 |
 |---|---|---|
-| **C19 LAG（一个 2 端口聚合）** | 唯一"用户态可达且只缺后端"的 Class B 项；路径 `/interface/bonding`（板上 PASS） | 后端 `NETDEV_CHANGEUPPER` notifier，S 规模 |
+| **C19 LAG（软件 LAG 官方奇偶，最终）** | **2026-12-04 用户裁定：硬件 LAG 卸载不可用；交付 = 官方同型软件 bonding**（官方 net 从不写 `0x100–0x120`）。Boot #40 模式门修复 #39-2 的 mode-0+后端真硅硬挂；mode-1 后端建组可存活 | 模式门补丁 `wp12c19s_c19_mode_gate.patch`（已上板；`en7581_fp.ko=2b03144e…`） |
 | **Boot #37 守卫扩展** | 把 `0x6200` 类"一次读就挂板"的地址全部变成 `-EINVAL`，**建立安全的可探针性** | 进行中 |
 
 ---
@@ -125,7 +125,7 @@
 
 **官方在本板实际使用的 switch 卸载能力，我方已 100% 覆盖并全部真机验证通过（第 1–21 行）；额外的 PONWRT/DSA 能力面里，我方在镜像与 FDB 观测上强于 DSA，在 VLAN offload 上与官方/DSA 同为拒绝。**
 
-**真正的剩余缺口只有三类**：① 已实现待合并上板的三项（FDB 删除 / dump / 写守卫）；② C19 LAG（可做，价值明确）；③ 八个被用户态位图门控的包（R6/R7/R8 正在判定是否在不改 ELF 前提下有解）。
+**真正的剩余缺口只有三类**：① 已实现待合并上板的三项（FDB 删除 / dump / 写守卫）；② **C19 LAG：2026-12-04 用户裁定为“硬件 LAG 卸载不可用 → 交付官方同型软件 LAG”**；Boot #40 已用官方模式门修复 mode-0+后端的真硅硬挂，并验证 mode-1 后端建组可存活；trunk 块仍读恒 0，T9 功能探针因官方学习关闭不可执行（H-A/H-B 歧义保留，待 Airoha 文档）；③ 八个被用户态位图门控的包（R6/R7/R8 已判定在不改 ELF 前提下无解）。
 
 ---
 

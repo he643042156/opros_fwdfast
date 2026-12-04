@@ -2596,3 +2596,48 @@ not shape; `IT-QOS-01` stays PARTIAL.
    补齐，不是官方 parity 缺口。
 10. **QEMU 证明边界**：所有 QEMU 门只证寄存器编码与冻结分派链；真实 EN7581 GSW 的
     ATU 搜索时序、MIB 计数语义、ERLCR 时序、数据面转发均以真硅结果为准（S-5）。
+
+## WP12 — Boot #39/#40：C19 官方对齐、模式门、真硅硬挂归因与软件 LAG 最终交付（2026-12-04）
+
+> 本节汇总 2026-12-03/04 的 Boot #39/#40 两轮真机战役与 C-R1/C-R2/C-R3 服务器侧结论。证据树：`board22_wp12c39/`、`board23_wp12c40/`、`wp12c19s_wedge/`。
+
+### 1. Boot #39（官方对齐 bonding.ko 上板）
+
+- 镜像 `606301b2…`（仅 6.18.60 `bonding.ko` 换为 S-1 D-1 对齐件 `6b806fa7…`/1,280,080）。
+- G1 61/61、G2 36/36 PASS。
+- P0/P1：`0x100–0x120` 读全 0；6 写 `errno=0`、读回全 0（分支 A 不成立）；P2 不可执行；分支 C（B/C 歧义保留）。
+- G5'：`add slaves=lan3` 成功（`LAG member 3 present`）；`set slaves=lan3,lan4` 在活动管理口 lan4 的 `dev_close` 后**真硅硬挂**（串口静默、无 oops/panic/看门狗），断电恢复。
+
+### 2. C-R1/C-R2/C-R3（服务器侧）
+
+- C-R1：官方 5.6.3 `bond_enslave` 裁决（`dev_close`→`dev_open`；不设从设备 MAC/MTU）；S-1 patch → `6b806fa7…`。
+- C-R2：QEMU keep-ports 官方 CLI A/B（patched 建链成功；stock -EPERM）。
+- C-R3：官方 bonding 仅对 mode∈{1,2,4}+端口标记位调 `switch_bond_add/del`；官方 `bond_netdev_event` 无 CHANGEUPPER；我方 C19 通知器全模式触发=官方语义分歧；QEMU 同二进制三场景阴性；锁序无静态环；串口静默配置层解释；H1/H2/H3 候选；模式门补丁 + 调试内核配置交付。
+
+### 3. Boot #40（模式门 + T 矩阵 + T9 + SysRq）
+
+- 模式门已应用（source `3678fccd…`），`en7581_fp.ko=2b03144e…`/1,354,936；`Module.symvers=8d6da9db…`。
+- QEMU P2：gate 全 0 FAIL；官方 CLI mode-0 后端零 LAG；mode-1 `LAG member`/`LAG group 0 enabled`；Q1/P4 探针 PASS；唯一 crash=既有 packet_hook `dev_add_pack` WARN。
+- 镜像 `accb420a…`/127,488,943（kernel/fdt 同 #39，仅 fp 差异；initrd `d30f688c…`）。
+- T8 诊断内核：最小 NMI 需 `PERF_EVENTS=y`；`Image.gz=5070fff6…`、`-dbg` FIT `b9506a64…`；QEMU 预验证 roscompat `mod_sysfs_setup` Oops → init panic（配置增量 ABI 不兼容）→ **T8/Phase D 推迟**（需重建 roscompat+18 模块，改变二进制）。
+- 真机 T 矩阵（每项独立启动；G1 每轮 61/61；T6 轮 G2 36/36；cleanup 每轮 24/24）：
+  - T6 纯 lan4 disable/enable：**存活**（串口 eth4 link down/up）→ 基础端口关闭路径单独不挂。
+  - T1 mode-0+模式门（scheduler）：**存活**（后端零 LAG）。
+  - T1LIVE mode-0+模式门（#39-2 同交互通道，SSH 25 s 超时）：**存活**（peer 全程可达，恢复后 mgmt 返回）→ 触发通道非变量。
+  - T4A mode-1 lag_enable=0：**存活**；T4B mode-1 lag_enable=1：**存活**，真硅 `LAG group 0 enabled: ports 3+4`，释放 `LAG group 0 disabled`。
+  - T7 was_up=0：**存活**；T5 首从=lan4：**存活**；T2 静默关闭：**存活**。
+  - T9：**不可执行**——官方/冻结配置关闭 SA 学习（ATU `count=0`×13；PSC `SA_DIS`；官方无 learn 控件）；官方 ping 出帧已证（`sent=2`）；probe 写 `0x108=0x3221` 接受、读回 0 → H-A/H-B 歧义保留。
+  - T3：**不可按原设计执行**（lan3 入 bond 即端口关闭，短接线无法承载流量）。
+- **硬挂归因收敛**：唯一正例 #39-2（mode-0、后端未门控、交互触发）；模式门后 mode-0 全变体（交互/scheduler/静默/was_up=0/首从 lan4）与 mode-1 后端活跃均存活；基础端口翻转与 stock D-5 均排除为充分原因。**最小必要组合 = mode-0 balance-rr enslave + C19 后端活动**；后端内部确切卡点仍 待证；故意以 #39 镜像+简化触发复现未成功（强时序敏感）。
+- **D-3 真硅实证**：stock 6.18 `bond_release` 移除后不恢复从设备 up（官方会 `dev_open`）；T1 首轮 lan4 滞留 DOWN，经 OOB `ip link set eth4 up` 恢复；后续恢复采用官方 disable/enable 翻转。建议后续 S-1 扩展对齐 D-3。
+- **SysRq（主 agent 追加）**：生产/调试配置均 `MAGIC_SYSRQ=y/0x1/SERIAL=y`；健康态 OOB `h` 与串口 BREAK `h` 均在串口打印 HELP（两通道 PASS）；DIAG 轮故意复现 #39-2 未成功 → 无 wedge 窗口；l/t 协议与工具就绪，待正例首动作。诊断例外：`echo 1 > /proc/sys/kernel/sysrq`（RAM）。
+- **用户裁定（2026-12-04）**：C19 = 硬件 LAG 卸载不可用（未证实可用）→ 软件 LAG 官方奇偶交付 + 显式能力声明；Airoha EN7581 GSW 文档待获得（H-C/H-A2 暂不可解）。
+- 矩阵两副本已更新（`a58abb4e…` 相同）；hash 登记 b19/b20/b21/b39 已更新为 `2b03144e…`。
+
+### 4. 遗留/待证
+
+1. D-3 `bond_release` 官方对齐（下一 bonding patch）。
+2. 后端硬挂确切机制（PTGC 写 vs 工作队列/RTNL 竞态）：仅 #39-2 正例；需可稳定复现的触发或厂商文档。
+3. T9 H-A/H-B：受官方 SA 学习关闭阻断；需 Airoha 文档或受控 PSC 学习实验（超出本波授权）。
+4. T8 诊断内核：需重建 roscompat+18 模块；未来重建应设 `MAGIC_SYSRQ_DEFAULT_ENABLE=0xffff`。
+5. T3 非管理口流量：因端口关闭语义不可按原设计执行。
