@@ -232,8 +232,17 @@ void log_message(const char *fmt, ...)
 	}
 	va_end(args);
 }
-/* Vendor exports log_message from the normal (non-GPL) symbol table. */
-EXPORT_SYMBOL(log_message);
+/*
+ * Vendor exports log_message from the normal (non-GPL) symbol table.
+ * S-1 (wp12s11r5): 6.18 __symbol_get() rejects non-GPLONLY exports
+ * (kernel/module/main.c:1442-1456), while the built-in bridge2 fast path
+ * must resolve this symbol at runtime (net/bridge/fast_path.c:170,
+ * BR2_SYM_GET(log_message)).  The official 5.6.3 __symbol_get() performed
+ * no license check, so the vendor plain export resolved there.  Export as
+ * GPL here so symbol_get(log_message) succeeds exactly as on the official
+ * binary; all in-tree importers are GPL modules.
+ */
+EXPORT_SYMBOL_GPL(log_message);
 
 /*
  * Vendor 0x122e80: timer_setup(log_flush), then NETLINK 0x1a with log_rx as

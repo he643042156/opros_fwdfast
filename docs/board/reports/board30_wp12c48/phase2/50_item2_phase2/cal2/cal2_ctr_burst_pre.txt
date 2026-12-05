@@ -1,0 +1,6 @@
+~ # DUMMY=0
+eth2.rx_packets=189
+eth2.tx_packets=327
+eth3.tx_packets=317
+eth3.rx_packets=194
+CTR_END

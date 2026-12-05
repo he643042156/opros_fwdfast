@@ -1,0 +1,28 @@
+PASS IF07b_mdb_listed_corrected_cmd | Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=s11mdb on-interface=s11mdb
+ 
+1 D group=ff02::6a interface="" bridge=s11mdb on-interface=s11mdb
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=s11mdb on-interface=s11mdb
+ 
+3 D group=ff02::1:ffd4:b6a2 interface="" bridge=s11mdb on-interface=s11m
+PASS IF07b_atu_multicast_entry | {"mac": "01:00:5e:01:01:01", "vid": 1, "port_mask": 4, "aging": 255, "static": 1}
+PASS SW11b_mdb_software_deleted | {'t': 0.0, 'mdb_has': False, 'atu_has': False, 'atu_entry': None}
+PASS SW11b_atu_eventually_gone | [{"t": 0.0, "mdb_has": false, "atu_has": false, "atu_entry": null}, {"t": 0.5, "mdb_has": false, "atu_has": false, "atu_entry": null}, {"t": 1.0, "mdb_has": false, "atu_has": false, "atu_entry": null}, {"t": 2.0, "mdb_has": false, "atu_has": false, "atu_entry": null}, {"t": 5.0, "mdb_has": false, "a
+ROW WP12S11-IF-07 PASS
+ROW WP12S11-SW-11 PASS
+PASS SW02b_oob_armed | peer nc 2222
+PASS SW02b_baseline_mfc_40 | {"pcr2": 4194304, "matrix2": 64, "pcr3": 4194304, "matrix3": 64, "pcr4": 4194304, "matrix4": 64, "mfc": {"mfc": 1077952512, "BC": 64, "UNM": 64, "UNU": 64}, "iso": {"0": 0, "1": 0, "2": 0}, "vtu": [{"vid": 0, "vawd1": 1627324419, "vawd2": 0, "members": 255, "fid": 1, "ivl_mac": 1, "vtag_en": 0}]}
+PASS SW02b_join_mfc_union_44 | {"mfc": 1145324544, "BC": 68, "UNM": 68, "UNU": 68}
+PASS SW02b_join_iso_group1_bit2 | iso=4
+PASS SW02b_join_pcr2_self_excluded_40 | pcr2=0x00400000 matrix=0x40
+PASS SW02b_two_member_deferred_safe | two-member PCR cross-check deferred (FULL_MATRIX=0): short pair loop risk while required items remain; membership is already proven via MFC 0x44 + iso group1 bit2; REA-predicted values PCR2=0x48/PCR3=0x44 (wp12d_bridge_switch_rea §3.3)
+PASS SW02b_remove_mfc_40 | {"mfc": 1077952512, "BC": 64, "UNM": 64, "UNU": 64}
+PASS SW02b_remove_pcr2_40 | pcr2=0x00400000
+PASS SW02b_remove_pcr3_40 | pcr3=0x00400000
+PASS SW02b_remove_iso_clear | iso={0: 0, 1: 0, 2: 0}
+PASS SW02b_alive_after_teardown | tcp22+ping
+ROW WP12S11-SW-02 PASS
+PASS sixfix_dmesg_crash_0 | ~ # 0
+DMG_END
+B46-sixfix_DONE checks_fail=0 rows=3

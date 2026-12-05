@@ -1,0 +1,134 @@
+{
+ "utc": "2026-12-05T11:57:48Z",
+ "checks": {
+  "external_lock_held": {
+   "ok": true,
+   "detail": "flock -n probe"
+  },
+  "external_lock_holder_alive": {
+   "ok": true,
+   "detail": "pid=3417051"
+  },
+  "board_powered_off_ping_loss": {
+   "ok": true,
+   "detail": "['--- 192.168.50.136 ping statistics ---', '2 packets transmitted, 0 received, 100% packet loss, time 1041ms']"
+  },
+  "relay_C001_reply_c1": {
+   "ok": true,
+   "detail": "action=query wrote=2 len=13 hex=c1100000000100000000000000"
+  },
+  "relay_reply_13b": {
+   "ok": true,
+   "detail": "c1100000000100000000000000"
+  },
+  "relay_state_powered_off": {
+   "ok": true,
+   "detail": "c1100000000100000000000000"
+  },
+  "itb_prod_sha": {
+   "ok": true,
+   "detail": "6cd30b70f2e40f207a7e7c4e2e6d5aa7f1296cb8712bee99edbca2b5fec85c70 size=127523887"
+  },
+  "itb_prod_size": {
+   "ok": true,
+   "detail": "127523887"
+  },
+  "itb_diag_sha": {
+   "ok": true,
+   "detail": "216acc09b77bdcbbd4637e7dcdef4ecb15b56af64a782ecd1be46b82c481a2ab size=127537011"
+  },
+  "itb_diag_size": {
+   "ok": true,
+   "detail": "127537011"
+  },
+  "initrd_sha_7b90f779": {
+   "ok": true,
+   "detail": "7b90f7794a86d88cecfdfc3d1110cd3deb1f69b0523f7e84965ab25b1d8ec3bb size=110287708"
+  },
+  "initrd_size_110287708": {
+   "ok": true,
+   "detail": "110287708"
+  },
+  "initrd_diag_sha": {
+   "ok": true,
+   "detail": "34558619494782b85899b9d47dc3638cfaf78e026cb04afdb4262e23ba69d6ea size=110300820"
+  },
+  "initrd_diag_size": {
+   "ok": true,
+   "detail": "110300820"
+  },
+  "en7581_fp_b02_sha": {
+   "ok": true,
+   "detail": "9b87d899dc4f8bf8e383cb7db14ea0dd5f8aa4edf1cc3c73599b973f1eaa6450 size=1359848"
+  },
+  "en7581_fp_b02_size": {
+   "ok": true,
+   "detail": "1359848"
+  },
+  "packet_hook_315586dc_sha": {
+   "ok": true,
+   "detail": "315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e size=1308744"
+  },
+  "packet_hook_315586dc_size": {
+   "ok": true,
+   "detail": "1308744"
+  },
+  "en7581_fp_cpumib_diag_sha": {
+   "ok": true,
+   "detail": "eee3c881b4c9ba4b2a211a2f5596303424f826a4d58978d21b87894063b26c21 size=1372960"
+  },
+  "en7581_fp_cpumib_diag_size": {
+   "ok": true,
+   "detail": "1372960"
+  },
+  "bonding_sha": {
+   "ok": true,
+   "detail": "f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac size=1280216"
+  },
+  "bonding_size": {
+   "ok": true,
+   "detail": "1280216"
+  },
+  "switch_sha": {
+   "ok": true,
+   "detail": "678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039 size=549336"
+  },
+  "switch_size": {
+   "ok": true,
+   "detail": "549336"
+  },
+  "ppp_generic_k1_sha": {
+   "ok": true,
+   "detail": "6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb size=556816"
+  },
+  "ppp_generic_k1_size": {
+   "ok": true,
+   "detail": "556816"
+  },
+  "ppp_generic_536_official_sha": {
+   "ok": true,
+   "detail": "970e0d3458c031ec76b51b666649e9f87cf9656fc8a57201cedcbdd910d0e77c size=44440"
+  },
+  "ppp_generic_536_official_size": {
+   "ok": true,
+   "detail": "44440"
+  },
+  "no_boot_driver_running": {
+   "ok": true,
+   "detail": "0"
+  },
+  "export_baseline_present": {
+   "ok": true,
+   "detail": "a6fecc313a3f865a330bbc5a5fd78dec966226c18fdec7798254081c7efce1be  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board17_wp12y/11_attrib_b28/g1/ros_export_baseline.txt"
+  },
+  "peer_console_reachable": {
+   "ok": true,
+   "detail": "ip -4 addr show eth4; echo PEER_ID_END\n7: eth4: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000\n    inet 192.168.70.2/24 scope global eth4\n       valid_lft forever preferred_lft forever\nPEER_ID_END\nroot@OpenWrt:/# "
+  },
+  "peer_eth4_192_168_70_2": {
+   "ok": true,
+   "detail": "ip -4 addr show eth4; echo PEER_ID_END\n7: eth4: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000\n    inet 192.168.70.2/24 scope global eth4\n       valid_lft forever preferred_lft forever\nPEER_ID_END\nroot@OpenWrt:/# "
+  }
+ },
+ "utc_last": "2026-12-05T11:57:58Z"
+}

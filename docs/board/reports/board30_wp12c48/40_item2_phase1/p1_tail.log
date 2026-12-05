@@ -1,0 +1,22 @@
+== b48_regress
+REGRESS_RC=0
+== b48_parity
+PARITY_RC=0
+== b48_e1 recheck (1 instance)
+RECHECK_RC=0
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.542/1.029/1.561 ms
+PEER_END
+root@OpenWrt:/# 
+B47-regress_DONE checks_fail=0 rows=4
+PASS C5_parsed_rows | [3, 3, 3]
+PASS C5_seq_nondecreasing | [57, 58, 59]
+PASS PARITY_mgmt_alive | tcp22+ping
+PARITY_DONE checks=13 fails=0
+B48-parity_DONE checks_fail=0 rows=0
+[E1] inst 1 frame 1 warm=False hop=delivered_slowpath punt=1 wire=1 fp=1 cpu_mib=0
+[E1] inst 1 frame 2 warm=False hop=delivered_slowpath punt=1 wire=1 fp=1 cpu_mib=0
+[E1] inst 1 frame 3 warm=False hop=delivered_slowpath punt=1 wire=1 fp=1 cpu_mib=0
+PASS E1_inst01_burst_3_of_3 | delivered_slowpath,delivered_slowpath,delivered_slowpath
+E1_DONE frames=4/4 burst=3/3
+B48-e1_DONE checks_fail=0 rows=0

@@ -1,0 +1,12 @@
+~ # /sys/kernel/debug/en7581_gsw/cpu_mib
+cpu_port 6
+cpu_rx_packet 262
+cpu_rx_unicast 262
+cpu_rx_multicast 0
+cpu_rx_broadcast 0
+cpu_rx_drop 0
+cpu_tx_unicast 397
+cpu_tx_drop 0
+cpu_rx_byte 47178
+cpu_tx_byte 46063
+CM_END

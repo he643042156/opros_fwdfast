@@ -4,6 +4,18 @@
 以保留审计链；冲突时以本文件 + 最新 Boot 记录（`docs/board/BOARD_BOOT_LEDGER.md`）
 为准。
 
+- **Boot #48 快照点（2026-12-05）**：生产 FIT `6cd30b70…`/127,523,887 B
+  （kernel `#142` `44b7a414…` + packet_hook `315586dc…`（两处，GPL 导出
+  修复）+ `en7581_fp 9b87d899…`）；**fp_bridge_active 修复上板 PASS**：
+  桥 up 后 `/sys/kernel/fp_bridge_active`=1、实 punt 6 帧 →
+  `fp_bridge_counter [6,636,0,0]`、dmesg 0 `failing symbol_get`；
+  G0 32/32、G1 74/74、G2 36/36；回归 B-01/IF-07/SW-11/IT-BR-02 V +
+  C1/C2/C5 + C19（有界）PASS；**IT-BR-01 两相（生产 + cpu_mib 诊断）
+  前奏重建+E1 32/32、churn 320/320、steady 80/80、板内清洁探针 50/50，
+  均未复现，维持 NOT-CLOSED**；B-02(b) 台账行追加
+  （`9804500e…`→`4c6cb174…`，1,441 行）；G6 验证 boot `/export` 0/0、
+  write-sect 0/0、板卡 OFF、锁 FREE；详细见 §11 与
+  `docs/board/reports/board30_wp12c48/`。
 - **Boot #47 快照点（2026-12-05）**：内核 `#142` + `en7581_fp` `9b87d899…`（B-02 修复）；B-02 板级 **PASS**（H 端口 tagged 入口丢弃 + PVC 寄存器证明 + 哨兵 A/B）；回归 B-01/IF-07/SW-11/IT-BR-02 全 PASS；IT-BR-01 修复后 N=50×2 harness churn 200/200 + steady 200/200 = 400/400（本 boot 未复现）；G6 /export 0/0（Boot #47c 复核）、write-sect 0/0、断电 hold 32.0s、板卡 OFF、串口 297,331 B（`b6d0d2a8…`）/#47c 74,639 B（`4ab6c6bf…`）0 crash、锁 FREE；台账 `5eab6aa67b70…`（1424 行）→ `9804500ea743…`（1432 行），+8 行，batch `WP12S11R4`。详细见 §10 与 `docs/board/reports/board29_wp12c47/`。
 - **S-11 快照点（2026-12-05）**：官方 CLI 全面验收 Boot #44 完成（Cat-A 96：**82 PASS / 8 E / 3 DIFF-V / 3 NOT-CLOSED / 0 FAIL**）；Boot #45 G6 复核 `/export` 0/0、write-sect 0/0、板卡 OFF、锁 FREE；台账 `7bdb95de…` → `c72c351f…`（+164 行，append-only）。详细见 §8 与 `docs/board/reports/board27_wp12c44/`。
 - **短接线闭环快照点（2026-12-05）**：Boot #46 在 lan2↔lan3 短接在位下完成 S-11 六个 E 项与 IT-BR-01 E1 决胜复测：IF-06/IF-07/SW-02/SW-03/SW-08/SW-11 **全部关闭**；IT-BR-01 = **NOT-CLOSED（(c) 扩展：交换机 CPU-punt 间歇失败，短接非确定性根因）**；B-01/B-05 PASS、SW-07 按官方 CLI parity 结案、B-02 FAIL（frame-types 快路径旁路）；IP6-04 按 F4 REA 板级重跑 **PASS**；G6 `/export` 0/0、write-sect 0/0、板卡 OFF；台账 `9f83d44f…`（1,409 行）→ `5eab6aa6…`（1,424 行，+15 行，batch `WP12S11R2`）。详细见 §9 与 `docs/board/reports/board28_wp12c46/`。
@@ -33,7 +45,8 @@
 | 验收台账 | `cli_test_726/results.jsonl` = `7bdb95de95c126492119f8b9cb35dd80390769cd769457162454b9152475bffc`（705,746 B；BOOT43 +4 行全 PASS；append-only；仓库快照 `docs/campaign/ledger/results.jsonl`） |
 | S-11 验收（Boot #44/#45） | 报告 `docs/board/reports/board27_wp12c44/`；Cat-A 96 = 82 PASS / 8 E / 3 DIFF-V / 3 NOT-CLOSED / 0 FAIL；台账 `c72c351f22fccdbcd8452b471e24928f430ca92148ffbb5f55f7c329542ebdbe`（804,733 B；+164 行）；Boot #45 G6 export 0/0 |
 | 短接线闭环（Boot #46） | 报告 `docs/board/reports/board28_wp12c46/`；六 E 项关闭、IT-BR-01 NOT-CLOSED（(c) 扩展）、B-01/B-05 PASS、SW-07 parity PASS、B-02 FAIL；IP6-04 PASS；台账 `9f83d44f458…` → `5eab6aa67b708891…`（1,409→1,424 行；+15，batch `WP12S11R2`）；Boot #46c G6 export 0/0、write-sect 0/0、板卡 OFF |
-| Boot #47（当前） | 内核 `#142`（`44b7a414…`/17,210,099 B；`kernel/patches/0003-ros-bridge2-switch-group-16bit-sentinel.patch`）；`en7581_fp` `9b87d899…`/1,359,848 B（PVC ACC_FRM）；FIT `6a61f872…`/127,523,887 B；initrd `64961af3…`/110,287,708 B；`Module.symvers` 仍 `8d6da9db…`；报告 `docs/board/reports/board29_wp12c47/` |
+| Boot #47 | 内核 `#142`（`44b7a414…`/17,210,099 B；`kernel/patches/0003-ros-bridge2-switch-group-16bit-sentinel.patch`）；`en7581_fp` `9b87d899…`/1,359,848 B（PVC ACC_FRM）；FIT `6a61f872…`/127,523,887 B；initrd `64961af3…`/110,287,708 B；`Module.symvers` 仍 `8d6da9db…`；报告 `docs/board/reports/board29_wp12c47/` |
+| Boot #48（当前） | 内核 `#142`（`44b7a414…`/17,210,099 B，未重建）；`packet_hook` `315586dc…`/1,308,744 B（GPL 导出修复，两处）；`en7581_fp` `9b87d899…`/1,359,848 B；FIT `6cd30b70…`/127,523,887 B；initrd `7b90f779…`/110,287,708 B；诊断 FIT `216acc09…` + cpu_mib `eee3c881…`（仅 phase 2）；`Module.symvers` `8d6da9db…`；报告 `docs/board/reports/board30_wp12c48/` |
 
 ### 1.1 内核基线 `#140` → `#141` 的由来
 
@@ -329,3 +342,61 @@ arm64 NPK 同一（`29d3e0c2…`）实测：官方 NPK 确实随包提供
   `docs/campaign/bridge2_fidelity/`、`docs/campaign/punt_race/`；
   `docs/exemptions/wp12s11r3_bridge2_frametypes_s1.md`、
   `docs/exemptions/wp12s11r4_b02_module_sentinel_s1.md`。
+
+## 11. items-2/3/4 终局闭环（Boot #48，2026-12-05）
+
+- **基线（当前）**：生产 FIT `xg-md-fwdfast-p0-wp12s11r5-fpba.itb` =
+  `6cd30b70f2e40f207a7e7c4e2e6d5aa7f1296cb8712bee99edbca2b5fec85c70`
+  / 127,523,887 B；kernel `#142` `44b7a414…`/17,210,099 B（与 Boot #47
+  逐字节一致，未重建）；fdt `61c47d1d…`；ramdisk `7b90f779…`
+  /110,287,708 B（唯一差异 = 两处 packet_hook `b6f4d15f…`→
+  `315586dcec…`/1,308,744 B）；`en7581_fp` `9b87d899…`/1,359,848 B；
+  `switch` `678f0e0d…`；`bonding` `f684d450…`；`ppp_generic`
+  `6f9851ac…`；`Module.symvers` `8d6da9db…`。树内 `.version=144`
+  为诊断后状态，生产身份仍为 #142 artifact（本波未重建内核）。
+- **Item-3（fp_bridge_active 修复上板）**：S-1 条目
+  `S1-WP12S11R5-FPBA-01`（`EXPORT_SYMBOL_GPL(log_message)`，补丁
+  `8bb7c7fa…`）。G1b `dmesg` **0** 条 `failing symbol_get`；桥 `fb-test`
+  （lan2）后 `fp_bridge_active`=**1**；无 ETH_P_ALL tap 下 64 B×6 帧 →
+  `fp_bridge_counter [6,636,0,0]`（每帧 106 B）；G2 官方奇偶 36/36；
+  回归 B-01/IF-07/SW-11/IT-BR-02 V 20/20 + parity C1/C2/C5 13/13 +
+  C19 有界（管理 lan4 drop 32.1 s/back 43.2 s；后端
+  `LAG group 0 enabled: ports 3+4`/`disabled (member 3 left)`）。
+- **Item-2（IT-BR-01 CPU-punt 竞态追猎）**：
+  - phase 1（生产 FIT）：按 Boot #46 记录重建前奏（six 首跑复现 5 项
+    已登记配置/判据缺陷 → 修正 pass 0 fail；SW-03 #141/#142 语义；
+    无 wedge），随后 E1 式 4 新桥×(1 预热+3 突发)=**16/16 交付**；
+    plain churn N=50=**200/200**（Wilson [0.9812,1.0]；首失败 None；
+    noisy=0；ATU 稳定）。
+  - phase 2（诊断 FIT `216acc09…`，cpu_mib `eee3c881…` 由当前
+    canonical 源重建）：诊断 G1 21/21；正向标定 valid
+    （背景 2.75 pps，30 帧 est_injected=32.5）；前奏+E1 **16/16**；
+    板内清洁窗口探针 **50/50**（45 帧 cpu/e2rx/fp 各 +1，5 帧背景
+    突发 +16/+9；5 s 背景仅 1 包）；仪器版 churn N=30=**120/120**
+    （Wilson [0.969,1.0]）、steady N=20=**80/80**（Wilson [0.9542,1.0]）。
+  - 判定：两相合计 **482 帧**（E1 32 + churn 320 + steady 80 +
+    板内探针 50）全部交付，**未复现** Boot #46 的 0/30；按 S-10 记录为
+    narrowing evidence，**IT-BR-01 维持 NOT-CLOSED**。历史对比注意：
+    Boot #46 的失败发生在旧 packet_hook
+    `b6f4d15f`（br2 快路径未解析）上，本 boot 的修复后 `315586dc`
+    使 `fp_bridge_counter` 逐帧 +1，数据面路径已变化。
+  - 仪器限制（诚实登记）：CPU 端口 MIB 计入 lan4 管理链上送 CPU 的
+    流量，SSH/dbgsh 驱动的逐帧窗口约 48 包/帧，不能用于 H3/交换机
+    punt 判别；板内清洁窗口探针已验证可用，复现态下可直接取 hop。
+- **Item-4**：`WP12S11R5-B-02-B-VTU`（PASS，官方 parity 判据修正）
+  逐字取自 `wp12s11r5_vtu_semantics_recheck.md` §6；台账
+  `9804500e…`（1,432 行）→ `4c6cb174…`（1,441 行，+9 行，batch
+  `WP12S11R5`，append-only）。
+- **G6**：初清 `/export` 2 增 1 删（cleanup 自身速率行 + lab 默认路由
+  缺失，Boot #46 同型）→ 生产 FIT **验证 boot 14/14**：`/export` 0/0、
+  write-sect 0/0、无残留、dmesg/串口 0 crash、0 `symbol_get`；断电
+  hold 32 s、relay `c110…`、ping 100% loss、板卡 OFF、锁 FREE；串口
+  生产 399,372 B/`3f937b4c…`、诊断 311,069 B/`18a674ce…`、验证
+  76,448 B/`76380150…`（均 0 crash）。
+- **报告/证据**：`docs/board/reports/board30_wp12c48/`；
+  `docs/campaign/bridge2_fidelity/wp12s11r5_fp_bridge_active_fix.md`、
+  `wp12s11r5_vtu_semantics_recheck.md`；
+  `docs/exemptions/wp12s11r5_fpba_gpl_export_s1.md`；
+  `modules/packet_hook/wp12s11r5_log_message_gpl_export.patch` +
+  `modules/packet_hook/log.c`（`d846badb…`）；台账副本
+  `docs/campaign/ledger/results.jsonl`。

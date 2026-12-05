@@ -1,0 +1,11 @@
+killall -q nc 2>/dev/null
+root@OpenWrt:/# ip addr replace 192.168.70.2/24 dev eth4
+root@OpenWrt:/# ip route del 192.168.71.0/24 2>/dev/null
+root@OpenWrt:/# ip neigh flush dev eth4 2>/dev/null
+[1243610.532915] netlink: 12 bytes leftover after parsing attributes in process `ip'.
+[1243610.532991] netlink: 12 bytes leftover after parsing attributes in process `ip'.
+[1243610.539481] netlink: 12 bytes leftover after parsing attributes in process `ip'.
+[1243610.546988] netlink: 12 bytes leftover after parsing attributes in process `ip'.
+root@OpenWrt:/# echo PEER_CLEAN_DONE
+PEER_CLEAN_DONE
+root@OpenWrt:/# 

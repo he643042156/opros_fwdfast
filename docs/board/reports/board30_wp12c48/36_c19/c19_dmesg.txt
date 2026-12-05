@@ -1,0 +1,21 @@
+~ # [ 1754.914980] bond75: (slave eth3): link status definitely up, 1000 Mbps full duplex
+[ 1754.915164] eth3: bond active 0
+[ 1754.922606] bond75: (slave eth4): link status definitely up, 1000 Mbps full duplex
+[ 1754.933315] bond75: (slave eth3): making interface the new active one
+[ 1754.939938] bond75: active interface up!
+[ 1754.963595] eth4: bond active 0
+[ 1754.966760] eth3: bond active 1
+[ 1761.745365] eth3: bond active 0
+[ 1761.748582] bond75: (slave eth3): Releasing backup interface
+[ 1761.754267] bond75: (slave eth3): the permanent HWaddr of slave - 02:dd:57:d4:b6:a3 - is still in use by bond - set the HWaddr of slave to a different address to avoid conflicts
+[ 1761.770102] bond75: (slave eth4): making interface the new active one
+[ 1761.820010] bond75: (slave eth4): Releasing backup interface
+[ 1761.889157] bonding: bond75 is being deleted...
+[ 1761.894034] traffic_gen: unregister device: bond75
+[ 1761.898845] bond75 (unregistering): Released all slaves
+[ 1761.913563] eth3: bond del id 1
+[ 1761.916873] en7581_fp: LAG group 0 disabled (member 3 left); remaining member restored
+[ 1761.924810] eth4: bond active 1
+[ 1761.927947] eth4: bond active 0
+[ 1761.931088] eth4: bond del id 1
+DM_END

@@ -1,0 +1,95 @@
+{
+ "stage": "B46-flap",
+ "utc_start": "2026-12-05T12:44:13Z",
+ "checks": [
+  {
+   "name": "SW03_oob_armed_pre",
+   "ok": true,
+   "detail": "peer nc 192.168.70.1 2222"
+  },
+  {
+   "name": "SW03_pre_link_ok",
+   "ok": true,
+   "detail": "{\"ether3\": \"link-ok\", \"lan2\": \"link-ok\", \"lan3\": \"link-ok\", \"lan4\": \"link-ok\"}"
+  },
+  {
+   "name": "SW03_pre_membership",
+   "ok": true,
+   "detail": "{\"pcr\": 4194304, \"matrix\": 64, \"pmcr\": 385803, \"psc\": 1048320, \"mfc_bc\": 68, \"iso1\": 4}"
+  },
+  {
+   "name": "SW03_pre_pcr_enabled",
+   "ok": false,
+   "detail": "pcr=0x00400000"
+  },
+  {
+   "name": "SW03_down_pcr_enable_clear",
+   "ok": true,
+   "detail": "pcr=0x00400000"
+  },
+  {
+   "name": "SW03_down_sa_dis_set",
+   "ok": true,
+   "detail": "psc=0x000fff10"
+  },
+  {
+   "name": "SW03_down_membership_kept",
+   "ok": false,
+   "detail": "{\"pcr\": 4194304, \"matrix\": 64, \"pmcr\": 361216, \"psc\": 1048336, \"mfc_bc\": 64, \"iso1\": 0}"
+  },
+  {
+   "name": "SW03_down_lan2_not_link_ok",
+   "ok": true,
+   "detail": "{\"ether3\": \"link-ok\", \"lan2\": \"no-link\", \"lan3\": \"no-link\", \"lan4\": \"link-ok\"}"
+  },
+  {
+   "name": "SW03_up_pcr_enable_set",
+   "ok": false,
+   "detail": "pcr=0x00400000"
+  },
+  {
+   "name": "SW03_up_sa_dis_clear",
+   "ok": true,
+   "detail": "psc=0x000fff00"
+  },
+  {
+   "name": "SW03_up_link_recovers",
+   "ok": true,
+   "detail": "{\"ether3\": \"link-ok\", \"lan2\": \"link-ok\", \"lan3\": \"link-ok\", \"lan4\": \"link-ok\"}"
+  },
+  {
+   "name": "SW03_up_membership_replayed",
+   "ok": true,
+   "detail": "{\"pcr\": 4194304, \"matrix\": 64, \"pmcr\": 385803, \"psc\": 1048320, \"mfc_bc\": 68, \"iso1\": 4}"
+  },
+  {
+   "name": "SW03_no_watchdog_restart",
+   "ok": true,
+   "detail": "hits=0"
+  },
+  {
+   "name": "SW03_no_crash",
+   "ok": true,
+   "detail": "crash=0"
+  },
+  {
+   "name": "SW03_mgmt_alive",
+   "ok": true,
+   "detail": "tcp22+ping"
+  }
+ ],
+ "rows": [
+  {
+   "item": "WP12S11-SW-03",
+   "path": "interface/ethernet (set_enabled/link cb)",
+   "action": "lan2 disabled=yes -> PCR enable/SA_DIS semantics; disabled=no -> replay; no watchdog; no post-enable burst",
+   "status": "FAIL",
+   "note": "short present. CRITERION DEVIATION (#141 self-excluded matrix): PCR2 matrix stays 0x40; enable=PCR bit0, SA_DIS=PSC bit4, membership=MFC 0x44 + iso1 bit2. pre={\"pcr\": 4194304, \"matrix\": 64, \"pmcr\": 385803, \"psc\": 1048320, \"mfc_bc\": 68, \"iso1\": 4} down={\"pcr\": 4194304, \"matrix\": 64, \"pmcr\": 361216, \"psc\": 1048336, \"mfc_bc\": 64, \"iso1\": 0} up={\"pcr\": 4194304, \"matrix\": 64, \"pmcr\": 385803, \"psc\": 1048320, \"mfc_bc\": 68, \"iso1\": 4} watchdog=0 crash=0 mgmt=True; evidence=$S/board28_wp12c46/60_flap",
+   "evidence": "",
+   "utc": "2026-12-05T12:44:43Z"
+  }
+ ],
+ "utc_end": "2026-12-05T12:44:43Z",
+ "elapsed_s": 30.3,
+ "ncmd": 14
+}

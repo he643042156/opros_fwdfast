@@ -1,0 +1,12 @@
+~ # ~ # eth3.rx_packets=482
+eth3.tx_packets=531
+eth3.rx_bytes=102447
+eth3.tx_bytes=37543
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=318
+eth2.tx_packets=859
+eth2.rx_bytes=56037
+eth2.tx_bytes=83297
+eth2.rx_dropped=0
+eth2.tx_dropped=2

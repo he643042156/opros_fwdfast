@@ -1,0 +1,2 @@
+~ # -rwxr-xr-x    1 root     root         67088 Nov 18 12:15 /tmp/b41_atu
+-rwxr-xr-x    1 root     root         67080 Nov 18 12:15 /tmp/b41_learn

@@ -1,0 +1,3 @@
+       name: ether3  lan2    lan3    lan4   
+     status: link-ok link-ok link-ok link-ok
+  supported:                                

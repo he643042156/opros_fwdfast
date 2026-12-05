@@ -1,0 +1,35 @@
+{
+ "dir": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board30_wp12c48/40_item2_phase1/harness_churn",
+ "frames": 200,
+ "hops_reclass": {
+  "delivered_slowpath": 200
+ },
+ "arms": {
+  "churn": {
+   "frames": 200,
+   "original_delivered": 200,
+   "reclass_delivered": 200,
+   "hops": {
+    "delivered_slowpath": 200
+   },
+   "by_index": {
+    "0": [
+     50,
+     50
+    ],
+    "1": [
+     50,
+     50
+    ],
+    "2": [
+     50,
+     50
+    ],
+    "3": [
+     50,
+     50
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "stage": "B48-e1",
+ "utc_start": "2026-12-05T12:26:33Z",
+ "checks": [
+  {
+   "name": "E1_inst01_setup_ok",
+   "ok": true,
+   "detail": "lan2 port+addr+arp"
+  },
+  {
+   "name": "E1_inst01_fp_bridge_active_1",
+   "ok": true,
+   "detail": "active=1"
+  },
+  {
+   "name": "E1_inst01_burst_3_of_3",
+   "ok": true,
+   "detail": "delivered_slowpath,delivered_slowpath,delivered_slowpath"
+  }
+ ],
+ "rows": [],
+ "utc_end": "2026-12-05T12:27:14Z",
+ "elapsed_s": 41.3,
+ "ncmd": 24
+}

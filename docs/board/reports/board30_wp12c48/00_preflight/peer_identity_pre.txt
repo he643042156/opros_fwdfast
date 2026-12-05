@@ -1,0 +1,6 @@
+ip -4 addr show eth4; echo PEER_ID_END
+7: eth4: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000
+    inet 192.168.70.2/24 scope global eth4
+       valid_lft forever preferred_lft forever
+PEER_ID_END
+root@OpenWrt:/# 

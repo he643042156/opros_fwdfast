@@ -1,0 +1,49 @@
+{
+ "silent": {
+  "cpu_delta": 14,
+  "netdev_delta": 0,
+  "cpu_pre": {
+   "cpu_port": 6,
+   "cpu_rx_packet": 359,
+   "cpu_rx_unicast": 359,
+   "cpu_rx_multicast": 0,
+   "cpu_rx_broadcast": 0,
+   "cpu_rx_drop": 0,
+   "cpu_tx_unicast": 505,
+   "cpu_tx_drop": 0,
+   "cpu_rx_byte": 66512,
+   "cpu_tx_byte": 57825
+  },
+  "cpu_post": {
+   "cpu_port": 6,
+   "cpu_rx_packet": 373,
+   "cpu_rx_unicast": 373,
+   "cpu_rx_multicast": 0,
+   "cpu_rx_broadcast": 0,
+   "cpu_rx_drop": 0,
+   "cpu_tx_unicast": 528,
+   "cpu_tx_drop": 0,
+   "cpu_rx_byte": 67929,
+   "cpu_tx_byte": 60077
+  }
+ },
+ "batch": {
+  "cpu_packet_delta": 24,
+  "cpu_unicast_delta": 24,
+  "netdev_delta": 0,
+  "warm_cpu_delta": 24,
+  "cpu_post": {
+   "cpu_port": 6,
+   "cpu_rx_packet": 421,
+   "cpu_rx_unicast": 421,
+   "cpu_rx_multicast": 0,
+   "cpu_rx_broadcast": 0,
+   "cpu_rx_drop": 0,
+   "cpu_tx_unicast": 612,
+   "cpu_tx_drop": 0,
+   "cpu_rx_byte": 72925,
+   "cpu_tx_byte": 69562
+  }
+ },
+ "instrument_valid": false
+}

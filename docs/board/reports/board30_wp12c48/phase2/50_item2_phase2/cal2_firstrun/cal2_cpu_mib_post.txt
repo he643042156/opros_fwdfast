@@ -1,0 +1,11 @@
+~ # cpu_port 6
+cpu_rx_packet 701
+cpu_rx_unicast 701
+cpu_rx_multicast 0
+cpu_rx_broadcast 0
+cpu_rx_drop 0
+cpu_tx_unicast 1107
+cpu_tx_drop 0
+cpu_rx_byte 124117
+cpu_tx_byte 130606
+CM_END

@@ -1,0 +1,986 @@
+>>> /ip arp remove [find where address=192.168.72.9]
+
+>>> /interface bridge port remove [find where bridge=br-test]
+
+>>> /interface bridge remove [find where name=br-test]
+
+>>> /ip address remove [find where address~"192.168.71.1"]
+
+>>> /ip address remove [find where address~"192.168.72.1"]
+
+>>> /interface bridge add name=br-test protocol-mode=none auto-mac=no admin-mac=02:11:22:33:44:55 comment=b48-e1
+<name=br-test protocol-mode=none auto-mac=no admin-mac=02:11:22:33:44:55 comme>
+<c=no admin-mac=02:11:22:33:44:55 comment                                      
+<c=no admin-mac=02:11:22:33:44:55 comment=b48-e1
+<c=no admin-mac=02:11:22:33:44:55 comment=b48-e1
+>>> /interface bridge port add bridge=br-test interface=lan2 comment=b48-e1
+
+>>> /ip address add address=192.168.71.1/24 interface=br-test comment=b48-e1
+
+>>> /ip address add address=192.168.72.1/24 interface=lan3 comment=b48-e1
+
+>>> /ip arp add address=192.168.72.9 mac-address=02:11:22:33:44:55 interface=lan3 comment=b48-e1
+
+>>> /interface bridge print detail where name=br-test
+Flags: R - RUNNING
+0 R ;;; b48-e1
+    name="br-test" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:11:22:33:44:55 protocol-mode=none
+    fast-forward=yes igmp-snooping=no auto-mac=no admin-mac=02:11:22:33:44:55
+    ageing-time=5m vlan-filtering=no dhcp-snooping=no dhcpv6-snooping=no
+    ra-guard=no port-cost-mode=long forward-reserved-addresses=no
+    max-learned-entries=auto mlag-peer-port=none mlag-priority=128
+    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes
+>>> /interface bridge port print detail where bridge=br-test
+Flags: H - HW-OFFLOAD
+0 H ;;; b48-e1
+    interface=lan2 bridge=br-test priority=0x80 edge=auto point-to-point=auto
+    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+    restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+    unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+    tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+    trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+    mvrp-applicant-state=normal-participant multicast-router=temporary-query
+    fast-leave=no
+>>> /ip address print detail where comment=b48-e1
+0  ;;; b48-e1
+   address=192.168.71.1/24 network=192.168.71.0 interface=br-test
+   actual-interface=br-test vrf=main
+ 
+1  ;;; b48-e1
+   address=192.168.72.1/24 network=192.168.72.0 interface=lan3
+   actual-interface=lan3 vrf=main
+>>> /ip arp print detail where comment=b48-e1
+Flags: C - COMPLETE
+0 C ;;; b48-e1
+    address=192.168.72.9 mac-address=02:11:22:33:44:55 interface=lan3
+    published=no status="permanent" vrf=main
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+6 636 0 0
+FC_END
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=345
+eth3.tx_packets=261
+eth3.rx_bytes=82207
+eth3.tx_bytes=15282
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=163
+eth2.tx_packets=625
+eth2.rx_bytes=26556
+eth2.tx_bytes=70205
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+6 636 0 0
+FC_END
+>>> DBG busybox dd if=/dev/zero bs=64 count=1 2>/dev/null | busybox timeout 6 busybox nc -u -w 2 -s 192.168.72.1 192.168.72.9 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=345
+eth3.tx_packets=263
+eth3.rx_bytes=82207
+eth3.tx_bytes=15388
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=164
+eth2.tx_packets=625
+eth2.rx_bytes=26666
+eth2.tx_bytes=70205
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+7 742 0 0
+FC_END
+E1 inst=1 frame=0 warm=True hop=delivered_slowpath punt=1 wire=1 inject_tx=2 fp_pkts=1 cpu_mib=0 fp_active=1
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=345
+eth3.tx_packets=263
+eth3.rx_bytes=82207
+eth3.tx_bytes=15388
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=164
+eth2.tx_packets=625
+eth2.rx_bytes=26666
+eth2.tx_bytes=70205
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+7 742 0 0
+FC_END
+>>> DBG busybox dd if=/dev/zero bs=64 count=1 2>/dev/null | busybox timeout 6 busybox nc -u -w 2 -s 192.168.72.1 192.168.72.9 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=345
+eth3.tx_packets=265
+eth3.rx_bytes=82207
+eth3.tx_bytes=15494
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=165
+eth2.tx_packets=625
+eth2.rx_bytes=26776
+eth2.tx_bytes=70205
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+8 848 0 0
+FC_END
+E1 inst=1 frame=1 warm=False hop=delivered_slowpath punt=1 wire=1 inject_tx=2 fp_pkts=1 cpu_mib=0 fp_active=1
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=345
+eth3.tx_packets=265
+eth3.rx_bytes=82207
+eth3.tx_bytes=15494
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=165
+eth2.tx_packets=625
+eth2.rx_bytes=26776
+eth2.tx_bytes=70205
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+8 848 0 0
+FC_END
+>>> DBG busybox dd if=/dev/zero bs=64 count=1 2>/dev/null | busybox timeout 6 busybox nc -u -w 2 -s 192.168.72.1 192.168.72.9 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=345
+eth3.tx_packets=267
+eth3.rx_bytes=82207
+eth3.tx_bytes=15600
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=166
+eth2.tx_packets=625
+eth2.rx_bytes=26886
+eth2.tx_bytes=70205
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+9 954 0 0
+FC_END
+E1 inst=1 frame=2 warm=False hop=delivered_slowpath punt=1 wire=1 inject_tx=2 fp_pkts=1 cpu_mib=0 fp_active=1
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=345
+eth3.tx_packets=267
+eth3.rx_bytes=82207
+eth3.tx_bytes=15600
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=166
+eth2.tx_packets=625
+eth2.rx_bytes=26886
+eth2.tx_bytes=70205
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+9 954 0 0
+FC_END
+>>> DBG busybox dd if=/dev/zero bs=64 count=1 2>/dev/null | busybox timeout 6 busybox nc -u -w 2 -s 192.168.72.1 192.168.72.9 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=345
+eth3.tx_packets=269
+eth3.rx_bytes=82207
+eth3.tx_bytes=15706
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=167
+eth2.tx_packets=625
+eth2.rx_bytes=26996
+eth2.tx_bytes=70205
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+10 1060 0 0
+FC_END
+E1 inst=1 frame=3 warm=False hop=delivered_slowpath punt=1 wire=1 inject_tx=2 fp_pkts=1 cpu_mib=0 fp_active=1
+>>> /ip arp remove [find where address=192.168.72.9]
+
+>>> /interface bridge port remove [find where bridge=br-test]
+
+>>> /interface bridge remove [find where name=br-test]
+
+>>> /ip address remove [find where address~"192.168.71.1"]
+
+>>> /ip address remove [find where address~"192.168.72.1"]
+
+>>> /ip arp remove [find where address=192.168.72.9]
+
+>>> /interface bridge port remove [find where bridge=br-test]
+
+>>> /interface bridge remove [find where name=br-test]
+
+>>> /ip address remove [find where address~"192.168.71.1"]
+
+>>> /ip address remove [find where address~"192.168.72.1"]
+
+>>> /interface bridge add name=br-test protocol-mode=none auto-mac=no admin-mac=02:11:22:33:44:55 comment=b48-e1
+<name=br-test protocol-mode=none auto-mac=no admin-mac=02:11:22:33:44:55 comme>
+<c=no admin-mac=02:11:22:33:44:55 comment                                      
+<c=no admin-mac=02:11:22:33:44:55 comment=b48-e1
+<c=no admin-mac=02:11:22:33:44:55 comment=b48-e1
+>>> /interface bridge port add bridge=br-test interface=lan2 comment=b48-e1
+
+>>> /ip address add address=192.168.71.1/24 interface=br-test comment=b48-e1
+
+>>> /ip address add address=192.168.72.1/24 interface=lan3 comment=b48-e1
+
+>>> /ip arp add address=192.168.72.9 mac-address=02:11:22:33:44:55 interface=lan3 comment=b48-e1
+
+>>> /interface bridge print detail where name=br-test
+Flags: R - RUNNING
+1 R ;;; b48-e1
+    name="br-test" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:11:22:33:44:55 protocol-mode=none
+    fast-forward=yes igmp-snooping=no auto-mac=no admin-mac=02:11:22:33:44:55
+    ageing-time=5m vlan-filtering=no dhcp-snooping=no dhcpv6-snooping=no
+    ra-guard=no port-cost-mode=long forward-reserved-addresses=no
+    max-learned-entries=auto mlag-peer-port=none mlag-priority=128
+    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes
+>>> /interface bridge port print detail where bridge=br-test
+Flags: H - HW-OFFLOAD
+1 H ;;; b48-e1
+    interface=lan2 bridge=br-test priority=0x80 edge=auto point-to-point=auto
+    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+    restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+    unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+    tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+    trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+    mvrp-applicant-state=normal-participant multicast-router=temporary-query
+    fast-leave=no
+>>> /ip address print detail where comment=b48-e1
+2  ;;; b48-e1
+   address=192.168.71.1/24 network=192.168.71.0 interface=br-test
+   actual-interface=br-test vrf=main
+ 
+3  ;;; b48-e1
+   address=192.168.72.1/24 network=192.168.72.0 interface=lan3
+   actual-interface=lan3 vrf=main
+>>> /ip arp print detail where comment=b48-e1
+Flags: C - COMPLETE
+1 C ;;; b48-e1
+    address=192.168.72.9 mac-address=02:11:22:33:44:55 interface=lan3
+    published=no status="permanent" vrf=main
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+10 1060 0 0
+FC_END
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=373
+eth3.tx_packets=289
+eth3.rx_bytes=86098
+eth3.tx_bytes=17100
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=179
+eth2.tx_packets=677
+eth2.rx_bytes=29098
+eth2.tx_bytes=73324
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+10 1060 0 0
+FC_END
+>>> DBG busybox dd if=/dev/zero bs=64 count=1 2>/dev/null | busybox timeout 6 busybox nc -u -w 2 -s 192.168.72.1 192.168.72.9 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=373
+eth3.tx_packets=291
+eth3.rx_bytes=86098
+eth3.tx_bytes=17206
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=180
+eth2.tx_packets=677
+eth2.rx_bytes=29208
+eth2.tx_bytes=73324
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+11 1166 0 0
+FC_END
+E1 inst=2 frame=0 warm=True hop=delivered_slowpath punt=1 wire=1 inject_tx=2 fp_pkts=1 cpu_mib=0 fp_active=1
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=373
+eth3.tx_packets=291
+eth3.rx_bytes=86098
+eth3.tx_bytes=17206
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=180
+eth2.tx_packets=677
+eth2.rx_bytes=29208
+eth2.tx_bytes=73324
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+11 1166 0 0
+FC_END
+>>> DBG busybox dd if=/dev/zero bs=64 count=1 2>/dev/null | busybox timeout 6 busybox nc -u -w 2 -s 192.168.72.1 192.168.72.9 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=373
+eth3.tx_packets=293
+eth3.rx_bytes=86098
+eth3.tx_bytes=17312
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=181
+eth2.tx_packets=677
+eth2.rx_bytes=29318
+eth2.tx_bytes=73324
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+12 1272 0 0
+FC_END
+E1 inst=2 frame=1 warm=False hop=delivered_slowpath punt=1 wire=1 inject_tx=2 fp_pkts=1 cpu_mib=0 fp_active=1
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=373
+eth3.tx_packets=293
+eth3.rx_bytes=86098
+eth3.tx_bytes=17312
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=181
+eth2.tx_packets=677
+eth2.rx_bytes=29318
+eth2.tx_bytes=73324
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+12 1272 0 0
+FC_END
+>>> DBG busybox dd if=/dev/zero bs=64 count=1 2>/dev/null | busybox timeout 6 busybox nc -u -w 2 -s 192.168.72.1 192.168.72.9 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=373
+eth3.tx_packets=295
+eth3.rx_bytes=86098
+eth3.tx_bytes=17418
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=182
+eth2.tx_packets=677
+eth2.rx_bytes=29428
+eth2.tx_bytes=73324
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+13 1378 0 0
+FC_END
+E1 inst=2 frame=2 warm=False hop=delivered_slowpath punt=1 wire=1 inject_tx=2 fp_pkts=1 cpu_mib=0 fp_active=1
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=373
+eth3.tx_packets=295
+eth3.rx_bytes=86098
+eth3.tx_bytes=17418
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=182
+eth2.tx_packets=677
+eth2.rx_bytes=29428
+eth2.tx_bytes=73324
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+13 1378 0 0
+FC_END
+>>> DBG busybox dd if=/dev/zero bs=64 count=1 2>/dev/null | busybox timeout 6 busybox nc -u -w 2 -s 192.168.72.1 192.168.72.9 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=373
+eth3.tx_packets=297
+eth3.rx_bytes=86098
+eth3.tx_bytes=17524
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=183
+eth2.tx_packets=677
+eth2.rx_bytes=29538
+eth2.tx_bytes=73324
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+14 1484 0 0
+FC_END
+E1 inst=2 frame=3 warm=False hop=delivered_slowpath punt=1 wire=1 inject_tx=2 fp_pkts=1 cpu_mib=0 fp_active=1
+>>> /ip arp remove [find where address=192.168.72.9]
+
+>>> /interface bridge port remove [find where bridge=br-test]
+
+>>> /interface bridge remove [find where name=br-test]
+
+>>> /ip address remove [find where address~"192.168.71.1"]
+
+>>> /ip address remove [find where address~"192.168.72.1"]
+
+>>> /ip arp remove [find where address=192.168.72.9]
+
+>>> /interface bridge port remove [find where bridge=br-test]
+
+>>> /interface bridge remove [find where name=br-test]
+
+>>> /ip address remove [find where address~"192.168.71.1"]
+
+>>> /ip address remove [find where address~"192.168.72.1"]
+
+>>> /interface bridge add name=br-test protocol-mode=none auto-mac=no admin-mac=02:11:22:33:44:55 comment=b48-e1
+<name=br-test protocol-mode=none auto-mac=no admin-mac=02:11:22:33:44:55 comme>
+<c=no admin-mac=02:11:22:33:44:55 comment                                      
+<c=no admin-mac=02:11:22:33:44:55 comment=b48-e1
+<c=no admin-mac=02:11:22:33:44:55 comment=b48-e1
+>>> /interface bridge port add bridge=br-test interface=lan2 comment=b48-e1
+
+>>> /ip address add address=192.168.71.1/24 interface=br-test comment=b48-e1
+
+>>> /ip address add address=192.168.72.1/24 interface=lan3 comment=b48-e1
+
+>>> /ip arp add address=192.168.72.9 mac-address=02:11:22:33:44:55 interface=lan3 comment=b48-e1
+
+>>> /interface bridge print detail where name=br-test
+Flags: R - RUNNING
+2 R ;;; b48-e1
+    name="br-test" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:11:22:33:44:55 protocol-mode=none
+    fast-forward=yes igmp-snooping=no auto-mac=no admin-mac=02:11:22:33:44:55
+    ageing-time=5m vlan-filtering=no dhcp-snooping=no dhcpv6-snooping=no
+    ra-guard=no port-cost-mode=long forward-reserved-addresses=no
+    max-learned-entries=auto mlag-peer-port=none mlag-priority=128
+    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes
+>>> /interface bridge port print detail where bridge=br-test
+Flags: H - HW-OFFLOAD
+2 H ;;; b48-e1
+    interface=lan2 bridge=br-test priority=0x80 edge=auto point-to-point=auto
+    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+    restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+    unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+    tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+    trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+    mvrp-applicant-state=normal-participant multicast-router=temporary-query
+    fast-leave=no
+>>> /ip address print detail where comment=b48-e1
+4  ;;; b48-e1
+   address=192.168.71.1/24 network=192.168.71.0 interface=br-test
+   actual-interface=br-test vrf=main
+ 
+5  ;;; b48-e1
+   address=192.168.72.1/24 network=192.168.72.0 interface=lan3
+   actual-interface=lan3 vrf=main
+>>> /ip arp print detail where comment=b48-e1
+Flags: C - COMPLETE
+2 C ;;; b48-e1
+    address=192.168.72.9 mac-address=02:11:22:33:44:55 interface=lan3
+    published=no status="permanent" vrf=main
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+14 1484 0 0
+FC_END
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=399
+eth3.tx_packets=317
+eth3.rx_bytes=89689
+eth3.tx_bytes=18918
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=195
+eth2.tx_packets=725
+eth2.rx_bytes=31640
+eth2.tx_bytes=76151
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+14 1484 0 0
+FC_END
+>>> DBG busybox dd if=/dev/zero bs=64 count=1 2>/dev/null | busybox timeout 6 busybox nc -u -w 2 -s 192.168.72.1 192.168.72.9 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=399
+eth3.tx_packets=319
+eth3.rx_bytes=89689
+eth3.tx_bytes=19024
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=196
+eth2.tx_packets=725
+eth2.rx_bytes=31750
+eth2.tx_bytes=76151
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+15 1590 0 0
+FC_END
+E1 inst=3 frame=0 warm=True hop=delivered_slowpath punt=1 wire=1 inject_tx=2 fp_pkts=1 cpu_mib=0 fp_active=1
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=399
+eth3.tx_packets=319
+eth3.rx_bytes=89689
+eth3.tx_bytes=19024
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=196
+eth2.tx_packets=725
+eth2.rx_bytes=31750
+eth2.tx_bytes=76151
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+15 1590 0 0
+FC_END
+>>> DBG busybox dd if=/dev/zero bs=64 count=1 2>/dev/null | busybox timeout 6 busybox nc -u -w 2 -s 192.168.72.1 192.168.72.9 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=399
+eth3.tx_packets=321
+eth3.rx_bytes=89689
+eth3.tx_bytes=19130
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=197
+eth2.tx_packets=725
+eth2.rx_bytes=31860
+eth2.tx_bytes=76151
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+16 1696 0 0
+FC_END
+E1 inst=3 frame=1 warm=False hop=delivered_slowpath punt=1 wire=1 inject_tx=2 fp_pkts=1 cpu_mib=0 fp_active=1
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=399
+eth3.tx_packets=321
+eth3.rx_bytes=89689
+eth3.tx_bytes=19130
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=197
+eth2.tx_packets=725
+eth2.rx_bytes=31860
+eth2.tx_bytes=76151
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+16 1696 0 0
+FC_END
+>>> DBG busybox dd if=/dev/zero bs=64 count=1 2>/dev/null | busybox timeout 6 busybox nc -u -w 2 -s 192.168.72.1 192.168.72.9 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=399
+eth3.tx_packets=323
+eth3.rx_bytes=89689
+eth3.tx_bytes=19236
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=198
+eth2.tx_packets=725
+eth2.rx_bytes=31970
+eth2.tx_bytes=76151
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+17 1802 0 0
+FC_END
+E1 inst=3 frame=2 warm=False hop=delivered_slowpath punt=1 wire=1 inject_tx=2 fp_pkts=1 cpu_mib=0 fp_active=1
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=399
+eth3.tx_packets=323
+eth3.rx_bytes=89689
+eth3.tx_bytes=19236
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=198
+eth2.tx_packets=725
+eth2.rx_bytes=31970
+eth2.tx_bytes=76151
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+17 1802 0 0
+FC_END
+>>> DBG busybox dd if=/dev/zero bs=64 count=1 2>/dev/null | busybox timeout 6 busybox nc -u -w 2 -s 192.168.72.1 192.168.72.9 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=399
+eth3.tx_packets=325
+eth3.rx_bytes=89689
+eth3.tx_bytes=19342
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=199
+eth2.tx_packets=725
+eth2.rx_bytes=32080
+eth2.tx_bytes=76151
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+18 1908 0 0
+FC_END
+E1 inst=3 frame=3 warm=False hop=delivered_slowpath punt=1 wire=1 inject_tx=2 fp_pkts=1 cpu_mib=0 fp_active=1
+>>> /ip arp remove [find where address=192.168.72.9]
+
+>>> /interface bridge port remove [find where bridge=br-test]
+
+>>> /interface bridge remove [find where name=br-test]
+
+>>> /ip address remove [find where address~"192.168.71.1"]
+
+>>> /ip address remove [find where address~"192.168.72.1"]
+
+>>> /ip arp remove [find where address=192.168.72.9]
+
+>>> /interface bridge port remove [find where bridge=br-test]
+
+>>> /interface bridge remove [find where name=br-test]
+
+>>> /ip address remove [find where address~"192.168.71.1"]
+
+>>> /ip address remove [find where address~"192.168.72.1"]
+
+>>> /interface bridge add name=br-test protocol-mode=none auto-mac=no admin-mac=02:11:22:33:44:55 comment=b48-e1
+<name=br-test protocol-mode=none auto-mac=no admin-mac=02:11:22:33:44:55 comme>
+<c=no admin-mac=02:11:22:33:44:55 comment                                      
+<c=no admin-mac=02:11:22:33:44:55 comment=b48-e1
+<c=no admin-mac=02:11:22:33:44:55 comment=b48-e1
+>>> /interface bridge port add bridge=br-test interface=lan2 comment=b48-e1
+
+>>> /ip address add address=192.168.71.1/24 interface=br-test comment=b48-e1
+
+>>> /ip address add address=192.168.72.1/24 interface=lan3 comment=b48-e1
+
+>>> /ip arp add address=192.168.72.9 mac-address=02:11:22:33:44:55 interface=lan3 comment=b48-e1
+
+>>> /interface bridge print detail where name=br-test
+Flags: R - RUNNING
+3 R ;;; b48-e1
+    name="br-test" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:11:22:33:44:55 protocol-mode=none
+    fast-forward=yes igmp-snooping=no auto-mac=no admin-mac=02:11:22:33:44:55
+    ageing-time=5m vlan-filtering=no dhcp-snooping=no dhcpv6-snooping=no
+    ra-guard=no port-cost-mode=long forward-reserved-addresses=no
+    max-learned-entries=auto mlag-peer-port=none mlag-priority=128
+    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes
+>>> /interface bridge port print detail where bridge=br-test
+Flags: H - HW-OFFLOAD
+3 H ;;; b48-e1
+    interface=lan2 bridge=br-test priority=0x80 edge=auto point-to-point=auto
+    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+    restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+    unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes
+    tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trusted-dhcpv6=no
+    trusted-arp=no trusted-ipsg=no mvrp-registrar-state=normal
+    mvrp-applicant-state=normal-participant multicast-router=temporary-query
+    fast-leave=no
+>>> /ip address print detail where comment=b48-e1
+6  ;;; b48-e1
+   address=192.168.71.1/24 network=192.168.71.0 interface=br-test
+   actual-interface=br-test vrf=main
+ 
+7  ;;; b48-e1
+   address=192.168.72.1/24 network=192.168.72.0 interface=lan3
+   actual-interface=lan3 vrf=main
+>>> /ip arp print detail where comment=b48-e1
+Flags: C - COMPLETE
+3 C ;;; b48-e1
+    address=192.168.72.9 mac-address=02:11:22:33:44:55 interface=lan3
+    published=no status="permanent" vrf=main
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+18 1908 0 0
+FC_END
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=425
+eth3.tx_packets=345
+eth3.rx_bytes=93280
+eth3.tx_bytes=20736
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=211
+eth2.tx_packets=773
+eth2.rx_bytes=34182
+eth2.tx_bytes=78978
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+18 1908 0 0
+FC_END
+>>> DBG busybox dd if=/dev/zero bs=64 count=1 2>/dev/null | busybox timeout 6 busybox nc -u -w 2 -s 192.168.72.1 192.168.72.9 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=425
+eth3.tx_packets=347
+eth3.rx_bytes=93280
+eth3.tx_bytes=20842
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=212
+eth2.tx_packets=773
+eth2.rx_bytes=34292
+eth2.tx_bytes=78978
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+19 2014 0 0
+FC_END
+E1 inst=4 frame=0 warm=True hop=delivered_slowpath punt=1 wire=1 inject_tx=2 fp_pkts=1 cpu_mib=0 fp_active=1
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=425
+eth3.tx_packets=347
+eth3.rx_bytes=93280
+eth3.tx_bytes=20842
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=212
+eth2.tx_packets=773
+eth2.rx_bytes=34292
+eth2.tx_bytes=78978
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+19 2014 0 0
+FC_END
+>>> DBG busybox dd if=/dev/zero bs=64 count=1 2>/dev/null | busybox timeout 6 busybox nc -u -w 2 -s 192.168.72.1 192.168.72.9 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=425
+eth3.tx_packets=349
+eth3.rx_bytes=93280
+eth3.tx_bytes=20948
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=213
+eth2.tx_packets=773
+eth2.rx_bytes=34402
+eth2.tx_bytes=78978
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+20 2120 0 0
+FC_END
+E1 inst=4 frame=1 warm=False hop=delivered_slowpath punt=1 wire=1 inject_tx=2 fp_pkts=1 cpu_mib=0 fp_active=1
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=425
+eth3.tx_packets=349
+eth3.rx_bytes=93280
+eth3.tx_bytes=20948
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=213
+eth2.tx_packets=773
+eth2.rx_bytes=34402
+eth2.tx_bytes=78978
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+20 2120 0 0
+FC_END
+>>> DBG busybox dd if=/dev/zero bs=64 count=1 2>/dev/null | busybox timeout 6 busybox nc -u -w 2 -s 192.168.72.1 192.168.72.9 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=425
+eth3.tx_packets=351
+eth3.rx_bytes=93280
+eth3.tx_bytes=21054
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=214
+eth2.tx_packets=773
+eth2.rx_bytes=34512
+eth2.tx_bytes=78978
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+21 2226 0 0
+FC_END
+E1 inst=4 frame=2 warm=False hop=delivered_slowpath punt=1 wire=1 inject_tx=2 fp_pkts=1 cpu_mib=0 fp_active=1
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=425
+eth3.tx_packets=351
+eth3.rx_bytes=93280
+eth3.tx_bytes=21054
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=214
+eth2.tx_packets=773
+eth2.rx_bytes=34512
+eth2.tx_bytes=78978
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+21 2226 0 0
+FC_END
+>>> DBG busybox dd if=/dev/zero bs=64 count=1 2>/dev/null | busybox timeout 6 busybox nc -u -w 2 -s 192.168.72.1 192.168.72.9 5233; echo UDP_RC=$?
+~ # UDP_RC=0
+>>> DBG echo eth3.rx_packets=$(busybox cat /sys/class/net/eth3/statistics/rx_packets 2>/dev/null); echo eth3.tx_packets=$(busybox cat /sys/class/net/eth3/statistics/tx_packets 2>/dev/null); echo eth3.rx_bytes=$(busybox cat /sys/class/net/eth3/statistics/rx_bytes 2>/dev/null); echo eth3.tx_bytes=$(busybox cat /sys/class/net/eth3/statistics/tx_bytes 2>/dev/null); echo eth3.rx_dropped=$(busybox cat /sys/class/net/eth3/statistics/rx_dropped 2>/dev/null); echo eth3.tx_dropped=$(busybox cat /sys/class/net/eth3/statistics/tx_dropped 2>/dev/null); echo eth2.rx_packets=$(busybox cat /sys/class/net/eth2/statistics/rx_packets 2>/dev/null); echo eth2.tx_packets=$(busybox cat /sys/class/net/eth2/statistics/tx_packets 2>/dev/null); echo eth2.rx_bytes=$(busybox cat /sys/class/net/eth2/statistics/rx_bytes 2>/dev/null); echo eth2.tx_bytes=$(busybox cat /sys/class/net/eth2/statistics/tx_bytes 2>/dev/null); echo eth2.rx_dropped=$(busybox cat /sys/class/net/eth2/statistics/rx_dropped 2>/dev/null); echo eth2.tx_dropped=$(busybox cat /sys/class/net/eth2/statistics/tx_dropped 2>/dev/null)
+~ # ~ # eth3.rx_packets=425
+eth3.tx_packets=353
+eth3.rx_bytes=93280
+eth3.tx_bytes=21160
+eth3.rx_dropped=0
+eth3.tx_dropped=2
+eth2.rx_packets=215
+eth2.tx_packets=773
+eth2.rx_bytes=34622
+eth2.tx_bytes=78978
+eth2.rx_dropped=0
+eth2.tx_dropped=2
+>>> DBG cat /sys/kernel/debug/en7581_gsw/cpu_mib 2>/dev/null; echo CM_END
+~ # CM_END
+>>> DBG cat /sys/kernel/fp_bridge_active 2>/dev/null; echo FA_END; cat /sys/kernel/fp_bridge_counter 2>/dev/null; echo FC_END
+~ # 1
+FA_END
+22 2332 0 0
+FC_END
+E1 inst=4 frame=3 warm=False hop=delivered_slowpath punt=1 wire=1 inject_tx=2 fp_pkts=1 cpu_mib=0 fp_active=1
+>>> /ip arp remove [find where address=192.168.72.9]
+
+>>> /interface bridge port remove [find where bridge=br-test]
+
+>>> /interface bridge remove [find where name=br-test]
+
+>>> /ip address remove [find where address~"192.168.71.1"]
+
+>>> /ip address remove [find where address~"192.168.72.1"]
+
+>>> /ip arp remove [find where address=192.168.72.9]
+
+>>> /interface bridge port remove [find where bridge=br-test]
+
+>>> /interface bridge remove [find where name=br-test]
+
+>>> /ip address remove [find where address~"192.168.71.1"]
+
+>>> /ip address remove [find where address~"192.168.72.1"]
+

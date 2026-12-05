@@ -1,0 +1,52 @@
+>>> /ip address print detail
+Flags: I - INVALID
+0  I ;;; lab
+     address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2
+     vrf=main
+ 
+1    ;;; b46-eth3
+     address=192.168.70.1/24 network=192.168.70.0 interface=ether3
+     actual-interface=ether3 vrf=main
+>>> PEER ["printf 'echo OOB_ARMED\\n' | nc 192.168.70.1 2222"]
+printf 'echo OOB_ARMED\n' | nc 192.168.70.1 2222
+sh: can't access tty; job control turned off
+~ # OOB_ARMED
+~ # 
+root@OpenWrt:/# 
+>>> DBG chmod 755 /tmp/b46_probe
+~ # ~ # D_END
+>>> /interface ethernet switch port set [find name=lan3] egress-rate=1M
+
+>>> /interface ethernet switch port unset [find name=lan3] egress-rate
+
+>>> /interface ethernet switch port set [find name=lan3] egress-rate=0
+
+>>> /interface ethernet switch set [find name=switch1] mirror-source=lan2 mirror-target=lan3
+
+>>> /interface ethernet switch set [find name=switch1] mirror-source=none mirror-target=none
+
+>>> /interface ethernet switch set [find name=switch1] mirror-source=lan2 mirror-target=lan4
+
+>>> /interface ethernet switch set [find name=switch1] mirror-source=none mirror-target=none
+
+>>> DBG cat /sys/kernel/debug/en7581_gsw/atu; echo ATU_END
+~ # count=3 table=2048 truncated=0 seq=57
+MAC               VID  port_mask aging static
+d0:d3:e0:c0:18:6c    0 0x10 129 0
+b0:4a:39:db:8e:c1    0 0x10 128 0
+3c:6a:48:13:80:03    0 0x10 125 0
+ATU_END
+>>> DBG cat /sys/kernel/debug/en7581_gsw/atu; echo ATU_END
+~ # count=3 table=2048 truncated=0 seq=58
+MAC               VID  port_mask aging static
+d0:d3:e0:c0:18:6c    0 0x10 129 0
+b0:4a:39:db:8e:c1    0 0x10 128 0
+3c:6a:48:13:80:03    0 0x10 125 0
+ATU_END
+>>> DBG cat /sys/kernel/debug/en7581_gsw/atu; echo ATU_END
+~ # count=3 table=2048 truncated=0 seq=59
+MAC               VID  port_mask aging static
+d0:d3:e0:c0:18:6c    0 0x10 129 0
+b0:4a:39:db:8e:c1    0 0x10 128 0
+3c:6a:48:13:80:03    0 0x10 125 0
+ATU_END

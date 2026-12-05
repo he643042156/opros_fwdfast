@@ -2,15 +2,19 @@
 
 - 仓库名：`opros_fwdfast`（用户 2026-12-04 命名指令）
 - 交付快照时间：2026-12-05（CST，服务器 `ax3lab`）
-- 快照点：**B-02 修复板级闭环 + IT-BR-01 竞态统计（Boot #47/#47b/#47c）**
-  （内核 `#142`；B-02 PASS（H 端口 frame-types 入口执行 + PVC `ACC_FRM`
-  寄存器证明 + 哨兵 A/B）；回归 B-01/IF-07/SW-11/IT-BR-02 PASS；
-  IT-BR-01 修复后 N=50×2 harness churn+steady **400/400 未复现**；
-  G6 经 Boot #47c 复核 `/export` 0/0、write-sect 0/0、板卡 OFF、
-  锁 FREE；台账 `5eab6aa6…` → `9804500e…`）
+- 快照点：**items-2/3/4 终局闭环（Boot #48）**
+  （生产 FIT `6cd30b70…`/127,523,887 B = 内核 `#142` `44b7a414…` +
+  packet_hook `315586dc…`（两处，GPL 导出修复）+ `en7581_fp 9b87d899…`；
+  fp_bridge_active 板级门 **PASS**（桥 up 后 =1、实 punt 6 帧 →
+  `fp_bridge_counter [6,636,0,0]`、dmesg 0 `failing symbol_get`）；
+  G0 32/32、G1 74/74、G2 36/36；回归 B-01/IF-07/SW-11/IT-BR-02 V +
+  C1/C2/C5 + C19（有界）PASS；IT-BR-01 两相前奏重建+E1 32/32、
+  churn 320/320、steady 80/80、板内清洁探针 50/50，均未复现
+  （NOT-CLOSED）；B-02(b) 台账行追加；G6 验证 boot `/export` 0/0、
+  write-sect 0/0、板卡 OFF、锁 FREE；台账 `9804500e…` → `4c6cb174…`）
 
-- 文件总数：**461**；总字节：**11,343,830**（约 10.82 MiB）
-  —— 统计 **不含本文件 `MANIFEST.md` 与各 `SHA256SUMS` 清单（顶层、`modules/`、报告目录）**（由交付流程生成）。`modules/` 的 169 个文件也不含其自身的 `SHA256SUMS.modules`。
+- 文件总数：**1108**；总字节：**32,480,106**（约 30.98 MiB）
+  —— 统计 **不含本文件 `MANIFEST.md` 与各 `SHA256SUMS` 清单（顶层、`modules/`、报告目录）**（由交付流程生成）。`modules/` 的 170 个文件也不含其自身的 `SHA256SUMS.modules`。
 
 ## 1. 分节统计
 
@@ -18,15 +22,31 @@
 |---|---:|---:|
 | `base/` | 2 | 3,037 |
 | `kernel/` | 42 | 1,515,229 |
-| `modules/` | 169 | 2,961,076 |
+| `modules/` | 170 | 2,962,492 |
 | `ponwrt/` | 6 | 612,092 |
 | `build/` | 22 | 122,764 |
 | `harness/` | 65 | 732,805 |
-| `docs/` | 153 | 5,380,970 |
+| `docs/` | 799 | 26,515,830 |
 | 顶层（`README.md`、`.gitignore`） | 2 | 15,857 |
-| **合计** | **461** | **11,343,830** |
+| **合计** | **1108** | **32,480,106** |
 
-文档分节：`docs/notes` 87、`docs/board` 32（含 board 报告）、`docs/campaign` 16、`docs/exemptions` 3、`docs/handoff` 3、`docs/` 顶层 5。
+文档分节：`docs/notes` 88、`docs/board` 676（含 board 报告）、`docs/campaign` 21、`docs/exemptions` 6、`docs/handoff` 3、`docs/` 顶层 5。
+
+### 1.0 本次追加快照（Boot #48，2026-12-05）
+
+| 文件 | 变更 | sha256 |
+|---|---|---|
+| `docs/board/reports/board30_wp12c48/wp12c48_board48_report.md` | **新增** Boot #48 板级验收报告 | `e9747ca968a9ff13e3bed168f8785af237bed2fc6876f48850809bd66b68266e` |
+| 同目录 `SHA256SUMS.board48` | **新增** 645 文件证据清单 | `cbf52093893a91b98baec5abebe898c30e8c2d5c73e1bc658d76402157c3879a` |
+| 同目录证据树（serial logs / result JSON / transcripts / phase2 文本） | **新增** Boot #48 全量文本证据（排除大二进制） | 见 `SHA256SUMS.board48` |
+| `docs/campaign/bridge2_fidelity/wp12s11r5_fp_bridge_active_fix.md` | **新增** item-3 fp_bridge_active 修复验收 | `8151bea01d6612b8b6d7373c2e71072dac628f9da631836c3f1c9095a6d18186` |
+| `docs/campaign/bridge2_fidelity/wp12s11r5_vtu_semantics_recheck.md` | **新增** item-4 B-02(b) VTU 语义复核 | `c5be25bc8c8b1bf2551b723e99e49abb0302b645d0916b869bdc71ab7fe52c0f` |
+| `docs/exemptions/wp12s11r5_fpba_gpl_export_s1.md` | **新增** S-1 条目 `S1-WP12S11R5-FPBA-01` | `0abc8e0e4f9c9082a9a9eaa25412af664879955578b22372d1b38812710a9393` |
+| `modules/packet_hook/wp12s11r5_log_message_gpl_export.patch` | **新增** 单行 GPL 导出补丁 | `8bb7c7fa2cd48ac9fa132a8e9de13f7490e1b7dfc6cf621e1cf950254ee8b9f8` |
+| `modules/packet_hook/log.c` | 更新 `EXPORT_SYMBOL(log_message)` → `_GPL` + 注释 | `d846badb8a683542e30498dda5b0fa13c656e49fec0d9cbd4c126a4d0bbe8c0f` |
+| `docs/RESEARCH-STATE.md` | 追加 Boot #48 快照/§11 | `7bf88c538f9f87927cdc362432dd57778e8814c3738bbcf3e7fb9946e9e20087` |
+| `docs/board/BOARD_BOOT_LEDGER.md` | 追加 Boot #48 条目 | `e574ddddf5726734702e6292d0da43c8a429b31ab3a1ee3479e8baad4d7de344` |
+| `docs/campaign/ledger/results.jsonl` | 台账副本（1,441 行，batch `WP12S11R5`） | `4c6cb1746da6da7721dc9ff8bf39dfd201e6bfd6b093de16794c860d34d930aa` |
 
 ### 1.0 本次追加快照（Boot #47，2026-12-05）
 
@@ -212,6 +232,21 @@ QEMU initrd = `59376287…`/113,585,792 B。
   `password=` / `SSHPASS=` / `rosenv` 赋值形态与 `BEGIN … PRIVATE KEY`
   实际材料 **0 命中**；
 - **本次增量 0 凭据命中（零容忍通过）**。
+
+### 4.4 Boot #48 增量扫描
+
+- 范围：Boot #48 新增/修改（报告目录 645 文件、三份文档、packet_hook
+  补丁与 `log.c`、`RESEARCH-STATE.md`、`BOARD_BOOT_LEDGER.md`、台账副本）。
+- `grep -rInEi 'password|passwd|token|secret|credential|SSHPASS|sshpass|
+  BEGIN.*PRIVATE KEY|ADMIN_PW|PPP_PASS'`：26 行命中，全部为既有术语/
+  测试 ID/内核文案：`MPTCP token hash table`（内核 dmesg）、
+  `/ppp secret remove`（清理命令词）、台账既有 `TC-ROOT-PASSWORD`/
+  `TC-SYSTEM-SWOS-PASSWORD`/`TC-PPP-L2TP-SECRET` 测试 ID、
+  `BOARD_BOOT_LEDGER` 的 `token` 术语；无任何真实凭据值。
+- 强模式 `(password|passwd|secret|token)[[:space:]]*[:=][[:space:]]*
+  [A-Za-z0-9_./+-]{12,}`：**0 命中**；`BEGIN ... PRIVATE KEY` 实际材料：
+  **0**；`*.pem`/`*.key`/`id_rsa*`：**0**。
+- 结论：本次增量 **0 真实凭据（零容忍通过）**。
 
 ## 5. 明确排除的内容及原因
 

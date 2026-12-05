@@ -1,0 +1,23 @@
+~ # drwxr-xr-x    2 root     root             0 Jan  1  1970 .
+drwx------   26 root     root             0 Jan  1  1970 ..
+-r--r--r--    1 root     root             0 Jan  1  1970 atu
+-r--r--r--    1 root     root             0 Jan  1  1970 cpu_mib
+-r--r--r--    1 root     root             0 Jan  1  1970 matrix
+-rw-------    1 root     root             0 Jan  1  1970 probe
+-r--r--r--    1 root     root             0 Jan  1  1970 vtu
+LS_END
+cpu_port 6
+cpu_rx_packet 173
+cpu_rx_unicast 173
+cpu_rx_multicast 0
+cpu_rx_broadcast 0
+cpu_rx_drop 0
+cpu_tx_unicast 260
+cpu_tx_drop 0
+cpu_rx_byte 28870
+cpu_tx_byte 28153
+CM_END
+0
+FA_END
+1 0
+FA14_END

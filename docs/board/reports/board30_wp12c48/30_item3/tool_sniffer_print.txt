@@ -1,0 +1,32 @@
+                     only-headers: no           
+                     memory-limit: 100KiB       
+                    memory-scroll: yes          
+                        file-name:              
+                       file-limit: 1000KiB      
+                streaming-enabled: no           
+                 streaming-server: 0.0.0.0:37008
+                  max-packet-size: 2048         
+                    filter-stream: no           
+                 filter-interface:              
+               filter-mac-address:              
+           filter-src-mac-address:              
+           filter-dst-mac-address:              
+              filter-mac-protocol:              
+                filter-ip-address:              
+            filter-src-ip-address:              
+            filter-dst-ip-address:              
+              filter-ipv6-address:              
+          filter-src-ipv6-address:              
+          filter-dst-ipv6-address:              
+               filter-ip-protocol:              
+                      filter-port:              
+                  filter-src-port:              
+                  filter-dst-port:              
+                      filter-vlan:              
+                       filter-cpu:              
+                      filter-size:              
+                 filter-direction: any          
+  filter-operator-between-entries: or           
+                       quick-rows: 20           
+                 quick-show-frame: no           
+                          running: no           

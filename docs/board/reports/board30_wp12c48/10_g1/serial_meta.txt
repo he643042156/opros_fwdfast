@@ -1,0 +1,3 @@
+path=/home/free/real/wp11/wp12c48-boot48.log
+size=66197
+sha256=309a5aa271f59b36e6691a7bc8d57ff55084ceb188dbb5cae1ac6368a608f15b

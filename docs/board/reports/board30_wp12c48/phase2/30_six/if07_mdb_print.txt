@@ -1,0 +1,7 @@
+Flags: D - DYNAMIC
+Columns: GROUP, ON-INTERFACE, BRIDGE
+#   GROUP              ON-INTERFACE  BRIDGE
+0 D ff02::2            s11mdb        s11mdb
+1 D ff02::6a           s11mdb        s11mdb
+2 D ff02::1:ff00:0     s11mdb        s11mdb
+3 D ff02::1:ffd4:b6a2  s11mdb        s11mdb

@@ -1,0 +1,3 @@
+path=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board30_wp12c48/50_item2_phase2/build/en7581_fp_cpumib_b48.ko
+sha256=eee3c881b4c9ba4b2a211a2f5596303424f826a4d58978d21b87894063b26c21
+size=1372960

@@ -1,0 +1,65 @@
+{
+ "stage": "B48-c19",
+ "utc_start": "2026-12-05T12:27:39Z",
+ "checks": [
+  {
+   "name": "C19_oob_armed",
+   "ok": true,
+   "detail": "peer nc 2222"
+  },
+  {
+   "name": "C19_probe_upload",
+   "ok": true,
+   "detail": "3c459632e04ec339c056b2af7795ad4686cb0216cbfeacff115cfeb4b1842682"
+  },
+  {
+   "name": "C19_mgmt_drop_observed",
+   "ok": true,
+   "detail": "drop=32.1"
+  },
+  {
+   "name": "C19_mgmt_self_recovered",
+   "ok": true,
+   "detail": "back=43.2"
+  },
+  {
+   "name": "C19_cli_reconnected",
+   "ok": true,
+   "detail": "back=43.2"
+  },
+  {
+   "name": "C19_bond_object_gone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C19_slaves_up_after_release",
+   "ok": true,
+   "detail": "{\"eth3\": 4099, \"eth4\": 4099}"
+  },
+  {
+   "name": "C19_ptgc_en_window_observed",
+   "ok": false,
+   "detail": "en_vals=[]"
+  },
+  {
+   "name": "C19_backend_lag_enabled",
+   "ok": false,
+   "detail": "['[ 1761.916873] en7581_fp: LAG group 0 disabled (member 3 left); remaining member restored']"
+  },
+  {
+   "name": "C19_no_crash",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "C19_mgmt_alive_final",
+   "ok": true,
+   "detail": "tcp22+ping"
+  }
+ ],
+ "rows": [],
+ "utc_end": "2026-12-05T12:28:55Z",
+ "elapsed_s": 75.8,
+ "ncmd": 24
+}

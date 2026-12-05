@@ -1,0 +1,55 @@
+{
+ "stage": "B48-c19-recheck",
+ "utc_start": "2026-12-05T12:29:55Z",
+ "checks": [
+  {
+   "name": "C19b_backend_member_present",
+   "ok": true,
+   "detail": "['[ 1751.733597] en7581_fp: LAG member 3 present, waiting for the other member of pair 3/4']"
+  },
+  {
+   "name": "C19b_backend_lag_enabled",
+   "ok": true,
+   "detail": "['[ 1751.749793] en7581_fp: LAG group 0 enabled: ports 3+4 (bond 1)']"
+  },
+  {
+   "name": "C19b_backend_lag_disabled",
+   "ok": true,
+   "detail": "['[ 1761.916873] en7581_fp: LAG group 0 disabled (member 3 left); remaining member restored']"
+  },
+  {
+   "name": "C19b_bond_deleted",
+   "ok": true,
+   "detail": "dmesg"
+  },
+  {
+   "name": "C19b_slaves_up",
+   "ok": true,
+   "detail": "{\"eth3\": 4099, \"eth4\": 4099}"
+  },
+  {
+   "name": "C19b_mgmt_drop_back_recorded",
+   "ok": true,
+   "detail": "drop=32.1 back=43.2"
+  },
+  {
+   "name": "C19b_crash_free",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "C19b_ptgc_snapshot_unavailable",
+   "ok": true,
+   "detail": "RouterOS /system script cannot do shell redirection; PTGC window read-back not captured; silicon PTGC read-back historically unobservable (Boot #38/#39); backend dmesg is authoritative"
+  },
+  {
+   "name": "C19b_mgmt_alive",
+   "ok": true,
+   "detail": "tcp22+ping"
+  }
+ ],
+ "rows": [],
+ "utc_end": "2026-12-05T12:30:05Z",
+ "elapsed_s": 10.5,
+ "ncmd": 0
+}

@@ -1,0 +1,3 @@
+path=/home/free/real/wp11/wp12c48-verify.log
+size=57362
+sha256=c3c863dfe6eb6ecf335d5b39dca052e3b5ea0f22fc295a18b463f398dd669320

@@ -1,0 +1,80 @@
+~ # [  645.087347] eth2: left allmulticast mode
+[  645.091278] br0: port 1(eth2) entered disabled state
+[  648.336588] br0: port 1(eth2) entered blocking state
+[  648.341667] br0: port 1(eth2) entered disabled state
+[  648.346861] eth2: entered allmulticast mode
+[  648.351386] br0: port 1(eth2) entered blocking state
+[  648.356481] br0: port 1(eth2) entered forwarding state
+[  648.362085] br0: port 1(eth2) entered forwarding state
+[  648.367670] br0: port 1(eth2) entered disabled state
+[  648.372978] br0: port 1(eth2) entered blocking state
+[  648.378059] br0: port 1(eth2) entered forwarding state
+[  648.383762] br0: port 1(eth2) entered forwarding state
+[  693.633459] eth2: left allmulticast mode
+[  693.637420] br0: port 1(eth2) entered disabled state
+[  696.162275] br0: port 1(eth2) entered blocking state
+[  696.167371] br0: port 1(eth2) entered disabled state
+[  696.172523] eth2: entered allmulticast mode
+[  696.177067] br0: port 1(eth2) entered blocking state
+[  696.182152] br0: port 1(eth2) entered forwarding state
+[  696.187703] br0: port 1(eth2) entered forwarding state
+[  696.193201] br0: port 1(eth2) entered disabled state
+[  696.198558] br0: port 1(eth2) entered blocking state
+[  696.203693] br0: port 1(eth2) entered forwarding state
+[  696.210892] br0: port 1(eth2) entered forwarding state
+[  696.269195] eth2: set isolation from 0 to 1
+[  697.870223] eth2: set isolation from 1 to 0
+[  697.874568] eth2: left allmulticast mode
+[  697.878507] br0: port 1(eth2) entered disabled state
+[  727.181589] br0: port 1(eth2) entered blocking state
+[  727.186718] br0: port 1(eth2) entered disabled state
+[  727.191857] eth2: entered allmulticast mode
+[  727.196416] br0: port 1(eth2) entered blocking state
+[  727.201480] br0: port 1(eth2) entered forwarding state
+[  727.207078] br0: port 1(eth2) entered forwarding state
+[  727.212710] br0: port 1(eth2) entered disabled state
+[  727.218066] br0: port 1(eth2) entered blocking state
+[  727.223160] br0: port 1(eth2) entered forwarding state
+[  727.229009] br0: port 1(eth2) entered forwarding state
+[  742.321075] eth2: left allmulticast mode
+[  742.325058] br0: port 1(eth2) entered disabled state
+[  751.820064] br0: port 1(eth2) entered blocking state
+[  751.825194] br0: port 1(eth2) entered disabled state
+[  751.830331] eth2: entered allmulticast mode
+[  751.834866] br0: port 1(eth2) entered blocking state
+[  751.839954] br0: port 1(eth2) entered forwarding state
+[  751.845562] br0: port 1(eth2) entered forwarding state
+[  751.851088] br0: port 1(eth2) entered disabled state
+[  751.856449] br0: port 1(eth2) entered blocking state
+[  751.861534] br0: port 1(eth2) entered forwarding state
+[  751.867683] br0: port 1(eth2) entered forwarding state
+[  751.929732] eth2: set isolation from 0 to 1
+[  754.008068] eth2: set isolation from 1 to 0
+[  754.012370] eth2: left allmulticast mode
+[  754.016325] br0: port 1(eth2) entered disabled state
+[  775.962012] br0: port 1(eth2) entered blocking state
+[  775.967112] br0: port 1(eth2) entered disabled state
+[  775.972258] eth2: entered allmulticast mode
+[  775.976821] br0: port 1(eth2) entered blocking state
+[  775.981879] br0: port 1(eth2) entered forwarding state
+[  775.987658] br0: port 1(eth2) entered forwarding state
+[  775.993189] br0: port 1(eth2) entered disabled state
+[  775.998526] br0: port 1(eth2) entered blocking state
+[  776.003658] br0: port 1(eth2) entered forwarding state
+[  776.015412] br0: port 1(eth2) entered forwarding state
+[  776.074409] eth2: set isolation from 0 to 1
+[  777.836669] br0: port 1(eth2) entered disabled state
+[  777.843620] eth2: set isolation from 1 to 0
+[  777.849755] eth2: left allmulticast mode
+[  777.853743] br0: port 1(eth2) entered disabled state
+[  778.293802] eth3: phy link down
+[  781.215624] eth2: phy already enabled
+[  783.683835] eth3: phy link up (1000/full)
+[  783.688244] eth2: phy link up (1000/full)
+[  783.694755] br0: port 1(eth2) entered blocking state
+[  783.699751] br0: port 1(eth2) entered disabled state
+[  783.704785] eth2: entered allmulticast mode
+[  783.709191] br0: port 1(eth2) entered blocking state
+[  783.714177] br0: port 1(eth2) entered forwarding state
+[  783.719755] br0: port 1(eth2) entered forwarding state
+[  783.725914] eth2: set isolation from 0 to 1

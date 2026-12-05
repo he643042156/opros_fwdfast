@@ -1,0 +1,15 @@
+Flags: D - DYNAMIC; L - LOCAL; E - EXTERNAL
+0     mac-address=02:DD:57:38:C6:11 interface=lan2 bridge=s11fdb
+      on-interface=lan2
+ 
+1 DL  mac-address=02:DD:57:D4:B6:A2 interface=lan2 bridge=s11fdb
+      on-interface=lan2
+ 
+2 D E mac-address=02:DD:57:D4:B6:A3 interface=lan2 bridge=s11fdb
+      on-interface=lan2
+ 
+3 D   mac-address=02:DD:57:38:C6:11 vid=1 interface=lan2 bridge=s11fdb
+      on-interface=lan2
+ 
+4 DL  mac-address=02:DD:57:D4:B6:A2 vid=1 interface=lan2 bridge=s11fdb
+      on-interface=lan2

@@ -1,0 +1,36 @@
+== calibration
+CAL_RC=0
+== six-item first pass
+SIX_RC=2
+== six-item corrected pass
+FIXSIX_RC=0
+== SW-03 flap
+FLAP_RC=0
+== E1 4 instances
+E1_RC=0
+== tail
+PASS CAL2_cpu_delta_at_least_burst | cpu_delta=383
+PASS CAL2_cpu_minus_background_matches | est_injected=32.5 (cpu=383 bg=350.5)
+CAL2_DONE cpu=383 netdev=62 inject_tx=108 bg_pps=2.75 est_injected=32.5 valid=True
+B48-cal2_DONE checks_fail=0 rows=0
+ROW WP12S11-B-05 PASS
+FAIL six_dmesg_crash_0 | ~ # 0
+B46-six_DONE checks_fail=5 rows=6
+PASS sixfix_dmesg_crash_0 | ~ # 0
+DMG_END
+B46-sixfix_DONE checks_fail=0 rows=3
+PASS SW03_mgmt_alive | tcp22+ping
+ROW WP12S11-SW-03 FAIL
+B46-flap_DONE checks_fail=3 rows=1
+[E1] inst 3 frame 2 warm=False hop=delivered_slowpath punt=9 wire=9 fp=1 cpu_mib=56
+[E1] inst 3 frame 3 warm=False hop=delivered_slowpath punt=1 wire=1 fp=1 cpu_mib=40
+PASS E1_inst03_burst_3_of_3 | delivered_slowpath,delivered_slowpath,delivered_slowpath
+PASS E1_inst04_setup_ok | lan2 port+addr+arp
+PASS E1_inst04_fp_bridge_active_1 | active=1
+[E1] inst 4 frame 0 warm=True hop=delivered_slowpath punt=1 wire=1 fp=1 cpu_mib=40
+[E1] inst 4 frame 1 warm=False hop=delivered_slowpath punt=9 wire=9 fp=1 cpu_mib=55
+[E1] inst 4 frame 2 warm=False hop=delivered_slowpath punt=1 wire=1 fp=1 cpu_mib=41
+[E1] inst 4 frame 3 warm=False hop=delivered_slowpath punt=1 wire=1 fp=1 cpu_mib=40
+PASS E1_inst04_burst_3_of_3 | delivered_slowpath,delivered_slowpath,delivered_slowpath
+E1_DONE frames=16/16 burst=12/12
+B48-e1_DONE checks_fail=0 rows=0

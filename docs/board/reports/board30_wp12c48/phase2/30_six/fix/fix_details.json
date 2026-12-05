@@ -1,0 +1,143 @@
+{
+ "if07_sw11": {
+  "entry": {
+   "mac": "01:00:5e:01:01:01",
+   "vid": 1,
+   "port_mask": 4,
+   "aging": 255,
+   "static": 1
+  },
+  "series": [
+   {
+    "t": 0.0,
+    "mdb_has": false,
+    "atu_has": false,
+    "atu_entry": null
+   },
+   {
+    "t": 0.5,
+    "mdb_has": false,
+    "atu_has": false,
+    "atu_entry": null
+   },
+   {
+    "t": 1.0,
+    "mdb_has": false,
+    "atu_has": false,
+    "atu_entry": null
+   },
+   {
+    "t": 2.0,
+    "mdb_has": false,
+    "atu_has": false,
+    "atu_entry": null
+   },
+   {
+    "t": 5.0,
+    "mdb_has": false,
+    "atu_has": false,
+    "atu_entry": null
+   },
+   {
+    "t": 10.0,
+    "mdb_has": false,
+    "atu_has": false,
+    "atu_entry": null
+   }
+  ]
+ },
+ "sw02": {
+  "baseline": {
+   "pcr2": 4194304,
+   "matrix2": 64,
+   "pcr3": 4194304,
+   "matrix3": 64,
+   "pcr4": 4194304,
+   "matrix4": 64,
+   "mfc": {
+    "mfc": 1077952512,
+    "BC": 64,
+    "UNM": 64,
+    "UNU": 64
+   },
+   "iso": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "vtu": [
+    {
+     "vid": 0,
+     "vawd1": 1627324419,
+     "vawd2": 0,
+     "members": 255,
+     "fid": 1,
+     "ivl_mac": 1,
+     "vtag_en": 0
+    }
+   ]
+  },
+  "one": {
+   "pcr2": 4194304,
+   "matrix2": 64,
+   "pcr3": 4194304,
+   "matrix3": 64,
+   "pcr4": 4194304,
+   "matrix4": 64,
+   "mfc": {
+    "mfc": 1145324544,
+    "BC": 68,
+    "UNM": 68,
+    "UNU": 68
+   },
+   "iso": {
+    "0": 0,
+    "1": 4,
+    "2": 0
+   },
+   "vtu": [
+    {
+     "vid": 0,
+     "vawd1": 1627324419,
+     "vawd2": 0,
+     "members": 255,
+     "fid": 1,
+     "ivl_mac": 1,
+     "vtag_en": 0
+    }
+   ]
+  },
+  "two": null,
+  "removed": {
+   "pcr2": 4194304,
+   "matrix2": 64,
+   "pcr3": 4194304,
+   "matrix3": 64,
+   "pcr4": 4194304,
+   "matrix4": 64,
+   "mfc": {
+    "mfc": 1077952512,
+    "BC": 64,
+    "UNM": 64,
+    "UNU": 64
+   },
+   "iso": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "vtu": [
+    {
+     "vid": 0,
+     "vawd1": 1627324419,
+     "vawd2": 0,
+     "members": 255,
+     "fid": 1,
+     "ivl_mac": 1,
+     "vtag_en": 0
+    }
+   ]
+  },
+  "alive": true
+ }
+}

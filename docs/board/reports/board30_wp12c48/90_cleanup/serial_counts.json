@@ -1,0 +1,12 @@
+{
+ "bytes": 310868,
+ "starting_kernel": 1,
+ "oops": 0,
+ "panic": 0,
+ "bug": 0,
+ "watchdog": 0,
+ "restart_task": 0,
+ "unknown_symbol": 0,
+ "enoexec": 0,
+ "oom": 0
+}

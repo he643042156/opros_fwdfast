@@ -1,0 +1,3 @@
+path=/home/free/xg-040g-md/fwdfast_rea/ros-kernel/linux-6.18.60-realdev/drivers/net/ppp/ppp_generic.ko
+sha256=6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb
+size=556816

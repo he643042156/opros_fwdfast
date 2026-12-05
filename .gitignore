@@ -26,3 +26,7 @@ __pycache__/
 # Fixture exception: the QEMU DTB is a checked-in test fixture with a pinned sha256
 *.dtb
 !harness/fixtures/virt-qemu-2g2c.dtb
+
+# Boot #48 board evidence logs are tracked (report + SHA256SUMS reference them)
+!docs/board/reports/board30_wp12c48/*.log
+!docs/board/reports/board30_wp12c48/**/*.log

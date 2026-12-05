@@ -1,0 +1,4 @@
+~ # sk               RefCnt Type Proto  Iface R Rmem   User   Inode
+00000000d67d0643 3      3    0004   0     1 0      0      804   
+00000000b59d63f9 3      3    88cc   0     1 0      0      805   
+PKT_END

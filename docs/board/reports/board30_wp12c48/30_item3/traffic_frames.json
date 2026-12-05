@@ -1,0 +1,122 @@
+[
+ {
+  "idx": 0,
+  "send": {
+   "out": "~ # UDP_RC=0",
+   "err": null,
+   "dt": 4.01,
+   "bytes_sent": 64
+  },
+  "active": 1,
+  "counter": [
+   1,
+   106,
+   0,
+   0
+  ],
+  "eth2_rx": 0,
+  "eth3_tx": 2,
+  "bridge_packets_delta": 1,
+  "bridge_bytes_delta": 106
+ },
+ {
+  "idx": 1,
+  "send": {
+   "out": "~ # UDP_RC=0",
+   "err": null,
+   "dt": 4.01,
+   "bytes_sent": 64
+  },
+  "active": 1,
+  "counter": [
+   2,
+   212,
+   0,
+   0
+  ],
+  "eth2_rx": 0,
+  "eth3_tx": 16,
+  "bridge_packets_delta": 2,
+  "bridge_bytes_delta": 212
+ },
+ {
+  "idx": 2,
+  "send": {
+   "out": "~ # UDP_RC=0",
+   "err": null,
+   "dt": 4.01,
+   "bytes_sent": 64
+  },
+  "active": 1,
+  "counter": [
+   3,
+   318,
+   0,
+   0
+  ],
+  "eth2_rx": 0,
+  "eth3_tx": 18,
+  "bridge_packets_delta": 3,
+  "bridge_bytes_delta": 318
+ },
+ {
+  "idx": 3,
+  "send": {
+   "out": "~ # UDP_RC=0",
+   "err": null,
+   "dt": 4.01,
+   "bytes_sent": 64
+  },
+  "active": 1,
+  "counter": [
+   4,
+   424,
+   0,
+   0
+  ],
+  "eth2_rx": 0,
+  "eth3_tx": 20,
+  "bridge_packets_delta": 4,
+  "bridge_bytes_delta": 424
+ },
+ {
+  "idx": 4,
+  "send": {
+   "out": "~ # UDP_RC=0",
+   "err": null,
+   "dt": 4.01,
+   "bytes_sent": 64
+  },
+  "active": 1,
+  "counter": [
+   5,
+   530,
+   0,
+   0
+  ],
+  "eth2_rx": 0,
+  "eth3_tx": 22,
+  "bridge_packets_delta": 5,
+  "bridge_bytes_delta": 530
+ },
+ {
+  "idx": 5,
+  "send": {
+   "out": "~ # UDP_RC=0",
+   "err": null,
+   "dt": 4.01,
+   "bytes_sent": 64
+  },
+  "active": 1,
+  "counter": [
+   6,
+   636,
+   0,
+   0
+  ],
+  "eth2_rx": 0,
+  "eth3_tx": 24,
+  "bridge_packets_delta": 6,
+  "bridge_bytes_delta": 636
+ }
+]

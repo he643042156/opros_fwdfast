@@ -1,0 +1,66 @@
+PASS B01_link_ok | {"ether3": "link-ok", "lan2": "link-ok", "lan3": "link-ok", "lan4": "link-ok"}
+PASS B01_matrix_lan2_40 | {"pcr": 4194304, "matrix": 64, "pmcr": 385803, "psc": 1048320}
+PASS B01_mfc_ffp_44 | {"mfc": 1145324544, "BC": 68, "UNM": 68, "UNU": 68}
+PASS B01_ingress_bridge_rx | {"eth2.tx_packets": 0, "eth2.rx_bytes": 123464, "eth2.tx_bytes": 0, "eth2.rx_dropped": 0, "eth2.tx_dropped": 0, "eth3.rx_packets": 0, "eth3.tx_packets": 176, "eth3.rx_bytes": 0, "eth3.tx_bytes": 123112, "eth3.rx_dropped": 0, "eth3.tx_dropped": 0, "br0.rx_packets": 88, "br0.tx_packets": 0, "br0.rx_by
+PASS B01_ingress_wire_rx | {"eth2": {"flags_0": 0, "flags_1": 0, "rx broadcast": 88, "rx pause": 0, "rx multicast": 0, "rx fcs err": 0, "rx align err": 0, "rx too short": 0, "rx fragment": 0, "rx 64": 0, "rx 65-127": 0, "rx 128-255": 0, "rx 256-511": 0, "rx 512-1023": 15, "rx 1024-1518": 73, "rx too long": 0, "rx byte": 12346
+PASS B01_egress_bridge_tx | {"eth2.tx_packets": 20, "eth2.rx_bytes": 0, "eth2.tx_bytes": 700, "eth2.rx_dropped": 0, "eth2.tx_dropped": 0, "eth3.rx_packets": 10, "eth3.tx_packets": 0, "eth3.rx_bytes": 740, "eth3.tx_bytes": 0, "eth3.rx_dropped": 0, "eth3.tx_dropped": 0, "br0.rx_packets": 0, "br0.tx_packets": 10, "br0.rx_bytes": 
+PASS B01_egress_wire_lan3_rx | {"eth2.tx_packets": 20, "eth2.rx_bytes": 0, "eth2.tx_bytes": 700, "eth2.rx_dropped": 0, "eth2.tx_dropped": 0, "eth3.rx_packets": 10, "eth3.tx_packets": 0, "eth3.rx_bytes": 740, "eth3.tx_bytes": 0, "eth3.rx_dropped": 0, "eth3.tx_dropped": 0, "br0.rx_packets": 0, "br0.tx_packets": 10, "br0.rx_bytes": 
+ROW WP12S11-B-01 PASS
+PASS IF07_mdb_row_printed | Flags: D - DYNAMIC
+0 D group=ff02::2 interface="" bridge=s11mdb on-interface=s11mdb
+ 
+1 D group=ff02::6a interface="" bridge=s11mdb on-interface=s11mdb
+ 
+2 D group=ff02::1:ff00:0 interface="" bridge=s11mdb on-interface=s11mdb
+ 
+3 D group=ff02::1:ffd4:b6a2 interface="" bridge=s11mdb on-interface=s11m
+PASS IF07_atu_static_port2 | [{"mac": "01:00:5e:01:01:01", "vid": 1, "port_mask": 4, "aging": 255, "static": 1}]
+PASS IF07_atu_gone_after_remove | []
+ROW WP12S11-IF-07 PASS
+PASS SW11_static_entry_pre | [{"mac": "01:00:5e:01:01:01", "vid": 1, "port_mask": 4, "aging": 255, "static": 1}]
+PASS SW11_atu_absent_all_samples | {"0.0": false, "1.0": false, "2.0": false, "5.0": false}
+ROW WP12S11-SW-11 PASS
+PASS ITBR02_bridge_running | Flags: R - RUNNING
+0 R ;;; b47-v
+    name="s11v" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:DD:57:D4:B6:F8 protocol-mode=none
+    fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m
+    vlan-filtering=no dhcp-snooping=no dhcpv6-snooping=no ra-guard
+PASS ITBR02_address_no_invalid | Flags: I - INVALID; S - SLAVE
+0  I  ;;; lab
+      address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2
+      vrf=main
+ 
+1   S ;;; b46-eth3
+      address=192.168.70.1/24 network=192.168.70.0 interface=ether3
+      actual-interface=s11v vrf=main
+ 
+2     ;;; b47-v
+      address=192.16
+PASS ITBR02_connected_dac | Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT
+DAc dst-address=192.168.181.0/24 routing-table=main gateway=s11v
+    immediate-gw=s11v distance=0 scope=10 target-scope=5
+    local-address=192.168.181.1%s11v
+PASS ITBR02_peer_ping_2_2 |  56 data bytes
+64 bytes from 192.168.181.1: seq=0 ttl=64 time=1.865 ms
+64 bytes from 192.168.181.1: seq=1 ttl=64 time=0.810 ms
+
+--- 192.168.181.1 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.810/1.337/1.865 ms
+PEER_PING_END
+root@OpenWrt:/# 
+PASS ITBR02_single_enable | vlan-filtering=yes issued exactly once, then 11 s wait
+ROW IT-BR-02 PASS
+PASS ITBR02_eth3_addr_restored
+PASS REGRESS_lan2_lan3_link_ok | {"ether3": "link-ok", "lan2": "link-ok", "lan3": "link-ok", "lan4": "link-ok"}
+PASS REGRESS_peer_70_1_ping | 0 ttl=64 time=1.561 ms
+64 bytes from 192.168.70.1: seq=1 ttl=64 time=0.542 ms
+64 bytes from 192.168.70.1: seq=2 ttl=64 time=0.985 ms
+
+--- 192.168.70.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.542/1.029/1.561 ms
+PEER_END
+root@OpenWrt:/# 
+B47-regress_DONE checks_fail=0 rows=4

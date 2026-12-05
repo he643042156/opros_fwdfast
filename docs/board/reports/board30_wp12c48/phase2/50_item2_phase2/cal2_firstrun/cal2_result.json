@@ -1,0 +1,40 @@
+{
+ "stage": "B48-cal2",
+ "utc_start": "2026-12-05T12:35:06Z",
+ "checks": [
+  {
+   "name": "CAL2_bridge_ready",
+   "ok": true,
+   "detail": "Flags: R - RUNNING\n0 R ;;; b48-cal2\n    name=\"cal2-test\" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled\n    arp-timeout=auto mac-address=02:11:22:33:44:55 protocol-mode=none\n    fast-forward=yes igm"
+  },
+  {
+   "name": "CAL2_background_measured",
+   "ok": true,
+   "detail": "cpu_delta=14 in 5.1s (2.75 pps) netdev_delta=8"
+  },
+  {
+   "name": "CAL2_inject_on_wire",
+   "ok": false,
+   "detail": "eth3.tx delta=10 (N=100)"
+  },
+  {
+   "name": "CAL2_netdev_punt_matches_burst",
+   "ok": false,
+   "detail": "eth2.rx delta=5"
+  },
+  {
+   "name": "CAL2_cpu_delta_at_least_burst",
+   "ok": false,
+   "detail": "cpu_delta=29"
+  },
+  {
+   "name": "CAL2_cpu_minus_background_matches",
+   "ok": false,
+   "detail": "est_injected=15.0 (cpu=29 bg=14.0)"
+  }
+ ],
+ "rows": [],
+ "utc_end": "2026-12-05T12:35:38Z",
+ "elapsed_s": 31.8,
+ "ncmd": 16
+}

@@ -1,0 +1,3 @@
+path=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/acceptance_726/fp_bridge_active/build/initrd-fp-p0-wp12s11r5-fpba.cpio
+sha256=7b90f7794a86d88cecfdfc3d1110cd3deb1f69b0523f7e84965ab25b1d8ec3bb
+size=110287708

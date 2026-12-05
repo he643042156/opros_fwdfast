@@ -1,0 +1,70 @@
+{
+ "stage": "B48-e1",
+ "utc_start": "2026-12-05T12:44:44Z",
+ "checks": [
+  {
+   "name": "E1_inst01_setup_ok",
+   "ok": true,
+   "detail": "lan2 port+addr+arp"
+  },
+  {
+   "name": "E1_inst01_fp_bridge_active_1",
+   "ok": true,
+   "detail": "active=1"
+  },
+  {
+   "name": "E1_inst01_burst_3_of_3",
+   "ok": true,
+   "detail": "delivered_slowpath,delivered_slowpath,delivered_slowpath"
+  },
+  {
+   "name": "E1_inst02_setup_ok",
+   "ok": true,
+   "detail": "lan2 port+addr+arp"
+  },
+  {
+   "name": "E1_inst02_fp_bridge_active_1",
+   "ok": true,
+   "detail": "active=1"
+  },
+  {
+   "name": "E1_inst02_burst_3_of_3",
+   "ok": true,
+   "detail": "delivered_slowpath,delivered_slowpath,delivered_slowpath"
+  },
+  {
+   "name": "E1_inst03_setup_ok",
+   "ok": true,
+   "detail": "lan2 port+addr+arp"
+  },
+  {
+   "name": "E1_inst03_fp_bridge_active_1",
+   "ok": true,
+   "detail": "active=1"
+  },
+  {
+   "name": "E1_inst03_burst_3_of_3",
+   "ok": true,
+   "detail": "delivered_slowpath,delivered_slowpath,delivered_slowpath"
+  },
+  {
+   "name": "E1_inst04_setup_ok",
+   "ok": true,
+   "detail": "lan2 port+addr+arp"
+  },
+  {
+   "name": "E1_inst04_fp_bridge_active_1",
+   "ok": true,
+   "detail": "active=1"
+  },
+  {
+   "name": "E1_inst04_burst_3_of_3",
+   "ok": true,
+   "detail": "delivered_slowpath,delivered_slowpath,delivered_slowpath"
+  }
+ ],
+ "rows": [],
+ "utc_end": "2026-12-05T12:47:10Z",
+ "elapsed_s": 146.4,
+ "ncmd": 81
+}

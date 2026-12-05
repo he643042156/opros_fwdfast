@@ -1,0 +1,78 @@
+{
+ "utc": "2026-12-05T13:10:29Z",
+ "checks": {
+  "external_lock_held": {
+   "ok": true,
+   "detail": "external holder"
+  },
+  "boot_reached_cli": {
+   "ok": true,
+   "detail": "elapsed=8s"
+  },
+  "serial_no_crash": {
+   "ok": true,
+   "detail": "{'bytes': 57362, 'starting_kernel': 1, 'oops': 0, 'panic': 0, 'bug': 0, 'watchdog': 0, 'restart_task': 0, 'symbol_get': 0}"
+  },
+  "serial_no_symbol_get": {
+   "ok": true,
+   "detail": "{'bytes': 57362, 'starting_kernel': 1, 'oops': 0, 'panic': 0, 'bug': 0, 'watchdog': 0, 'restart_task': 0, 'symbol_get': 0}"
+  },
+  "verify_fit_tftp_bytes": {
+   "ok": true,
+   "detail": "127523887"
+  },
+  "cli_login_ok": {
+   "ok": true,
+   "detail": "elapsed=10s"
+  },
+  "write_sect_0_0": {
+   "ok": true,
+   "detail": "0/0"
+  },
+  "version_7_26beta7": {
+   "ok": true,
+   "detail": "                   uptime: 29s                \n                  version: 7.26beta7          \n               build-time: 2026-11-19 12:13:35\n         "
+  },
+  "export_diff_0_0": {
+   "ok": true,
+   "detail": "{'added': [], 'removed': [], 'n_added': 0, 'n_removed': 0}"
+  },
+  "no_test_residue": {
+   "ok": true,
+   "detail": "\n\nFlags: I - INVALID\nColumns: ADDRESS, NETWORK, INTERFACE, VRF\n#   ADDRESS       NETWORK   INTERFACE  VRF \n;;; lab\n0 I 10.0.2.15/24  10.0.2.0  *2         main\nFlags: D - DYNAMIC; C - COMPLETE\nColumns: ADDRESS, MAC-ADDRESS, INTERFACE, VRF, STATUS\n#    ADDRESS         MAC-ADDRESS        INTERFACE  VRF   STATUS   \n0 DC 192.168.50.112  12:83:18:64:A3:50  lan4       main  reachable"
+  },
+  "dmesg_no_crash": {
+   "ok": true,
+   "detail": "~ # 0\n0\n[   15.860208] portinfo: get_drvinfo #2 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1\n[   15.868487] portinfo: get_drvinfo #3 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1\n[   15.896261] ros"
+  },
+  "dmesg_zero_symbol_get": {
+   "ok": true,
+   "detail": "~ # 0\n0\n[   15.860208] portinfo: get_drvinfo #2 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1\n[   15.868487] portinfo: get_drvinfo #3 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1\n[   15.896261] ros"
+  },
+  "mgmt_alive": {
+   "ok": true,
+   "detail": "tcp22+ping"
+  },
+  "G6VERIFY_verdict": {
+   "ok": true,
+   "detail": "13/13"
+  }
+ },
+ "serial": {
+  "bytes": 57362,
+  "starting_kernel": 1,
+  "oops": 0,
+  "panic": 0,
+  "bug": 0,
+  "watchdog": 0,
+  "restart_task": 0,
+  "symbol_get": 0
+ },
+ "export_diff": {
+  "added": [],
+  "removed": [],
+  "n_added": 0,
+  "n_removed": 0
+ },
+ "utc_last": "2026-12-05T13:10:52Z"
+}

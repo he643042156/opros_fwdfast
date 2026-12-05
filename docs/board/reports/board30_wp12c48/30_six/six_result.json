@@ -1,0 +1,225 @@
+{
+ "stage": "B46-six",
+ "utc_start": "2026-12-05T12:04:14Z",
+ "checks": [
+  {
+   "name": "six_write_sect_0_0",
+   "ok": true,
+   "detail": "['0', '0']"
+  },
+  {
+   "name": "six_version_7_26beta7",
+   "ok": true,
+   "detail": "                   uptime: 5m6s               \n                  version: 7.26beta7          \n               build-time: 2026-11-19 12:13:35\n              free-memory: 112.9MiB           \n            "
+  },
+  {
+   "name": "six_lan2_lan3_link_ok",
+   "ok": true,
+   "detail": "{\"ether3\": \"link-ok\", \"lan2\": \"link-ok\", \"lan3\": \"link-ok\", \"lan4\": \"link-ok\"}"
+  },
+  {
+   "name": "six_oob_armed",
+   "ok": true,
+   "detail": "peer nc 192.168.70.1 2222"
+  },
+  {
+   "name": "six_board_ping_peer_3_3",
+   "ok": true,
+   "detail": "            56  64 1ms217us  \n    1 192.168.70.2                               56  64 903us     \n    2 192.168.70.2                               56  64 835us     \n    sent=3 received=3 packet-loss=0% min-rtt=835us avg-rtt=985us \n   max-rtt=1ms217us "
+  },
+  {
+   "name": "IF06_r1_lan2_link_ok",
+   "ok": true,
+   "detail": "{\"ether3\": \"link-ok\", \"lan2\": \"link-ok\", \"lan3\": \"link-ok\", \"lan4\": \"link-ok\"}"
+  },
+  {
+   "name": "IF06_r1_atu_entry",
+   "ok": true,
+   "detail": "{\"mac\": \"02:dd:57:38:c6:11\", \"vid\": 1, \"port_mask\": 4, \"aging\": 255, \"static\": 1}"
+  },
+  {
+   "name": "IF06_r1_atu_count_plus1",
+   "ok": true,
+   "detail": "before={\"count\": 3, \"table\": 2048, \"truncated\": 0, \"seq\": 1} after={\"count\": 4, \"table\": 2048, \"truncated\": 0, \"seq\": 3}"
+  },
+  {
+   "name": "IF06_r1_atu_entry_gone",
+   "ok": true,
+   "detail": "absent"
+  },
+  {
+   "name": "IF06_r1_atu_count_back",
+   "ok": true,
+   "detail": "before={\"count\": 3, \"table\": 2048, \"truncated\": 0, \"seq\": 1} after_remove={\"count\": 3, \"table\": 2048, \"truncated\": 0, \"seq\": 4}"
+  },
+  {
+   "name": "IF06_r2_lan2_link_ok",
+   "ok": true,
+   "detail": "{\"ether3\": \"link-ok\", \"lan2\": \"link-ok\", \"lan3\": \"link-ok\", \"lan4\": \"link-ok\"}"
+  },
+  {
+   "name": "IF06_r2_atu_entry",
+   "ok": true,
+   "detail": "{\"mac\": \"02:dd:57:38:c6:11\", \"vid\": 1, \"port_mask\": 4, \"aging\": 255, \"static\": 1}"
+  },
+  {
+   "name": "IF06_r2_atu_count_plus1",
+   "ok": true,
+   "detail": "before={\"count\": 3, \"table\": 2048, \"truncated\": 0, \"seq\": 5} after={\"count\": 4, \"table\": 2048, \"truncated\": 0, \"seq\": 7}"
+  },
+  {
+   "name": "IF06_r2_atu_entry_gone",
+   "ok": true,
+   "detail": "absent"
+  },
+  {
+   "name": "IF06_r2_atu_count_back",
+   "ok": true,
+   "detail": "before={\"count\": 3, \"table\": 2048, \"truncated\": 0, \"seq\": 5} after_remove={\"count\": 3, \"table\": 2048, \"truncated\": 0, \"seq\": 8}"
+  },
+  {
+   "name": "IF06_two_rounds_consistent",
+   "ok": true,
+   "detail": "[True, True]"
+  },
+  {
+   "name": "IF07_mdb_listed",
+   "ok": false,
+   "detail": "Flags: D - DYNAMIC\nColumns: GROUP, ON-INTERFACE, BRIDGE\n#   GROUP              ON-INTERFACE  BRIDGE\n0 D ff02::2            s11mdb        s11mdb\n1 D ff02::6a           s11mdb        s11mdb\n2 D ff02::1:ff00:0     s11mdb        s11mdb\n3 D ff02::1:ffd4:b6a2  s11mdb        s11mdb"
+  },
+  {
+   "name": "IF07_atu_multicast_entry",
+   "ok": false,
+   "detail": "absent; entries=3"
+  },
+  {
+   "name": "SW11_atu_port2_static",
+   "ok": false,
+   "detail": "{'entry': None, 'port2': False}"
+  },
+  {
+   "name": "SW11_mdb_atu_gone",
+   "ok": true,
+   "detail": "absent"
+  },
+  {
+   "name": "SW02_join_pcr2_matrix_44",
+   "ok": false,
+   "detail": "{\"pcr\": 4194304, \"matrix\": 64, \"pmcr\": 385803, \"psc\": 1048320}"
+  },
+  {
+   "name": "SW02_cpu_bit_and_lan3_4_cpu_only",
+   "ok": true,
+   "detail": "{\"3\": {\"pcr\": 4194304, \"matrix\": 64, \"pmcr\": 385803, \"psc\": 1048336}, \"4\": {\"pcr\": 4194304, \"matrix\": 64, \"pmcr\": 385803, \"psc\": 1048336}}"
+  },
+  {
+   "name": "SW02_mfc_union_44",
+   "ok": true,
+   "detail": "{\"mfc\": 1145324544, \"BC\": 68, \"UNM\": 68, \"UNU\": 68}"
+  },
+  {
+   "name": "SW02_remove_pcr2_matrix_40",
+   "ok": true,
+   "detail": "{\"pcr\": 4194304, \"matrix\": 64, \"pmcr\": 385803, \"psc\": 1048336}"
+  },
+  {
+   "name": "SW02_board_alive",
+   "ok": true,
+   "detail": "tcp22+ping"
+  },
+  {
+   "name": "SW08_counter_table_named",
+   "ok": true,
+   "detail": "n=48 names=[\"custom drop packet\", \"driver rx byte\", \"driver rx packet\", \"driver tx byte\", \"driver tx packet\", \"flags_0\", \"flags_1\", \"policy drop packet\", \"rx 1024-1518\", \"rx 128-255\", \"rx 256-511\", \"rx 512-1023\", \"rx 64\", \"rx 65-127\", \"rx align err\", \"rx broadcast\", \"rx byte\", \"rx control\", \"rx drop\", \"rx fcs err\", \"rx fragment\", \"rx jabber\", \"rx length err\", \"rx multicast\", \"rx packet\", \"rx pause\", \"rx too long\", \"rx too short\", \"rx unicast\", \"tx 1024-1518\", \"tx 128-255\", \"tx 256-511\", \"tx 512-1023\", \"tx 64\", \"tx 65-127\", \"tx broadcast\", \"tx collison\", \"tx deferred\", \"tx drop\", \"tx excessive col\", \"tx fcs err\", \"tx late col\", \"tx multi col\", \"tx multicast\", \"tx packet\", \"tx pause\", \"tx single col\", \"tx unicast\"]"
+  },
+  {
+   "name": "SW08_required_counter_classes",
+   "ok": true,
+   "detail": "{'tx unicast': True, 'rx unicast': True, 'tx byte': True, 'rx byte': True, 'rx control': True, 'rx length': True, 'drop': True}"
+  },
+  {
+   "name": "SW08_tx_unicast_growth",
+   "ok": true,
+   "detail": "eth2 tx unicast=30 tx packet=30"
+  },
+  {
+   "name": "B05_lan3_rx_growth_via_short",
+   "ok": true,
+   "detail": "eth3 rx unicast=30 rx packet=30"
+  },
+  {
+   "name": "B05_kernel_eth3_rx_growth",
+   "ok": true,
+   "detail": "{\"eth1.tx_packets\": 0, \"eth1.rx_bytes\": 0, \"eth1.tx_bytes\": 0, \"eth1.rx_dropped\": 0, \"eth1.tx_dropped\": 0, \"eth2.rx_packets\": 0, \"eth2.tx_packets\": 60, \"eth2.rx_bytes\": 0, \"eth2.tx_bytes\": 36420, \"eth2.rx_dropped\": 0, \"eth2.tx_dropped\": 0, \"eth3.rx_packets\": 30, \"eth3.tx_packets\": 0, \"eth3.rx_bytes\": 36540, \"eth3.tx_bytes\": 0, \"eth3.rx_dropped\": 0, \"eth3.tx_dropped\": 0}"
+  },
+  {
+   "name": "SW08_silent_window_zero",
+   "ok": true,
+   "detail": "eth2 txu=0 rxu=0 eth3 rxu=0"
+  },
+  {
+   "name": "six_dmesg_crash_0",
+   "ok": false,
+   "detail": "~ # 0"
+  }
+ ],
+ "rows": [
+  {
+   "item": "WP12S11-IF-06",
+   "path": "interface/bridge/host",
+   "action": "bridge host add/remove -> ATU static VID1 port_mask 0x04",
+   "status": "PASS",
+   "note": "short present (lan2 link-ok); two rounds; evidence=$S/board28_wp12c46/30_six; details=[{\"round\": 1, \"entry\": {\"mac\": \"02:dd:57:38:c6:11\", \"vid\": 1, \"port_mask\": 4, \"aging\": 255, \"static\": 1}, \"header_before\": {\"count\": 3, \"table\": 2048, \"truncated\": 0, \"seq\": 1}, \"header_added\": {\"count\": 4, \"table\": 2048, \"truncated\": 0, \"seq\": 3}, \"header_removed\": {\"count\": 3, \"table\": 2048, \"truncated\": 0, \"seq\": 4}}, {\"round\": 2, \"entry\": {\"mac\": \"02:dd:57:38:c6:11\", \"vid\": 1, \"port_mask\": 4, \"aging\": 255, \"static\": 1}, \"header_before\": {\"count\": 3, \"table\": 2048, \"truncated\": 0, \"seq\": 5}, \"header_added\": {\"count\": 4, \"table\": 2048, \"truncated\": 0, \"seq\": 7}, \"header_removed\": {\"count\": 3, \"table\": 2048, \"truncated\": 0, \"seq\": 8}}]",
+   "evidence": "",
+   "utc": "2026-12-05T12:04:53Z"
+  },
+  {
+   "item": "WP12S11-IF-07",
+   "path": "interface/bridge/mdb",
+   "action": "mdb add 239.1.1.1 vid1 lan2 -> print + ATU static",
+   "status": "FAIL",
+   "note": "short present; mdb_listed=False; atu=null; evidence=$S/board28_wp12c46/30_six",
+   "evidence": "",
+   "utc": "2026-12-05T12:05:40Z"
+  },
+  {
+   "item": "WP12S11-SW-11",
+   "path": "interface/bridge/mdb (ATU cross-check)",
+   "action": "ATU entry port=2 static=1 then delete mdb -> gone",
+   "status": "FAIL",
+   "note": "port2=False static=None removed_gone=True; evidence=$S/board28_wp12c46/30_six",
+   "evidence": "",
+   "utc": "2026-12-05T12:05:40Z"
+  },
+  {
+   "item": "WP12S11-SW-02",
+   "path": "interface/ethernet/switch",
+   "action": "bridge join/leave -> PCR2 matrix 0x44/0x40",
+   "status": "FAIL",
+   "note": "join={\"pcr\": 4194304, \"matrix\": 64, \"pmcr\": 385803, \"psc\": 1048320} remove={\"pcr\": 4194304, \"matrix\": 64, \"pmcr\": 385803, \"psc\": 1048336} cpu_keep=True mfc=True alive=True; evidence=$S/board28_wp12c46/30_six",
+   "evidence": "",
+   "utc": "2026-12-05T12:05:47Z"
+  },
+  {
+   "item": "WP12S11-SW-08",
+   "path": "interface/ethernet/switch (MIB/RMON)",
+   "action": "ethtool -S eth2 >=41 counters; static-ARP ping 30x -> tx growth; silent 10 s delta 0",
+   "status": "PASS",
+   "note": "n=48 required={\"tx unicast\": true, \"rx unicast\": true, \"tx byte\": true, \"rx byte\": true, \"rx control\": true, \"rx length\": true, \"drop\": true} tx_unicast=30 silent_tx=0; short present; evidence=$S/board28_wp12c46/30_six",
+   "evidence": "",
+   "utc": "2026-12-05T12:06:02Z"
+  },
+  {
+   "item": "WP12S11-B-05",
+   "path": "interface/ethernet/switch (MIB rx)",
+   "action": "MIB rx increment with real cable traffic; silent negative",
+   "status": "PASS",
+   "note": "re-cable upgrade: lan2 egress crosses the short and is received on lan3; eth3 rx unicast=30 rx packet=30 kernel_eth3_rx=30; silent=0; evidence=$S/board28_wp12c46/30_six",
+   "evidence": "",
+   "utc": "2026-12-05T12:06:02Z"
+  }
+ ],
+ "utc_end": "2026-12-05T12:06:02Z",
+ "elapsed_s": 107.6,
+ "ncmd": 84
+}

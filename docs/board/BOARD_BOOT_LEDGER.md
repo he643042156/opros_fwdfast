@@ -1170,3 +1170,43 @@ dirs `07_rate_test/` and `08_cleanup_diff/` are empty — that evidence lives in
 - 证据：`$S/acceptance_726/punt_race/board_run_20261205T090413Z/`、
   `$S/board29_wp12c47/90_cleanup/`；仓库
   `docs/board/reports/board29_wp12c47/`。
+
+## Boot #48 — items-2/3/4 终局闭环（2026-12-05）
+
+- 目的：wp12s11r5 fp_bridge_active 修复上板门（item 3）、IT-BR-01 CPU-punt
+  竞态追猎（item 2，生产相 + cpu_mib 仪器相）、B-02(b) 台账行追加（item 4）。
+- 生产镜像：FIT `6cd30b70…`/127,523,887 B（kernel #142 `44b7a414…`；
+  packet_hook `315586dc…` 两处；initrd `7b90f779…`）；诊断镜像：
+  FIT `216acc09…`（cpu_mib `eee3c881…`，仅 phase 2）。
+- 门禁：G0 32/32；G1 **74/74**（含 verdict；verdict 自计 73/73），
+  **dmesg 0 `failing symbol_get`**；G2 官方奇偶 **36/36**。
+- item-3：桥 `fb-test` 后 `fp_bridge_active`=**1**；无 ETH_P_ALL tap 下
+  6 帧 64 B → `fp_bridge_counter [6,636,0,0]`（106 B/帧）；回归
+  B-01/IF-07/SW-11/IT-BR-02 V 20/20；parity C1/C2/C5 13/13；C19 有界
+  （lan4 drop 32.1 s/back 43.2 s；后端 `LAG group 0 enabled: ports 3+4`
+  →`disabled (member 3 left)`；0 crash；PTGC 窗口快照因 RouterOS 脚本
+  不支持 shell 重定向而不可得，登记为仪器限制）。
+- item-2：phase 1（生产 FIT）按 Boot #46 前奏重建（six 首跑复现 5 项已
+  登记缺陷、修正 pass 0 fail、SW-03 #141/#142 语义、无 wedge）后 E1
+  4 新桥×(1+3)=16/16；churn N=50=200/200（Wilson [0.9812,1.0]）。
+  phase 2（诊断 FIT）：G1 21/21；cpu_mib 标定 valid（背景 2.75 pps，
+  est 32.5≈30）；前奏+E1 16/16；板内清洁探针 50/50（45 帧
+  cpu/e2rx/fp +1，5 帧背景突发 +16/+9，5 s 背景 1 包）；仪器版
+  churn N=30=120/120、steady N=20=80/80。两相共 482 帧全部交付，
+  **未复现** Boot #46 的 0/30；IT-BR-01 维持 **NOT-CLOSED**（S-10
+  narrowing evidence）。诚实限定：CPU 端口 MIB 被 lan4 管理流量污染
+  （SSH 驱动窗口约 48 包/帧），逐帧 H3 判别需用板内清洁探针。
+- G6：初清 /export 2 增 1 删（cleanup 自身速率行 + lab 默认路由缺失，
+  Boot #46 同型）→ 生产 FIT 验证 boot 14/14：/export 0/0、
+  write-sect 0/0、无残留、0 crash、0 symbol_get；断电 hold 32 s、
+  relay `c110…`、ping 100% loss、板卡 OFF、锁 FREE。
+- 台账：`9804500e…`（1,432 行）→ `4c6cb174…`（1,441 行），+9 行，
+  batch `WP12S11R5`（含 item-4 B-02(b) 行）。
+- 异常/判据修正：G1 首跑 relay 预查询空回包与 fp_allowed `1 0` 解析；
+  item-3 eth2 首字段提示符解析；six/SW-03 首版过期判据；诊断 G1
+  debugfs 未挂载；cpu_mib 观测者污染；C19 PTGC 仪器不可得。均保留
+  首跑并记录修正。
+- 证据：`$S/board30_wp12c48/`；仓库
+  `docs/board/reports/board30_wp12c48/`、
+  `docs/campaign/bridge2_fidelity/wp12s11r5_*`、
+  `docs/exemptions/wp12s11r5_fpba_gpl_export_s1.md`。

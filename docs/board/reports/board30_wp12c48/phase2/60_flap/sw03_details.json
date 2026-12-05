@@ -1,0 +1,49 @@
+{
+ "pre": {
+  "pcr": 4194304,
+  "matrix": 64,
+  "pmcr": 385803,
+  "psc": 1048320,
+  "mfc_bc": 68,
+  "iso1": 4
+ },
+ "down": {
+  "pcr": 4194304,
+  "matrix": 64,
+  "pmcr": 361216,
+  "psc": 1048336,
+  "mfc_bc": 64,
+  "iso1": 0
+ },
+ "up": {
+  "pcr": 4194304,
+  "matrix": 64,
+  "pmcr": 385803,
+  "psc": 1048320,
+  "mfc_bc": 68,
+  "iso1": 4
+ },
+ "links": [
+  {
+   "ether3": "link-ok",
+   "lan2": "link-ok",
+   "lan3": "link-ok",
+   "lan4": "link-ok"
+  },
+  {
+   "ether3": "link-ok",
+   "lan2": "no-link",
+   "lan3": "no-link",
+   "lan4": "link-ok"
+  },
+  {
+   "ether3": "link-ok",
+   "lan2": "link-ok",
+   "lan3": "link-ok",
+   "lan4": "link-ok"
+  }
+ ],
+ "watchdog": 0,
+ "crash": 0,
+ "mgmt": true
+}

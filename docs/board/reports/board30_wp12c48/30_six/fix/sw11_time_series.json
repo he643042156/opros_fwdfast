@@ -1,0 +1,38 @@
+[
+ {
+  "t": 0.0,
+  "mdb_has": false,
+  "atu_has": false,
+  "atu_entry": null
+ },
+ {
+  "t": 0.5,
+  "mdb_has": false,
+  "atu_has": false,
+  "atu_entry": null
+ },
+ {
+  "t": 1.0,
+  "mdb_has": false,
+  "atu_has": false,
+  "atu_entry": null
+ },
+ {
+  "t": 2.0,
+  "mdb_has": false,
+  "atu_has": false,
+  "atu_entry": null
+ },
+ {
+  "t": 5.0,
+  "mdb_has": false,
+  "atu_has": false,
+  "atu_entry": null
+ },
+ {
+  "t": 10.0,
+  "mdb_has": false,
+  "atu_has": false,
+  "atu_entry": null
+ }
+]

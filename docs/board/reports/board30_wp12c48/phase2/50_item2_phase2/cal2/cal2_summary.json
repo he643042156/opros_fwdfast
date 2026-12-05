@@ -1,0 +1,244 @@
+{
+ "N": 30,
+ "background": {
+  "dt_s": 5.09,
+  "cpu_delta": 14,
+  "netdev_delta": 0,
+  "cpu_pps": 2.75,
+  "cm0": {
+   "cpu_rx_packet": 1491,
+   "cpu_rx_unicast": 1491,
+   "cpu_rx_multicast": 0,
+   "cpu_rx_broadcast": 0,
+   "cpu_rx_drop": 0,
+   "cpu_tx_unicast": 2333,
+   "cpu_tx_drop": 0,
+   "cpu_rx_byte": 232129,
+   "cpu_tx_byte": 258278
+  },
+  "cm1": {
+   "cpu_rx_packet": 1505,
+   "cpu_rx_unicast": 1505,
+   "cpu_rx_multicast": 0,
+   "cpu_rx_broadcast": 0,
+   "cpu_rx_drop": 0,
+   "cpu_tx_unicast": 2360,
+   "cpu_tx_drop": 0,
+   "cpu_rx_byte": 233498,
+   "cpu_tx_byte": 260571
+  }
+ },
+ "burst": {
+  "dt_s": 127.36,
+  "cpu_delta": 383,
+  "netdev_delta": 62,
+  "inject_tx": 108,
+  "expected_bg": 350.5,
+  "est_injected": 32.5,
+  "send": [
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   },
+   {
+    "out": "~ # UDP_RC=0",
+    "err": null,
+    "dt": 4.01,
+    "bytes_sent": 64
+   }
+  ],
+  "cm2": {
+   "cpu_rx_packet": 1529,
+   "cpu_rx_unicast": 1529,
+   "cpu_rx_multicast": 0,
+   "cpu_rx_broadcast": 0,
+   "cpu_rx_drop": 0,
+   "cpu_tx_unicast": 2398,
+   "cpu_tx_drop": 0,
+   "cpu_rx_byte": 235660,
+   "cpu_tx_byte": 264243
+  },
+  "cm3": {
+   "cpu_rx_packet": 1912,
+   "cpu_rx_unicast": 1912,
+   "cpu_rx_multicast": 0,
+   "cpu_rx_broadcast": 0,
+   "cpu_rx_drop": 0,
+   "cpu_tx_unicast": 3082,
+   "cpu_tx_drop": 0,
+   "cpu_rx_byte": 272097,
+   "cpu_tx_byte": 329970
+  }
+ },
+ "instrument_valid": true
+}

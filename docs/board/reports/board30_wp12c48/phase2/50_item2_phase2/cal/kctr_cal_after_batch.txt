@@ -1,0 +1,6 @@
+~ # eth2.rx_packets=43
+eth2.tx_packets=81
+eth2.rx_bytes=7234
+eth2.tx_bytes=4610
+eth2.rx_dropped=0
+eth2.tx_dropped=2
