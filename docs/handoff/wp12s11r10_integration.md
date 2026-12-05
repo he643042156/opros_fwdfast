@@ -272,6 +272,7 @@ bootm 0x86000000
   - `mesh: MIO cmd` 计数 A=1443、B=1426；`/interface mesh fdb print count-only` = **256/256**；
   - 接口 stats 双向非零；无 Oops/BUG（唯一 `panic=0` 命中为 cmdline 假阳性）。
 - **重要行为观察**：官方 daemon 对 `port-type=auto|ethernet`（active-port-type=`ethernet-bridge`）选择 cfg **0x18101**（bit8 明文路由 A + bit16 接受普通帧），数据面走**普通 L2 转发**；线上是明文 ARP/IPv4（源 MAC 为 mesh MAC），**不产生 0x9aaa shim**。`port-type=wireless`（active=`wireless`）在本 virtio 以太链路上 ping 100% 失败，仍未产生 0x9aaa。故“官方 daemon + 以太口 → 0x9aaa”这一恢复报告预期不成立，属官方按端口类型选择配置的行为，不是内核缺陷。
+- 产物口径：run4 双客机使用 initrd `5acaab93…`（mesh.ko `f12cb6d7…` 与最终产物一致；ovpn.ko 为修复前版本，与本门无关）；最终 initrd `3383bcd4…` 相对其仅新增 helper 成员并更新 ovpn.ko，mesh.ko 与用户态 daemon 未变。run6 在最终 initrd 上复验了内核 0x9aaa 探针、ovpn 与 macsec。
 - 单客机双实例（run2/run3）的 ping 是**本机地址短路**（`ip route get 192.168.111.2` → `local … dev lo`），不能作为数据面证据；已如实记录并改用双客机拓扑。
 
 #### 5.3.2 0x9aaa 封装路径（`mesh_probe`，官方 UAPI）
