@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# Out-of-tree Kbuild for the recovered RouterOS ovpn.ko.  Build against the
+# #147 kernel tree only after the macsec wave releases it; see the recovery
+# dossier for the exact command line.
+#
+obj-m += ovpn.o
+
+ovpn-y := ovpn_main.o ovpn_file.o ovpn_task.o ovpn_socket.o ovpn_crypto.o \
+	  ovpn_netdev.o
+
+ccflags-y += -I$(src)

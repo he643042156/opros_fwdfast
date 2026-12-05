@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0
+# Kbuild mirror of Makefile for trees that prefer the Kbuild file name.
+obj-m := mesh.o
+
+mesh-y := mesh_main.o mesh_fdb.o mesh_notify.o mesh_ioctl.o mesh_dp.o \
+	  mesh_abi_check.o
+
+ccflags-y := -I$(src)/../include
+
+KBUILD_EXTRA_SYMBOLS := $(src)/../packet_hook/Module.symvers
+export KBUILD_EXTRA_SYMBOLS

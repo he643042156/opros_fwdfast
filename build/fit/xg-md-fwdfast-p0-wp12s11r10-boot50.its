@@ -1,0 +1,65 @@
+/dts-v1/;
+/ {
+    description = "xg-md-fwdfast-p0-wp12s11r10-boot50-mesh-ovpn-macsec";
+    #address-cells = <1>;
+
+    /*
+     * Boot #50 memory map (must match tools/fit_layout_check.py).
+     * DRAM: [0x80000000, 0xA0000000) 512 MiB (board).
+     *
+     *  [0x80000000, 0x82000000)  U-Boot low reserve (kernel load base is 0x82000000)
+     *  [0x82000000, 0x84850000)  kernel runtime footprint (arm64 Image header
+     *                            image_size = 42,270,720 B; the on-disk Image is
+     *                            41,879,560 B; Image.gz is 17,089,243 B)
+     *  [0x86000000, FIT_END)     FIT source buffer, loaded by U-Boot tftpboot.
+     *                            *** BOOT COMMAND MUST USE `tftpboot 0x86000000`
+     *                            and `bootm 0x86000000`; 0x88000000 is FORBIDDEN
+     *                            (Boot #49 failure: 133.9 MB FIT loaded at
+     *                            0x88000000 ended 0x8FFAF212 and overran the FDT
+     *                            destination 0x8FC00000, U-Boot "fdt overwritten") ***
+     *  [0x8FC00000, 0x8FC05ED5)  fdt (24,293 B, sha256 83ba0217...)
+     *  [0x90000000, RAMDISK_END) ramdisk (uncompressed newc cpio, 120520944 B)
+     *
+     * Margins: kernel end -> FIT base >= 24 MiB; FIT end -> fdt >= 24 MiB;
+     * fdt end -> ramdisk base ~3.9 MiB; ramdisk end -> DRAM top > 300 MiB.
+     * The size-sensitive check is FIT_END < 0x8FC00000; it is verified after
+     * every ITS change by tools/fit_layout_check.py <itb-file>.
+     */
+    images {
+        kernel {
+            description = "k";
+            data = /incbin/("Image.gz-k147");
+            type = "kernel";
+            arch = "arm64";
+            os = "linux";
+            compression = "gzip";
+            load = <0x82000000>;
+            entry = <0x82000000>;
+        };
+        fdt {
+            description = "d";
+            data = /incbin/("dtb-k146-br2.dtb");
+            type = "flat_dt";
+            arch = "arm64";
+            compression = "none";
+            load = <0x8fc00000>;
+        };
+        ramdisk {
+            description = "r";
+            data = /incbin/("initrd-boot50-k147-mesh-ovpn-macsec.cpio");
+            type = "ramdisk";
+            arch = "arm64";
+            os = "linux";
+            compression = "none";
+            load = <0x90000000>;
+        };
+    };
+    configurations {
+        default = "conf";
+        conf {
+            kernel = "kernel";
+            fdt = "fdt";
+            ramdisk = "ramdisk";
+        };
+    };
+};

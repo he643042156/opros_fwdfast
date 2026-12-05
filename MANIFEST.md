@@ -1,10 +1,12 @@
 # MANIFEST — 交付清单、验证与排除记录
 
 - 仓库名：`opros_fwdfast`（用户 2026-12-04 命名指令）
-- 交付快照时间：2026-12-05（CST，服务器 `ax3lab`）
-- 快照点：**bridge2 模块化上板（Boot #49）**
+- 交付快照时间：2026-12-06（CST，服务器 `ax3lab`）
+- 快照点：**Boot #50 备料（服务器侧，未上板）**
+  （内核 `#147` `1d9d8c86…`/17,089,243 B + `mesh.ko` `f12cb6d7…`/320,992 B + `ovpn.ko` `e59b61cf…`/511,408 B + macsec `a985c919…`/454,456 B；组合 initrd `3383bcd4…`/120,927,380 B（1,578 成员）；FIT `c8986d49…`/138,042,735 B，装载基址 0x86000000；QEMU：模块顺序 12/12 + 0 符号错误、mesh 双客机数据面 4/5+5/5 + 0x9aaa 内核探针、ovpn selftest PASS、macsec open-encrypted + 0x88E5/0x88B5、merge gate 123/123 0 FAIL、最终 FIT loader-shim 精确地址整机 boot；`Module.symvers` 基线 `b2d2f7c8…`/565,219 B；零上板、板卡 OFF）
+- 上一快照点（Boot #49）：**bridge2 模块化上板**
   （生产 FIT `b4729890…`/133,886,483 B = 内核 `#146` `b73a1054…`/17,088,750 B（`CONFIG_BRIDGE=n`）+ 独立 `bridge2.ko` `1937f186…`/3,241,824 B（switch 之后装载）；`Module.symvers` 新基线 `00124fcf…`/565,007 B；G0 34/34、G1 83/83、G2 36/36；B-02 frame-types 矩阵 + PVC ACC_FRM + 哨兵 A/B、B-01/IF-07/SW-11/IT-BR-02 V1/V2×5/V5、C1/C2/C5、fp_bridge_active=1、PPP/monitor、C19（mode-0 silent + mode-1×2）全 PASS；G6 验证 boot `/export` 0/0、write-sect 0/0、板卡 OFF、锁 FREE；台账 → `WP12S11R7`）
-- 上一快照点：**items-2/3/4 终局闭环（Boot #48）**
+- 更早快照点（Boot #48）：**items-2/3/4 终局闭环**
   （生产 FIT `6cd30b70…`/127,523,887 B = 内核 `#142` `44b7a414…` +
   packet_hook `315586dc…`（两处，GPL 导出修复）+ `en7581_fp 9b87d899…`；
   fp_bridge_active 板级门 **PASS**（桥 up 后 =1、实 punt 6 帧 →
@@ -15,24 +17,42 @@
   （NOT-CLOSED）；B-02(b) 台账行追加；G6 验证 boot `/export` 0/0、
   write-sect 0/0、板卡 OFF、锁 FREE；台账 `9804500e…` → `4c6cb174…`）
 
-- 文件总数：**1523**；总字节：**35,746,078**（约 34.09 MiB）
-  —— 统计 **不含本文件 `MANIFEST.md` 与各 `SHA256SUMS` 清单（顶层、`modules/`、报告目录）**（由交付流程生成）。`modules/` 的 213 个文件也不含其自身的 `SHA256SUMS.modules`。
+- 文件总数：**1557**；总字节：**36,180,279**（约 34.50 MiB）
+  —— 统计 **不含本文件 `MANIFEST.md` 与各 `SHA256SUMS` 清单（顶层、`modules/`、报告目录）**（由交付流程生成）。`modules/` 的 233 个文件也不含其自身的 `SHA256SUMS.modules`。
 
 ## 1. 分节统计
 
 | 分节 | 文件数 | 字节数 |
 |---|---:|---:|
 | `base/` | 2 | 3,037 |
-| `kernel/` | 45 | 1,654,140 |
-| `modules/` | 213 | 3,833,675 |
+| `kernel/` | 45 | 1,653,214 |
+| `modules/` | 233 | 4,009,428 |
 | `ponwrt/` | 6 | 612,092 |
-| `build/` | 22 | 122,764 |
+| `build/` | 30 | 180,558 |
 | `harness/` | 65 | 732,805 |
-| `docs/` | 1168 | 28,787,565 |
+| `docs/` | 1174 | 28,972,821 |
 | 顶层（`README.md`、`.gitignore`） | 2 | 16,324 |
-| **合计** | **1523** | **35,746,078** |
+| **合计** | **1557** | **36,180,279** |
 
-文档分节：`docs/notes` 88、`docs/board` 676（含 board 报告）、`docs/campaign` 21、`docs/exemptions` 6、`docs/handoff` 3、`docs/` 顶层 5。
+文档分节：`docs/notes` 88、`docs/board` 997（含 board 报告）、`docs/campaign` 69、`docs/exemptions` 7、`docs/handoff` 4、`docs/recovery` 4、`docs/` 顶层 5。
+
+### 1.0 本次追加快照（Boot #50 备料，2026-12-06）
+
+| 文件 | 变更 | sha256 |
+|---|---|---|
+| `kernel/config/xg-040g-md-realdev.config` | **更新为 #147 精确态**（结束未提交状态） | `3751ad06a53c52f20f7953f4f01ff6eab583a14e091d52a9a4b6ff4e4e5a76d1` |
+| `modules/mesh/`（9 源文件 + `tools/mesh_probe.c`） | **新增** 恢复源码树（含 D-1/D-2 修正） | 见 `modules/SHA256SUMS.modules` |
+| `modules/ovpn/`（9 源文件 + `tools/ovpn_selftest.c`） | **新增** 恢复源码树（含 D-4/D-5/D-6 修正） | 见 `modules/SHA256SUMS.modules` |
+| `docs/recovery/wp12s11r9_mesh_recovery.md` | **新增** mesh REA 恢复报告（`cfd4c114…`） | 见 `SHA256SUMS` |
+| `docs/recovery/wp12s11r9_ovpn_recovery.md` | **新增** ovpn REA 恢复报告（`8addcbb0…`） | 见 `SHA256SUMS` |
+| `docs/recovery/wp12s11r9_macsec_impl.md` | **新增** macsec 实施报告（`f8492b1a…`） | 见 `SHA256SUMS` |
+| `docs/recovery/wp12s11r9_boot50_fit_spec.md` | **新增** Boot #50 FIT 规格（`7c8788cd…`） | 见 `SHA256SUMS` |
+| `build/fit/xg-md-fwdfast-p0-wp12s11r10-boot50.its` | **新增** Boot #50 ITS（含 6 区内存映射注释；装载基址 0x86000000） | 见 `SHA256SUMS` |
+| `build/fit/fit_layout_check.py`、`fit_member_proof.py`、`verify_initrd.py`、`bootshim.S`、`run_boot50_qemu.sh`、`run_boot50_pair.sh`、`k1_merge_gate_boot50.py` | **新增** FIT/initrd 校验、QEMU hub/双客机与 merge gate 工具 | 见 `SHA256SUMS` |
+| `docs/handoff/wp12s11r10_integration.md` | **新增** 本波集成验收报告（构建/FIT/QEMU/门禁/待证） | `7f856cca66d5a68e21c1f196c43735378a687cfd273e586c1a42e498d810041c` |
+| `docs/exemptions/wp12s11r10_mesh_ovpn_deviations.md` | **新增** D-1…D-6 偏离/豁免登记（含 REA 证据与回退点） | `011370b8a35edc0e8bfa6a01c878c2bc14639752c343f7b05f88408335c723d0` |
+| `docs/RESEARCH-STATE.md`、`MANIFEST.md` | 追加 Boot #50 备料快照与本节 | 见 `SHA256SUMS` |
+| `modules/README.md`、`modules/SHA256SUMS.modules`、`SHA256SUMS` | 更新模块清单与校验 | 见文件 |
 
 ### 1.0 本次追加快照（Boot #49，2026-12-05）
 
@@ -272,6 +292,14 @@ QEMU initrd = `59376287…`/113,585,792 B。
 - 强模式 `(password|passwd|secret|token)[[:space:]]*[:=][[:space:]]*[A-Za-z0-9_./+-]{12,}`：**0 命中**；`BEGIN … PRIVATE KEY` 实际材料：**0**；`*.pem`/`*.key`/`id_rsa*`：**0**。
 - Boot #49 报告目录增量：串口/dmesg/transcript 中 `password`/`secret` 术语均为测试对象名或内核文案；台账行不含凭据值。
 - 结论：本次增量 **0 真实凭据（零容忍通过）**。
+
+### 4.4 本波增量（Boot #50 备料，2026-12-06）
+
+- 扫描范围：本波新增/修改的源文件（`modules/mesh/`、`modules/ovpn/`）、恢复报告、集成报告、豁免记录、ITS/工具脚本与状态文档。
+- 模式：`password`、`passwd`、`token`、`secret`、`credential`、`SSHPASS`、`ROS_PASSWORD`、`sshpass -p`、`BEGIN ... PRIVATE KEY`（大小写不敏感）。
+- 结果：**0 条真实凭据命中**（共 9 行说明性术语/占位符：集成报告与 ovpn 恢复报告中的 `password=<一次性>`、扫描模式自身的文字、MANIFEST 假阳性说明；均不含任何值）；`-----BEGIN` 私钥块 **0**。
+- 证据：`build/fit` 仅含脚本/ITS；未提交 FIT/initrd/日志/二进制（`.gitignore` 排除）。
+
 
 ## 5. 明确排除的内容及原因
 

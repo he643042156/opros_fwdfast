@@ -3,7 +3,7 @@
 ## 1. 快照来源与时间
 
 - 来源：实验服务器 `/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod`
-- 快照时间：**2026-12-04 S-10 战役终态（Boot #42）**；**2026-12-05 Boot #49 追加 `bridge2/`（WP12S11R7 bridge2 模块化）**（服务器时间）
+- 快照时间：**2026-12-04 S-10 战役终态（Boot #42）**；**2026-12-05 Boot #49 追加 `bridge2/`（WP12S11R7 bridge2 模块化）**；**2026-12-06 Boot #50 追加 `mesh/`、`ovpn/`（wp12s11r10 集成构建）**（服务器时间）
 - 方式：按既有 mirror recipe 同步（排除 `*.o`、`*.ko`、`*.a`、`*.mod`、`*.mod.c`、
   `*.cmd`、`.*.cmd`、`*.d`、`.tmp_versions`、`modules.order`、`Module.symvers`、
   `*.tar.gz`、`*.log`、`__pycache__`、`*.pyc`）。
@@ -31,11 +31,13 @@
 | `romon/` | RoMON | 2 |
 | `alder_eth/` | IPQ9574 参考驱动（**仅参考，不用于 EN7581 板**） | 36 |
 | `bridge2/` | **bridge2 独立模块树**（6.18 桥源码 + RouterOS vendor 增量；`bridge2.ko` `1937f186…`/3,241,824 B） | 43 |
+| `mesh/` | **RouterOS mesh 恢复模块**（packet_hook raw-RX 客户端；`mesh.ko` `f12cb6d7…`/320,992 B，depends packet_hook） | 10 |
+| `ovpn/` | **RouterOS ovpn 恢复模块**（/dev/ovpn + 每会话 ovpn-out netdev；`ovpn.ko` `e59b61cf…`/511,408 B） | 10 |
 | `include/` | 公共 ABI 头（`fwdfast.h`） | 1 |
 | `kernel/` | 内核 ABI 头/补丁辅助（`ros_fastpath.h`、DTS 助手） | 8 |
 | 根（`Makefile.lab`、`build_*.sh`、`verify.sh`、说明） | 构建/验证脚本 | 7 |
 
-合计 211 个文件，约 3.7 MB（不含构建产物）。
+合计 **233** 个文件（以 `modules/SHA256SUMS.modules` 行数为准），约 3.9 MB（不含构建产物）。
 
 > **警告：绝不从旧基线 `en7581_fp/` 重建。** 该目录是历史基线，已被 `en7581_fp_work_lag/`
 > 取代；本仓库 **有意不包含** `en7581_fp/` 以及 `en7581_fp_work_c*`、`en7581_fp_merge` 等
