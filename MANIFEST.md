@@ -49,7 +49,7 @@
 | `docs/recovery/wp12s11r9_boot50_fit_spec.md` | **新增** Boot #50 FIT 规格（`7c8788cd…`） | 见 `SHA256SUMS` |
 | `build/fit/xg-md-fwdfast-p0-wp12s11r10-boot50.its` | **新增** Boot #50 ITS（含 6 区内存映射注释；装载基址 0x86000000） | 见 `SHA256SUMS` |
 | `build/fit/fit_layout_check.py`、`fit_member_proof.py`、`verify_initrd.py`、`bootshim.S`、`run_boot50_qemu.sh`、`run_boot50_pair.sh`、`k1_merge_gate_boot50.py` | **新增** FIT/initrd 校验、QEMU hub/双客机与 merge gate 工具 | 见 `SHA256SUMS` |
-| `docs/handoff/wp12s11r10_integration.md` | **新增** 本波集成验收报告（构建/FIT/QEMU/门禁/待证） | `7f856cca66d5a68e21c1f196c43735378a687cfd273e586c1a42e498d810041c` |
+| `docs/handoff/wp12s11r10_integration.md` | **新增** 本波集成验收报告（构建/FIT/QEMU/门禁/待证） | `f0a88ad7d78e23d40942f319792b56bafdd0accd10198cbeff34f1854b9fc086` |
 | `docs/exemptions/wp12s11r10_mesh_ovpn_deviations.md` | **新增** D-1…D-6 偏离/豁免登记（含 REA 证据与回退点） | `011370b8a35edc0e8bfa6a01c878c2bc14639752c343f7b05f88408335c723d0` |
 | `docs/RESEARCH-STATE.md`、`MANIFEST.md` | 追加 Boot #50 备料快照与本节 | 见 `SHA256SUMS` |
 | `modules/README.md`、`modules/SHA256SUMS.modules`、`SHA256SUMS` | 更新模块清单与校验 | 见文件 |

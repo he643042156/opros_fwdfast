@@ -37,7 +37,7 @@
 | QEMU (e) merge gate | **123/123 PASS，0 FAIL**（gate 12、cli1 23、cli0 22、hub 66），内核身份 `1d9d8c86…` |
 | QEMU (f) 最终 FIT | QEMU 8.2 **不能解析 FIT**（无输出）；以 loader-shim 在**精确 FIT 装载地址**完成整机 boot：banner `#147`、`/chosen` 命令行生效、initrd 自 `0x90000000` 启动、12 模块装载，且真实 138 MB FIT 占据 `0x86000000` 源区 |
 | Boot #50 备料 | FIT 已放置 `/srv/tftp/xg-md/xg-md-fwdfast-p0-wp12s11r10-boot50.itb`（`c8986d49…`/138,042,735 B）；本报告 §6 给出预检、OOB、macsec/ovpn/mesh 三门文本与回退 |
-| 仓库 | #147 defconfig 入库；`modules/mesh/`、`modules/ovpn/`、恢复 dossier、ITS、报告、RESEARCH-STATE/MANIFEST/SHA256SUMS 已提交并双远端推送（见 §7） |
+| 仓库 | #147 defconfig 入库；`modules/mesh/`、`modules/ovpn/`、恢复 dossier、ITS、报告、RESEARCH-STATE/MANIFEST/SHA256SUMS 已提交并双远端推送（commit `b7b96a5`，见 §7） |
 
 ---
 
@@ -492,7 +492,7 @@ peer：OpenVPN 2.4.7 服务端（UDP 1194，tun 192.168.99.1/24，easy-rsa CA/se
 - 提交内容：`kernel/config/xg-040g-md-realdev.config`（#147 精确态 `3751ad06…`）、`modules/mesh/`、`modules/ovpn/`（源快照，排除构建产物）、`docs/recovery/`（mesh/ovpn/macsec 恢复报告 + FIT 规格）、`build/fit/`（Boot #50 ITS + 布局/成员/initrd 校验脚本 + bootshim + 两个 QEMU launcher）、`docs/handoff/wp12s11r10_integration.md`（本报告）、`docs/exemptions/wp12s11r10_mesh_ovpn_deviations.md`（§3 偏离）、`docs/RESEARCH-STATE.md`、`MANIFEST.md`、`SHA256SUMS`、`modules/SHA256SUMS.modules`。
 - credscan：对本波新增/修改文本执行凭据模式扫描（`sshpass -p`、`SSHPASS=`、`password=`、私钥头、token），预期 0 命中；结果记录 MANIFEST §4。
 - 远端：`origin`（GitLab `git@192.168.50.112:free/opros_fwdfast.git`）+ `github`（`git@github.com:he643042156/opros_fwdfast.git`）；先 `git fetch && git pull --ff-only`，提交后双远端 push，`git ls-remote` 复核。
-- 提交号：`（提交后回填；见本文件尾注）`。
+- 提交号：`b7b96a5`（`b7b96a53588252be0cddd81bf9054ffc94c08cc8`）；`origin`（GitLab）与 `github` 双远端 `ls-remote HEAD` 均为该提交。
 
 ---
 
