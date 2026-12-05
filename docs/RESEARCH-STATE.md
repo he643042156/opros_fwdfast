@@ -1,9 +1,10 @@
-# RESEARCH-STATE — 交付后终态（S-11 官方 CLI 验收 + 短接线闭环完成，Boot #44/#45/#46，2026-12-05）
+# RESEARCH-STATE — 交付后终态（S-11 + 短接线 + B-02/竞态统计，Boot #44–#47，2026-12-05）
 
 本文件是仓库的“当前状态快照”，优先级高于各历史报告中的旧结论。历史文档保留原样，
 以保留审计链；冲突时以本文件 + 最新 Boot 记录（`docs/board/BOARD_BOOT_LEDGER.md`）
 为准。
 
+- **Boot #47 快照点（2026-12-05）**：内核 `#142` + `en7581_fp` `9b87d899…`（B-02 修复）；B-02 板级 **PASS**（H 端口 tagged 入口丢弃 + PVC 寄存器证明 + 哨兵 A/B）；回归 B-01/IF-07/SW-11/IT-BR-02 全 PASS；IT-BR-01 修复后 N=50×2 harness churn 200/200 + steady 200/200 = 400/400（本 boot 未复现）；G6 /export 0/0（Boot #47c 复核）、write-sect 0/0、断电 hold 32.0s、板卡 OFF、串口 297,331 B（`b6d0d2a8…`）/#47c 74,639 B（`4ab6c6bf…`）0 crash、锁 FREE；台账 `5eab6aa67b70…`（1424 行）→ `9804500ea743…`（1432 行），+8 行，batch `WP12S11R4`。详细见 §10 与 `docs/board/reports/board29_wp12c47/`。
 - **S-11 快照点（2026-12-05）**：官方 CLI 全面验收 Boot #44 完成（Cat-A 96：**82 PASS / 8 E / 3 DIFF-V / 3 NOT-CLOSED / 0 FAIL**）；Boot #45 G6 复核 `/export` 0/0、write-sect 0/0、板卡 OFF、锁 FREE；台账 `7bdb95de…` → `c72c351f…`（+164 行，append-only）。详细见 §8 与 `docs/board/reports/board27_wp12c44/`。
 - **短接线闭环快照点（2026-12-05）**：Boot #46 在 lan2↔lan3 短接在位下完成 S-11 六个 E 项与 IT-BR-01 E1 决胜复测：IF-06/IF-07/SW-02/SW-03/SW-08/SW-11 **全部关闭**；IT-BR-01 = **NOT-CLOSED（(c) 扩展：交换机 CPU-punt 间歇失败，短接非确定性根因）**；B-01/B-05 PASS、SW-07 按官方 CLI parity 结案、B-02 FAIL（frame-types 快路径旁路）；IP6-04 按 F4 REA 板级重跑 **PASS**；G6 `/export` 0/0、write-sect 0/0、板卡 OFF；台账 `9f83d44f…`（1,409 行）→ `5eab6aa6…`（1,424 行，+15 行，batch `WP12S11R2`）。详细见 §9 与 `docs/board/reports/board28_wp12c46/`。
 
@@ -32,6 +33,7 @@
 | 验收台账 | `cli_test_726/results.jsonl` = `7bdb95de95c126492119f8b9cb35dd80390769cd769457162454b9152475bffc`（705,746 B；BOOT43 +4 行全 PASS；append-only；仓库快照 `docs/campaign/ledger/results.jsonl`） |
 | S-11 验收（Boot #44/#45） | 报告 `docs/board/reports/board27_wp12c44/`；Cat-A 96 = 82 PASS / 8 E / 3 DIFF-V / 3 NOT-CLOSED / 0 FAIL；台账 `c72c351f22fccdbcd8452b471e24928f430ca92148ffbb5f55f7c329542ebdbe`（804,733 B；+164 行）；Boot #45 G6 export 0/0 |
 | 短接线闭环（Boot #46） | 报告 `docs/board/reports/board28_wp12c46/`；六 E 项关闭、IT-BR-01 NOT-CLOSED（(c) 扩展）、B-01/B-05 PASS、SW-07 parity PASS、B-02 FAIL；IP6-04 PASS；台账 `9f83d44f458…` → `5eab6aa67b708891…`（1,409→1,424 行；+15，batch `WP12S11R2`）；Boot #46c G6 export 0/0、write-sect 0/0、板卡 OFF |
+| Boot #47（当前） | 内核 `#142`（`44b7a414…`/17,210,099 B；`kernel/patches/0003-ros-bridge2-switch-group-16bit-sentinel.patch`）；`en7581_fp` `9b87d899…`/1,359,848 B（PVC ACC_FRM）；FIT `6a61f872…`/127,523,887 B；initrd `64961af3…`/110,287,708 B；`Module.symvers` 仍 `8d6da9db…`；报告 `docs/board/reports/board29_wp12c47/` |
 
 ### 1.1 内核基线 `#140` → `#141` 的由来
 
@@ -295,3 +297,35 @@ arm64 NPK 同一（`29d3e0c2…`）实测：官方 NPK 确实随包提供
 - **IP6-04（F4 REA 后板级重跑）PASS**：`request=address` + peer dnsmasq DHCPv6（配置文件/no-nohup）+ **ip6tables 546/547**（peer eth4 属 WAN zone，Boot #44 的 `iptables` 规则是 IPv4 不生效）→ `status=bound`、动态 `fd00:91::13e/128`、DAc、peer 日志 `iaaddr … status success`。Boot #44 的 E 确认为脚本/对端防火墙缺陷。
 - **终态**：Boot #46 主轮 write-sect 0/0、串口 417,155 B（`d2935980…`）0 Oops/panic/BUG/watchdog、断电 ≥32 s；Boot #46c 净启动复核 `/export` 对基线 **0/0**、write-sect 0/0、串口 67,883 B（`3dc9bc70…`）0 crash、板卡 **OFF**、relay `c110`、锁 FREE。
 - **台账/仓库**：canonical `results.jsonl` `9f83d44f45d1e61d…`（1,409 行）→ `5eab6aa67b70889144034369cab11b90a26bc92c7ddb293eba892f8a4d9a3505`（1,424 行；+15 行，batch `WP12S11R2`；含 IF-07/SW-11/SW-02 首跑 FAIL 与修正 PASS 的完整 append-only 记录）；REA 波次 3 行（`WP12S11R2-REA`）已从 repo 副本补入 canonical 并验证前缀 `c72c351f…`。报告 `docs/board/reports/board28_wp12c46/`；`SHA256SUMS.board46` 583 文件自校验 0 fail。
+
+## 10. B-02 修复板级闭环 + IT-BR-01 竞态统计（Boot #47，2026-12-05）
+
+- **基线（当前）**：FIT `xg-md-fwdfast-p0-wp12s11r4-b02.itb` =
+  `6a61f872b7f468a6d5c71d206c4ee1655e626f6a37e8c7d8384d94d1bae818db`
+  / 127,523,887 B；kernel `#142` = `44b7a414…`/17,210,099 B（唯一增量 =
+  bridge2 16 位哨兵补丁 `kernel/patches/0003-…`）；fdt `61c47d1d…`；
+  ramdisk `64961af3…`/110,287,708 B（`ros/en7581_fp.ko` `9b87d899…`/
+  1,359,848 B）；`Module.symvers` 不变 `8d6da9db…`。
+- **预步骤**：canonical `en7581_fp_work_lag` 合并 B-02 补丁（`en7581_gsw.c`
+  907427d7→0b19e2cf）；两树 20 个源文件清单一致；原位/路径映射 clean
+  重建均复现 `9b87d899…`（`docs/notes/wp12s11r4_canonical_tree_
+  consolidation.md`）。
+- **门禁**：G0 27/27、G1 69/69（首跑未注入凭据 1 FAIL，`rosenv.sh` 重跑
+  PASS）、G2 官方奇偶 36/36；回归 B-01/IF-07/SW-11/IT-BR-02 V 序列全 PASS。
+- **B-02（PASS）**：H 端口 `admit-only-untagged` tagged br0 **+0**（线缆
+  MIB +10）/untagged +16；`admit-all` tagged/untagged +10；PVC `ACC_FRM`
+  0x2210 = `0x810001c0/0x810001c2/0x810001c1`；VTU100 缺失为官方 F5
+  语义（子用例 (b) 判据修正，非缺陷）；G3 哨兵板级 A/B（`0xffff` 软件
+  生效 / `0` 让路）PASS。
+- **IT-BR-01**：staged harness 的板内小数 `sleep` 缺陷已修复（`543b3fac…`
+  → `ab3144ce…`）；Boot #47 主轮在 harness 终止后发生板卡硬复位（无崩溃
+  签名，U-Boot UBI 启动失败；串口证据 `46355a9e…`）；Boot #47b 冷启动后
+  重跑 `--n 50 --atu-n 5`：churn 200/200 + steady 200/200 = 400/400（本 boot 未复现）。按 S-10 未复现即记录为证据，IT-BR-01 仍
+  **NOT-CLOSED**（触发条件/失败瞬间机制待证）。
+- **G6**：/export 0/0（Boot #47c 复核）、write-sect 0/0、断电 hold 32.0s、板卡 OFF、串口 297,331 B（`b6d0d2a8…`）/#47c 74,639 B（`4ab6c6bf…`）0 crash、锁 FREE。
+- **台账**：`5eab6aa67b70…`（1424 行）→ `9804500ea743…`（1432 行），+8 行，batch `WP12S11R4`；append-only；仓库副本
+  `docs/campaign/ledger/results.jsonl`。
+- **报告/证据**：`docs/board/reports/board29_wp12c47/`；
+  `docs/campaign/bridge2_fidelity/`、`docs/campaign/punt_race/`；
+  `docs/exemptions/wp12s11r3_bridge2_frametypes_s1.md`、
+  `docs/exemptions/wp12s11r4_b02_module_sentinel_s1.md`。

@@ -1,0 +1,100 @@
+--- a/en7581_gsw.c
++++ b/en7581_gsw.c
+@@ -3612,6 +3612,61 @@
+ 	return 0;
+ }
+ 
++/*
++ * S-11r3 instrumentation (optional): CPU-port MIB snapshot.
++ *
++ * The MT7531 CPU port (GSW port 6, "switch1-cpu") is the hardware punt
++ * target.  Its MIB RX counters count frames the switch actually forwarded
++ * to the CPU, independently of the QDMA ring and of the kernel netdev
++ * counters.  This separates "switch punt decision" from "QDMA delivery"
++ * for the IT-BR-01 race.  Read-only; no register writes.
++ *
++ * Only useful when fp->sw.base exists (the board); QEMU has no window.
++ */
++static int gsw_debugfs_cpu_mib_show(struct seq_file *s, void *unused)
++{
++	struct en7581_fp *fp = s->private;
++	unsigned long flags;
++	u64 rx_uni, rx_multi, rx_bcast, rx_drop, tx_uni, tx_drop;
++	u64 rx_bytes, tx_bytes;
++
++	(void)unused;
++	if (!fp || !fp->sw.base)
++		return -ENODEV;
++
++	spin_lock_irqsave(&fp->gsw_lock, flags);
++	rx_uni = gsw_mib_read(fp, EN7581_GSW_CPU_PORT,
++			      MT7530_PORT_MIB_RX_UNICAST, false);
++	rx_multi = gsw_mib_read(fp, EN7581_GSW_CPU_PORT,
++				MT7530_PORT_MIB_RX_MULTICAST, false);
++	rx_bcast = gsw_mib_read(fp, EN7581_GSW_CPU_PORT,
++				MT7530_PORT_MIB_RX_BROADCAST, false);
++	rx_drop = gsw_mib_read(fp, EN7581_GSW_CPU_PORT,
++			       MT7530_PORT_MIB_RX_DROP, false);
++	tx_uni = gsw_mib_read(fp, EN7581_GSW_CPU_PORT,
++			      MT7530_PORT_MIB_TX_UNICAST, false);
++	tx_drop = gsw_mib_read(fp, EN7581_GSW_CPU_PORT,
++			       MT7530_PORT_MIB_TX_DROP, false);
++	rx_bytes = gsw_mib_read(fp, EN7581_GSW_CPU_PORT,
++				MT7530_PORT_MIB_RX_BYTES, true);
++	tx_bytes = gsw_mib_read(fp, EN7581_GSW_CPU_PORT,
++				MT7530_PORT_MIB_TX_BYTES, true);
++	spin_unlock_irqrestore(&fp->gsw_lock, flags);
++
++	seq_printf(s, "cpu_port %u\n", EN7581_GSW_CPU_PORT);
++	seq_printf(s, "cpu_rx_packet %llu\n",
++		   rx_uni + rx_multi + rx_bcast);
++	seq_printf(s, "cpu_rx_unicast %llu\n", rx_uni);
++	seq_printf(s, "cpu_rx_multicast %llu\n", rx_multi);
++	seq_printf(s, "cpu_rx_broadcast %llu\n", rx_bcast);
++	seq_printf(s, "cpu_rx_drop %llu\n", rx_drop);
++	seq_printf(s, "cpu_tx_unicast %llu\n", tx_uni);
++	seq_printf(s, "cpu_tx_drop %llu\n", tx_drop);
++	seq_printf(s, "cpu_rx_byte %llu\n", rx_bytes);
++	seq_printf(s, "cpu_tx_byte %llu\n", tx_bytes);
++	return 0;
++}
++
+ static int gsw_debugfs_matrix_open(struct inode *inode, struct file *file)
+ {
+ 	return single_open(file, gsw_debugfs_matrix_show, inode->i_private);
+@@ -3627,6 +3682,11 @@
+ 	return single_open(file, gsw_debugfs_atu_show, inode->i_private);
+ }
+ 
++static int gsw_debugfs_cpu_mib_open(struct inode *inode, struct file *file)
++{
++	return single_open(file, gsw_debugfs_cpu_mib_show, inode->i_private);
++}
++
+ static const struct file_operations gsw_debugfs_matrix_fops = {
+ 	.owner		= THIS_MODULE,
+ 	.open		= gsw_debugfs_matrix_open,
+@@ -3651,6 +3711,14 @@
+ 	.release	= single_release,
+ };
+ 
++static const struct file_operations gsw_debugfs_cpu_mib_fops = {
++	.owner		= THIS_MODULE,
++	.open		= gsw_debugfs_cpu_mib_open,
++	.read		= seq_read,
++	.llseek		= seq_lseek,
++	.release	= single_release,
++};
++
+ void en7581_gsw_debugfs_init(struct en7581_fp *fp)
+ {
+ 	gsw_debugfs_dir = debugfs_create_dir("en7581_gsw", NULL);
+@@ -3665,6 +3733,8 @@
+ 			    &gsw_debugfs_vtu_fops);
+ 	debugfs_create_file("atu", 0444, gsw_debugfs_dir, fp,
+ 			    &gsw_debugfs_atu_fops);
++	debugfs_create_file("cpu_mib", 0444, gsw_debugfs_dir, fp,
++			    &gsw_debugfs_cpu_mib_fops);
+ 
+ 	/*
+ 	 * C8: the one-shot probe lives in the same directory, but only when

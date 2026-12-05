@@ -2,30 +2,51 @@
 
 - 仓库名：`opros_fwdfast`（用户 2026-12-04 命名指令）
 - 交付快照时间：2026-12-05（CST，服务器 `ax3lab`）
-- 快照点：**短接线闭环完成（Boot #46，lan2↔lan3 短接在位）**
-  （内核 `#141`；六 E 项关闭、IT-BR-01 NOT-CLOSED（(c) 扩展）、
-  B-01/B-05 PASS、SW-07 官方 CLI parity PASS、B-02 FAIL、IP6-04 F4
-  板级重跑 PASS；G0 29/29、G1 63/63、G2 36/36；Boot #46c G6 `/export`
-  0/0、write-sect 0/0、板卡 OFF、锁 FREE；台账 `9f83d44f…` → `5eab6aa6…`）
+- 快照点：**B-02 修复板级闭环 + IT-BR-01 竞态统计（Boot #47/#47b/#47c）**
+  （内核 `#142`；B-02 PASS（H 端口 frame-types 入口执行 + PVC `ACC_FRM`
+  寄存器证明 + 哨兵 A/B）；回归 B-01/IF-07/SW-11/IT-BR-02 PASS；
+  IT-BR-01 修复后 N=50×2 harness churn+steady **400/400 未复现**；
+  G6 经 Boot #47c 复核 `/export` 0/0、write-sect 0/0、板卡 OFF、
+  锁 FREE；台账 `5eab6aa6…` → `9804500e…`）
 
-- 文件总数：**438**；总字节：**11,062,384**（约 10.55 MiB）
-  —— 统计 **不含本文件 `MANIFEST.md` 与各 `SHA256SUMS` 清单（顶层、`modules/`、报告目录）**（由交付流程生成）。`modules/` 的 168 个文件也不含其自身的 `SHA256SUMS.modules`。
+- 文件总数：**461**；总字节：**11,343,830**（约 10.82 MiB）
+  —— 统计 **不含本文件 `MANIFEST.md` 与各 `SHA256SUMS` 清单（顶层、`modules/`、报告目录）**（由交付流程生成）。`modules/` 的 169 个文件也不含其自身的 `SHA256SUMS.modules`。
 
 ## 1. 分节统计
 
 | 分节 | 文件数 | 字节数 |
 |---|---:|---:|
 | `base/` | 2 | 3,037 |
-| `kernel/` | 41 | 1,511,318 |
-| `modules/` | 168 | 2,959,881 |
+| `kernel/` | 42 | 1,515,229 |
+| `modules/` | 169 | 2,961,076 |
 | `ponwrt/` | 6 | 612,092 |
 | `build/` | 22 | 122,764 |
-| `harness/` | 51 | 617,342 |
-| `docs/` | 146 | 5,220,390 |
-| 顶层（`README.md`、`.gitignore`） | 2 | 15,560 |
-| **合计** | **438** | **11,062,384** |
+| `harness/` | 65 | 732,805 |
+| `docs/` | 153 | 5,380,970 |
+| 顶层（`README.md`、`.gitignore`） | 2 | 15,857 |
+| **合计** | **461** | **11,343,830** |
 
 文档分节：`docs/notes` 87、`docs/board` 32（含 board 报告）、`docs/campaign` 16、`docs/exemptions` 3、`docs/handoff` 3、`docs/` 顶层 5。
+
+### 1.0 本次追加快照（Boot #47，2026-12-05）
+
+| 文件 | 变更 | sha256 |
+|---|---|---|
+| `docs/board/reports/board29_wp12c47/wp12c47_board47_report.md` | **新增** Boot #47 板级报告 | `82dc207a1feb458b841d6244b3eed9a03636d64bd3459e73a17c0ec1ac8165c8` |
+| 同目录 `SHA256SUMS.board47` | **新增** 327 文件证据清单 | `6fa41dbd8fd4358766ff3f8452b9a0547d6c6bc57120df051a5ec1484d584ab0` |
+| `docs/campaign/bridge2_fidelity/wp12s11r3_bridge2_frametypes_fix.md` | **新增** B-02 frame-types REA/修复设计 | `d9a782625e0fd94f84e6b466b8c6bed0554ee767f5ca82cadca0f82e6810367e` |
+| `docs/campaign/bridge2_fidelity/wp12s11r4_b02_fix_impl.md` | **新增** B-02 实施与 QEMU 验收 | `dddfa23d813bb57ec80140f0ad21de960d10b258b19351e6716fc2f3eb4c367d` |
+| `docs/campaign/punt_race/wp12s11r3_punt_harness.md` | **新增** IT-BR-01 统计 harness 交付 | `d63398fbf5ebc2f14c55ded131735f0c7197de354cf9a0a273d0ab256142c993` |
+| `docs/notes/wp12s11r4_canonical_tree_consolidation.md` | **新增** canonical 树合并/字节复现记录 | `1f86364d70b7fda3d2c7eb3f133f8a731d032de50dc4cc057e0140569f07983e` |
+| `docs/exemptions/wp12s11r3_bridge2_frametypes_s1.md` | **新增** S-1 条目（模块草稿） | `61546c3d38bb0702ac2de10b13b1f443f343c80a175b13f4718675a0b87307f5` |
+| `docs/exemptions/wp12s11r4_b02_module_sentinel_s1.md` | **新增** S-1 条目 A 模块 + B 内核哨兵 | `e7238bbc29b06abe975a95c1923bd5ae9b1e961d57cfb9b63ff8bd8d342f7c9c` |
+| `kernel/patches/0003-ros-bridge2-switch-group-16bit-sentinel.patch` | **新增** bridge2 16 位哨兵补丁（`#142`） | `0defc0b72fa92a29dcd9d9e1eb301130c611a57ce4e969e810f07d60d72be338` |
+| `modules/en7581_fp_work_lag/patches/wp12s11r4_b02_pvc_acc_frm.patch` | **新增** B-02 模块补丁 | `71673605cde11113e9a0968f5295effd60217d6b402f0f29a4e8add9ca91569d` |
+| `modules/en7581_fp_work_lag/en7581_gsw.c` | 更新到 B-02 PVC ACC_FRM 版 | `0b19e2cffa6aad4441da1bc0deb06d062ffd33ff8ac73ff2e2680e6a66ed1705` |
+| `harness/punt_race/` | **新增** 板级 harness 脚本与仪器补丁（14 文件） | 见仓库 `SHA256SUMS` |
+| `docs/campaign/ledger/results.jsonl` | 台账副本（1,432 行，batch `WP12S11R4`） | `9804500ea7431e9131213c20db350ce9ce53f3eb7df54f500e0835ae91196cad` |
+| `docs/RESEARCH-STATE.md` / `docs/board/BOARD_BOOT_LEDGER.md` | 追加 Boot #47 终态/条目 | `8bd13818…` / `d37078b3…` |
+| `kernel/PATCHES.md` / `modules/README.md` / `docs/README.md` / `README.md` | 基线/索引更新 | `813abc80…` / `a2257d83…` / `8e3c034a…` / `71ada3e6…` |
 
 ### 1.1 本次追加快照（S-10 战役收口，2026-12-04）变更文件
 

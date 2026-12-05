@@ -1135,3 +1135,38 @@ dirs `07_rate_test/` and `08_cleanup_diff/` are empty — that evidence lives in
 - 串口 `wp12c46c-boot46c.log` 67,883 B（`3dc9bc70…`），0 Oops/panic/BUG/watchdog/restart_task。
 - 断电 ≥32 s、relay `c110…`、板卡 **OFF**；单飞锁 **FREE**。
 - 证据：`$S/board28_wp12c46/90_cleanup/g6b/`。
+
+## Boot #47 — B-02 修复 + 竞态统计主轮（2026-12-05）
+
+- 镜像：FIT `xg-md-fwdfast-p0-wp12s11r4-b02.itb` `6a61f872…` / 127,523,887 B；
+  内核 `#142`（`44b7a414…`）；fdt `61c47d1d…`；ramdisk `64961af3…`
+  （`ros/en7581_fp.ko` `9b87d899…`/1,359,848）。
+- 预步骤：canonical `en7581_fp_work_lag` 合并 B-02 补丁
+  （`en7581_gsw.c` 907427d7→0b19e2cf）；两树源清单一致；原位/路径映射
+  clean 重建均复现 `9b87d899…`；`Module.symvers 8d6da9db…`。
+- G0 27/27、G1 69/69（首跑未注入凭据 1 FAIL，rosenv 重跑 PASS）、G2 36/36。
+- B-02 **PASS**：admit-only-untagged tagged br0+0（线缆 MIB +10）/
+  untagged +16；admit-all +10/+10；PVC ACC_FRM 0x2210=
+  `0x810001c0/c2/c1`；VTU100 缺失官方 F5 语义；(b) 子用例判据修正；
+  G3 哨兵 A/B（0xffff 软件生效 / 0 让路）PASS。
+- 回归 B-01/IF-07/SW-11/IT-BR-02 全 PASS。
+- 竞态：staged harness 小数 sleep 缺陷（数据无效，已修复）；修复后
+  **板卡在 T+约 66 min 硬复位**（无 Oops/panic/watchdog 签名，U-Boot
+  UBI 启动失败停在 `AN758X>`）；复位前官方 CLI 连续超时。串口证据
+  `90_cleanup/reset_evidence/serial_boot47_reset.log` `46355a9e…` /
+  590,422 B。G6 由 Boot #47b 完成。
+- 证据：`$S/board29_wp12c47/`。
+
+## Boot #47b — 竞态重跑与 G6（2026-12-05）
+
+- 同一 FIT 冷启动（`wp12c47b-boot47b.log`）；健康检查 `#142`/
+  `en7581_fp 9b87d899…`/write-sect 0/0/lan2-lan3 link-ok；debugfs 手动挂载
+  （新 boot 上 `board_preflight` 的 GSW 检查依赖之）。
+- harness `--n 50 --atu-n 5`：churn 200/200 + steady 200/200 = 400/400（本 boot 未复现）；ATU/MFC/PCR/PMCR/PSC/VTU 快照稳定
+  （br MAC 不在 GSW 口、MFC 0x44、port2/3 matrix 0x40、port6 matrix 0x1c、
+  VTU 仅 VID0）。
+- G6：/export 0/0（Boot #47c 复核）、write-sect 0/0、断电 hold 32.0s、板卡 OFF、串口 297,331 B（`b6d0d2a8…`）/#47c 74,639 B（`4ab6c6bf…`）0 crash、锁 FREE。
+- 台账：`5eab6aa67b70…`（1424 行）→ `9804500ea743…`（1432 行），+8 行，batch `WP12S11R4`。
+- 证据：`$S/acceptance_726/punt_race/board_run_20261205T090413Z/`、
+  `$S/board29_wp12c47/90_cleanup/`；仓库
+  `docs/board/reports/board29_wp12c47/`。

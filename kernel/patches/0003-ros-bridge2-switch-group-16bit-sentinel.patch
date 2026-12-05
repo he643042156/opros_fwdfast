@@ -1,0 +1,63 @@
+RouterOS bridge2: align switch_group to the official 16-bit sentinel
+
+Official RouterOS 7.26beta7 owns both sides of this ABI:
+- /ros/nova/bin/bridge2 (sha256 38870f2c..., FUN_0002b5c4 @0x2b5c4)
+  sends switch_group = 0xffff for a port that is not hardware-switched.
+- /ros/lib/modules/5.6.3/net/bridge/bridge2.ko (sha256 e492c37e...)
+  stores p->switch_group with a 16-bit strh (br_add_if @0x6f90 stores -1)
+  and reads it with a 16-bit ldrh compared against 0xffff
+  (br_handle_frame_finish @0x105f40: ldrh w3,[x19,#548]; cmp w3,#0xffff;
+  cset w3,ne; bfi ... #7,1), i.e. src_port_hw_switched is only set when
+  (u16)p->switch_group != 0xffff.
+
+Our port kept the vendor GPL source's 32-bit `unsigned switch_group` and
+`BR_NOSWITCH -1u`; a userspace-supplied 0xffff is then unequal to
+0xffffffff and is misread as a real switch group, so br_allowed_ingress
+skips the software frame-types check for a genuinely non-switch port.
+Make the field 16-bit and the sentinel 0xffff to match the official
+binary.  Struct size/offsets of following members are unchanged because
+vlan_ingress stays 4-byte aligned (2 bytes of padding replace the
+truncated half of the old unsigned).
+
+S-1 exemption: acceptance_726/bridge2_fidelity/wp12s11r4_S1_EXEMPTION_ENTRY.md
+Rollback: patch -p1 -R < this file, then rebuild.
+
+--- a/net/bridge/ctl.h
++++ b/net/bridge/ctl.h
+@@ -37,7 +37,19 @@
+ #define BR_DEFAULT		(BR_LEARNING | BR_FLOOD | BR_MCAST_FLOOD | BR_BCAST_FLOOD)
+ 
+ #define BR_NOHORIZON 0
+-#define BR_NOSWITCH -1u
++/*
++ * RouterOS 7.26beta7 switch-group sentinel is a 16-bit 0xffff.
++ *
++ * Official userspace (/ros/nova/bin/bridge2, sha256 38870f2c...,
++ * FUN_0002b5c4 @0x2b5c4) passes 0xffff for a port that is not
++ * hardware-switched; official bridge2.ko (sha256 e492c37e...,
++ * br_handle_frame_finish @0x105f40) loads p->switch_group with a
++ * 16-bit ldrh and compares it against 0xffff (cmp #0xffff; cset ne).
++ * The vendor GPL source's 32-bit -1u never matches 0xffff, which
++ * misclassifies such a port as hardware-switched (S-1 exemption
++ * wp12s11r4).
++ */
++#define BR_NOSWITCH 0xffff
+ 
+ #define BRFDB_LOCAL 0
+ #define BRFDB_STATIC 10
+--- a/net/bridge/br_private.h
++++ b/net/bridge/br_private.h
+@@ -473,7 +473,12 @@
+ 	 * roles and the extra field is unnecessary.
+ 	 */
+ 	unsigned			horizon;
+-	unsigned			switch_group;
++	/* 16-bit like the official bridge2.ko field at p+0x224:
++	 * br_handle_frame_finish @0x105f40 uses ldrh + cmp #0xffff, and
++	 * br_add_if @0x6f90 stores -1 with strh.  The 0xffff sentinel is
++	 * BR_NOSWITCH (net/bridge/ctl.h).
++	 */
++	u16				switch_group;
+ 	unsigned			vlan_ingress;
+ 	struct net_dhcp_info_opt __rcu	*info_option;
+ 

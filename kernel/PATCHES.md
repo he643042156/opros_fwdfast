@@ -252,3 +252,22 @@ patch -R -p1 < <repo>/kernel/patches/wp12c19r_bond_enslave_align.patch
   `write-sect 0/0`、`/export` 0/0。
 - 回退：`patch -R` → 重建 `ppp_generic.ko` → 替换 initrd 两处 6.18.60
   成员（官方 5.6.3 成员不动）。
+
+## 9. bridge2 `switch_group` 16 位哨兵对齐补丁（`patches/0003-ros-bridge2-switch-group-16bit-sentinel.patch`，Boot #47）
+
+- patch sha256：`0defc0b72fa92a29dcd9d9e1eb301130c611a57ce4e969e810f07d60d72be338`。
+- 变更：`net/bridge/ctl.h` `#define BR_NOSWITCH -1u` → `0xffff`；
+  `net/bridge/br_private.h` `unsigned switch_group;` → `u16 switch_group;`。
+- 官方证据（S-1 条目 B）：官方 `bridge2.ko`（`e492c37e…`）在
+  `br_handle_frame_finish`/`br_allowed_ingress`/`br_add_if`/ABRCTL 存储
+  路径全部以 16 位访问 `p+0x224`（`-1` 截断为 `0xffff`）；官方用户态
+  `FUN_0002b5c4` 对非硬件端口下发 `0xffff`。我方 32 位 `unsigned` +
+  `BR_NOSWITCH=-1u` 把 `0xffff` 误读为真实硬件组，跳过软件 frame-types
+  检查。
+- 等价性：`switch_group` 位于结构体尾部对齐位，`u16` 化不改变相邻字段
+  偏移；不导出新符号、无 ABI 变化。
+- 验证：QEMU #141 复现（`0xffff`→+10）/#142 修复（`0xffff`→+0）；
+  Boot #47 板级 ether3 软件端口 A/B（官方 ABI `0xffff` → tagged 不学习；
+  `0` → 学习）PASS。
+- 回退：反向应用本补丁 → 重建 `Image.gz`；#141 内核成员 `6b8e4630…`
+  可回退（FDT/ramdisk 不变）。

@@ -112,7 +112,8 @@ packet_hook → phy_helper → switch_work_c6 → cls_linear → cls_fw → imq 
 | 产物 | sha256 | 大小 |
 |---|---|---|
 | `switch_work_c6/switch.ko` | `678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039` | 549,336 B |
-| `en7581_fp_work_lag/en7581_fp.ko` | `5b900d15a6c4d38b86903bd75bb66cc7370cf257115282e17c1b758dcb813ce0` | 1,355,264 B |
+| `en7581_fp_work_lag/en7581_fp.ko` | `9b87d899dc4f8bf8e383cb7db14ea0dd5f8aa4edf1cc3c73599b973f1eaa6450` | 1,359,848 B |
+| `en7581_fp_work_lag/en7581_gsw.c` | `0b19e2cffa6aad4441da1bc0deb06d062ffd33ff8ac73ff2e2680e6a66ed1705` | 源码（B-02 PVC ACC_FRM；补丁 `patches/wp12s11r4_b02_pvc_acc_frm.patch` `71673605…`） |
 | `packet_hook/packet_hook.ko` | `b6f4d15f812e7e6af33368b5f411f5c8224d2a6543be13d41243859763035a76` | 1,308,744 B |
 | patched `bonding.ko`（见 kernel/PATCHES.md） | `f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac` | 1,280,216 B |
 

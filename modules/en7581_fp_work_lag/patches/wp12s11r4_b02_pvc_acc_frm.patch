@@ -1,0 +1,33 @@
+--- a/en7581_gsw.c
++++ b/en7581_gsw.c
+@@ -1862,16 +1862,20 @@
+ 
+ int en7581_gsw_port_set_vlan_opts(struct switch_port *port, u32 flags)
+ {
+-	/*
+-	 * Official alder/hk TODO stub (alder 0x1106d0; wp12e_vtu_rea.md
+-	 * §6.2.3): only print and return success.  PCR/PVID/ACCEPT are not
+-	 * touched, i.e. vlan-filtering is handled entirely by bridge2 in
+-	 * software.  The ops-table entry stays in place so the 0x89FE
+-	 * sub-6 ioctl path is unchanged.
+-	 */
+-	(void)port;
+-	(void)flags;
+-	pr_info("TODO: implement %s\n", __func__);
++	struct en7581_fp *fp = gsw_fp_for_mac(port->mac);
++	struct en7581_gsw_port_state *st;
++	unsigned long lflags;
++
++	if (!fp || gsw_port_is_cpu(port))
++		return 0;
++
++	st = &gsw_ports[port->id & 0x7];
++	st->frame_types = flags & 0x3;
++
++	spin_lock_irqsave(&fp->gsw_lock, lflags);
++	gsw_rmw(fp, MT7530_PVC_P(port->id & 0x7), ACC_FRM_MASK,
++		gsw_acc_frm(st->frame_types));
++	spin_unlock_irqrestore(&fp->gsw_lock, lflags);
+ 
+ 	return 0;
+ }
