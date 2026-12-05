@@ -1111,3 +1111,27 @@ dirs `07_rate_test/` and `08_cleanup_diff/` are empty — that evidence lives in
 - relay 断电 hold 35.4 s、`c1 10`、ping 100% loss；板卡 **OFF**；单飞锁
   **FREE**（holder 进程组终止后 `flock -n` rc=0）。
 - 证据：`$S/board27_wp12c44/90_cleanup/g6_boot45_verify.json`。
+
+## Boot #46 — 短接线闭环主轮（2026-12-05）
+
+- 同一交付 FIT `13b17800…` / 127,519,347 B；内核 #141；G0 29/29、G1 63/63（首跑未注入凭据 1 FAIL，保存后以 rosenv.sh 重跑全 PASS）、G2 36/36。
+- 拓扑：lan2↔lan3 短接在位（两口 link-ok）；ether3(2.5G/GDM4)↔peer `192.168.70.2`；lan4 管理；OOB 经 peer→板 2222 `OOB_ARMED`。
+- 六个 E 项全关闭：IF-06 PASS、IF-07 PASS（S-11 计划命令缺 `bridge=`，修正后 PASS）、SW-02 PASS（#141 自位排除判据修正：单成员 PCR2=0x40，成员关系由 MFC 0x44+iso bit2 证明）、SW-03 PASS（down SA_DIS/link settings/matrix 0x40，up 恢复；无 post-enable burst，0 watchdog）、SW-08 PASS（48 计数器、tx unicast +30、静默 0）、SW-11 PASS。
+- IT-BR-01 E1：**NOT-CLOSED（(c) 扩展）**。短接 GSW 路径注入：wire ingress 100%，CPU punt 间歇（四轮 0/30 帧；后三轮 17/17 帧），失败帧无其他 netdev 承接（交换机内丢弃/滞留）；ATU 无 br MAC 于 GSW 端口；短接非确定性根因，指向交换机/bridge CPU-punt 状态/竞态。
+- 重接线项：B-01 PASS（广播双向：ingress br0/eth2 +89、egress lan3 wire +10）；B-05 PASS（MIB rx +30、静默 0）；SW-07 PASS（官方 CLI 仅编程 CFC target，per-port RX_MIR 源位不设置——Boot #35/#44 parity，帧级镜像不可观测）；B-02 FAIL（tagged 数据面 22→19 通过，但 `frame-types=admit-only-untagged` 旁路、VTU100 缺失）。
+- IP6-04 F4 REA 后板级重跑 PASS：`request=address` + peer dnsmasq DHCPv6（配置文件/no-nohup）+ ip6tables 546/547 → `status=bound`、`fd00:91::13e/128`、DAc、peer 日志 success。
+- 清理：write-sect 0/0；串口 `wp12c46-boot46.log` 417,155 B（`d2935980…`）0 Oops/panic/BUG/watchdog；断电 hold 32.0 s；板卡 OFF。主轮 `/export` 出现清理自身 `ingress-rate=0bps` 两行 + lab 路由临时缺失（2 增 1 删），故执行净启动复核。
+- 台账：`9f83d44f…`（1,409 行）→ `5eab6aa67b70889144034369cab11b90a26bc92c7ddb293eba892f8a4d9a3505`（1,424 行，+15，batch `WP12S11R2`；含 IF-07/SW-11/SW-02 首跑 FAIL 与修正 PASS 的 append-only 记录）。
+- 证据：`$S/board28_wp12c46/`；仓库 `docs/board/reports/board28_wp12c46/`。
+
+## Boot #46b — G6 复核中止（2026-12-05）
+
+- 原因：主轮 boot driver（root，POST=6 h 持续 drain）未退出，与新 driver 竞争同一串口；U-Boot PHY10 workaround 重试失败、TFTP 停在进度条（未到达内核）。已从容器内 `pkill -f wp12y_boot27` 清理并断电 ≥32 s。
+- 未产生有效性结论；由 Boot #46c 取代。
+
+## Boot #46c — G6 净启动复核（2026-12-05）
+
+- 同一 FIT；净启动（单 driver）。`/export` 对 Boot #28 基线 **0/0**；write-sect **0/0**；无 bridge/bond；仅 lab `10.0.2.15/24` 地址与 `0.0.0.0/0 via 10.0.2.2` 路由；dmesg 0 crash。
+- 串口 `wp12c46c-boot46c.log` 67,883 B（`3dc9bc70…`），0 Oops/panic/BUG/watchdog/restart_task。
+- 断电 ≥32 s、relay `c110…`、板卡 **OFF**；单飞锁 **FREE**。
+- 证据：`$S/board28_wp12c46/90_cleanup/g6b/`。

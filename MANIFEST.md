@@ -2,13 +2,14 @@
 
 - 仓库名：`opros_fwdfast`（用户 2026-12-04 命名指令）
 - 交付快照时间：2026-12-05（CST，服务器 `ax3lab`）
-- 快照点：**S-11 官方 CLI 全面验收完成（Boot #44/#45）**
-  （内核 `#141`；Cat-A 96 = 82 PASS / 8 E / 3 DIFF-V / 3 NOT-CLOSED /
-  0 FAIL；G0 29/29、G1 69/69、G2 36/36；Boot #45 G6 `/export` 0/0、
-  write-sect 0/0、板卡 OFF、锁 FREE；台账 `7bdb95de…` → `c72c351f…`）
+- 快照点：**短接线闭环完成（Boot #46，lan2↔lan3 短接在位）**
+  （内核 `#141`；六 E 项关闭、IT-BR-01 NOT-CLOSED（(c) 扩展）、
+  B-01/B-05 PASS、SW-07 官方 CLI parity PASS、B-02 FAIL、IP6-04 F4
+  板级重跑 PASS；G0 29/29、G1 63/63、G2 36/36；Boot #46c G6 `/export`
+  0/0、write-sect 0/0、板卡 OFF、锁 FREE；台账 `9f83d44f…` → `5eab6aa6…`）
 
-- 文件总数：**437**；总字节：**11,015,054**（约 10.5 MiB）
-  —— 统计 **不含本文件 `MANIFEST.md` 与两份 `SHA256SUMS` 清单（顶层与 `modules/`）**（由交付流程生成）。`modules/` 的 168 个文件也不含其自身的 `SHA256SUMS.modules`。
+- 文件总数：**438**；总字节：**11,062,384**（约 10.55 MiB）
+  —— 统计 **不含本文件 `MANIFEST.md` 与各 `SHA256SUMS` 清单（顶层、`modules/`、报告目录）**（由交付流程生成）。`modules/` 的 168 个文件也不含其自身的 `SHA256SUMS.modules`。
 
 ## 1. 分节统计
 
@@ -20,11 +21,11 @@
 | `ponwrt/` | 6 | 612,092 |
 | `build/` | 22 | 122,764 |
 | `harness/` | 51 | 617,342 |
-| `docs/` | 145 | 5,173,060 |
+| `docs/` | 146 | 5,220,390 |
 | 顶层（`README.md`、`.gitignore`） | 2 | 15,560 |
-| **合计** | **437** | **11,015,054** |
+| **合计** | **438** | **11,062,384** |
 
-文档分节：`docs/notes` 87、`docs/board` 31（含 board 报告）、`docs/campaign` 16、`docs/exemptions` 3、`docs/handoff` 3、`docs/` 顶层 5。
+文档分节：`docs/notes` 87、`docs/board` 32（含 board 报告）、`docs/campaign` 16、`docs/exemptions` 3、`docs/handoff` 3、`docs/` 顶层 5。
 
 ### 1.1 本次追加快照（S-10 战役收口，2026-12-04）变更文件
 
@@ -94,6 +95,18 @@ QEMU initrd = `59376287…`/113,585,792 B。
 | `docs/campaign/ledger/README.md` | 台账快照说明 | `650a9f9709c6f4a7e1b2964caf2738ce21649100f2abb178edbc7f1f533ac224` |
 | `docs/RESEARCH-STATE.md` | 追加 §8 + 快照点 | `c95790d8c8f3ea2d1f6a27337a581718b5dbe537e1986f46b32dc2d08f845c9c` |
 | `docs/board/BOARD_BOOT_LEDGER.md` | 追加 Boot #44/#45 | `8df073c39dd2a87c429129bee67a436b197fe5aa5865e5cad0c06ffba09d8d5c` |
+
+### 1.4 本次追加快照（短接线闭环 / Boot #46，2026-12-05）
+
+| 文件 | 变更 | sha256 |
+|---|---|---|
+| `docs/board/reports/board28_wp12c46/wp12c46_board46_report.md` | Boot #46 板级报告（六 E 项、IT-BR-01 E1、重接线项、IP6-04、G6） | `1b83dc4a4f94cb41c650c53ca71e77495352737fddc0543961cd30bd85d1761b` |
+| `docs/board/reports/board28_wp12c46/SHA256SUMS.board46` | 证据自校验清单（583 文件，`sha256sum -c` 0 fail） | `6d7e358efee49fe5a4ce56275262a01c58ccb44a8b6e9e2508cc537266cce82e` |
+| `docs/campaign/ledger/results.jsonl` | 台账全量快照（含 REA 3 行 + 本波 15 行，append-only） | `5eab6aa67b70889144034369cab11b90a26bc92c7ddb293eba892f8a4d9a3505`（821,402 B，1,424 行） |
+| `docs/RESEARCH-STATE.md` | 标题/快照点、§6 IT-BR-01、§8 E 注记、新增 §9 短接线闭环 | `bf207c37af7bb5df0b19cdea72f8959765f77e5b82952d8ca6693940142fd559` |
+| `docs/board/BOARD_BOOT_LEDGER.md` | 追加 Boot #46 / #46b / #46c | `d5cef34cd8a0cdea84a5af42ec20ca8da3fc469a7d598fe922fefdeeeafe34e5` |
+
+> 台账前置状态：本波开始时 canonical `$C/results.jsonl` = `c72c351f…`（1,406 行）；REA 波次 3 行（batch `WP12S11R2-REA`）此前只写入了 repo 副本。本波按 append-only 将 3 行补入 canonical（前缀 `sha256(pre[0:804733]) == c72c351f…` 验证通过），再追加 15 行（batch `WP12S11R2`），得到 `9f83d44f…`（1,409）→ `5eab6aa6…`（1,424）。
 
 ## 2. 关键哈希
 
@@ -170,6 +183,13 @@ QEMU initrd = `59376287…`/113,585,792 B。
   全部为占位符/文档文本；**0 真实凭据**（ledger 不含 PPP 测试口令，`password=` 0 处）；
   `(password|secret|token|key)[:=]<12+ 字符值` 形态 **0 命中**；
 - `PRIVATE KEY` 实际材料：**0**；`*.pem` / `*.key` / `id_rsa*`：**0**；
+- 短接线闭环增量扫描（Boot #46：`docs/board/reports/board28_wp12c46/`、
+  `docs/RESEARCH-STATE.md`、`docs/campaign/ledger/results.jsonl`、
+  `docs/board/BOARD_BOOT_LEDGER.md`）：**17 行命中，全部为既有台账中的
+  RouterOS 测试 ID/术语/说明**（`TC-ROOT-PASSWORD`、`TC-PPP-SECRET`、
+  `token`、`no credentials written`、`expire-password` 等），**0 真实凭据值**；
+  `password=` / `SSHPASS=` / `rosenv` 赋值形态与 `BEGIN … PRIVATE KEY`
+  实际材料 **0 命中**；
 - **本次增量 0 凭据命中（零容忍通过）**。
 
 ## 5. 明确排除的内容及原因
@@ -198,7 +218,13 @@ sha256sum -c SHA256SUMS.modules
 
 ## 7. 快照与后续
 
-- 本快照为 **S-10 战役完成 + K1 PPP 生命周期闭环（Boot #43，2026-12-04）终态**：
+- 本快照为 **短接线闭环（Boot #46，2026-12-05）终态**：lan2↔lan3 短接在位；
+  六 E 项关闭；IT-BR-01 NOT-CLOSED（(c) 扩展，交换机 CPU-punt 间歇失败，
+  短接非确定性根因）；B-01/B-05 PASS、SW-07 官方 CLI parity PASS、B-02 FAIL
+  （frame-types 快路径旁路）；IP6-04 F4 板级重跑 PASS；G0/G1/G2 =
+  29/29、63/63、36/36；Boot #46c G6 `/export` 0/0、write-sect 0/0、板卡 OFF、
+  锁 FREE；台账 `9f83d44f…` → `5eab6aa6…`（1,424 行，batch `WP12S11R2`）。
+- S-10/K1 快照（Boot #42/#43）保留为上一终态：
   Boot #42 同一 FIT 4 次启动（G0 25/25、G1 64/64、G2 36/36）；Boot #43 K1 两次
   启动（G0、G1 fails=0、G2 36/36、PPPoE 生命周期全 PASS、G6 25/25）；
   latest-by-id PARTIAL = 0（台账 BOOT43 追加 4 行全 PASS）；四个修复门硬件
@@ -210,7 +236,8 @@ sha256sum -c SHA256SUMS.modules
   `bonding=f684d450…`、`switch=678f0e0d…`、`ppp_generic=6f9851ac…`（K1）。
 - K1 制品：Boot #43 FIT `13b17800…`/127,519,347 B、initrd `fc1a9c71…`/
   110,283,124 B、补丁 `42270065…`；官方 5.6.3 ppp_generic `970e0d34…` 未动。
-- 未闭环事项（SCEP RA renew、OVPN server export、IT-BR-01 E1 拓扑、SSH/TELNET
+- 未闭环事项（SCEP RA renew、OVPN server export、IT-BR-01 交换机 CPU-punt
+  间歇失败（Boot #46 (c) 扩展）、B-02 frame-types 快路径旁路、SSH/TELNET
   凭据交互、ACME/备份恢复、T8、T9、Airoha 文档；PPPoE 生命周期家族已由 K1
   关闭）详见
-  `docs/RESEARCH-STATE.md` §6 与 `docs/board/BOARD_BOOT_LEDGER.md`。
+  `docs/RESEARCH-STATE.md` §6/§9 与 `docs/board/BOARD_BOOT_LEDGER.md`。

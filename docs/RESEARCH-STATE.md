@@ -1,10 +1,11 @@
-# RESEARCH-STATE — 交付后终态（S-11 官方 CLI 验收完成，Boot #44/#45，2026-12-05）
+# RESEARCH-STATE — 交付后终态（S-11 官方 CLI 验收 + 短接线闭环完成，Boot #44/#45/#46，2026-12-05）
 
 本文件是仓库的“当前状态快照”，优先级高于各历史报告中的旧结论。历史文档保留原样，
 以保留审计链；冲突时以本文件 + 最新 Boot 记录（`docs/board/BOARD_BOOT_LEDGER.md`）
 为准。
 
 - **S-11 快照点（2026-12-05）**：官方 CLI 全面验收 Boot #44 完成（Cat-A 96：**82 PASS / 8 E / 3 DIFF-V / 3 NOT-CLOSED / 0 FAIL**）；Boot #45 G6 复核 `/export` 0/0、write-sect 0/0、板卡 OFF、锁 FREE；台账 `7bdb95de…` → `c72c351f…`（+164 行，append-only）。详细见 §8 与 `docs/board/reports/board27_wp12c44/`。
+- **短接线闭环快照点（2026-12-05）**：Boot #46 在 lan2↔lan3 短接在位下完成 S-11 六个 E 项与 IT-BR-01 E1 决胜复测：IF-06/IF-07/SW-02/SW-03/SW-08/SW-11 **全部关闭**；IT-BR-01 = **NOT-CLOSED（(c) 扩展：交换机 CPU-punt 间歇失败，短接非确定性根因）**；B-01/B-05 PASS、SW-07 按官方 CLI parity 结案、B-02 FAIL（frame-types 快路径旁路）；IP6-04 按 F4 REA 板级重跑 **PASS**；G6 `/export` 0/0、write-sect 0/0、板卡 OFF；台账 `9f83d44f…`（1,409 行）→ `5eab6aa6…`（1,424 行，+15 行，batch `WP12S11R2`）。详细见 §9 与 `docs/board/reports/board28_wp12c46/`。
 
 ## 1. 平台与基线
 
@@ -30,6 +31,7 @@
 | 上一镜像（Boot #41） | FIT `00663149…`/127,489,079 B；initrd `4df645fe…`/110,252,860 B；kernel `#140` `14d27265…` |
 | 验收台账 | `cli_test_726/results.jsonl` = `7bdb95de95c126492119f8b9cb35dd80390769cd769457162454b9152475bffc`（705,746 B；BOOT43 +4 行全 PASS；append-only；仓库快照 `docs/campaign/ledger/results.jsonl`） |
 | S-11 验收（Boot #44/#45） | 报告 `docs/board/reports/board27_wp12c44/`；Cat-A 96 = 82 PASS / 8 E / 3 DIFF-V / 3 NOT-CLOSED / 0 FAIL；台账 `c72c351f22fccdbcd8452b471e24928f430ca92148ffbb5f55f7c329542ebdbe`（804,733 B；+164 行）；Boot #45 G6 export 0/0 |
+| 短接线闭环（Boot #46） | 报告 `docs/board/reports/board28_wp12c46/`；六 E 项关闭、IT-BR-01 NOT-CLOSED（(c) 扩展）、B-01/B-05 PASS、SW-07 parity PASS、B-02 FAIL；IP6-04 PASS；台账 `9f83d44f458…` → `5eab6aa67b708891…`（1,409→1,424 行；+15，batch `WP12S11R2`）；Boot #46c G6 export 0/0、write-sect 0/0、板卡 OFF |
 
 ### 1.1 内核基线 `#140` → `#141` 的由来
 
@@ -225,7 +227,7 @@ arm64 NPK 同一（`29d3e0c2…`）实测：官方 NPK 确实随包提供
 | PPPoE 生命周期家族（`XG040G-PPP-LIFECYCLE-001`） | **CLOSED（K1，Boot #43）** | 根因 CONFIRMED：6.18.60 `ppp_generic` 对 `SIOCGPPPSTATS` 复制 76 B `struct ppp_stats`，写穿官方 ppp 守护进程 44 B `ifr_data`（覆盖保存的 r4/r5/r6/LR → `pop` PC=0）；官方 5.6.3 只复制 44 B。K1 改为 `sizeof(struct pppstat)`；QEMU T1/T10/TA asff=0、canary 44 B、server remove 0.87 s；Boot #43 板级 server remove 0.17 s、asff=0、client/server monitor 与 active print 全响应；台账 4 行 BOOT43 全 PASS。证据 `docs/notes/ppp/wp12s10_ppp_got_trigger.md`、`wp12s10_ppp_lifecycle_wedge_rea.md`、`docs/board/reports/board26_wp12c43/` |
 | SCEP RA renew（`TC-CERTIFICATE-SCEP-SERVER-RA-RENEW`） | **NOT-CLOSED** | 命令行为异常，原因待证；其余 SCEP 子项 PASS |
 | OVPN server export（`TC-INTERFACE-OVPN-SERVER-SERVER-EXPORT-CLIENT-CONFIGURATION`） | **E** | 多组语法探测返回 `ovpn server name is required`；未获得可执行路径 |
-| IT-BR-01（bridge RX burst） | **E1 H / 拓扑受限** | E1 洁净拓扑需改线/移动 peer（lan2↔lan3 短接在位、peer 在 ether3），无法远程执行；E2 ATU dump、E3 `fp_allowed`/`fp_bridge_active`/`/proc/net/ptype`、E5 MemFree/Slab/`/proc/net/dev` 前后快照已采集；peer busybox `nc` 不支持 `-u -b`，400 帧突发未发出（部分可执行） |
+| IT-BR-01（bridge RX burst） | **NOT-CLOSED（(c) 扩展，Boot #46）** | 短接在位下 E1 以 GSW 包路径执行（板从 lan3 注入单播到 br MAC → lan2 ingress → CPU punt，1 + 3 帧）：wire ingress 100%，CPU punt **间歇**（四轮 0/30 帧；后三轮 17/17 帧），失败帧无其他 netdev 承接（交换机内丢弃/滞留），ATU 无 br MAC 于 GSW 端口，MFC 0x44、PCR2 0x40、VTU 无 VID1。短接拓扑**不是**确定性根因；缺陷指向交换机/bridge CPU-punt 状态/竞态。下一步：交换机侧只读追踪、N=50 统计复测、洁净拓扑 peer-on-lan2 复核（详见 `docs/board/reports/board28_wp12c46/` §3） |
 | SSH/TELNET 凭据交互（`TC-SYSTEM-SSH`/`SSH-EXEC`/`TELNET`） | **E** | 涉及凭据交互，按 PON R10 不把凭据写入证据/仓库；板级环境无法闭环 |
 | ACME / 备份恢复（`TC-CERTIFICATE-ENABLE-SSL-CERTIFICATE`、`TC-SYSTEM-BACKUP-LOAD`） | **E** | 无 ACME 服务；备份恢复校验不可执行（命令行为本身 PASS-LOAD-REBOOT） |
 | 模块缺口 7 行（mesh/ovpn/macsec） | **如 §5** | 未来模块恢复波次，用户决策待定 |
@@ -258,7 +260,8 @@ arm64 NPK 同一（`29d3e0c2…`）实测：官方 NPK 确实随包提供
 - **结果**：PASS 82、E 8、DIFF-V 3、NOT-CLOSED 3、FAIL 0。
   - E（8）：IF-06/IF-07/SW-02/SW-03/SW-08/SW-11（lan2/lan3 无电缆，D-04）、
     IP6-04（DHCPv6 客户端未 bound，配置级 PASS）、TOOL-03（`/tool profile`
-    could not start）。
+    could not start）。**Boot #46 短接闭环后：前六项已全部关闭；IP6-04 已按
+    F4 REA 板级重跑 PASS（见 §9）**。
   - DIFF-V（3）：SW-05（无 aging-time 属性）、RT-04（`/routing filter`
     无对象表）、TOOL-07（无 bandwidth-test server 模式）。
   - NOT-CLOSED（3）：SW-12（storm-rate 为 `bad parameter`，与位图模型
@@ -276,3 +279,19 @@ arm64 NPK 同一（`29d3e0c2…`）实测：官方 NPK 确实随包提供
   仓库报告 `docs/board/reports/board27_wp12c44/`；计划
   `docs/notes/acceptance/`；Boot #44/#45 已入
   `docs/board/BOARD_BOOT_LEDGER.md`。
+
+## 9. 短接线闭环战役（Boot #46，2026-12-05）
+
+- **拓扑**：用户 2026-12-05 恢复 lan2↔lan3 短接（两口 link-ok）；ether3(2.5G/GDM4)↔OpenWrt peer `192.168.70.2`；lan4 管理；OOB 经 peer→板 2222 `OOB_ARMED`；pon1 浮空。镜像与 Boot #43/#44 相同（`13b17800…`/#141）。
+- **六个 E 项（全部关闭）**：
+  - IF-06 **PASS**：`02:dd:57:38:c6:11` → ATU `vid=1 port_mask=0x04 aging=255 static=1`，两轮 count +1/回退一致。
+  - IF-07 **PASS（计划命令修正）**：S-11 计划缺 `bridge=`（官方 CLI `Script Error: action cancelled`）；修正 `bridge=s11mdb` 后 mdb print 列出、ATU `01:00:5e:01:01:01 vid=1 port_mask=0x04 static=1`。
+  - SW-02 **PASS（判据修正）**：#141 `gsw_port_matrix` 排除成员自身位（上游 `mt7530_update_port_member`），单成员 PCR2 matrix 正确值 0x40（计划 0x44 为 #136 旧值）；成员关系由 MFC 0x44 + iso group1 bit2 证明，teardown 回 MFC/PCR 0x40、iso 清。
+  - SW-03 **PASS（判据修正 + 无 wedge）**：down → PMCR link settings 清（`0x0005e30b`→`0x00058300`）、PSC SA_DIS=1、matrix 0x40；up → 链路/PMCR 恢复、SA_DIS 清、MFC 0x44/iso bit2 重放；**无 post-enable burst**，0 watchdog/crash。
+  - SW-08 **PASS**：48 个具名 MIB 计数器、tx unicast +30、静默 10 s 增量 0。
+  - SW-11 **PASS**：删除 mdb 后软件表即消、ATU 条目 0–10 s 全部不存在。
+- **IT-BR-01 E1（NOT-CLOSED，(c) 扩展）**：短接 GSW 路径注入（板 lan3→短接→lan2 ingress→CPU punt，1+3 帧）。wire ingress 100%；CPU punt 间歇（四轮 0/30 帧；后三轮 17/17 帧）；失败帧无其他 netdev 承接（交换机内丢弃/滞留）；ATU 无 br MAC 于 GSW 端口；MFC 0x44、PCR2 0x40、VTU 无 VID1。短接非确定性根因，缺陷指向交换机/bridge CPU-punt 状态/竞态。下一步：交换机侧只读追踪（ATU/CPU tag/QDMA）、N=50 统计复测、洁净拓扑 peer-on-lan2 复核。
+- **重接线可升级项**：B-01 **PASS**（广播双向：ingress br0/eth2 +89，egress lan3 wire +10）；B-05 **PASS**（MIB rx +30、静默 0）；SW-07 **PASS（官方 CLI parity）**：CFC target 编程正确（target lan3 mon=3 / lan4 mon=4，清除回 0x40），但 per-port RX_MIR 源位不被官方 CLI store 路径设置（Boot #35/#44 parity），**帧级镜像不可经官方 CLI 观测**；B-02 **FAIL**：tagged 数据面通过（lan2 wire 22→br0 19），但 `frame-types=admit-only-untagged` 未拦截 tagged 帧（br0 +10）、VTU100 缺失——bridge2 快路径保真度缺口（`wp12s10_itbr01_rx_burst_rea.md §4.11 f6`）。
+- **IP6-04（F4 REA 后板级重跑）PASS**：`request=address` + peer dnsmasq DHCPv6（配置文件/no-nohup）+ **ip6tables 546/547**（peer eth4 属 WAN zone，Boot #44 的 `iptables` 规则是 IPv4 不生效）→ `status=bound`、动态 `fd00:91::13e/128`、DAc、peer 日志 `iaaddr … status success`。Boot #44 的 E 确认为脚本/对端防火墙缺陷。
+- **终态**：Boot #46 主轮 write-sect 0/0、串口 417,155 B（`d2935980…`）0 Oops/panic/BUG/watchdog、断电 ≥32 s；Boot #46c 净启动复核 `/export` 对基线 **0/0**、write-sect 0/0、串口 67,883 B（`3dc9bc70…`）0 crash、板卡 **OFF**、relay `c110`、锁 FREE。
+- **台账/仓库**：canonical `results.jsonl` `9f83d44f45d1e61d…`（1,409 行）→ `5eab6aa67b70889144034369cab11b90a26bc92c7ddb293eba892f8a4d9a3505`（1,424 行；+15 行，batch `WP12S11R2`；含 IF-07/SW-11/SW-02 首跑 FAIL 与修正 PASS 的完整 append-only 记录）；REA 波次 3 行（`WP12S11R2-REA`）已从 repo 副本补入 canonical 并验证前缀 `c72c351f…`。报告 `docs/board/reports/board28_wp12c46/`；`SHA256SUMS.board46` 583 文件自校验 0 fail。
