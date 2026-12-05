@@ -3,7 +3,7 @@
 ## 1. 快照来源与时间
 
 - 来源：实验服务器 `/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod`
-- 快照时间：**2026-12-04 S-10 战役终态（Boot #42）**（服务器时间）
+- 快照时间：**2026-12-04 S-10 战役终态（Boot #42）**；**2026-12-05 Boot #49 追加 `bridge2/`（WP12S11R7 bridge2 模块化）**（服务器时间）
 - 方式：按既有 mirror recipe 同步（排除 `*.o`、`*.ko`、`*.a`、`*.mod`、`*.mod.c`、
   `*.cmd`、`.*.cmd`、`*.d`、`.tmp_versions`、`modules.order`、`Module.symvers`、
   `*.tar.gz`、`*.log`、`__pycache__`、`*.pyc`）。
@@ -30,11 +30,12 @@
 | `dot1x/` | 802.1X | 2 |
 | `romon/` | RoMON | 2 |
 | `alder_eth/` | IPQ9574 参考驱动（**仅参考，不用于 EN7581 板**） | 36 |
+| `bridge2/` | **bridge2 独立模块树**（6.18 桥源码 + RouterOS vendor 增量；`bridge2.ko` `1937f186…`/3,241,824 B） | 43 |
 | `include/` | 公共 ABI 头（`fwdfast.h`） | 1 |
 | `kernel/` | 内核 ABI 头/补丁辅助（`ros_fastpath.h`、DTS 助手） | 8 |
 | 根（`Makefile.lab`、`build_*.sh`、`verify.sh`、说明） | 构建/验证脚本 | 7 |
 
-合计 168 个文件，约 2.9 MB（不含构建产物）。
+合计 211 个文件，约 3.7 MB（不含构建产物）。
 
 > **警告：绝不从旧基线 `en7581_fp/` 重建。** 该目录是历史基线，已被 `en7581_fp_work_lag/`
 > 取代；本仓库 **有意不包含** `en7581_fp/` 以及 `en7581_fp_work_c*`、`en7581_fp_merge` 等
@@ -138,3 +139,11 @@ packet_hook → phy_helper → switch → en7581_fp
 ## 6. 清单
 
 `SHA256SUMS.modules` 覆盖本目录全部 168 个文件；仓库根 `SHA256SUMS` 覆盖全仓库。
+
+### 3.4 bridge2（Boot #49 模块化）
+
+- 背景：官方 RouterOS 5.6.3 以独立 `bridge2.ko`（`e492c37e…`/352,216 B）提供桥，而 6.18 基线把标准桥内建。Boot #49 以 `CONFIG_BRIDGE=n` 退出内建，从内核树抽取 6.18 桥源码+ RouterOS vendor 增量（`fast_path.c`、`br_dhcp_snooping.c`、`ctl.h`）构成 `modules/bridge2/`（41 源文件 + Makefile）。
+- 导出面：21/21 对齐官方（1 普通 + 20 GPL；`br_forward` 为普通 `EXPORT_SYMBOL`，另含 3 个 MikroTik 私有 helper 的 S-1 实现）。官方链接期导入 packet_hook 13 符号与 switch.ko 2 符号，故装载位置在 switch 之后。
+- 构建：`make -C <kernel> M=<repo>/modules/bridge2 ARCH=arm64 CROSS_COMPILE=aarch64-openwrt-linux-musl- modules`；产物 `bridge2.ko` `1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027`/3,241,824 B（未 strip；含 DEBUG_INFO）。
+- 差异补丁：`bridge2-vs-intree.patch`（对内核树 `net/bridge/` 同名文件的 8 文件 delta，含 include 顺序修正、导出面调整）；配置补丁见 `kernel/patches/0004-kconfig-bridge2-module-deps.patch`。
+- 真机：Boot #49 G1 83/83 证明两处模块哈希一致、装载顺序正确、dmesg 0 重复导出/未知符号；`fp_bridge_active`=1。

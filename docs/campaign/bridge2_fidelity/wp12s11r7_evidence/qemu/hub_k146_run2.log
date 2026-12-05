@@ -1,0 +1,440 @@
+initrd 120074308 B a9960bc22a372aa99dceea45f5aa9f4cf4f3d7fc0e92606ad96b8b33aa3b6ff7
+started qemu pid=3492031 log=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/hub/console.log ssh=127.0.0.1:24294 dbgsh=127.0.0.1:24222
+qemu-system-aarch64: warning: hub 8 is not connected to host network
+
+initrd initrd-gate-k146-br2.cpio a9960bc22a372aa99dceea45f5aa9f4cf4f3d7fc0e92606ad96b8b33aa3b6ff7
+PASS cli_ready | B42_READY
+
+QCLI port=24294 master=True
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/hub_identity.txt
+PASS kernel_146 | ~ # Linux ax3-lab 6.18.60 #146 SMP Sat Dec  5 22:06:57 CST 2026 aarch64 GNU/Linux
+PASS packet_hook_315586dc | 06:57 CST 2026 aarch64 GNU/Linux
+315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e  /ros/packet_hook.ko
+Type Device      Function
+88cc          tpacket_rcv
+0004          tpacket_rcv
+0800          packet_hook_rx [packet_hook]
+0800          ip_rcv
+0004          llc_rcv
+0806          arp_rcv
+00f8          dsa_switch_rcv
+packet_hook 106496 16 xt_misc, Live 0xffffffdacb6d2000 (O)
+ID_END
+
+PASS packet_hook_rx_registered | 06:57 CST 2026 aarch64 GNU/Linux
+315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e  /ros/packet_hook.ko
+Type Device      Function
+88cc          tpacket_rcv
+0004          tpacket_rcv
+0800          packet_hook_rx [packet_hook]
+0800          ip_rcv
+0004          llc_rcv
+0806          arp_rcv
+00f8          dsa_switch_rcv
+packet_hook 106496 16 xt_misc, Live 0xffffffdacb6d2000 (O)
+ID_END
+
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/module_proof.txt
+PASS bridge2_loaded | 12890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/bridge2.ko
+[    0.000000] Kernel command line: console=ttyAMA0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.norename=1 ros.ueventinject=1 ros.dbgsh=2222 panic=0 panic_on_warn=0 ros.insmod=/packet_hook.ko,/bridge2.ko,/xt_misc.ko
+MOD_END
+
+PASS bridge2_sha | 64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.norename=1 ros.ueventinject=1 ros.dbgsh=2222 panic=0 panic_on_warn=0 ros.insmod=/packet_hook.ko,/bridge2.ko,/xt_misc.ko
+MOD_END
+
+PASS bridge2_after_packet_hook | packet_hook@11285 bridge2@11519
+PASS no_duplicate_export | nsole=ttyAMA0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.norename=1 ros.ueventinject=1 ros.dbgsh=2222 panic=0 panic_on_warn=0 ros.insmod=/packet_hook.ko,/bridge2.ko,/xt_misc.ko
+MOD_END
+
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/hub_ifaces.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V1_clean.txt
+PASS V1_state_clean_before | addr_clean=True bridge_clean=True
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V1_pre.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V1_bridge.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V1_addr.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V1_route.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V1_ping.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V1_kernel.txt
+PASS V1_bridge_running | 00 pvid=1 frame-types=admit-all
+    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no
+    port-cost-mode=long mvrp=no forward-reserved-addresses=no
+    max-learned-entries=auto mlag-peer-port=none mlag-priority=128
+    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes
+
+
+PASS V1_addr_valid_no_I | invalid=False Flags: S - SLAVE
+0 S ;;; lab
+    address=10.0.2.15/24 network=10.0.2.0 interface=ether1
+    actual-interface=br-itbr02 vrf=main
+ 
+1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02
+    actual-interface=br-itbr02 vrf=main
+
+
+PASS V1_connected_route_DAc | Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT
+DAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02
+    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5
+    local-address=192.168.181.1%br-itbr02
+
+
+PASS V1_ping_2_2 | ST                                     SIZE TTL TIME       STATUS      
+    0 192.168.181.1                              56  64 4ms955us  
+    1 192.168.181.1                              56  64 1ms685us  
+    sent=2 received=2 packet-loss=0% min-rtt=1ms685us avg-rtt=3ms320us 
+   max-rtt=4ms955us 
+
+
+PASS V1_no_e3 | vlan-filtering=yes count=1
+PASS V1_verdict
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2_clean.txt
+PASS V2_state_clean_before | addr_clean=True bridge_clean=True
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2_pre.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2_bridge.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2_addr.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2_route.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2_ping.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2_kernel.txt
+PASS V2_bridge_running | 00 pvid=1 frame-types=admit-all
+    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no
+    port-cost-mode=long mvrp=no forward-reserved-addresses=no
+    max-learned-entries=auto mlag-peer-port=none mlag-priority=128
+    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes
+
+
+PASS V2_addr_valid_no_I | invalid=False Flags: S - SLAVE
+0 S ;;; lab
+    address=10.0.2.15/24 network=10.0.2.0 interface=ether1
+    actual-interface=br-itbr02 vrf=main
+ 
+1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02
+    actual-interface=br-itbr02 vrf=main
+
+
+PASS V2_connected_route_DAc | Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT
+DAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02
+    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5
+    local-address=192.168.181.1%br-itbr02
+
+
+PASS V2_ping_2_2 |   SEQ HOST                                     SIZE TTL TIME       STATUS      
+    0 192.168.181.1                              56  64 779us     
+    1 192.168.181.1                              56  64 959us     
+    sent=2 received=2 packet-loss=0% min-rtt=779us avg-rtt=869us 
+   max-rtt=959us 
+
+
+PASS V2_no_e3 | vlan-filtering=yes count=1
+PASS V2_verdict
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V5_bridge.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V5_addr.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V5_route.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V5_ping.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V5_kernel.txt
+PASS V5_bridge_running | 00 pvid=1 frame-types=admit-all
+    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no
+    port-cost-mode=long mvrp=no forward-reserved-addresses=no
+    max-learned-entries=auto mlag-peer-port=none mlag-priority=128
+    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes
+
+
+PASS V5_addr_valid_no_I | invalid=False Flags: S - SLAVE
+0 S ;;; lab
+    address=10.0.2.15/24 network=10.0.2.0 interface=ether1
+    actual-interface=br-itbr02 vrf=main
+ 
+1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02
+    actual-interface=br-itbr02 vrf=main
+
+
+PASS V5_connected_route_DAc | Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT
+DAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02
+    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5
+    local-address=192.168.181.1%br-itbr02
+
+
+PASS V5_ping_2_2 | ST                                     SIZE TTL TIME       STATUS      
+    0 192.168.181.1                              56  64 1ms202us  
+    1 192.168.181.1                              56  64 1ms203us  
+    sent=2 received=2 packet-loss=0% min-rtt=1ms202us avg-rtt=1ms202us 
+   max-rtt=1ms203us 
+
+
+PASS V5_verdict
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det1_clean.txt
+PASS V2det1_state_clean_before | addr_clean=True bridge_clean=True
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det1_pre.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det1_bridge.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det1_addr.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det1_route.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det1_ping.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det1_kernel.txt
+PASS V2det1_bridge_running | 00 pvid=1 frame-types=admit-all
+    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no
+    port-cost-mode=long mvrp=no forward-reserved-addresses=no
+    max-learned-entries=auto mlag-peer-port=none mlag-priority=128
+    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes
+
+
+PASS V2det1_addr_valid_no_I | invalid=False Flags: S - SLAVE
+0 S ;;; lab
+    address=10.0.2.15/24 network=10.0.2.0 interface=ether1
+    actual-interface=br-itbr02 vrf=main
+ 
+1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02
+    actual-interface=br-itbr02 vrf=main
+
+
+PASS V2det1_connected_route_DAc | Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT
+DAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02
+    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5
+    local-address=192.168.181.1%br-itbr02
+
+
+PASS V2det1_ping_2_2 |   SEQ HOST                                     SIZE TTL TIME       STATUS      
+    0 192.168.181.1                              56  64 862us     
+    1 192.168.181.1                              56  64 952us     
+    sent=2 received=2 packet-loss=0% min-rtt=862us avg-rtt=907us 
+   max-rtt=952us 
+
+
+PASS V2det1_no_e3 | vlan-filtering=yes count=1
+V2 det 1: PASS
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det2_clean.txt
+PASS V2det2_state_clean_before | addr_clean=True bridge_clean=True
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det2_pre.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det2_bridge.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det2_addr.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det2_route.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det2_ping.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det2_kernel.txt
+PASS V2det2_bridge_running | 00 pvid=1 frame-types=admit-all
+    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no
+    port-cost-mode=long mvrp=no forward-reserved-addresses=no
+    max-learned-entries=auto mlag-peer-port=none mlag-priority=128
+    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes
+
+
+PASS V2det2_addr_valid_no_I | invalid=False Flags: S - SLAVE
+0 S ;;; lab
+    address=10.0.2.15/24 network=10.0.2.0 interface=ether1
+    actual-interface=br-itbr02 vrf=main
+ 
+1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02
+    actual-interface=br-itbr02 vrf=main
+
+
+PASS V2det2_connected_route_DAc | Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT
+DAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02
+    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5
+    local-address=192.168.181.1%br-itbr02
+
+
+PASS V2det2_ping_2_2 | ST                                     SIZE TTL TIME       STATUS      
+    0 192.168.181.1                              56  64 1ms135us  
+    1 192.168.181.1                              56  64 1ms183us  
+    sent=2 received=2 packet-loss=0% min-rtt=1ms135us avg-rtt=1ms159us 
+   max-rtt=1ms183us 
+
+
+PASS V2det2_no_e3 | vlan-filtering=yes count=1
+V2 det 2: PASS
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det3_clean.txt
+PASS V2det3_state_clean_before | addr_clean=True bridge_clean=True
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det3_pre.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det3_bridge.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det3_addr.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det3_route.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det3_ping.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det3_kernel.txt
+PASS V2det3_bridge_running | 00 pvid=1 frame-types=admit-all
+    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no
+    port-cost-mode=long mvrp=no forward-reserved-addresses=no
+    max-learned-entries=auto mlag-peer-port=none mlag-priority=128
+    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes
+
+
+PASS V2det3_addr_valid_no_I | invalid=False Flags: S - SLAVE
+0 S ;;; lab
+    address=10.0.2.15/24 network=10.0.2.0 interface=ether1
+    actual-interface=br-itbr02 vrf=main
+ 
+1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02
+    actual-interface=br-itbr02 vrf=main
+
+
+PASS V2det3_connected_route_DAc | Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT
+DAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02
+    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5
+    local-address=192.168.181.1%br-itbr02
+
+
+PASS V2det3_ping_2_2 |  SEQ HOST                                     SIZE TTL TIME       STATUS      
+    0 192.168.181.1                              56  64 1ms31us   
+    1 192.168.181.1                              56  64 933us     
+    sent=2 received=2 packet-loss=0% min-rtt=933us avg-rtt=982us 
+   max-rtt=1ms31us 
+
+
+PASS V2det3_no_e3 | vlan-filtering=yes count=1
+V2 det 3: PASS
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det4_clean.txt
+PASS V2det4_state_clean_before | addr_clean=True bridge_clean=True
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det4_pre.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det4_bridge.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det4_addr.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det4_route.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det4_ping.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det4_kernel.txt
+PASS V2det4_bridge_running | 00 pvid=1 frame-types=admit-all
+    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no
+    port-cost-mode=long mvrp=no forward-reserved-addresses=no
+    max-learned-entries=auto mlag-peer-port=none mlag-priority=128
+    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes
+
+
+PASS V2det4_addr_valid_no_I | invalid=False Flags: S - SLAVE
+0 S ;;; lab
+    address=10.0.2.15/24 network=10.0.2.0 interface=ether1
+    actual-interface=br-itbr02 vrf=main
+ 
+1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02
+    actual-interface=br-itbr02 vrf=main
+
+
+PASS V2det4_connected_route_DAc | Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT
+DAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02
+    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5
+    local-address=192.168.181.1%br-itbr02
+
+
+PASS V2det4_ping_2_2 | ST                                     SIZE TTL TIME       STATUS      
+    0 192.168.181.1                              56  64 1ms228us  
+    1 192.168.181.1                              56  64 1ms169us  
+    sent=2 received=2 packet-loss=0% min-rtt=1ms169us avg-rtt=1ms198us 
+   max-rtt=1ms228us 
+
+
+PASS V2det4_no_e3 | vlan-filtering=yes count=1
+V2 det 4: PASS
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det5_clean.txt
+PASS V2det5_state_clean_before | addr_clean=True bridge_clean=True
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det5_pre.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det5_bridge.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det5_addr.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det5_route.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det5_ping.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_V2det5_kernel.txt
+PASS V2det5_bridge_running | 00 pvid=1 frame-types=admit-all
+    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no
+    port-cost-mode=long mvrp=no forward-reserved-addresses=no
+    max-learned-entries=auto mlag-peer-port=none mlag-priority=128
+    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes
+
+
+PASS V2det5_addr_valid_no_I | invalid=False Flags: S - SLAVE
+0 S ;;; lab
+    address=10.0.2.15/24 network=10.0.2.0 interface=ether1
+    actual-interface=br-itbr02 vrf=main
+ 
+1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02
+    actual-interface=br-itbr02 vrf=main
+
+
+PASS V2det5_connected_route_DAc | Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT
+DAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02
+    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5
+    local-address=192.168.181.1%br-itbr02
+
+
+PASS V2det5_ping_2_2 | Q HOST                                     SIZE TTL TIME       STATUS      
+    0 192.168.181.1                              56  64 918us     
+    1 192.168.181.1                              56  64 1ms125us  
+    sent=2 received=2 packet-loss=0% min-rtt=918us avg-rtt=1ms21us 
+   max-rtt=1ms125us 
+
+
+PASS V2det5_no_e3 | vlan-filtering=yes count=1
+V2 det 5: PASS
+PASS V2_5x_determinism | [True, True, True, True, True]
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_post_itbr02_clean.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/itbr02_predhcp_clean.txt
+PASS pre_dhcp_state_clean | addr_clean=True bridge_clean=True
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/dhcp_setup.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/dhcp_gate.txt
+PASS dhcp_client_bound | 0  name="client1" interface=ether2 add-default-route=yes
+   default-route-distance=1 default-route-tables=default check-gateway=none
+   use-peer-dns=yes use-peer-ntp=yes allow-reconfigure=no use-broadcast=both
+   dhcp-options=hostname,clientid status=bound address=192.168.99.150/24
+   gateway=192.168.99.1 dhcp-server=10.0.2.15 primary-dns=192.168.99.1
+   expires-after=29m51s
+
+Flags: D - DYNAMIC
+0  D address=192.168.99.150 mac-address=52:54:00:12:35:03
+     client-id="1:52:54:0:12:35:3" address-lists="" server=b42dhcp
+     dhcp-option="" agent-circuit-id="" agent-remote-id="" status=bound
+     
+PASS dhcp_lease_bound |   actual-interface=ether2 vrf=main
+
+Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT; + - ECMP
+DAc+ dst-address=192.168.99.0/24 routing-table=main gateway=ether1
+     immediate-gw=ether1 distance=0 scope=10 target-scope=5
+     local-address=192.168.99.1%ether1
+ 
+DAc+ dst-address=192.168.99.0/24 routing-table=main gateway=ether2
+     immediate-gw=ether2 distance=0 scope=10 target-scope=5
+     local-address=192.168.99.150%ether2
+
+ 2026-11-18 12:16:48 dhcp,info b42dhcp assigned 192.168.99.150 for 52:54:00:12:35:03 ax3-lab
+ 2026-11-18 12:16:48 dhcp,info client1 on ether2 got IP address 192.168.99.150
+
+
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/dhcp_udhcpc.txt
+PASS standard_udhcpc_lease | ~ # udhcpc: started, v1.38.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.168.99.150, server 10.0.2.15
+udhcpc: lease of 192.168.99.150 obtained from 10.0.2.15, lease time 1800
+UDH_IP= GW=
+UDH_IP=192.168.99.150 GW=192.168.99.1
+UDH_END
+
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/ipv6_ros.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/ipv6_kernel.txt
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/ipv6_ping_ros.txt
+PASS ipv6_DAc_after_5s | Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT
+DAc dst-address=fd00:91::/64 routing-table=main gateway=ether2
+    immediate-gw=ether2 distance=0 scope=10 target-scope=5
+
+Flags: G - GLOBAL
+0 G address=fd00:91::1/64 from-pool="" interface=ether2 actual-interface=ether2
+    vrf=main eui-64=no advertise=no no-dad=no auto-link-local=yes valid=forever
+    preferred=forever
+
+
+PASS ipv6_linux_to_ros_ping | ~ # ---addr---
+    inet6 fd00:91::1/64 scope global noprefixroute
+---route---
+fd00:91::/64 nhid 196653 proto static metric 1 pref medium
+	nexthop dev eth0 weight 1
+---peer---
+--- fd00:91::1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 1.660/2.634/3.662 ms
+K6_END
+
+PASS ipv6_ros_to_linux_ping |  
+    sent=3 received=3 packet-loss=0% min-rtt=1ms20us avg-rtt=1ms409us 
+   max-rtt=1ms848us 
+
+Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT; + - ECMP
+DAc+ dst-address=fd00:91::/64 routing-table=main gateway=ether2
+     immediate-gw=ether2 distance=0 scope=10 target-scope=5
+ 
+DAc+ dst-address=fd00:91::/64 routing-table=main gateway=ether1
+     immediate-gw=ether1 distance=0 scope=10 target-scope=5
+
+
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/it_rt01.txt
+INFO it_rt01_real_unicast: PASS (not part of the combined gate)
+PASS no_crash | []
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/combined_hub.json afc752833783dfa43e000fb5734709143651fed318b31cd9d2518101d154e0e6
+VERDICT hub PASS

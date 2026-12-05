@@ -1,0 +1,4 @@
+0  name="b49ppp" max-mtu=auto max-mru=auto mrru=disabled interface=lan3
+   user="b49u" profile=default keepalive-timeout=10 service-name="b49-none"
+   ac-name="" add-default-route=no dial-on-demand=no use-peer-dns=no
+   allow=pap,chap,mschap1,mschap2

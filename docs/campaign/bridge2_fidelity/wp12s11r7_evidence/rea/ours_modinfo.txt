@@ -1,0 +1,7 @@
+filename:       /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/bridge2/bridge2.ko
+import_ns:      NETDEV_INTERNAL
+alias:          rtnl-link-bridge
+license:        GPL
+depends:        
+name:           bridge2
+vermagic:       6.18.60 SMP mod_unload aarch64

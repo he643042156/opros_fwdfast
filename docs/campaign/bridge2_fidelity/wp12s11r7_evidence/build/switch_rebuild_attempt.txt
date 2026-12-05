@@ -1,0 +1,2 @@
+switch canonical board artifact: 678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039 549336
+switch temp rebuild (path-mapped): bdf052e8ffd1f7b9c69a79b622c6a41d0bdcb958f5d9798d9145d735513c8171  /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/zz_tmp_b2_rebuild/switch/switch.ko

@@ -1,0 +1,494 @@
+{
+ "mode": "hub",
+ "tag": "hub",
+ "initrd": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/initrd-gate-k146-br2.cpio",
+ "initrd_sha": "a9960bc22a372aa99dceea45f5aa9f4cf4f3d7fc0e92606ad96b8b33aa3b6ff7",
+ "checks": [
+  {
+   "name": "cli_ready",
+   "ok": true,
+   "detail": "B42_READY\n"
+  },
+  {
+   "name": "kernel_146",
+   "ok": true,
+   "detail": "~ # Linux ax3-lab 6.18.60 #146 SMP Sat Dec  5 22:06:57 CST 2026 aarch64 GNU/Linux"
+  },
+  {
+   "name": "packet_hook_315586dc",
+   "ok": true,
+   "detail": "06:57 CST 2026 aarch64 GNU/Linux\n315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e  /ros/packet_hook.ko\nType Device      Function\n88cc          tpacket_rcv\n0004          tpacket_rcv\n0800          packet_hook_rx [packet_hook]\n0800          ip_rcv\n0004          llc_rcv\n0806          arp_rcv\n00f8          dsa_switch_rcv\npacket_hook 106496 16 xt_misc, Live 0xffffffdacb6d2000 (O)\nID_END\n"
+  },
+  {
+   "name": "packet_hook_rx_registered",
+   "ok": true,
+   "detail": "06:57 CST 2026 aarch64 GNU/Linux\n315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e  /ros/packet_hook.ko\nType Device      Function\n88cc          tpacket_rcv\n0004          tpacket_rcv\n0800          packet_hook_rx [packet_hook]\n0800          ip_rcv\n0004          llc_rcv\n0806          arp_rcv\n00f8          dsa_switch_rcv\npacket_hook 106496 16 xt_misc, Live 0xffffffdacb6d2000 (O)\nID_END\n"
+  },
+  {
+   "name": "bridge2_loaded",
+   "ok": true,
+   "detail": "12890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/bridge2.ko\n[    0.000000] Kernel command line: console=ttyAMA0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.norename=1 ros.ueventinject=1 ros.dbgsh=2222 panic=0 panic_on_warn=0 ros.insmod=/packet_hook.ko,/bridge2.ko,/xt_misc.ko\nMOD_END\n"
+  },
+  {
+   "name": "bridge2_sha",
+   "ok": true,
+   "detail": "64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.norename=1 ros.ueventinject=1 ros.dbgsh=2222 panic=0 panic_on_warn=0 ros.insmod=/packet_hook.ko,/bridge2.ko,/xt_misc.ko\nMOD_END\n"
+  },
+  {
+   "name": "bridge2_after_packet_hook",
+   "ok": true,
+   "detail": "packet_hook@11285 bridge2@11519"
+  },
+  {
+   "name": "no_duplicate_export",
+   "ok": true,
+   "detail": "nsole=ttyAMA0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.norename=1 ros.ueventinject=1 ros.dbgsh=2222 panic=0 panic_on_warn=0 ros.insmod=/packet_hook.ko,/bridge2.ko,/xt_misc.ko\nMOD_END\n"
+  },
+  {
+   "name": "V1_state_clean_before",
+   "ok": true,
+   "detail": "addr_clean=True bridge_clean=True"
+  },
+  {
+   "name": "V1_bridge_running",
+   "ok": true,
+   "detail": "00 pvid=1 frame-types=admit-all\n    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long mvrp=no forward-reserved-addresses=no\n    max-learned-entries=auto mlag-peer-port=none mlag-priority=128\n    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes\n\n"
+  },
+  {
+   "name": "V1_addr_valid_no_I",
+   "ok": true,
+   "detail": "invalid=False Flags: S - SLAVE\n0 S ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=br-itbr02 vrf=main\n \n1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02\n    actual-interface=br-itbr02 vrf=main\n\n"
+  },
+  {
+   "name": "V1_connected_route_DAc",
+   "ok": true,
+   "detail": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02\n    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%br-itbr02\n\n"
+  },
+  {
+   "name": "V1_ping_2_2",
+   "ok": true,
+   "detail": "ST                                     SIZE TTL TIME       STATUS      \n    0 192.168.181.1                              56  64 4ms955us  \n    1 192.168.181.1                              56  64 1ms685us  \n    sent=2 received=2 packet-loss=0% min-rtt=1ms685us avg-rtt=3ms320us \n   max-rtt=4ms955us \n\n"
+  },
+  {
+   "name": "V1_no_e3",
+   "ok": true,
+   "detail": "vlan-filtering=yes count=1"
+  },
+  {
+   "name": "V1_verdict",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "V2_state_clean_before",
+   "ok": true,
+   "detail": "addr_clean=True bridge_clean=True"
+  },
+  {
+   "name": "V2_bridge_running",
+   "ok": true,
+   "detail": "00 pvid=1 frame-types=admit-all\n    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long mvrp=no forward-reserved-addresses=no\n    max-learned-entries=auto mlag-peer-port=none mlag-priority=128\n    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes\n\n"
+  },
+  {
+   "name": "V2_addr_valid_no_I",
+   "ok": true,
+   "detail": "invalid=False Flags: S - SLAVE\n0 S ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=br-itbr02 vrf=main\n \n1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02\n    actual-interface=br-itbr02 vrf=main\n\n"
+  },
+  {
+   "name": "V2_connected_route_DAc",
+   "ok": true,
+   "detail": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02\n    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%br-itbr02\n\n"
+  },
+  {
+   "name": "V2_ping_2_2",
+   "ok": true,
+   "detail": "  SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.181.1                              56  64 779us     \n    1 192.168.181.1                              56  64 959us     \n    sent=2 received=2 packet-loss=0% min-rtt=779us avg-rtt=869us \n   max-rtt=959us \n\n"
+  },
+  {
+   "name": "V2_no_e3",
+   "ok": true,
+   "detail": "vlan-filtering=yes count=1"
+  },
+  {
+   "name": "V2_verdict",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "V5_bridge_running",
+   "ok": true,
+   "detail": "00 pvid=1 frame-types=admit-all\n    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long mvrp=no forward-reserved-addresses=no\n    max-learned-entries=auto mlag-peer-port=none mlag-priority=128\n    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes\n\n"
+  },
+  {
+   "name": "V5_addr_valid_no_I",
+   "ok": true,
+   "detail": "invalid=False Flags: S - SLAVE\n0 S ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=br-itbr02 vrf=main\n \n1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02\n    actual-interface=br-itbr02 vrf=main\n\n"
+  },
+  {
+   "name": "V5_connected_route_DAc",
+   "ok": true,
+   "detail": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02\n    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%br-itbr02\n\n"
+  },
+  {
+   "name": "V5_ping_2_2",
+   "ok": true,
+   "detail": "ST                                     SIZE TTL TIME       STATUS      \n    0 192.168.181.1                              56  64 1ms202us  \n    1 192.168.181.1                              56  64 1ms203us  \n    sent=2 received=2 packet-loss=0% min-rtt=1ms202us avg-rtt=1ms202us \n   max-rtt=1ms203us \n\n"
+  },
+  {
+   "name": "V5_verdict",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "V2det1_state_clean_before",
+   "ok": true,
+   "detail": "addr_clean=True bridge_clean=True"
+  },
+  {
+   "name": "V2det1_bridge_running",
+   "ok": true,
+   "detail": "00 pvid=1 frame-types=admit-all\n    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long mvrp=no forward-reserved-addresses=no\n    max-learned-entries=auto mlag-peer-port=none mlag-priority=128\n    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes\n\n"
+  },
+  {
+   "name": "V2det1_addr_valid_no_I",
+   "ok": true,
+   "detail": "invalid=False Flags: S - SLAVE\n0 S ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=br-itbr02 vrf=main\n \n1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02\n    actual-interface=br-itbr02 vrf=main\n\n"
+  },
+  {
+   "name": "V2det1_connected_route_DAc",
+   "ok": true,
+   "detail": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02\n    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%br-itbr02\n\n"
+  },
+  {
+   "name": "V2det1_ping_2_2",
+   "ok": true,
+   "detail": "  SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.181.1                              56  64 862us     \n    1 192.168.181.1                              56  64 952us     \n    sent=2 received=2 packet-loss=0% min-rtt=862us avg-rtt=907us \n   max-rtt=952us \n\n"
+  },
+  {
+   "name": "V2det1_no_e3",
+   "ok": true,
+   "detail": "vlan-filtering=yes count=1"
+  },
+  {
+   "name": "V2det2_state_clean_before",
+   "ok": true,
+   "detail": "addr_clean=True bridge_clean=True"
+  },
+  {
+   "name": "V2det2_bridge_running",
+   "ok": true,
+   "detail": "00 pvid=1 frame-types=admit-all\n    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long mvrp=no forward-reserved-addresses=no\n    max-learned-entries=auto mlag-peer-port=none mlag-priority=128\n    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes\n\n"
+  },
+  {
+   "name": "V2det2_addr_valid_no_I",
+   "ok": true,
+   "detail": "invalid=False Flags: S - SLAVE\n0 S ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=br-itbr02 vrf=main\n \n1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02\n    actual-interface=br-itbr02 vrf=main\n\n"
+  },
+  {
+   "name": "V2det2_connected_route_DAc",
+   "ok": true,
+   "detail": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02\n    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%br-itbr02\n\n"
+  },
+  {
+   "name": "V2det2_ping_2_2",
+   "ok": true,
+   "detail": "ST                                     SIZE TTL TIME       STATUS      \n    0 192.168.181.1                              56  64 1ms135us  \n    1 192.168.181.1                              56  64 1ms183us  \n    sent=2 received=2 packet-loss=0% min-rtt=1ms135us avg-rtt=1ms159us \n   max-rtt=1ms183us \n\n"
+  },
+  {
+   "name": "V2det2_no_e3",
+   "ok": true,
+   "detail": "vlan-filtering=yes count=1"
+  },
+  {
+   "name": "V2det3_state_clean_before",
+   "ok": true,
+   "detail": "addr_clean=True bridge_clean=True"
+  },
+  {
+   "name": "V2det3_bridge_running",
+   "ok": true,
+   "detail": "00 pvid=1 frame-types=admit-all\n    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long mvrp=no forward-reserved-addresses=no\n    max-learned-entries=auto mlag-peer-port=none mlag-priority=128\n    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes\n\n"
+  },
+  {
+   "name": "V2det3_addr_valid_no_I",
+   "ok": true,
+   "detail": "invalid=False Flags: S - SLAVE\n0 S ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=br-itbr02 vrf=main\n \n1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02\n    actual-interface=br-itbr02 vrf=main\n\n"
+  },
+  {
+   "name": "V2det3_connected_route_DAc",
+   "ok": true,
+   "detail": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02\n    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%br-itbr02\n\n"
+  },
+  {
+   "name": "V2det3_ping_2_2",
+   "ok": true,
+   "detail": " SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.181.1                              56  64 1ms31us   \n    1 192.168.181.1                              56  64 933us     \n    sent=2 received=2 packet-loss=0% min-rtt=933us avg-rtt=982us \n   max-rtt=1ms31us \n\n"
+  },
+  {
+   "name": "V2det3_no_e3",
+   "ok": true,
+   "detail": "vlan-filtering=yes count=1"
+  },
+  {
+   "name": "V2det4_state_clean_before",
+   "ok": true,
+   "detail": "addr_clean=True bridge_clean=True"
+  },
+  {
+   "name": "V2det4_bridge_running",
+   "ok": true,
+   "detail": "00 pvid=1 frame-types=admit-all\n    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long mvrp=no forward-reserved-addresses=no\n    max-learned-entries=auto mlag-peer-port=none mlag-priority=128\n    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes\n\n"
+  },
+  {
+   "name": "V2det4_addr_valid_no_I",
+   "ok": true,
+   "detail": "invalid=False Flags: S - SLAVE\n0 S ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=br-itbr02 vrf=main\n \n1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02\n    actual-interface=br-itbr02 vrf=main\n\n"
+  },
+  {
+   "name": "V2det4_connected_route_DAc",
+   "ok": true,
+   "detail": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02\n    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%br-itbr02\n\n"
+  },
+  {
+   "name": "V2det4_ping_2_2",
+   "ok": true,
+   "detail": "ST                                     SIZE TTL TIME       STATUS      \n    0 192.168.181.1                              56  64 1ms228us  \n    1 192.168.181.1                              56  64 1ms169us  \n    sent=2 received=2 packet-loss=0% min-rtt=1ms169us avg-rtt=1ms198us \n   max-rtt=1ms228us \n\n"
+  },
+  {
+   "name": "V2det4_no_e3",
+   "ok": true,
+   "detail": "vlan-filtering=yes count=1"
+  },
+  {
+   "name": "V2det5_state_clean_before",
+   "ok": true,
+   "detail": "addr_clean=True bridge_clean=True"
+  },
+  {
+   "name": "V2det5_bridge_running",
+   "ok": true,
+   "detail": "00 pvid=1 frame-types=admit-all\n    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long mvrp=no forward-reserved-addresses=no\n    max-learned-entries=auto mlag-peer-port=none mlag-priority=128\n    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes\n\n"
+  },
+  {
+   "name": "V2det5_addr_valid_no_I",
+   "ok": true,
+   "detail": "invalid=False Flags: S - SLAVE\n0 S ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=br-itbr02 vrf=main\n \n1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02\n    actual-interface=br-itbr02 vrf=main\n\n"
+  },
+  {
+   "name": "V2det5_connected_route_DAc",
+   "ok": true,
+   "detail": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02\n    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%br-itbr02\n\n"
+  },
+  {
+   "name": "V2det5_ping_2_2",
+   "ok": true,
+   "detail": "Q HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.181.1                              56  64 918us     \n    1 192.168.181.1                              56  64 1ms125us  \n    sent=2 received=2 packet-loss=0% min-rtt=918us avg-rtt=1ms21us \n   max-rtt=1ms125us \n\n"
+  },
+  {
+   "name": "V2det5_no_e3",
+   "ok": true,
+   "detail": "vlan-filtering=yes count=1"
+  },
+  {
+   "name": "V2_5x_determinism",
+   "ok": true,
+   "detail": "[True, True, True, True, True]"
+  },
+  {
+   "name": "pre_dhcp_state_clean",
+   "ok": true,
+   "detail": "addr_clean=True bridge_clean=True"
+  },
+  {
+   "name": "dhcp_client_bound",
+   "ok": true,
+   "detail": "0  name=\"client1\" interface=ether2 add-default-route=yes\n   default-route-distance=1 default-route-tables=default check-gateway=none\n   use-peer-dns=yes use-peer-ntp=yes allow-reconfigure=no use-broadcast=both\n   dhcp-options=hostname,clientid status=bound address=192.168.99.150/24\n   gateway=192.168.99.1 dhcp-server=10.0.2.15 primary-dns=192.168.99.1\n   expires-after=29m51s\n\nFlags: D - DYNAMIC\n0  D address=192.168.99.150 mac-address=52:54:00:12:35:03\n     client-id=\"1:52:54:0:12:35:3\" address-lists=\"\" server=b42dhcp\n     dhcp-option=\"\" agent-circuit-id=\"\" agent-remote-id=\"\" status=bound\n     "
+  },
+  {
+   "name": "dhcp_lease_bound",
+   "ok": true,
+   "detail": "  actual-interface=ether2 vrf=main\n\nFlags: D - DYNAMIC; A - ACTIVE; c - CONNECT; + - ECMP\nDAc+ dst-address=192.168.99.0/24 routing-table=main gateway=ether1\n     immediate-gw=ether1 distance=0 scope=10 target-scope=5\n     local-address=192.168.99.1%ether1\n \nDAc+ dst-address=192.168.99.0/24 routing-table=main gateway=ether2\n     immediate-gw=ether2 distance=0 scope=10 target-scope=5\n     local-address=192.168.99.150%ether2\n\n 2026-11-18 12:16:48 dhcp,info b42dhcp assigned 192.168.99.150 for 52:54:00:12:35:03 ax3-lab\n 2026-11-18 12:16:48 dhcp,info client1 on ether2 got IP address 192.168.99.150\n\n"
+  },
+  {
+   "name": "standard_udhcpc_lease",
+   "ok": true,
+   "detail": "~ # udhcpc: started, v1.38.0\nudhcpc: broadcasting discover\nudhcpc: broadcasting select for 192.168.99.150, server 10.0.2.15\nudhcpc: lease of 192.168.99.150 obtained from 10.0.2.15, lease time 1800\nUDH_IP= GW=\nUDH_IP=192.168.99.150 GW=192.168.99.1\nUDH_END\n"
+  },
+  {
+   "name": "ipv6_DAc_after_5s",
+   "ok": true,
+   "detail": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=fd00:91::/64 routing-table=main gateway=ether2\n    immediate-gw=ether2 distance=0 scope=10 target-scope=5\n\nFlags: G - GLOBAL\n0 G address=fd00:91::1/64 from-pool=\"\" interface=ether2 actual-interface=ether2\n    vrf=main eui-64=no advertise=no no-dad=no auto-link-local=yes valid=forever\n    preferred=forever\n\n"
+  },
+  {
+   "name": "ipv6_linux_to_ros_ping",
+   "ok": true,
+   "detail": "~ # ---addr---\n    inet6 fd00:91::1/64 scope global noprefixroute\n---route---\nfd00:91::/64 nhid 196653 proto static metric 1 pref medium\n\tnexthop dev eth0 weight 1\n---peer---\n--- fd00:91::1 ping statistics ---\n3 packets transmitted, 3 packets received, 0% packet loss\nround-trip min/avg/max = 1.660/2.634/3.662 ms\nK6_END\n"
+  },
+  {
+   "name": "ipv6_ros_to_linux_ping",
+   "ok": true,
+   "detail": " \n    sent=3 received=3 packet-loss=0% min-rtt=1ms20us avg-rtt=1ms409us \n   max-rtt=1ms848us \n\nFlags: D - DYNAMIC; A - ACTIVE; c - CONNECT; + - ECMP\nDAc+ dst-address=fd00:91::/64 routing-table=main gateway=ether2\n     immediate-gw=ether2 distance=0 scope=10 target-scope=5\n \nDAc+ dst-address=fd00:91::/64 routing-table=main gateway=ether1\n     immediate-gw=ether1 distance=0 scope=10 target-scope=5\n\n"
+  },
+  {
+   "name": "no_crash",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "utc": "2026-12-05T14:19:48Z",
+ "identity": "~ # Linux ax3-lab 6.18.60 #146 SMP Sat Dec  5 22:06:57 CST 2026 aarch64 GNU/Linux\n315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e  /ros/packet_hook.ko\nType Device      Function\n88cc          tpacket_rcv\n0004          tpacket_rcv\n0800          packet_hook_rx [packet_hook]\n0800          ip_rcv\n0004          llc_rcv\n0806          arp_rcv\n00f8          dsa_switch_rcv\npacket_hook 106496 16 xt_misc, Live 0xffffffdacb6d2000 (O)\nID_END\n",
+ "module_proof": "~ # bridge2 262144 0 - Live 0xffffffdacb6fd000 (O)\npacket_hook 106496 16 xt_misc, Live 0xffffffdacb6d2000 (O)\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/bridge2.ko\n[    0.000000] Kernel command line: console=ttyAMA0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.norename=1 ros.ueventinject=1 ros.dbgsh=2222 panic=0 panic_on_warn=0 ros.insmod=/packet_hook.ko,/bridge2.ko,/xt_misc.ko\nMOD_END\n",
+ "ifaces": "Flags: R - RUNNING\nColumns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAC-ADDRESS\n#   NAME    TYPE      ACTUAL-MTU  L2MTU  MAC-ADDRESS      \n;;; same mac-address as ether3\n0 R ether1  ether           1500  65535  52:54:00:12:34:56\n1 R ether2  ether           1500  65535  52:54:00:12:35:03\n;;; same mac-address as ether1\n2 R ether3  ether           1500  65535  52:54:00:12:34:56\n3 R lo      loopback       65536         00:00:00:00:00:00\n\n0  ;;; lab\n   address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n   actual-interface=ether1 vrf=main\n\nFlags: D - DYNAMIC; A - ACTIVE; c - CONNECT, s - STATIC\n0   As ;;; lab\n       dst-address=0.0.0.0/0 routing-table=main gateway=10.0.2.2\n       immediate-gw=10.0.2.2%ether1 distance=1 scope=30 target-scope=10\n \n   DAc dst-address=10.0.2.0/24 routing-table=main gateway=ether1\n       immediate-gw=ether1 distance=0 scope=10 target-scope=5\n       local-address=10.0.2.15%ether1\n\n",
+ "V1": {
+  "bridge": "Flags: R - RUNNING\n0 R name=\"br-itbr02\" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled\n    arp-timeout=auto mac-address=52:54:00:12:34:56 protocol-mode=none\n    fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m\n    vlan-filtering=yes ether-type=0x8100 pvid=1 frame-types=admit-all\n    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long mvrp=no forward-reserved-addresses=no\n    max-learned-entries=auto mlag-peer-port=none mlag-priority=128\n    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes\n\n",
+  "addr": "Flags: S - SLAVE\n0 S ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=br-itbr02 vrf=main\n \n1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02\n    actual-interface=br-itbr02 vrf=main\n\n",
+  "route": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02\n    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%br-itbr02\n\n",
+  "ping": "  SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.181.1                              56  64 4ms955us  \n    1 192.168.181.1                              56  64 1ms685us  \n    sent=2 received=2 packet-loss=0% min-rtt=1ms685us avg-rtt=3ms320us \n   max-rtt=4ms955us \n\n",
+  "kernel": "~ # Device \"br-itbr02\" does not exist.\nDevice \"br-itbr02\" does not exist.\nport              vlan-id\neth1              1 PVID Egress Untagged\nbr0               1 PVID Egress Untagged\n0 0 0 0\n13: 1 0\nBR_END\n"
+ },
+ "V1_cmds": {
+  "pre": [
+   "/interface bridge add name=br-itbr02 protocol-mode=none vlan-filtering=no",
+   "/interface bridge port add bridge=br-itbr02 interface=ether1",
+   "/ip address add address=192.168.181.1/24 interface=br-itbr02"
+  ],
+  "set": "/interface bridge set [find name=br-itbr02] vlan-filtering=yes",
+  "post": []
+ },
+ "V2": {
+  "bridge": "Flags: R - RUNNING\n0 R name=\"br-itbr02\" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled\n    arp-timeout=auto mac-address=52:54:00:12:34:56 protocol-mode=none\n    fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m\n    vlan-filtering=yes ether-type=0x8100 pvid=1 frame-types=admit-all\n    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long mvrp=no forward-reserved-addresses=no\n    max-learned-entries=auto mlag-peer-port=none mlag-priority=128\n    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes\n\n",
+  "addr": "Flags: S - SLAVE\n0 S ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=br-itbr02 vrf=main\n \n1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02\n    actual-interface=br-itbr02 vrf=main\n\n",
+  "route": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02\n    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%br-itbr02\n\n",
+  "ping": "  SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.181.1                              56  64 779us     \n    1 192.168.181.1                              56  64 959us     \n    sent=2 received=2 packet-loss=0% min-rtt=779us avg-rtt=869us \n   max-rtt=959us \n\n",
+  "kernel": "~ # Device \"br-itbr02\" does not exist.\nDevice \"br-itbr02\" does not exist.\nport              vlan-id\neth1              1 PVID Egress Untagged\n                  100\nbr0               1 PVID Egress Untagged\n                  100 Egress Untagged\n0 0 0 0\n13: 1 0\nBR_END\n"
+ },
+ "V2_cmds": {
+  "pre": [
+   "/interface bridge add name=br-itbr02 protocol-mode=none vlan-filtering=no",
+   "/interface bridge port add bridge=br-itbr02 interface=ether1",
+   "/interface bridge vlan add bridge=br-itbr02 vlan-ids=100 tagged=ether1 untagged=br-itbr02"
+  ],
+  "set": "/interface bridge set [find name=br-itbr02] vlan-filtering=yes",
+  "post": [
+   "/ip address add address=192.168.181.1/24 interface=br-itbr02"
+  ]
+ },
+ "V5": {
+  "bridge": "Flags: R - RUNNING\n0 R name=\"br-itbr02\" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled\n    arp-timeout=auto mac-address=52:54:00:12:34:56 protocol-mode=none\n    fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m\n    vlan-filtering=yes ether-type=0x8100 pvid=1 frame-types=admit-all\n    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long mvrp=no forward-reserved-addresses=no\n    max-learned-entries=auto mlag-peer-port=none mlag-priority=128\n    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes\n\n",
+  "addr": "Flags: S - SLAVE\n0 S ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=br-itbr02 vrf=main\n \n1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02\n    actual-interface=br-itbr02 vrf=main\n\n",
+  "route": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02\n    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%br-itbr02\n\n",
+  "ping": "  SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.181.1                              56  64 1ms202us  \n    1 192.168.181.1                              56  64 1ms203us  \n    sent=2 received=2 packet-loss=0% min-rtt=1ms202us avg-rtt=1ms202us \n   max-rtt=1ms203us \n\n",
+  "kernel": "~ # Device \"br-itbr02\" does not exist.\nDevice \"br-itbr02\" does not exist.\nport              vlan-id\neth1              1 PVID Egress Untagged\n                  100\nbr0               1 PVID Egress Untagged\n                  100 Egress Untagged\n0 0 0 0\n13: 1 0\nBR_END\n"
+ },
+ "V2det1": {
+  "bridge": "Flags: R - RUNNING\n0 R name=\"br-itbr02\" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled\n    arp-timeout=auto mac-address=52:54:00:12:34:56 protocol-mode=none\n    fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m\n    vlan-filtering=yes ether-type=0x8100 pvid=1 frame-types=admit-all\n    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long mvrp=no forward-reserved-addresses=no\n    max-learned-entries=auto mlag-peer-port=none mlag-priority=128\n    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes\n\n",
+  "addr": "Flags: S - SLAVE\n0 S ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=br-itbr02 vrf=main\n \n1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02\n    actual-interface=br-itbr02 vrf=main\n\n",
+  "route": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02\n    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%br-itbr02\n\n",
+  "ping": "  SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.181.1                              56  64 862us     \n    1 192.168.181.1                              56  64 952us     \n    sent=2 received=2 packet-loss=0% min-rtt=862us avg-rtt=907us \n   max-rtt=952us \n\n",
+  "kernel": "~ # Device \"br-itbr02\" does not exist.\nDevice \"br-itbr02\" does not exist.\nport              vlan-id\neth1              1 PVID Egress Untagged\n                  100\nbr0               1 PVID Egress Untagged\n                  100 Egress Untagged\n0 0 0 0\n13: 1 0\nBR_END\n"
+ },
+ "V2det1_cmds": {
+  "pre": [
+   "/interface bridge add name=br-itbr02 protocol-mode=none vlan-filtering=no",
+   "/interface bridge port add bridge=br-itbr02 interface=ether1",
+   "/interface bridge vlan add bridge=br-itbr02 vlan-ids=100 tagged=ether1 untagged=br-itbr02"
+  ],
+  "set": "/interface bridge set [find name=br-itbr02] vlan-filtering=yes",
+  "post": [
+   "/ip address add address=192.168.181.1/24 interface=br-itbr02"
+  ]
+ },
+ "V2det2": {
+  "bridge": "Flags: R - RUNNING\n0 R name=\"br-itbr02\" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled\n    arp-timeout=auto mac-address=52:54:00:12:34:56 protocol-mode=none\n    fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m\n    vlan-filtering=yes ether-type=0x8100 pvid=1 frame-types=admit-all\n    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long mvrp=no forward-reserved-addresses=no\n    max-learned-entries=auto mlag-peer-port=none mlag-priority=128\n    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes\n\n",
+  "addr": "Flags: S - SLAVE\n0 S ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=br-itbr02 vrf=main\n \n1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02\n    actual-interface=br-itbr02 vrf=main\n\n",
+  "route": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02\n    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%br-itbr02\n\n",
+  "ping": "  SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.181.1                              56  64 1ms135us  \n    1 192.168.181.1                              56  64 1ms183us  \n    sent=2 received=2 packet-loss=0% min-rtt=1ms135us avg-rtt=1ms159us \n   max-rtt=1ms183us \n\n",
+  "kernel": "~ # Device \"br-itbr02\" does not exist.\nDevice \"br-itbr02\" does not exist.\nport              vlan-id\neth1              1 PVID Egress Untagged\n                  100\nbr0               1 PVID Egress Untagged\n                  100 Egress Untagged\n0 0 0 0\n13: 1 0\nBR_END\n"
+ },
+ "V2det2_cmds": {
+  "pre": [
+   "/interface bridge add name=br-itbr02 protocol-mode=none vlan-filtering=no",
+   "/interface bridge port add bridge=br-itbr02 interface=ether1",
+   "/interface bridge vlan add bridge=br-itbr02 vlan-ids=100 tagged=ether1 untagged=br-itbr02"
+  ],
+  "set": "/interface bridge set [find name=br-itbr02] vlan-filtering=yes",
+  "post": [
+   "/ip address add address=192.168.181.1/24 interface=br-itbr02"
+  ]
+ },
+ "V2det3": {
+  "bridge": "Flags: R - RUNNING\n0 R name=\"br-itbr02\" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled\n    arp-timeout=auto mac-address=52:54:00:12:34:56 protocol-mode=none\n    fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m\n    vlan-filtering=yes ether-type=0x8100 pvid=1 frame-types=admit-all\n    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long mvrp=no forward-reserved-addresses=no\n    max-learned-entries=auto mlag-peer-port=none mlag-priority=128\n    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes\n\n",
+  "addr": "Flags: S - SLAVE\n0 S ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=br-itbr02 vrf=main\n \n1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02\n    actual-interface=br-itbr02 vrf=main\n\n",
+  "route": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02\n    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%br-itbr02\n\n",
+  "ping": "  SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.181.1                              56  64 1ms31us   \n    1 192.168.181.1                              56  64 933us     \n    sent=2 received=2 packet-loss=0% min-rtt=933us avg-rtt=982us \n   max-rtt=1ms31us \n\n",
+  "kernel": "~ # Device \"br-itbr02\" does not exist.\nDevice \"br-itbr02\" does not exist.\nport              vlan-id\neth1              1 PVID Egress Untagged\n                  100\nbr0               1 PVID Egress Untagged\n                  100 Egress Untagged\n0 0 0 0\n13: 1 0\nBR_END\n"
+ },
+ "V2det3_cmds": {
+  "pre": [
+   "/interface bridge add name=br-itbr02 protocol-mode=none vlan-filtering=no",
+   "/interface bridge port add bridge=br-itbr02 interface=ether1",
+   "/interface bridge vlan add bridge=br-itbr02 vlan-ids=100 tagged=ether1 untagged=br-itbr02"
+  ],
+  "set": "/interface bridge set [find name=br-itbr02] vlan-filtering=yes",
+  "post": [
+   "/ip address add address=192.168.181.1/24 interface=br-itbr02"
+  ]
+ },
+ "V2det4": {
+  "bridge": "Flags: R - RUNNING\n0 R name=\"br-itbr02\" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled\n    arp-timeout=auto mac-address=52:54:00:12:34:56 protocol-mode=none\n    fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m\n    vlan-filtering=yes ether-type=0x8100 pvid=1 frame-types=admit-all\n    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long mvrp=no forward-reserved-addresses=no\n    max-learned-entries=auto mlag-peer-port=none mlag-priority=128\n    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes\n\n",
+  "addr": "Flags: S - SLAVE\n0 S ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=br-itbr02 vrf=main\n \n1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02\n    actual-interface=br-itbr02 vrf=main\n\n",
+  "route": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02\n    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%br-itbr02\n\n",
+  "ping": "  SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.181.1                              56  64 1ms228us  \n    1 192.168.181.1                              56  64 1ms169us  \n    sent=2 received=2 packet-loss=0% min-rtt=1ms169us avg-rtt=1ms198us \n   max-rtt=1ms228us \n\n",
+  "kernel": "~ # Device \"br-itbr02\" does not exist.\nDevice \"br-itbr02\" does not exist.\nport              vlan-id\neth1              1 PVID Egress Untagged\n                  100\nbr0               1 PVID Egress Untagged\n                  100 Egress Untagged\n0 0 0 0\n13: 1 0\nBR_END\n"
+ },
+ "V2det4_cmds": {
+  "pre": [
+   "/interface bridge add name=br-itbr02 protocol-mode=none vlan-filtering=no",
+   "/interface bridge port add bridge=br-itbr02 interface=ether1",
+   "/interface bridge vlan add bridge=br-itbr02 vlan-ids=100 tagged=ether1 untagged=br-itbr02"
+  ],
+  "set": "/interface bridge set [find name=br-itbr02] vlan-filtering=yes",
+  "post": [
+   "/ip address add address=192.168.181.1/24 interface=br-itbr02"
+  ]
+ },
+ "V2det5": {
+  "bridge": "Flags: R - RUNNING\n0 R name=\"br-itbr02\" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled\n    arp-timeout=auto mac-address=52:54:00:12:34:56 protocol-mode=none\n    fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m\n    vlan-filtering=yes ether-type=0x8100 pvid=1 frame-types=admit-all\n    ingress-filtering=yes dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long mvrp=no forward-reserved-addresses=no\n    max-learned-entries=auto mlag-peer-port=none mlag-priority=128\n    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes\n\n",
+  "addr": "Flags: S - SLAVE\n0 S ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=br-itbr02 vrf=main\n \n1   address=192.168.181.1/24 network=192.168.181.0 interface=br-itbr02\n    actual-interface=br-itbr02 vrf=main\n\n",
+  "route": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=br-itbr02\n    immediate-gw=br-itbr02 distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%br-itbr02\n\n",
+  "ping": "  SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 192.168.181.1                              56  64 918us     \n    1 192.168.181.1                              56  64 1ms125us  \n    sent=2 received=2 packet-loss=0% min-rtt=918us avg-rtt=1ms21us \n   max-rtt=1ms125us \n\n",
+  "kernel": "~ # Device \"br-itbr02\" does not exist.\nDevice \"br-itbr02\" does not exist.\nport              vlan-id\neth1              1 PVID Egress Untagged\n                  100\nbr0               1 PVID Egress Untagged\n                  100 Egress Untagged\n0 0 0 0\n13: 1 0\nBR_END\n"
+ },
+ "V2det5_cmds": {
+  "pre": [
+   "/interface bridge add name=br-itbr02 protocol-mode=none vlan-filtering=no",
+   "/interface bridge port add bridge=br-itbr02 interface=ether1",
+   "/interface bridge vlan add bridge=br-itbr02 vlan-ids=100 tagged=ether1 untagged=br-itbr02"
+  ],
+  "set": "/interface bridge set [find name=br-itbr02] vlan-filtering=yes",
+  "post": [
+   "/ip address add address=192.168.181.1/24 interface=br-itbr02"
+  ]
+ },
+ "V2_determinism": [
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "dhcp": "0  name=\"client1\" interface=ether2 add-default-route=yes\n   default-route-distance=1 default-route-tables=default check-gateway=none\n   use-peer-dns=yes use-peer-ntp=yes allow-reconfigure=no use-broadcast=both\n   dhcp-options=hostname,clientid status=bound address=192.168.99.150/24\n   gateway=192.168.99.1 dhcp-server=10.0.2.15 primary-dns=192.168.99.1\n   expires-after=29m51s\n\nFlags: D - DYNAMIC\n0  D address=192.168.99.150 mac-address=52:54:00:12:35:03\n     client-id=\"1:52:54:0:12:35:3\" address-lists=\"\" server=b42dhcp\n     dhcp-option=\"\" agent-circuit-id=\"\" agent-remote-id=\"\" status=bound\n     expires-after=29m51s last-seen=9s age=10s active-address=192.168.99.150\n     active-mac-address=52:54:00:12:35:03 active-client-id=\"1:52:54:0:12:35:3\"\n     active-server=b42dhcp active-agent-circuit-id=\"\" active-agent-remote-id=\"\"\n     host-name=\"ax3-lab\"\n\nFlags: D - DYNAMIC\n0   ;;; lab\n    address=10.0.2.15/24 network=10.0.2.0 interface=ether1\n    actual-interface=ether1 vrf=main\n \n1   address=192.168.99.1/24 network=192.168.99.0 interface=ether1\n    actual-interface=ether1 vrf=main\n \n2 D address=192.168.99.150/24 network=192.168.99.0 interface=ether2\n    actual-interface=ether2 vrf=main\n\nFlags: D - DYNAMIC; A - ACTIVE; c - CONNECT; + - ECMP\nDAc+ dst-address=192.168.99.0/24 routing-table=main gateway=ether1\n     immediate-gw=ether1 distance=0 scope=10 target-scope=5\n     local-address=192.168.99.1%ether1\n \nDAc+ dst-address=192.168.99.0/24 routing-table=main gateway=ether2\n     immediate-gw=ether2 distance=0 scope=10 target-scope=5\n     local-address=192.168.99.150%ether2\n\n 2026-11-18 12:16:48 dhcp,info b42dhcp assigned 192.168.99.150 for 52:54:00:12:35:03 ax3-lab\n 2026-11-18 12:16:48 dhcp,info client1 on ether2 got IP address 192.168.99.150\n\n",
+ "udhcpc": "~ # udhcpc: started, v1.38.0\nudhcpc: broadcasting discover\nudhcpc: broadcasting select for 192.168.99.150, server 10.0.2.15\nudhcpc: lease of 192.168.99.150 obtained from 10.0.2.15, lease time 1800\nUDH_IP= GW=\nUDH_IP=192.168.99.150 GW=192.168.99.1\nUDH_END\n",
+ "ipv6_ros": "Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=fd00:91::/64 routing-table=main gateway=ether2\n    immediate-gw=ether2 distance=0 scope=10 target-scope=5\n\nFlags: G - GLOBAL\n0 G address=fd00:91::1/64 from-pool=\"\" interface=ether2 actual-interface=ether2\n    vrf=main eui-64=no advertise=no no-dad=no auto-link-local=yes valid=forever\n    preferred=forever\n\n",
+ "ipv6_kernel": "~ # ---addr---\n    inet6 fd00:91::1/64 scope global noprefixroute\n---route---\nfd00:91::/64 nhid 196653 proto static metric 1 pref medium\n\tnexthop dev eth0 weight 1\n---peer---\n--- fd00:91::1 ping statistics ---\n3 packets transmitted, 3 packets received, 0% packet loss\nround-trip min/avg/max = 1.660/2.634/3.662 ms\nK6_END\n",
+ "ipv6_ping_ros": "  SEQ HOST                                     SIZE TTL TIME       STATUS      \n    0 fd00:91::2                                 56  64 1ms848us   echo reply  \n    1 fd00:91::2                                 56  64 1ms359us   echo reply  \n    2 fd00:91::2                                 56  64 1ms20us    echo reply  \n    sent=3 received=3 packet-loss=0% min-rtt=1ms20us avg-rtt=1ms409us \n   max-rtt=1ms848us \n\nFlags: D - DYNAMIC; A - ACTIVE; c - CONNECT; + - ECMP\nDAc+ dst-address=fd00:91::/64 routing-table=main gateway=ether2\n     immediate-gw=ether2 distance=0 scope=10 target-scope=5\n \nDAc+ dst-address=fd00:91::/64 routing-table=main gateway=ether1\n     immediate-gw=ether1 distance=0 scope=10 target-scope=5\n\n",
+ "it_rt01": {
+  "ros": "Flags: A - ACTIVE; s - STATIC\n0 As dst-address=10.99.0.0/24 routing-table=main gateway=10.0.2.2\n     immediate-gw=10.0.2.2%ether1 distance=1 scope=30 target-scope=10\n\n",
+  "kernel": "~ # 10.99.0.0/24 nhid 196645 via 10.0.2.2 dev eth1 proto static metric 1 onlink\n",
+  "after": "~ # ROUTE-GONE\n"
+ },
+ "it_rt01_ok": true,
+ "crash_lines": [],
+ "verdict": "PASS",
+ "utc_done": "2026-12-05T14:23:38Z"
+}

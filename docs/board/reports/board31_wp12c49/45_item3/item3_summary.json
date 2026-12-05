@@ -1,0 +1,265 @@
+{
+ "utc_start": "2026-12-05T15:45:54Z",
+ "checks": [],
+ "pre_bridge": {
+  "active": 1,
+  "counter": [
+   6,
+   636,
+   0,
+   0
+  ],
+  "fp_allowed14": 1
+ },
+ "bridge_up": {
+  "active": 1,
+  "counter": [
+   6,
+   636,
+   0,
+   0
+  ],
+  "fp_allowed14": 1
+ },
+ "traffic": {
+  "frames": [
+   {
+    "idx": 0,
+    "send": {
+     "out": "~ # UDP_RC=0",
+     "err": null,
+     "dt": 4.01,
+     "bytes_sent": 64
+    },
+    "active": 1,
+    "counter": [
+     7,
+     742,
+     0,
+     0
+    ],
+    "eth2_rx": 1,
+    "eth3_tx": 2,
+    "bridge_packets_delta": 1,
+    "bridge_bytes_delta": 106
+   },
+   {
+    "idx": 1,
+    "send": {
+     "out": "~ # UDP_RC=0",
+     "err": null,
+     "dt": 4.01,
+     "bytes_sent": 64
+    },
+    "active": 1,
+    "counter": [
+     8,
+     848,
+     0,
+     0
+    ],
+    "eth2_rx": 2,
+    "eth3_tx": 4,
+    "bridge_packets_delta": 2,
+    "bridge_bytes_delta": 212
+   },
+   {
+    "idx": 2,
+    "send": {
+     "out": "~ # UDP_RC=0",
+     "err": null,
+     "dt": 4.01,
+     "bytes_sent": 64
+    },
+    "active": 1,
+    "counter": [
+     9,
+     954,
+     0,
+     0
+    ],
+    "eth2_rx": 3,
+    "eth3_tx": 6,
+    "bridge_packets_delta": 3,
+    "bridge_bytes_delta": 318
+   },
+   {
+    "idx": 3,
+    "send": {
+     "out": "~ # UDP_RC=0",
+     "err": null,
+     "dt": 4.01,
+     "bytes_sent": 64
+    },
+    "active": 1,
+    "counter": [
+     10,
+     1060,
+     0,
+     0
+    ],
+    "eth2_rx": 12,
+    "eth3_tx": 20,
+    "bridge_packets_delta": 4,
+    "bridge_bytes_delta": 424
+   },
+   {
+    "idx": 4,
+    "send": {
+     "out": "~ # UDP_RC=0",
+     "err": null,
+     "dt": 4.01,
+     "bytes_sent": 64
+    },
+    "active": 1,
+    "counter": [
+     11,
+     1166,
+     0,
+     0
+    ],
+    "eth2_rx": 13,
+    "eth3_tx": 22,
+    "bridge_packets_delta": 5,
+    "bridge_bytes_delta": 530
+   },
+   {
+    "idx": 5,
+    "send": {
+     "out": "~ # UDP_RC=0",
+     "err": null,
+     "dt": 4.01,
+     "bytes_sent": 64
+    },
+    "active": 1,
+    "counter": [
+     12,
+     1272,
+     0,
+     0
+    ],
+    "eth2_rx": 14,
+    "eth3_tx": 24,
+    "bridge_packets_delta": 6,
+    "bridge_bytes_delta": 636
+   }
+  ],
+  "counter_post": [
+   12,
+   1272,
+   0,
+   0
+  ],
+  "mib_delta": {
+   "eth2": {
+    "flags_0": 0,
+    "flags_1": 0,
+    "rx broadcast": 2,
+    "rx pause": 0,
+    "rx multicast": 6,
+    "rx fcs err": 0,
+    "rx align err": 0,
+    "rx too short": 0,
+    "rx fragment": 0,
+    "rx 64": 0,
+    "rx 65-127": 8,
+    "rx 128-255": 6,
+    "rx 256-511": 0,
+    "rx 512-1023": 0,
+    "rx 1024-1518": 0,
+    "rx too long": 0,
+    "rx byte": 2049,
+    "tx broadcast": 2,
+    "tx pause": 0,
+    "tx multicast": 5,
+    "tx 64": 0,
+    "tx 65-127": 1,
+    "tx 128-255": 6,
+    "tx 256-511": 0,
+    "tx 512-1023": 0,
+    "tx 1024-1518": 0,
+    "tx collison": 0,
+    "tx excessive col": 0,
+    "tx multi col": 0,
+    "tx single col": 0,
+    "tx deferred": 0,
+    "tx late col": 0,
+    "rx packet": 14,
+    "rx control": 0,
+    "rx length err": 2,
+    "rx jabber": 0,
+    "rx drop": 0,
+    "tx packet": 7,
+    "tx drop": 0,
+    "tx fcs err": 0,
+    "driver rx packet": 0,
+    "driver rx byte": 0,
+    "driver tx packet": 3,
+    "driver tx byte": 509,
+    "policy drop packet": 0,
+    "custom drop packet": 0,
+    "rx unicast": 6,
+    "tx unicast": 0
+   },
+   "eth3": {
+    "flags_0": 0,
+    "flags_1": 0,
+    "rx broadcast": 2,
+    "rx pause": 0,
+    "rx multicast": 5,
+    "rx fcs err": 0,
+    "rx align err": 0,
+    "rx too short": 0,
+    "rx fragment": 0,
+    "rx 64": 0,
+    "rx 65-127": 1,
+    "rx 128-255": 6,
+    "rx 256-511": 0,
+    "rx 512-1023": 0,
+    "rx 1024-1518": 0,
+    "rx too long": 0,
+    "rx byte": 1197,
+    "tx broadcast": 2,
+    "tx pause": 0,
+    "tx multicast": 6,
+    "tx 64": 0,
+    "tx 65-127": 8,
+    "tx 128-255": 6,
+    "tx 256-511": 0,
+    "tx 512-1023": 0,
+    "tx 1024-1518": 0,
+    "tx collison": 0,
+    "tx excessive col": 0,
+    "tx multi col": 0,
+    "tx single col": 0,
+    "tx deferred": 0,
+    "tx late col": 0,
+    "rx packet": 7,
+    "rx control": 0,
+    "rx length err": 2,
+    "rx jabber": 0,
+    "rx drop": 0,
+    "tx packet": 14,
+    "tx drop": 0,
+    "tx fcs err": 0,
+    "driver rx packet": 0,
+    "driver rx byte": 0,
+    "driver tx packet": 10,
+    "driver tx byte": 1333,
+    "policy drop packet": 0,
+    "custom drop packet": 0,
+    "rx unicast": 0,
+    "tx unicast": 6
+   }
+  }
+ },
+ "after_teardown": {
+  "active": 1,
+  "counter": [
+   12,
+   1272,
+   0,
+   0
+  ]
+ }
+}

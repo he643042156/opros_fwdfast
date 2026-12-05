@@ -1,0 +1,5 @@
+~ # bridge2 262144 0 - Live 0xffffffdacb6fd000 (O)
+packet_hook 106496 16 xt_misc, Live 0xffffffdacb6d2000 (O)
+1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/bridge2.ko
+[    0.000000] Kernel command line: console=ttyAMA0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.norename=1 ros.ueventinject=1 ros.dbgsh=2222 panic=0 panic_on_warn=0 ros.insmod=/packet_hook.ko,/bridge2.ko,/xt_misc.ko
+MOD_END

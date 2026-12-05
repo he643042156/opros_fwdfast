@@ -9,6 +9,9 @@
 | `patches/0001-dryrun-ponwrt-builddir.log` | 对 PONWRT 侧参考树的 `patch --dry-run` 记录（rc=0） |
 | `patches/rsync-raw-delta-list.txt` | 生成前的 rsync 校验和差异原始清单（含构建产物行，供审计） |
 | `patches/wp12c19r_bond_enslave_align.patch` | **build-time** 补丁：`bond_enslave` IFF_UP 行为对齐官方 5.6.3；**不在内核树内**，仅在构建 patched `bonding.ko` 时应用 |
+| `patches/0004-kconfig-bridge2-module-deps.patch` | **Boot #49 配置补丁**：`net/llc`、`net/802`、`net/netfilter` 各加 1 行 prompt，使 `CONFIG_BRIDGE=n` 后 `LLC`/`STP`/`NETFILTER_FAMILY_BRIDGE` 仍可设 `=y`（bridge2.ko 链接与 NFPROTO_BRIDGE 所需）；`80ac502a…` |
+| `config/wp12s11r7_bridge_n.diff` | `CONFIG_BRIDGE=n` 的 34 行 config diff（级联关闭桥子项；`LLC`/`STP`/`NETFILTER_FAMILY_BRIDGE` 保持 y） |
+| `config/xg-040g-md-realdev-bridge2-module.config` | Boot #49 `#146` 有效 `.config`（`25e57caa…`） |
 | `patches/0001-ros-compact-link-notify.patch` | **内核树内**补丁（`#141`）：`rtmsg_ifinfo_build_skb()` 通知路径使用官方 5.6.3 的 compact link 记录；IT-BR-02 S-1 对齐（见 §7） |
 | `config/xg-040g-md-realdev.config` | `$K` 的有效 `.config`（`sha256 7c5050306fa792d1ba1e61dc566f210c104f33a8ad6feae6d527977f2613da98`） |
 | `dts/en7581-xg-040g-md-fp.dts` | 板级 DTS（主补丁新增） |
@@ -271,3 +274,11 @@ patch -R -p1 < <repo>/kernel/patches/wp12c19r_bond_enslave_align.patch
   `0` → 学习）PASS。
 - 回退：反向应用本补丁 → 重建 `Image.gz`；#141 内核成员 `6b8e4630…`
   可回退（FDT/ramdisk 不变）。
+
+## 8. bridge2 模块化（Boot #49，`#146`）
+
+- 变更：`CONFIG_BRIDGE=n`；标准桥不再由内核构建/导出。`net/llc/Kconfig`、`net/802/Kconfig`、`net/netfilter/Kconfig` 各加 1 行 prompt，使 `LLC=y`、`STP=y`、`NETFILTER_FAMILY_BRIDGE=y` 在桥不可见后仍可选。
+- 模块：`modules/bridge2/`（41 源文件 + Makefile）以 `obj-m := bridge2.o` 构建；`bridge2.ko` = `1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027`/3,241,824 B；导出面 21/21 对齐官方 5.6.3 `bridge2.ko`（`e492c37e…`）。
+- 内核身份：`.version=146`，banner `#146 SMP`；`Image.gz` = `b73a1054b89991d22531066a2ed8c62d068a704830e765525d7b52f78ea2c8b3`/17,088,750 B；`Module.symvers` = `00124fcfb2ab4d3896b38c84c1b10723ad74e3ba3fd2828a9a6f2a677a4b6c2a`/565,007 B（旧 `8d6da9db…`；47 删除/0 新增，无保留符号 CRC 漂移）。
+- 装载顺序：`packet_hook → phy_helper → switch → bridge2 → air_en8811h → en7581_fp → …`（官方链接依赖派生；Boot #49 板级 /proc/modules 复核）。
+- 回退：反向应用 0004 补丁 + 恢复 `CONFIG_BRIDGE=y` + 重建内核；模块树可独立删除。

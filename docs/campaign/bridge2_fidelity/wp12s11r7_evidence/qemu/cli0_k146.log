@@ -1,0 +1,50 @@
+id ok: kernel 17088750 B b73a1054b89991d22531066a2ed8c62d068a704830e765525d7b52f78ea2c8b3
+initrd 121354572 B e8fcc5d03fc89816a00e741928c86228870d40d1dfb7416e0bb83bbc89278fb8
+id ok: dtb 7680 B 7c1859f68ea7ea73b70d207f0d8b630ec03554ceec5218d3190d0fdc2e049d14
+started qemu pid=3490573 mode=gate log=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/cli0/console.log
+  ros.insmod=/packet_hook.ko,/bridge2.ko,/xt_misc.ko,/phy_helper.ko,/switch.ko,/wp12merge_gate.ko
+
+initrd initrd-keep-k146-br2.cpio e8fcc5d03fc89816a00e741928c86228870d40d1dfb7416e0bb83bbc89278fb8
+PASS cli_ready | B42_READY
+
+QCLI port=24204 master=True
+PASS no_bonding_preload | /packet_hook.ko,/bridge2.ko,/xt_misc.ko,/phy_helper.ko,/switch.ko,/wp12merge_gate.ko
+PASS ports_up_before_test | {'eth2': '0x1003', 'eth3': '0x1003', 'eth4': '0x1003'}
+PASS pre_no_bond | []
+PASS debugfs_probe_ready | ~ # /sys/kernel/debug/en7581_gsw/probe
+PROBE_READY_END
+
+REGS pre {'ssp3': '0xffff', 'pcr3': '0x5a402004', 'ssp4': '0xffff', 'pcr4': '0x5a402404'}
+PASS ssp_baseline_set | 0xffff/0xffff
+PASS enslaved_eth2 | 0x1803
+PASS enslaved_eth3 | 0x1803
+PASS slaves_two | [{'path': '/sys/class/net/bond8', 'slaves': 'eth2 eth3'}]
+PASS bond_print_has_bond | rp-timeout=auto slaves=ether3,ether4 mode=balance-rr primary=none
+    link-monitoring=mii arp-interval=100ms arp-ip-targets="" mii-interval=100ms
+    down-delay=0ms up-delay=0ms lacp-rate=30secs transmit-hash-policy=layer-2
+    min-links=0 lacp-mode=active lacp-strict=no lacp-system-priority=65535
+
+
+REGS bonded {'ssp3': '0xffff', 'pcr3': '0x5a402004', 'ssp4': '0xffff', 'pcr4': '0x5a402404'}
+REGS post {'ssp3': '0xffff', 'pcr3': '0x5a402004', 'ssp4': '0xffff', 'pcr4': '0x5a402404'}
+PASS post_ssp3_fid1_fwd | 0xffff
+PASS post_ssp4_fid1_fwd | 0xffff
+PASS post_pcr3_cpu_only | 0x40
+PASS post_pcr4_cpu_only | 0x40
+PASS post_eth2_flags | 0x1003 want 0x1003
+PASS post_eth3_flags | 0x1003 want 0x1003
+PASS post_bond_gone | []
+PASS post_print_ports_running | enabled           
+1 R ether2  1500  00:00:00:00:00:00  enabled  *FFFFFFFF
+2 R ether3  1500  00:00:00:00:00:01  enabled  *FFFFFFFF
+3 R ether4  1500  00:00:00:00:00:02  enabled  *FFFFFFFF
+4 R ether5  1500  00:00:00:00:00:03  enabled  *FFFFFFFF
+5 R ether6  1500  00:00:00:00:00:04  enabled  *FFFFFFFF
+
+
+PASS release_dmesg_seen | ['[   31.688937] bond8: (slave eth2): Releasing backup interface', '[   32.727462] bond8: (slave eth3): Releasing backup interface', '[   33.775292] bonding: bond8 is being deleted...', '[   33.778547] bond8 (unregistering): Released all slaves']
+PASS backend_mode_gate_silent | mode-0 must not reach the backend
+PASS no_crash | []
+PASS alive_after_remove
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/combined_cli0.json ef9a5ecc2f418ae0bb42bc0e4cbe5c89add6a220a4b800bc46e60cc44b8903f6
+VERDICT cli0 PASS

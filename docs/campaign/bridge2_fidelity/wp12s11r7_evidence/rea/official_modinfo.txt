@@ -1,0 +1,8 @@
+filename:       /home/free/xg-040g-md/fwdfast_rea/work/rootfs/lib/modules/5.6.3/net/bridge/bridge2.ko
+alias:          rtnl-link-bridge
+version:        2.3
+license:        GPL
+depends:        
+intree:         Y
+name:           bridge2
+vermagic:       5.6.3 SMP mod_unload aarch64

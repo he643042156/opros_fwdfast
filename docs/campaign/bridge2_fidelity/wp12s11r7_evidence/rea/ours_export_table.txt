@@ -1,0 +1,23 @@
+OURS (1937f186...) 21 exports
+flavor  value   symbol
+NONGPL  0x0056d0 br_forward
+GPL     0x005140 br_dev_queue_push_xmit
+GPL     0x003ea0 br_fdb_add_or_refresh_by_netdev
+GPL     0x001f80 br_fdb_clear_offload
+GPL     0x0029cc br_fdb_find_port
+GPL     0x002a64 br_fdb_find_port_hold
+GPL     0x024f20 br_fdb_find_vid_by_mac
+GPL     0x00542c br_forward_finish
+GPL     0x007e10 br_handle_frame_finish
+GPL     0x0155a0 br_multicast_enabled
+GPL     0x014d04 br_multicast_has_querier_adjacent
+GPL     0x016148 br_multicast_has_querier_anywhere
+GPL     0x015100 br_multicast_list_adjacent
+GPL     0x015928 br_multicast_router
+GPL     0x0062e0 br_port_flag_is_set
+GPL     0x024820 br_vlan_enabled
+GPL     0x02404c br_vlan_get_info
+GPL     0x023d68 br_vlan_get_proto
+GPL     0x024148 br_vlan_get_pvid
+GPL     0x023ea0 br_vlan_get_pvid_rcu
+GPL     0x000000 nf_br_ops

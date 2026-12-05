@@ -10,7 +10,7 @@
 | `AGENT_RULES.md` | 项目代理规则（R-01 REA-first、R-03 冻结、R-10 证据纪律、S-1 对齐、S-10 PARTIAL 清零等） |
 | `NOTES_WP7_REALDEV.md` | realdev 长跑记录（WP1–WP12 主线；含 Boot #42/S-10 终态与 WireGuard 私钥语义更正） |
 | `SWITCH_OFFLOAD_CAPABILITY_MATRIX.md` | 交换机卸载能力矩阵（2026-12-04 最终，`a58abb4e…`） |
-| `RESEARCH-STATE.md` | **交付后终态快照**（S-11 + 短接线 + B-02/竞态统计，Boot #44–#47、内核 `#142`、B-02 板级 PASS、IT-BR-01 修复后 N=50×2 harness 数据、G6 全净；S-10/K1 历史闭环保留） |
+| `RESEARCH-STATE.md` | **交付后终态快照**（S-11 + 短接线 + B-02/竞态统计 + bridge2 模块化，Boot #44–#49、内核 `#146` + 独立 `bridge2.ko`、G6 全净；S-10/K1 历史闭环保留） |
 
 ## `notes/` — 设计/实现笔记
 
@@ -41,7 +41,7 @@
 
 - `BOARD_BOOT_LEDGER.md`：Boot 总账（文本，至 Boot #45；S-11/Boot #44 验收与 G6 复核条目）；
 - `reports/`：各 Boot 波次报告（按 board 目录保留原名；含
-  `board24_wp12c41/`、`board25_wp12c42/`、`board26_wp12c43/`、`board27_wp12c44/`、`board28_wp12c46/`、`board29_wp12c47/`）；
+  `board24_wp12c41/`、`board25_wp12c42/`、`board26_wp12c43/`、`board27_wp12c44/`、`board28_wp12c46/`、`board29_wp12c47/`、`board30_wp12c48/`、`board31_wp12c49/`）；
 - `entries/`：Boot #37/#39 等总账条目。
 
 ## `campaign/` — 战役记录
@@ -50,7 +50,7 @@
 - `campaign/wp12s10_partial_closure_20261204/`：S-10 PARTIAL 闭环战役全量文本交付
   （清点 `wp12s10_partial_inventory.md`、改判登记、IT-BR-01/02 REA/判别/修复设计、
   DHCP/IPv6 修复、重跑计划）；
-- `campaign/bridge2_fidelity/`、`campaign/punt_race/`：B-02 frame-types/PVC 修复与 IT-BR-01 CPU-punt 统计 harness 报告（Boot #47）。
+- `campaign/bridge2_fidelity/`、`campaign/punt_race/`：B-02 frame-types/PVC 修复、IT-BR-01 CPU-punt 统计 harness 报告（Boot #47）与 bridge2 模块化验收 + 证据（Boot #49，`wp12s11r7_bridge2_moduleization.md`、`wp12s11r7_evidence/`）。
 
 ## 排除说明
 

@@ -1,0 +1,190 @@
+{
+ "mode": "active-backup",
+ "tag": "cli1",
+ "initrd": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/initrd-keep-k146-br2.cpio",
+ "initrd_sha": "e8fcc5d03fc89816a00e741928c86228870d40d1dfb7416e0bb83bbc89278fb8",
+ "checks": [
+  {
+   "name": "cli_ready",
+   "ok": true,
+   "detail": "B42_READY\n"
+  },
+  {
+   "name": "no_bonding_preload",
+   "ok": true,
+   "detail": "/packet_hook.ko,/bridge2.ko,/xt_misc.ko,/phy_helper.ko,/switch.ko,/wp12merge_gate.ko"
+  },
+  {
+   "name": "ports_up_before_test",
+   "ok": true,
+   "detail": "{'eth2': '0x1003', 'eth3': '0x1003', 'eth4': '0x1003'}"
+  },
+  {
+   "name": "pre_no_bond",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "debugfs_probe_ready",
+   "ok": true,
+   "detail": "~ # /sys/kernel/debug/en7581_gsw/probe\nPROBE_READY_END\n"
+  },
+  {
+   "name": "ssp_baseline_set",
+   "ok": true,
+   "detail": "0xffff/0xffff"
+  },
+  {
+   "name": "enslaved_eth2",
+   "ok": true,
+   "detail": "0x1803"
+  },
+  {
+   "name": "enslaved_eth3",
+   "ok": true,
+   "detail": "0x1803"
+  },
+  {
+   "name": "slaves_two",
+   "ok": true,
+   "detail": "[{'path': '/sys/class/net/bond8', 'slaves': 'eth2 eth3'}]"
+  },
+  {
+   "name": "bond_print_has_bond",
+   "ok": true,
+   "detail": "timeout=auto slaves=ether3,ether4 mode=active-backup primary=none\n    link-monitoring=mii arp-interval=100ms arp-ip-targets=\"\" mii-interval=100ms\n    down-delay=0ms up-delay=0ms lacp-rate=30secs transmit-hash-policy=layer-2\n    min-links=0 lacp-mode=active lacp-strict=no lacp-system-priority=65535\n\n"
+  },
+  {
+   "name": "backend_lag_enabled",
+   "ok": true,
+   "detail": "['[   28.713738] eth2: bond add id 1', '[   29.729079] en7581_fp: LAG member 3 present, waiting for the other member of pair 3/4', '[   29.730012] eth3: bond add id 1', '[   29.730033] en7581_fp: LAG group 0 enabled: ports 3+4 (bond 1)']"
+  },
+  {
+   "name": "post_ssp3_fid1_fwd",
+   "ok": true,
+   "detail": "0xffff"
+  },
+  {
+   "name": "post_ssp4_fid1_fwd",
+   "ok": true,
+   "detail": "0xffff"
+  },
+  {
+   "name": "post_pcr3_cpu_only",
+   "ok": true,
+   "detail": "0x40"
+  },
+  {
+   "name": "post_pcr4_cpu_only",
+   "ok": true,
+   "detail": "0x40"
+  },
+  {
+   "name": "post_eth2_flags",
+   "ok": true,
+   "detail": "0x1003 want 0x1003"
+  },
+  {
+   "name": "post_eth3_flags",
+   "ok": true,
+   "detail": "0x1003 want 0x1003"
+  },
+  {
+   "name": "post_bond_gone",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "post_print_ports_running",
+   "ok": true,
+   "detail": "enabled           \n1 R ether2  1500  00:00:00:00:00:00  enabled  *FFFFFFFF\n2 R ether3  1500  00:00:00:00:00:01  enabled  *FFFFFFFF\n3 R ether4  1500  00:00:00:00:00:02  enabled  *FFFFFFFF\n4 R ether5  1500  00:00:00:00:00:03  enabled  *FFFFFFFF\n5 R ether6  1500  00:00:00:00:00:04  enabled  *FFFFFFFF\n\n"
+  },
+  {
+   "name": "release_dmesg_seen",
+   "ok": true,
+   "detail": "['[   35.289991] bond8: (slave eth2): Releasing backup interface', '[   36.378872] bond8: (slave eth3): Releasing backup interface', '[   37.425234] bonding: bond8 is being deleted...', '[   37.427427] bond8 (unregistering): Released all slaves']"
+  },
+  {
+   "name": "backend_lag_disabled",
+   "ok": true,
+   "detail": "['[   36.371363] en7581_fp: LAG group 0 disabled (member 3 left); remaining member restored']"
+  },
+  {
+   "name": "no_crash",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "alive_after_remove",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "utc": "2026-12-05T14:13:40Z",
+ "cmdline": "~ # console=ttyAMA0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.norename=1 ros.ueventinject=1 ros.dbgsh=2222 panic=0 panic_on_warn=0 ros.insmod=/packet_hook.ko,/bridge2.ko,/xt_misc.ko,/phy_helper.ko,/switch.ko,/wp12merge_gate.ko\nCMDLINE_END\n",
+ "ros_insmod": "/packet_hook.ko,/bridge2.ko,/xt_misc.ko,/phy_helper.ko,/switch.ko,/wp12merge_gate.ko",
+ "pre_flags": {
+  "eth2": 4099,
+  "eth3": 4099,
+  "eth4": 4099
+ },
+ "regs": {
+  "pre": {
+   "ssp3": 65535,
+   "pcr3": 1514151940,
+   "ssp4": 65535,
+   "pcr4": 1514152964
+  },
+  "bonded": {
+   "ssp3": 65535,
+   "pcr3": 1514151940,
+   "ssp4": 65535,
+   "pcr4": 1514152964
+  },
+  "post": {
+   "ssp3": 65535,
+   "pcr3": 1514151940,
+   "ssp4": 65535,
+   "pcr4": 1514152964
+  }
+ },
+ "add_out": "",
+ "enslaved_flags": {
+  "eth2": 6147,
+  "eth3": 6147,
+  "eth4": 4099
+ },
+ "enslaved_bonds": [
+  {
+   "path": "/sys/class/net/bond8",
+   "slaves": "eth2 eth3"
+  }
+ ],
+ "bond_print": "Flags: R - RUNNING\n0 R name=\"bondc19u\" mtu=1500 mac-address=00:00:00:00:00:01 arp=enabled\n    arp-timeout=auto slaves=ether3,ether4 mode=active-backup primary=none\n    link-monitoring=mii arp-interval=100ms arp-ip-targets=\"\" mii-interval=100ms\n    down-delay=0ms up-delay=0ms lacp-rate=30secs transmit-hash-policy=layer-2\n    min-links=0 lacp-mode=active lacp-strict=no lacp-system-priority=65535\n\n",
+ "lag_add_lines": [
+  "[   28.713738] eth2: bond add id 1",
+  "[   29.729079] en7581_fp: LAG member 3 present, waiting for the other member of pair 3/4",
+  "[   29.730012] eth3: bond add id 1",
+  "[   29.730033] en7581_fp: LAG group 0 enabled: ports 3+4 (bond 1)"
+ ],
+ "remove_out": "",
+ "post_flags": {
+  "eth2": 4099,
+  "eth3": 4099,
+  "eth4": 4099
+ },
+ "post_bonds": [],
+ "post_print": "Flags: R - RUNNING\nColumns: NAME, MTU, MAC-ADDRESS, ARP, SWITCH\n#   NAME     MTU  MAC-ADDRESS        ARP      SWITCH   \n0 R ether1  1500  52:54:00:12:34:56  enabled           \n1 R ether2  1500  00:00:00:00:00:00  enabled  *FFFFFFFF\n2 R ether3  1500  00:00:00:00:00:01  enabled  *FFFFFFFF\n3 R ether4  1500  00:00:00:00:00:02  enabled  *FFFFFFFF\n4 R ether5  1500  00:00:00:00:00:03  enabled  *FFFFFFFF\n5 R ether6  1500  00:00:00:00:00:04  enabled  *FFFFFFFF\n\n",
+ "lag_del_lines": [
+  "[   36.371363] en7581_fp: LAG group 0 disabled (member 3 left); remaining member restored"
+ ],
+ "release_lines": [
+  "[   35.289991] bond8: (slave eth2): Releasing backup interface",
+  "[   36.378872] bond8: (slave eth3): Releasing backup interface",
+  "[   37.425234] bonding: bond8 is being deleted...",
+  "[   37.427427] bond8 (unregistering): Released all slaves"
+ ],
+ "crash_lines": [],
+ "verdict": "PASS",
+ "utc_done": "2026-12-05T14:14:29Z"
+}

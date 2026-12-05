@@ -1,0 +1,220 @@
+scripts:1 wr 260
+scheduler:0 wr 111
+scripts:2 wr 454
+scheduler:1 wr 117
+scheduler:1 wr 125
+static(ping)local(DEAD)peer(22,ffffffff,,BADID)  run!  started, pid 3234
+static(ping pid=3234)local(DEAD)peer(22,ffffffff,,BADID)  entering WAITING
+static(ping pid=3234)local(WAITING)peer(22,ffffffff,,BADID)  entering READY
+static(ping pid=3234)local(READY)peer(22,ffffffff,,BADID)  sending READY_CONFIRM message
+static(ping pid=3234)local(READY)peer(22,ffffffff,,BADID)  flushing queue
+static(ping pid=3234)local(READY)peer(22,ffffffff,,BADID)  entering RUNNING
+static(ping pid=3234)local(RUNNING)peer(22,ffffffff,,BADID)  SETUP timeout to:1000
+static(ping pid=3234)local(RUNNING)peer(22,ffffffff,,BADID)  SETUP timeout to:0
+scheduler:1 wr 117
+dynamic(14)local(READY)peer(1059,ffffffff,,BADID)  TERMREQ, entering MUSTTERM
+dynamic(14)local(MUSTTERM)peer(1059,ffffffff,,BADID)  sending TERM message
+dynamic(14)local(MUSTTERM)peer(1059,ffffffff,,BADID)  flushing queue
+dynamic(14)local(MUSTTERM)peer(1059,ffffffff,,BADID)  TERMFAILED, goint to DELAYTERM
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+read failed (EOF)
+request to reply with error to NON-REQUEST message [1059]->[133]
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 1059
+request to reply with error to NON-REQUEST message [13, 4]->[1059]
+login:1 wr 10
+static(user pid=3220)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+static(ping pid=3234)local(RUNNING)peer(22,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(ping pid=3234)local(RUNNING)peer(22,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(ping pid=3234)local(RUNNING)peer(22,ffffffff,,BADID)  entering TRYTERM
+static(ping pid=3234)local(TRYTERM)peer(22,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(ping pid=3234)local(TRYTERM)peer(22,ffffffff,,BADID)  entering WAITSIG
+static(ping)local(WAITSIG)peer(22,ffffffff,,BADID)  SIGCHLD, status 0x100
+static(ping)local(WAITSIG)peer(16,ffffffff,,BADID)  entering DEAD
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+net/devices[ 2184.444086] bond28: option ad_actor_system: mode dependency failed, not supported in mode balance-rr(0)
+:28 wr 257
+static(trafficgen)local(DEAD)peer(119,ffff[ 2184.458702] eth3: phy already enabled
+ffff[ 2184.462674] bond28: (slave eth3): Enslaving as an active interface with a down link
+,,BADID)  run!  started, p[ 2184.472615] eth4: phy already enabled
+id 32[ 2184.476662] bond28: (slave eth4): Enslaving as an active interface with a down link
+40
+st[ 2184.484833] 8021q: adding VLAN 0 to HW filter on device bond28
+atic(trafficgen pid=3240)local(DEAD)peer(119,ffffffff,,BADID)  entering WAITING
+static(sniffer)local(DEAD)peer(45,ffffffff,,BADID)  run!  started, pid 3241
+static(sniffer pid=3241)local(DEAD)peer(45,ffffffff,,BADID)  entering WAITING
+static(ppp)local(DEAD)peer(27,ffffffff,,BADID)  run!  started, pid 3242
+static(ppp pid=3242)local(DEAD)peer(27,ffffffff,,BADID)  entering WAITING
+static(sniffer pid=3241)local(WAITING)peer(45,ffffffff,,BADID)  entering READY
+static(sniffer pid=3241)local(READY)peer(45,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sniffer pid=3241)local(READY)peer(45,ffffffff,,BADID)  flushing queue
+static(trafficgen pid=3240)local(WAITING)peer(119,ffffffff,,BADID)  entering READY
+static(trafficgen pid=3240)local(READY)peer(119,ffffffff,,BADID)  sending READY_CONFIRM message
+static(trafficgen pid=3240)local(READY)peer(119,ffffffff,,BADID)  flushing queue
+static(ppp pid=3242)local(WAITING)peer(27,ffffffff,,BADID)  entering READY
+static(ppp pid=3242)local(READY)peer(27,ffffffff,,BADID)  sending READY_CONFIRM message
+static(ppp pid=3242)local(READY)peer(27,ffffffff,,BADID)  flushing queue
+net/devices:28 wr 257
+net/devices:28 wr 257
+static(ppp pid=3242)local(READY)peer(27,ffffffff,,BADID)  entering RUNNING
+static(ppp pid=3242)local(RUNNING)peer(27,ffffffff,,BADID)  SETUP timeout to:1000
+static(sniffer pid=3241)local(READY)peer(45,ffffffff,,BADID)  entering RUNNING
+static(sniffer pid=3241)local(RUNNING)peer(45,ffffffff,,BADID)  SETUP timeout to:1000
+static(trafficgen pid=3240)local(READY)peer(119,ffffffff,,BADID)  entering RUNNING
+static(trafficgen pid=3240)local(RUNNING)peer(119,ffffffff,,BADID)  SETUP timeout to:1000
+static(led)local(DEAD)peer(118,ffffffff,,BADID)  run!  started, pid 3243
+static(led pid=3243)local(DEAD)peer(118,ffffffff,,BADID)  entering WAITING
+static(bridge2)local(DEAD)peer(16,ffffffff,,BADID)  run!  started, pid 3244
+static(bridge2 pid=3244)local(DEAD)peer(16,ffffffff,,BADID)  entering WAITING
+static(led pid=3243)local(WAITING)peer(118,ffffffff,,BADID)  entering READY
+static(led pid=3243)local(READY)peer(118,ffffffff,,BADID)  sending READY_CONFIRM message
+static(led pid=3243)local(READY)peer(118,ffffffff,,BADID)  flushing queue
+static(bridge2 pid=3244)local(WAITING)peer(16,ffffffff,,BADID)  entering READY
+static(bridge2 pid=3244)local(READY)peer(16,ffffffff,,BADID)  sending READY_CONFIRM message
+static(bridge2 pid=3244)local(READY)peer(16,ffffffff,,BADID)  flushing queue
+static(led pid=3243)local(READY)peer(118,ffffffff,,BADID)  entering RUNNING
+static(led pid=3243)local(RUNNING)peer(118,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 58
+request to reply with error to NON-REQUEST message [118]->[58, 1]
+static(bridge2 pid=3244)local(READY)peer(16,ffffffff,,BADID)  entering RUNNING
+static(bridge2 pid=3244)local(RUNNING)peer(16,ffffffff,,BADID)  SETUP timeout to:1000
+[ 2185.293863] eth2: phy link down
+[ 2187.603999] eth4: phy link up (1000/full)
+[ 2187.683560] bond28: (slave eth4): link status definitely up, 1000 Mbps full duplex
+[ 2187.691163] bond28: active interface up!
+[ 2187.713914] eth2: phy link up (1000/full)
+[ 2187.718321] eth3: phy link up (1000/full)
+[ 2187.803554] bond28: (slave eth3): link status definitely up, 1000 Mbps full duplex
+[ 2194.503794] bond28: (slave eth3): Releasing backup interface
+[ 2194.509474] bond28: (slave eth3): the permanent HWaddr of slave - 02:dd:57:d4:b6:a3 - is still in use by bond - set the HWaddr of slave to a different address to avoid conflicts
+[ 2194.544073] eth3: phy already enabled
+[ 2194.548508] bond28: (slave eth4): Releasing backup interface
+[ 2194.584244] eth4: phy already enabled
+[ 2194.588361] bonding: bond28 is being deleted...
+[ 2194.593188] traffic_gen: unregister device: bond28
+[ 2194.598024] bond28 (unregistering): Released all slaves
+net/devices:28 wr 0
+scheduler:0 wr 119
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sshd pid=3219)local(RUNNING)peer(8,ffffffff,,BADID)  entering TRYTERM
+static(sshd pid=3219)local(TRYTERM)peer(8,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(sshd pid=3219)local(TRYTERM)peer(8,ffffffff,,BADID)  entering WAITSIG
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sshd)local(WAITSIG)peer(8,ffffffff,,BADID)  entering DEAD
+[ 2195.303865] eth2: phy link down
+[ 2197.613885] eth2: phy link up (1000/full)
+[ 2197.618295] eth3: phy link up (1000/full)
+[ 2197.724018] eth4: phy link up (1000/full)
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 3251
+static(sshd pid=3251)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=3251)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=3251)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=3251)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=3251)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=3251)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(sshd pid=3251)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+user:1 wr 165
+user:1 wr 194
+static(user pid=3220)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:0
+building dynamic peer
+dynamic(13)local(READY)peer(1060,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(13)local(READY)peer(1060,ffffffff,,BADID)  flushing queue
+scheduler:1 wr 0
+scripts:2 wr 0
+[ 2212.147791] en7581_fp: probe read 0x2300 = 0x0000ffff
+static(bridge2 pid=3244)local(RUNNING)peer(16,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(bridge2 pid=3244)local(RUNNING)peer(16,ffffffff,,BADID)  entering TRYTERM
+static(bridge2 pid=3244)local(TRYTERM)peer(16,ffffffff,,BADID)  sending TERM message
+static(ppp pid=3242)local(RUNNING)peer(27,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(ppp pid=3242)local(RUNNING)peer(27,ffffffff,,BADID)  entering TRYTERM
+static(ppp pid=3242)local(TRYTERM)peer(27,ffffffff,,BADID)  sending TERM message
+static(sniffer pid=3241)local(RUNNING)peer(45,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(sniffer pid=3241)local(RUNNING)peer(45,ffffffff,,BADID)  entering TRYTERM
+static(sniffer pid=3241)local(TRYTERM)peer(45,ffffffff,,BADID)  sending TERM message
+static(led pid=3243)local(RUNNING)peer(118,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(led pid=3243)local(RUNNING)peer(118,ffffffff,,BADID)  entering TRYTERM
+static(led pid=3243)local(TRYTERM)peer(118,ffffffff,,BADID)  sending TERM message
+static(trafficgen pid=3240)local(RUNNING)peer(119,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(trafficgen pid=3240)local(RUNNING)peer(119,ffffffff,,BADID)  entering TRYTERM
+static(trafficgen pid=3240)local(TRYTERM)peer(119,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(led pid=3243)local(TRYTERM)peer(118,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(ppp pid=3242)local(TRYTERM)peer(27,ffffffff,,BADID)  entering WAITSIG
+static(ppp)local(WAITSIG)peer(27,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(ppp)local(WAITSIG)peer(1b,ffffffff,,BADID)  entering DEAD
+static(trafficgen)local(TRYTERM)peer(119,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(trafficgen)local(TRYTERM)peer(77,ffffffff,,BADID)  entering FINISHING
+static(led)local(WAITSIG)peer(118,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(led)local(WAITSIG)peer(76,ffffffff,,BADID)  entering DEAD
+read failed (EOF)
+static(trafficgen)local(FINISHING)peer(119,ffffffff,,BADID)  entering DEAD
+read failed (EOF)
+static(sniffer pid=3241)local(TRYTERM)peer(45,ffffffff,,BADID)  entering WAITSIG
+read failed (EOF)
+static(bridge2 pid=3244)local(TRYTERM)peer(16,ffffffff,,BADID)  entering WAITSIG
+static(sniffer)local(WAITSIG)peer(45,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(sniffer)local(WAITSIG)peer(2d,ffffffff,,BADID)  entering DEAD
+static(bridge2)local(WAITSIG)peer(16,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(bridge2)local(WAITSIG)peer(10,ffffffff,,BADID)  entering DEAD
+[ 2220.190733] en7581_fp: probe read 0x2304 = 0x00400000
+[ 2228.179064] en7581_fp: probe read 0x2400 = 0x0000ffff
+[ 2236.169502] en7581_fp: probe read 0x2404 = 0x00400000

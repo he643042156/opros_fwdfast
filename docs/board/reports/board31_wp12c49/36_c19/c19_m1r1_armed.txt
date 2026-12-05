@@ -1,0 +1,3 @@
+bond_src=/interface bonding add name=b49-c19 mode=active-backup slaves=lan3,lan4; :delay 10s; /interface bonding remove [find name=b49-c19]; /system scheduler disable [find name=b49-c19]
+safety_src=/system scheduler disable [find name=b49-safety]; :if ([/ping 192.168.50.1 count=1] = 0) do={ /interface ethernet set [find name=lan3] disabled=yes; :delay 1s; /interface ethernet set [find name=lan3] disabled=no; :delay 1s; /interface ethernet set [find name=lan4] disabled=yes; :delay 1s; /interface ethernet set [find name=lan4] disabled=no }
+serial_off=285028

@@ -1,0 +1,21 @@
+id ok: kernel 17088750 B b73a1054b89991d22531066a2ed8c62d068a704830e765525d7b52f78ea2c8b3
+initrd 120074308 B a9960bc22a372aa99dceea45f5aa9f4cf4f3d7fc0e92606ad96b8b33aa3b6ff7
+id ok: dtb 7680 B 7c1859f68ea7ea73b70d207f0d8b630ec03554ceec5218d3190d0fdc2e049d14
+started qemu pid=3490138 mode=gate log=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/gate/console.log
+  ros.insmod=/packet_hook.ko,/bridge2.ko,/xt_misc.ko,/phy_helper.ko,/switch.ko,/wp12merge_gate.ko
+
+initrd initrd-gate-k146-br2.cpio a9960bc22a372aa99dceea45f5aa9f4cf4f3d7fc0e92606ad96b8b33aa3b6ff7
+PASS gate_result_present
+PASS c19_result | wp12merge_gate: C19 RESULT pass=42 fail=0
+PASS c1_result | wp12merge_gate: C1 RESULT pass=47 fail=0
+PASS c2_result | wp12merge_gate: C2 RESULT pass=11 fail=0
+PASS c3_result | wp12merge_gate: C3 RESULT pass=12 fail=0
+PASS c4_result | wp12merge_gate: C4 RESULT pass=11 fail=0
+PASS c5_result | wp12merge_gate: C5 RESULT pass=9 fail=0
+PASS p4_result | wp12merge_gate: P4 RESULT pass=23 fail=0
+PASS q1_result | wp12merge_gate: Q1 RESULT pass=34 fail=0
+PASS merge_fail_zero | wp12merge_gate: RESULT M1=34/0 M3=12/0 M4=47/0 M5=11/0 M6=11/0 M7=9/0
+PASS zero_gate_fail | []
+PASS no_crash | []
+WROTE /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/qemu/combined_gate.json b9a8af4b1915fab5954131c85a55ddfbebff2d85177bea83488fee246f1700a4
+VERDICT gate PASS

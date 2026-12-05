@@ -1,0 +1,384 @@
+{
+ "utc": "2026-12-05T15:27:28Z",
+ "checks": {
+  "external_lock_held": {
+   "ok": true,
+   "detail": "external holder"
+  },
+  "boot_reached_cli": {
+   "ok": true,
+   "detail": "elapsed=0s"
+  },
+  "serial_log_present": {
+   "ok": true,
+   "detail": "size=67339 sha=5ec7725163f1d1bc3452b481f146ec45014eb5cf29278592299e9eaf2e4769f8"
+  },
+  "banner_kernel_146": {
+   "ok": true,
+   "detail": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #146 SMP Sat Dec  5 22:06:57 CST 2026\r"
+  },
+  "kcmdline_insmod_bridge2_after_switch": {
+   "ok": true,
+   "detail": "/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/air_en8811h.ko,/en7581_fp.ko,/xt_misc.ko,/cls_linear.ko,/cls_fw.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/portinfo.ko,/ipip.ko,/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/imq.ko"
+  },
+  "kcmdline_bridge2_once": {
+   "ok": true,
+   "detail": "/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/air_en8811h.ko,/en7581_fp.ko,/xt_misc.ko,/cls_linear.ko,/cls_fw.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/portinfo.ko,/ipip.ko,/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/imq.ko"
+  },
+  "serial_starting_kernel_once": {
+   "ok": true,
+   "detail": "1"
+  },
+  "serial_no_unknown_symbol": {
+   "ok": true,
+   "detail": "0"
+  },
+  "serial_no_enoexec": {
+   "ok": true,
+   "detail": "0"
+  },
+  "serial_no_exported_twice": {
+   "ok": true,
+   "detail": "twice=0 disagrees=0"
+  },
+  "serial_no_oops_panic_bug": {
+   "ok": true,
+   "detail": "oops=0 panic=0 bug=0"
+  },
+  "serial_no_unable_handle": {
+   "ok": true,
+   "detail": "0"
+  },
+  "serial_no_oom": {
+   "ok": true,
+   "detail": "0"
+  },
+  "ev_relay_C001_pre": {
+   "ok": true,
+   "detail": "driver_hex=c1000000000100000000000000 g0_preflight_c110=True"
+  },
+  "ev_power_off_hold_ge_30": {
+   "ok": true,
+   "detail": "power_off_hold=32s console_bytes_during_off=0"
+  },
+  "ev_tftp_bytes_wp12s11r7_br2": {
+   "ok": true,
+   "detail": "133886483"
+  },
+  "ev_phy10_readback": {
+   "ok": true,
+   "detail": "['EV phy10_readback_bmcr_ok=1 pmsr_link_down_ok=1']"
+  },
+  "compat_kernel_146": {
+   "ok": true,
+   "detail": "~ # Linux ax3-lab 6.18.60 #146 SMP Sat Dec  5 22:06:57 CST 2026 aarch64 GNU/Linux"
+  },
+  "modules_insmod_all_live": {
+   "ok": true,
+   "detail": "20 live missing=[]"
+  },
+  "modules_live_count_ge_19": {
+   "ok": true,
+   "detail": "20"
+  },
+  "order_packet_hook_phy_switch_bridge2": {
+   "ok": true,
+   "detail": "packet_hook=18 phy_helper=17 switch=16 bridge2=15"
+  },
+  "order_bridge2_before_air_fp": {
+   "ok": true,
+   "detail": "bridge2=15 air=14 fp=13"
+  },
+  "order_packet_hook_before_xt_misc": {
+   "ok": true,
+   "detail": "packet_hook=18 xt_misc=12 (index: newer first)"
+  },
+  "identity_call_clean": {
+   "ok": true,
+   "detail": "err=None dt=0.2"
+  },
+  "en7581_fp_sha_9b87d899": {
+   "ok": true,
+   "detail": "~ # 9b87d899dc4f8bf8e383cb7db14ea0dd5f8aa4edf1cc3c73599b973f1eaa6450  /ros/en7581_fp.ko\n678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039  /ros/switch.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/bridge2.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/lib/modules/6.18.60/net/bridge/bridge2.ko\n-rw-r--r--    1 root     root       3241824 Jan  1  1970 /ros/bridge2.ko\n-rw-rw-r--    1 root     root       1359848 Jan  1  1970 /ros/en7581_fp.ko\n-rw-r--r--    1 root     root       3241824 Jan  1  1970 /ros/lib/modules/6.18.60/net/br"
+  },
+  "switch_sha_678f0e0d": {
+   "ok": true,
+   "detail": "~ # 9b87d899dc4f8bf8e383cb7db14ea0dd5f8aa4edf1cc3c73599b973f1eaa6450  /ros/en7581_fp.ko\n678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039  /ros/switch.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/bridge2.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/lib/modules/6.18.60/net/bridge/bridge2.ko\n-rw-r--r--    1 root     root       3241824 Jan  1  1970 /ros/bridge2.ko\n-rw-rw-r--    1 root     root       1359848 Jan  1  1970 /ros/en7581_fp.ko\n-rw-r--r--    1 root     root       3241824 Jan  1  1970 /ros/lib/modules/6.18.60/net/br"
+  },
+  "en7581_fp_size_1359848": {
+   "ok": true,
+   "detail": "~ # 9b87d899dc4f8bf8e383cb7db14ea0dd5f8aa4edf1cc3c73599b973f1eaa6450  /ros/en7581_fp.ko\n678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039  /ros/switch.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/bridge2.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803"
+  },
+  "switch_size_549336": {
+   "ok": true,
+   "detail": "~ # 9b87d899dc4f8bf8e383cb7db14ea0dd5f8aa4edf1cc3c73599b973f1eaa6450  /ros/en7581_fp.ko\n678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039  /ros/switch.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/bridge2.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803"
+  },
+  "bridge2_sha_1937f186_both": {
+   "ok": true,
+   "detail": "~ # 9b87d899dc4f8bf8e383cb7db14ea0dd5f8aa4edf1cc3c73599b973f1eaa6450  /ros/en7581_fp.ko\n678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039  /ros/switch.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/bridge2.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/lib/modules/6.18.60/net/bridge/bridge2.ko\n-rw-r--r--    1 root     root       3241824 Jan  1  1970 /ros/bridge2.ko\n-rw-rw-r--    1 root     root       1359848 Jan  1  1970 /ros/en7581_fp.ko\n-rw-r--r--    1 root     root       3241824 Jan  1  1970 /ros/lib/modules/6.18.60/net/bridge/bridge2.ko\n-rw-rw-r--    1 root     root        549336 Jan  1  1970 /ros/switch.ko\nID_END"
+  },
+  "bridge2_size_3241824_both": {
+   "ok": true,
+   "detail": "~ # 9b87d899dc4f8bf8e383cb7db14ea0dd5f8aa4edf1cc3c73599b973f1eaa6450  /ros/en7581_fp.ko\n678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039  /ros/switch.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/bridge2.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/lib/modules/6.18.60/net/bridge/bridge2.ko\n-rw-r--r--    1 root     root       3241824 Jan  1  1970 /ros/bridge2.ko\n-rw-rw-r--    1 root     root       1359848 Jan  1  1970 /ros/en7581_fp.ko\n-rw-r--r--    1 root     root       3241824 Jan  1  1970 /ros/lib/modules/6.18.60/net/br"
+  },
+  "bonding_identity_call_clean": {
+   "ok": true,
+   "detail": "err=None dt=0.0"
+  },
+  "bonding_61860_patched_sha_f684d450": {
+   "ok": true,
+   "detail": "~ # f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac  /ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko\n-rw-rw-r--    1 root     root       1280216 Jan  1  1970 /ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko\nBOND_PATH=/ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko\na316a3a964025f60ca383b0ba3c5471d6425171259e4ce402932f3c31132b42c  /ros/lib/modules/5.6.3/kernel/drivers/net/bonding/bonding.ko\n-rw-r--r--    1 root     root        164416 Jan  1  1970 /ros/lib/modules/5.6.3/kernel/drivers/net/bonding/bonding.ko\nBOND_END"
+  },
+  "bonding_61860_patched_size_1280216": {
+   "ok": true,
+   "detail": "~ # f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac  /ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko\n-rw-rw-r--    1 root     root       1280216 Jan  1  1970 /ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko\nBOND_PATH=/ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko\na316a3a964025f60ca383b0ba3c5471d6425171259e4ce402932f3c31132b42c  /ros/lib"
+  },
+  "bonding_536_official_untouched_a316a3a9": {
+   "ok": true,
+   "detail": "~ # f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac  /ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko\n-rw-rw-r--    1 root     root       1280216 Jan  1  1970 /ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko\nBOND_PATH=/ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko\na316a3a964025f60ca383b0ba3c5471d6425171259e4ce402932f3c31132b42c  /ros/lib/modules/5.6.3/kernel/drivers/net/bonding/bonding.ko\n-rw-r--r--    1 root     root        164416 Jan"
+  },
+  "bonding_536_size_164416": {
+   "ok": true,
+   "detail": "~ # f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac  /ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko\n-rw-rw-r--    1 root     root       1280216 Jan  1  1970 /ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko\nBOND_PATH=/ros/lib/modules/6.18.60/kernel/drive"
+  },
+  "packet_hook_identity_call_clean": {
+   "ok": true,
+   "detail": "err=None dt=0.1"
+  },
+  "packet_hook_sha_315586dc_both": {
+   "ok": true,
+   "detail": "~ # 315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e  /ros/packet_hook.ko\n315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e  /ros/lib/modules/6.18.60/drivers/net/packet_hook.ko\n-rw-rw-r--    1 root     root       1308744 Jan  1  1970 /ros/lib/modules/6.18.60/drivers/net/packet_hook.ko\n-rw-rw-r--    1 root     root       1308744 Jan  1  1970 /ros/packet_hook.ko\nPH_END"
+  },
+  "packet_hook_size_1308744_both": {
+   "ok": true,
+   "detail": "~ # 315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e  /ros/packet_hook.ko\n315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e  /ros/lib/modules/6.18.60/drivers/net/packet_hook.ko\n-rw-rw-r--    1 root     root       1308744 Jan  1  1970 /ros/lib/modules/6.18.60/drivers/net/packet_hook.ko\n-rw-rw-r--    1 root     root       1308744 Jan  1  1970 /ros/packet_hook.ko\nPH_END"
+  },
+  "ppp_identity_call_clean": {
+   "ok": true,
+   "detail": "err=None dt=0.0"
+  },
+  "ppp_generic_k1_sha_both": {
+   "ok": true,
+   "detail": "~ # 6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb  /ros/lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb  /lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n-rw-r--r--    1 root     root        556816 Jan  1  1970 /lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n-rw-rw-r--    1 root     root        556816 Jan  1  1970 /ros/lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n970e0d3458c031ec76b51b666649e9f87cf9656fc8a57201cedcbdd910d0e77c  /ros/bndl/ppp/lib/modules/5.6.3/kernel/drivers/net/ppp/ppp_generic.ko\n-rw-r--r--    1 root     root         44440 Jan  1  1970 /ros/bndl/ppp"
+  },
+  "ppp_generic_k1_size_556816": {
+   "ok": true,
+   "detail": "~ # 6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb  /ros/lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb  /lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n-rw-r--r--    1 root     root        556816 Jan  1  1970 /lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n-rw-rw-r--    1 root     root        556816 Jan  1  1970 /ros/lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n970e0d"
+  },
+  "ppp_generic_536_official_untouched": {
+   "ok": true,
+   "detail": "~ # 6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb  /ros/lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb  /lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n-rw-r--r--    1 root     root        556816 Jan  1  1970 /lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n-rw-rw-r--    1 root     root        556816 Jan  1  1970 /ros/lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n970e0d"
+  },
+  "ppp_generic_536_size_44440": {
+   "ok": true,
+   "detail": "~ # 6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb  /ros/lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb  /lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n-rw-r--r--    1 root     root        55681"
+  },
+  "compat_shell_failure_tolerant": {
+   "ok": true,
+   "detail": "err=None '~ # PROBE_A_END'"
+  },
+  "params_dir_listed": {
+   "ok": true,
+   "detail": "t          4096 Nov 18 12:13 block_qos_win\n-rw-r--r--    1 root     root          4096 Nov 18 12:13 lag_enable\n-r--r--r--    1 root     root          4096 Nov 18 12:13 lag_port_a\n-r--r--r--    1 root     root          4096 Nov 18 12:13 lag_port_b\n-rw-r--r--    1 root     root          4096 Nov 18 12:13 probe_radius\n-rw-r--r--    1 root     root          4096 Nov 18 12:13 probe_write_enable\nDIR_END"
+  },
+  "block_music_win_default_Y": {
+   "ok": true,
+   "detail": "val='Y' err=None dt=0.0 raw='~ # Y\\nP1_END'"
+  },
+  "probe_write_enable_default_N": {
+   "ok": true,
+   "detail": "val='N' err=None dt=0.0 raw='~ # N\\nP2_END'"
+  },
+  "probe_radius_default_Y": {
+   "ok": true,
+   "detail": "val='Y' err=None dt=0.0 raw='~ # Y\\nP3_END'"
+  },
+  "block_aclq_win_default_Y": {
+   "ok": true,
+   "detail": "val='Y' err=None dt=0.0 raw='~ # Y\\nP4_END'"
+  },
+  "block_qos_win_default_Y": {
+   "ok": true,
+   "detail": "val='Y' err=None dt=0.0 raw='~ # Y\\nP5_END'"
+  },
+  "lag_enable_default_Y": {
+   "ok": true,
+   "detail": "val='Y' err=None dt=0.0 raw='~ # Y\\nP6_END'"
+  },
+  "lag_port_a_default_3": {
+   "ok": true,
+   "detail": "val='3' err=None dt=0.0 raw='~ # 3\\nP7_END'"
+  },
+  "lag_port_b_default_4": {
+   "ok": true,
+   "detail": "val='4' err=None dt=0.0 raw='~ # 4\\nP8_END'"
+  },
+  "perms_call_clean": {
+   "ok": true,
+   "detail": "err=None dt=0.0"
+  },
+  "block_music_win_mode_0444": {
+   "ok": true,
+   "detail": "-r--r--r--"
+  },
+  "block_aclq_win_mode_0444": {
+   "ok": true,
+   "detail": "-r--r--r--"
+  },
+  "block_qos_win_mode_0444": {
+   "ok": true,
+   "detail": "-r--r--r--"
+  },
+  "probe_write_enable_mode_0644": {
+   "ok": true,
+   "detail": "-rw-r--r--"
+  },
+  "console_mem_sha_5a566ab8": {
+   "ok": true,
+   "detail": "~ # 5a566ab8d959db12f317ed55a3b80462d2e18b94ac044a50f45b2f7619200b13  /ros/nova/lib/console/1073741824.mem\n-rwxr-xr-x    1 root     root       2162712 Jan  1  1970 /ros/nova/lib/console/1073741824.mem"
+  },
+  "console_mem_size_2162712": {
+   "ok": true,
+   "detail": "~ # 5a566ab8d959db12f317ed55a3b80462d2e18b94ac044a50f45b2f7619200b13  /ros/nova/lib/console/1073741824.mem\n-rwxr-xr-x    1 root     root       2162712 Jan  1  1970 /ros/nova/lib/console/1073741824.mem"
+  },
+  "debugfs_en7581_gsw_dir": {
+   "ok": true,
+   "detail": "~ # drwxr-xr-x    2 root     root             0 Jan  1  1970 .\ndrwx------   26 root     root             0 Jan  1  1970 ..\n-r--r--r--    1 root     root             0 Jan  1  1970 atu\n-r--r--r--    1 root     root             0 Jan  1  1970 matrix\n-rw-------    1 root     root             0 Jan  1  1970 probe\n-r--r--r--    1 root     root             0 Jan  1  1970 vtu\nLS_END"
+  },
+  "debugfs_probe_attr_present": {
+   "ok": true,
+   "detail": "~ # drwxr-xr-x    2 root     root             0 Jan  1  1970 .\ndrwx------   26 root     root             0 Jan  1  1970 ..\n-r--r--r--    1 root     root             0 Jan  1  1970 atu\n-r--r--r--    1 root     root             0 Jan  1  1970 matrix\n-rw-------    1 root     root             0 Jan  1  1970 probe\n-r--r--r--    1 root     root             0 Jan  1  1970 vtu\nLS_END"
+  },
+  "dmesg_symbol_get_failures_zero": {
+   "ok": true,
+   "detail": "n=0 []"
+  },
+  "dmesg_no_symbol_get_warn": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "dmesg_no_unknown_symbol": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "dmesg_no_exported_twice": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "fp_bridge_active_sysfs_present": {
+   "ok": true,
+   "detail": "~ # 1\nFPA_END\n0 0 0 0\nFPC_END\n1 0\nFPA14_END"
+  },
+  "fp_bridge_counter_sysfs_present": {
+   "ok": true,
+   "detail": "~ # 1\nFPA_END\n0 0 0 0\nFPC_END\n1 0\nFPA14_END"
+  },
+  "fp_allowed14_is_1": {
+   "ok": true,
+   "detail": "line14_first=1 raw='\\n1 0\\nFPA14_END'"
+  },
+  "dmesg_en7581_fp_loaded": {
+   "ok": true,
+   "detail": "['[   15.989212] en7581_fp 1fb50000.ethernet eth0: Caught tx_queue_len zero misconfig', '[   16.012137] en7581_fp 1fb50000.ethernet eth5: Caught tx_queue_len zero misconfig', '[   17.364672] en7581_fp 1fb50000.ethernet eth1: Link is Up - 1Gbps/Full - flow control rx/tx']"
+  },
+  "dmesg_switch0_ready": {
+   "ok": true,
+   "detail": "['[    7.545764] en7581_fp 1fb50000.ethernet: en7581_fp ready: switch0 id=51 variant=39 ports=3 CPU port GSW6 -> GDM1']"
+  },
+  "dmesg_lag_ready_pair_3_4": {
+   "ok": true,
+   "detail": "['[    7.539728] en7581_fp: LAG ready (group 0 pair 3+4, notifier up)']"
+  },
+  "dmesg_no_crash": {
+   "ok": true,
+   "detail": "bad=0 []"
+  },
+  "host_symvers_new_baseline_00124fcf": {
+   "ok": true,
+   "detail": "00124fcfb2ab4d3896b38c84c1b10723ad74e3ba3fd2828a9a6f2a677a4b6c2a size=565007"
+  },
+  "host_symvers_size_565007": {
+   "ok": true,
+   "detail": "565007"
+  },
+  "cli_login_ok": {
+   "ok": true,
+   "detail": "elapsed=10s"
+  },
+  "write_sect_zero": {
+   "ok": true,
+   "detail": "0/0"
+  },
+  "ros_version_7_26beta7": {
+   "ok": true,
+   "detail": "                   uptime: 12m36s             \n                  version: 7.26beta7          \n               build-time: 2026-11-19 12:13:35\n              free-memory: 226.8MiB           \n             total-memory: 512.0MiB           \n                      cpu: ARM64              \n                cp"
+  },
+  "real_switch1_present": {
+   "ok": true,
+   "detail": "Columns: NAME, TYPE\n# NAME     TYPE             \n0 switch1  MediaTek-MT7531AE"
+  },
+  "switch_port_print_ok": {
+   "ok": true,
+   "detail": "Flags: R - RUNNING\nColumns: NAME, SWITCH, DEFAULT-VLAN-ID\n#   NAME         SWITCH   DEFAULT-VLAN-ID\n0 R lan2         switch1                1\n1 R lan3         switch1                1\n2 R lan4         switch1                1\n3 R switch1-cpu  switch1                1"
+  },
+  "no_bridge_at_boot": {
+   "ok": true,
+   "detail": ""
+  },
+  "no_bond_at_boot": {
+   "ok": true,
+   "detail": ""
+  },
+  "G1_verdict_all": {
+   "ok": true,
+   "detail": "82/82"
+  }
+ },
+ "serial_counts": {
+  "starting_kernel": 1,
+  "unknown_symbol": 0,
+  "enoexec": 0,
+  "exported_twice": 0,
+  "disagrees": 0,
+  "oops": 0,
+  "panic": 0,
+  "bug": 0,
+  "unable_handle": 0,
+  "oom": 0
+ },
+ "itb_sha": "b4729890bdc0ff38ec7029bddcf9b5723e493248b47fb1af6eba762438c554f2",
+ "banner": "Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #146 SMP Sat Dec  5 22:06:57 CST 2026\r",
+ "insmod": "/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/air_en8811h.ko,/en7581_fp.ko,/xt_misc.ko,/cls_linear.ko,/cls_fw.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/portinfo.ko,/ipip.ko,/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/imq.ko",
+ "modules_live": [
+  "air_en8811h",
+  "bridge2",
+  "cls_fw",
+  "cls_linear",
+  "ebtable_filter",
+  "ebtable_nat",
+  "ebtables",
+  "en7581_fp",
+  "imq",
+  "ip6_gre",
+  "ip6_tunnel",
+  "ipip",
+  "packet_hook",
+  "phy_helper",
+  "portinfo_eth5",
+  "roscompat",
+  "sch_htb",
+  "sit",
+  "switch",
+  "xt_misc"
+ ],
+ "modules_missing": [],
+ "symbol_get_failures": [],
+ "bridge2_dmesg": [
+  "[    0.000000] Kernel command line: console=ttyS0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.ueventinject=1 ros.netif=eth4 ros.cpuhide=1 ros.norename=1 ros.dbgsh=2222 ros.ip=192.168.50.136 ros.netmask=255.255.255.0 ros.gw=192.168.50.1 ros.insmoddelay=45 ros.insmod=/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/air_en8811h.ko,/en7581_fp.ko,/xt_misc.ko,/cls_linear.ko,/cls_fw.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/portinfo.ko,/ipip.ko,/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/imq.ko ros.kroute=192.168.70.0/24,192.168.77.0/24,192.168.99.0/24>192.168.70.2,192.168.100.0/24,10.10.10.0/24 sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1"
+ ],
+ "write_sect": {
+  "since": "0",
+  "total": "0"
+ },
+ "utc_last": "2026-12-05T15:27:48Z"
+}

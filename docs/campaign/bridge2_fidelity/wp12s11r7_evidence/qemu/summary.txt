@@ -1,0 +1,7 @@
+QEMU summary (kernel #146 b73a1054 + bridge2.ko 1937f186)
+gate  : 12 PASS / 0 FAIL  verdict=VERDICT gate PASS
+cli1  : 23 PASS / 0 FAIL
+cli0  : 22 PASS / 0 FAIL
+hub   : 66 PASS / 0 FAIL
+b02   : matrix 5 / 5 sentinel 4 / 4 overall PASS
+prod-boot: 12 modules loaded incl bridge2 + ebtables trio; fp_bridge_active=1

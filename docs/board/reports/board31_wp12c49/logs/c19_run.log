@@ -1,0 +1,84 @@
+PASS C19_oob_armed | peer nc 2222
+PASS C19_probe_upload | 3c459632e04ec339c056b2af7795ad4686cb0216cbfeacff115cfeb4b1842682
+PASS m0_mgmt_drop_observed | drop=31.1
+PASS m0_mgmt_self_recovered | back=44.1
+PASS m0_cli_reconnected | back=44.1
+REGS_OOB m0 {'ssp3': '0xffff', 'pcr3': '0xffff', 'ssp4': '0x400000', 'pcr4': '0xffff'}
+PASS m0_bond_gone
+PASS m0_lan3_not_disabled | Flags: R - RUNNING
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#   NAME  TYPE   ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+0 R lan3  ether        1500   1500       9198  02:DD:57:D4:B6:A3
+PASS m0_lan4_not_disabled | Flags: R - RUNNING
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#   NAME  TYPE   ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+1 R lan4  ether        1500   1500       9198  02:DD:57:D4:B6:A4
+PASS m0_lan4_flags_0x1003 | 0x1003
+FAIL m0_lan4_ip_route_present | e=ether3 vrf=main|Flags: D - DYNAMIC; I - INACTIVE, A - ACTIVE; c - CONNECT, s - STATIC
+0   Is ;;; lab
+       dst-address=0.0.0.0/0 routing-table=main gateway=10.0.2.2
+       immediate-gw="" distance=1 scope=30 target-scope=10
+ 
+   DAc dst-address=192.168.70.0/24 routing-table=main gateway=ether3
+  
+FAIL m0_ssp_fid1_forwarding | {'ssp3': '0xffff', 'pcr3': '0xffff', 'ssp4': '0x400000', 'pcr4': '0xffff'}
+FAIL m0_pcr_matrix_cpu_only | {'ssp3': '0xffff', 'pcr3': '0xffff', 'ssp4': '0x400000', 'pcr4': '0xffff'}
+PASS m0_backend_mode_gate_silent | []
+PASS m0_release_dmesg_seen | ['[ 2194.503794] bond28: (slave eth3): Releasing backup interface', '[ 2194.548508] bond28: (slave eth4): Releasing backup interface', '[ 2194.588361] bonding: bond28 is being deleted...']
+FAIL mode0_verdict
+PASS m1r1_mgmt_drop_observed | drop=31.1
+PASS m1r1_mgmt_self_recovered | back=44.1
+PASS m1r1_cli_reconnected | back=44.1
+REGS_OOB m1r1 {'ssp3': '0xffff', 'pcr3': '0xffff', 'ssp4': '0x400000', 'pcr4': '0xffff'}
+PASS m1r1_bond_gone
+PASS m1r1_lan3_not_disabled | Flags: R - RUNNING
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#   NAME  TYPE   ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+0 R lan3  ether        1500   1500       9198  02:DD:57:D4:B6:A3
+PASS m1r1_lan4_not_disabled | Flags: R - RUNNING
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#   NAME  TYPE   ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+1 R lan4  ether        1500   1500       9198  02:DD:57:D4:B6:A4
+PASS m1r1_lan4_flags_0x1003 | 0x1003
+FAIL m1r1_lan4_ip_route_present | e=ether3 vrf=main|Flags: D - DYNAMIC; I - INACTIVE, A - ACTIVE; c - CONNECT, s - STATIC
+0   Is ;;; lab
+       dst-address=0.0.0.0/0 routing-table=main gateway=10.0.2.2
+       immediate-gw="" distance=1 scope=30 target-scope=10
+ 
+   DAc dst-address=192.168.70.0/24 routing-table=main gateway=ether3
+  
+FAIL m1r1_ssp_fid1_forwarding | {'ssp3': '0xffff', 'pcr3': '0xffff', 'ssp4': '0x400000', 'pcr4': '0xffff'}
+FAIL m1r1_pcr_matrix_cpu_only | {'ssp3': '0xffff', 'pcr3': '0xffff', 'ssp4': '0x400000', 'pcr4': '0xffff'}
+PASS m1r1_backend_lag_enabled | ['AD[ 2274.419711] en7581_fp: LAG group 0 enabled: ports 3+4 (bond 1)']
+PASS m1r1_backend_lag_disabled | ['[ 2284.586864] en7581_fp: LAG group 0 disabled (member 3 left); remaining member restored']
+PASS m1r1_release_dmesg_seen | ['[ 2284.416210] bond29: (slave eth3): Releasing backup interface', '[ 2284.501018] bond29: (slave eth4): Releasing backup interface', '[ 2284.559006] bonding: bond29 is being deleted...']
+FAIL mode1_round1_verdict
+PASS m1r2_mgmt_drop_observed | drop=31.1
+PASS m1r2_mgmt_self_recovered | back=44.1
+PASS m1r2_cli_reconnected | back=44.1
+REGS_OOB m1r2 {'ssp3': '0xffff', 'pcr3': '0xffff', 'ssp4': '0x400000', 'pcr4': '0xffff'}
+PASS m1r2_bond_gone
+PASS m1r2_lan3_not_disabled | Flags: R - RUNNING
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#   NAME  TYPE   ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+0 R lan3  ether        1500   1500       9198  02:DD:57:D4:B6:A3
+PASS m1r2_lan4_not_disabled | Flags: R - RUNNING
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#   NAME  TYPE   ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+1 R lan4  ether        1500   1500       9198  02:DD:57:D4:B6:A4
+PASS m1r2_lan4_flags_0x1003 | 0x1003
+FAIL m1r2_lan4_ip_route_present | e=ether3 vrf=main|Flags: D - DYNAMIC; I - INACTIVE, A - ACTIVE; c - CONNECT, s - STATIC
+0   Is ;;; lab
+       dst-address=0.0.0.0/0 routing-table=main gateway=10.0.2.2
+       immediate-gw="" distance=1 scope=30 target-scope=10
+ 
+   DAc dst-address=192.168.70.0/24 routing-table=main gateway=ether3
+  
+FAIL m1r2_ssp_fid1_forwarding | {'ssp3': '0xffff', 'pcr3': '0xffff', 'ssp4': '0x400000', 'pcr4': '0xffff'}
+FAIL m1r2_pcr_matrix_cpu_only | {'ssp3': '0xffff', 'pcr3': '0xffff', 'ssp4': '0x400000', 'pcr4': '0xffff'}
+PASS m1r2_backend_lag_enabled | [',f[ 2363.396334] en7581_fp: LAG group 0 enabled: ports 3+4 (bond 1)']
+PASS m1r2_backend_lag_disabled | ['[ 2373.516730] en7581_fp: LAG group 0 disabled (member 3 left); remaining member restored']
+PASS m1r2_release_dmesg_seen | ['[ 2373.377385] bond30: (slave eth3): Releasing backup interface', '[ 2373.448384] bond30: (slave eth4): Releasing backup interface', '[ 2373.489199] bonding: bond30 is being deleted...']
+FAIL mode1_round2_verdict
+ROW WP12S11R7-C19 FAIL
+B49-c19_DONE checks_fail=12 rows=1

@@ -1,0 +1,3 @@
+path=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/switch_work_c6/switch.ko
+sha256=678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039
+size=549336

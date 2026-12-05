@@ -1,0 +1,25 @@
+~ # 163:compat: insmod /packet_hook.ko
+168:compat: insmod /phy_helper.ko
+169:compat: insmod /switch.ko
+172:compat: insmod /bridge2.ko
+174:compat: insmod /air_en8811h.ko
+175:compat: insmod /en7581_fp.ko
+176:compat: insmod /xt_misc.ko
+178:compat: insmod /cls_fw.ko
+179:compat: insmod /ebtables.ko
+180:compat: insmod /ebtable_filter.ko
+181:compat: insmod /ebtable_nat.ko
+182:compat: insmod /portinfo.ko
+
+== /sys/kernel/fp_bridge_active ==
+1
+1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/bridge2.ko
+A_END
+== /proc/modules (newest first) ==
+bridge2 262144 0 - Live 0xffffffda9b396000 (O)
+switch 65536 1 en7581_fp, Live 0xffffffda9b35a000 (O)
+phy_helper 86016 2 en7581_fp,switch, Live 0xffffffda9b367000 (O)
+packet_hook 106496 18 xt_misc,en7581_fp,switch, Live 0xffffffda9b33c000 (O)
+B_END
+~ # == load errors ==
+0

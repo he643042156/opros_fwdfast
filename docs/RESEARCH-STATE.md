@@ -1,9 +1,10 @@
-# RESEARCH-STATE — 交付后终态（S-11 + 短接线 + B-02/竞态统计，Boot #44–#47，2026-12-05）
+# RESEARCH-STATE — 交付后终态（S-11 + 短接线 + B-02/竞态统计 + bridge2 模块化，Boot #44–#49，2026-12-05）
 
 本文件是仓库的“当前状态快照”，优先级高于各历史报告中的旧结论。历史文档保留原样，
 以保留审计链；冲突时以本文件 + 最新 Boot 记录（`docs/board/BOARD_BOOT_LEDGER.md`）
 为准。
 
+- **Boot #49 快照点（2026-12-05，bridge2 模块化上板）**：生产 FIT `b4729890…`/133,886,483 B（kernel `#146` `b73a1054…` + 独立 `bridge2.ko` `1937f186…`/3,241,824 B）；**bridge2 以模块装载在 switch 之后**（有效 `ros.insmod=` 顺序 packet_hook→phy_helper→switch→bridge2→air_en8811h→en7581_fp；`/proc/modules` LIFO 复核），导出面 21/21 对齐官方；宿主 `Module.symvers` 新基线 `00124fcf…`/565,007 B（旧 `8d6da9db…`）；G0 34/34、G1 **83/83**（含 verdict；banner `#146`；bridge2 `1937f186…` 两处且位于 switch 之后；dmesg 0 `Unknown symbol`/`exported twice`/`failing symbol_get`；宿主 `Module.symvers` `00124fcf…`）、G2 官方奇偶 **36/36**；B-02 frame-types 矩阵 **22/22**（PVC ACC_FRM 0x2210 三态）、回归 B-01/IF-07/SW-11/IT-BR-02 V **65/65**；C1/C2/C5、fp_bridge_active=1（counter [12, 1272, 0, 0]）、PPP/monitor、C19（mode-0 silent + mode-1×2）PASS；G6 验证 boot 14/14：`/export` 0/0、write-sect 0/0、板卡 OFF、锁 FREE；台账 +11 行 → `8880507b9e40…`。详见 §12 与 `docs/board/reports/board31_wp12c49/`。
 - **Boot #48 快照点（2026-12-05）**：生产 FIT `6cd30b70…`/127,523,887 B
   （kernel `#142` `44b7a414…` + packet_hook `315586dc…`（两处，GPL 导出
   修复）+ `en7581_fp 9b87d899…`）；**fp_bridge_active 修复上板 PASS**：
@@ -26,8 +27,8 @@
 |---|---|
 | 板卡 | Nokia XG-040G-MD（Airoha EN7581 / AN7581） |
 | 官方用户态 | RouterOS 7.26beta7 arm64（build 2026-11-19） |
-| 内核 | Linux 6.18.60 realdev，**`#141`**（`.version=141`） |
-| 内核 `Image.gz` | `6b8e4630bafb55866d84892e691b968b6c369879eb8eee0c320da38231cae007`（17,210,142 B） |
+| 内核 | Linux 6.18.60 realdev，**`#146`**（`.version=146`；`CONFIG_BRIDGE=n` + bridge2 模块化） |
+| 内核 `Image.gz` | `b73a1054b89991d22531066a2ed8c62d068a704830e765525d7b52f78ea2c8b3`（17,088,750 B；Boot #49） |
 | 上一内核（`#140`，回退用） | `14d272659463982a4a84d2da1a46055e3d69b9bcdd88dd1bd61848d057e92e73`（17,210,138 B；从 Boot #41 FIT 提取，存 `wp12s10_evidence/Image.gz.k140`） |
 | PONWRT 基线 | `f6977f2947eb355b106470354feae3d14868fbdd` |
 | 最终后端 | `en7581_fp_work_lag`；源码 `en7581_gsw.c` = `907427d75272376ac4a85704616392b0c41952ed51b94a4d774819e9be896bed` |
@@ -46,7 +47,8 @@
 | S-11 验收（Boot #44/#45） | 报告 `docs/board/reports/board27_wp12c44/`；Cat-A 96 = 82 PASS / 8 E / 3 DIFF-V / 3 NOT-CLOSED / 0 FAIL；台账 `c72c351f22fccdbcd8452b471e24928f430ca92148ffbb5f55f7c329542ebdbe`（804,733 B；+164 行）；Boot #45 G6 export 0/0 |
 | 短接线闭环（Boot #46） | 报告 `docs/board/reports/board28_wp12c46/`；六 E 项关闭、IT-BR-01 NOT-CLOSED（(c) 扩展）、B-01/B-05 PASS、SW-07 parity PASS、B-02 FAIL；IP6-04 PASS；台账 `9f83d44f458…` → `5eab6aa67b708891…`（1,409→1,424 行；+15，batch `WP12S11R2`）；Boot #46c G6 export 0/0、write-sect 0/0、板卡 OFF |
 | Boot #47 | 内核 `#142`（`44b7a414…`/17,210,099 B；`kernel/patches/0003-ros-bridge2-switch-group-16bit-sentinel.patch`）；`en7581_fp` `9b87d899…`/1,359,848 B（PVC ACC_FRM）；FIT `6a61f872…`/127,523,887 B；initrd `64961af3…`/110,287,708 B；`Module.symvers` 仍 `8d6da9db…`；报告 `docs/board/reports/board29_wp12c47/` |
-| Boot #48（当前） | 内核 `#142`（`44b7a414…`/17,210,099 B，未重建）；`packet_hook` `315586dc…`/1,308,744 B（GPL 导出修复，两处）；`en7581_fp` `9b87d899…`/1,359,848 B；FIT `6cd30b70…`/127,523,887 B；initrd `7b90f779…`/110,287,708 B；诊断 FIT `216acc09…` + cpu_mib `eee3c881…`（仅 phase 2）；`Module.symvers` `8d6da9db…`；报告 `docs/board/reports/board30_wp12c48/` |
+| Boot #49（当前） | 内核 `#146`（`b73a1054…`/17,088,750 B；`CONFIG_BRIDGE=n` + `bridge2.ko` 模块化）；`bridge2.ko` `1937f186…`/3,241,824 B；`Module.symvers` `00124fcf…`/565,007 B；FIT `b4729890…`/133,886,483 B；initrd `c3d878e3…`/116,771,640 B；报告 `docs/board/reports/board31_wp12c49/` |
+| Boot #48 | 内核 `#142`（`44b7a414…`/17,210,099 B，未重建）；`packet_hook` `315586dc…`/1,308,744 B（GPL 导出修复，两处）；`en7581_fp` `9b87d899…`/1,359,848 B；FIT `6cd30b70…`/127,523,887 B；initrd `7b90f779…`/110,287,708 B；诊断 FIT `216acc09…` + cpu_mib `eee3c881…`（仅 phase 2）；`Module.symvers` `8d6da9db…`；报告 `docs/board/reports/board30_wp12c48/` |
 
 ### 1.1 内核基线 `#140` → `#141` 的由来
 
@@ -400,3 +402,14 @@ arm64 NPK 同一（`29d3e0c2…`）实测：官方 NPK 确实随包提供
   `modules/packet_hook/wp12s11r5_log_message_gpl_export.patch` +
   `modules/packet_hook/log.c`（`d846badb…`）；台账副本
   `docs/campaign/ledger/results.jsonl`。
+
+## 12. bridge2 模块化上板（Boot #49，2026-12-05）
+
+- **目标**：把标准桥从 6.18 内建（`CONFIG_BRIDGE=n`）退出，按官方 RouterOS 5.6.3 结构以独立 `bridge2.ko` 装载，并在真机上完成桥行为回归。
+- **生产镜像**：FIT `b4729890bdc0ff38ec7029bddcf9b5723e493248b47fb1af6eba762438c554f2`/133,886,483 B（kernel `#146` `b73a1054b89991d2`/17,088,750 B；fdt `83ba0217…`/24,293 B；ramdisk `c3d878e301293eb7`/116,771,640 B）；ramdisk 内 `bridge2.ko` `1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027`/3,241,824 B 位于 `/ros/bridge2.ko` 与 `/ros/lib/modules/6.18.60/net/bridge/bridge2.ko`。
+- **装载证明**：有效内核命令行 `ros.insmod=` 为 packet_hook→phy_helper→switch→**bridge2**→air_en8811h→en7581_fp→…；`/proc/modules`（新→旧）`en7581_fp`→`air_en8811h`→`bridge2`→`switch`→`packet_hook`；`compat: insmod /bridge2.ko` 串口可见；dmesg 0 `Unknown symbol`/`exported twice`/`disagrees`/`failing symbol_get`；`fp_bridge_active` 在建桥后 = 1。
+- **门禁**：G1 **83/83**（含 verdict；banner `#146`；bridge2 `1937f186…` 两处且位于 switch 之后；dmesg 0 `Unknown symbol`/`exported twice`/`failing symbol_get`；宿主 `Module.symvers` `00124fcf…`）；G2 官方奇偶 **36/36**；B-02 frame-types 矩阵 **22/22**（PVC ACC_FRM 0x2210 三态）；哨兵 A/B **8/8**；回归 B-01/IF-07/SW-11/IT-BR-02 V **65/65**；C1/C2/C5 有界 parity；fp_bridge_counter=[12, 1272, 0, 0]；PPP/monitor 秒级响应；C19 有界 mode-0 silent + mode-1×2 PASS。
+- **G6**：验证 boot 14/14，`/export` 对 Boot #28 基线 0/0、write-sect 0/0、无测试残留、dmesg/串口 0 crash；断电 hold 32 s、relay `c110…`、板卡 OFF、锁 FREE；串口生产 365599 B/`6c74cfac…`、验证 79642 B/`26b55c5c…`。
+- **台账**：+11 行，batch `WP12S11R7`，`4c6cb1746da6…`（1441 行）→ `8880507b9e40…`（1452 行），append-only。
+- **异常（诚实登记）**：① staged FIT 在 Boot #48 的 `tftpboot 0x88000000` 下因 FIT 尾部（0x8FFAF212）越过 fdt 装载地址 0x8fc00000 报 `Error: fdt overwritten`（首次尝试串口已保留）；以**同一 FIT** 改从 0x87000000 装载（`wp12y_boot49.pl` boot-time 参数，未重建任何产物）后正常启动，`tftp_bytes=133886483`。后续 FIT 应在 ITS/驱动中固定此装载地址。② G1 首跑因非登录 shell 未加载 `ROS_*` 凭据且驱动事件日志未同步，4 项FAIL（cli_login_ok/ev_*）；补齐环境与日志后 83/83（首跑保留）。③ 宿主树 `ppp_generic.ko` 被 #146 构建刷新为 `171d10c5…`，交付 ramdisk 成员仍为 `6f9851ac…`（以 ramdisk 成员为准）。
+- **报告/证据**：`docs/board/reports/board31_wp12c49/`；`docs/campaign/bridge2_fidelity/wp12s11r7_bridge2_moduleization.md` + `wp12s11r7_evidence/`；模块源码 `modules/bridge2/`；配置补丁 `kernel/patches/0004-kconfig-bridge2-module-deps.patch`。

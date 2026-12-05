@@ -1210,3 +1210,13 @@ dirs `07_rate_test/` and `08_cleanup_diff/` are empty — that evidence lives in
   `docs/board/reports/board30_wp12c48/`、
   `docs/campaign/bridge2_fidelity/wp12s11r5_*`、
   `docs/exemptions/wp12s11r5_fpba_gpl_export_s1.md`。
+
+## Boot #49 — bridge2 模块化上板（kernel #146，2026-12-05）
+
+- 目的：把标准桥退出 6.18 内建（`CONFIG_BRIDGE=n`），以独立 `bridge2.ko` 在官方派生位置（switch 之后）装载，并在真机完成全量桥行为回归。
+- 生产镜像：FIT `b4729890…`/133,886,483 B（kernel `#146` `b73a1054…`/17,088,750 B；fdt `83ba0217…`；initrd `c3d878e3…`/116,771,640 B；`bridge2.ko` `1937f186…`/3,241,824 B）。
+- 门禁：G0 34/34；G1 **83/83**（含 verdict；banner `#146`；bridge2 `1937f186…` 两处且位于 switch 之后；dmesg 0 `Unknown symbol`/`exported twice`/`failing symbol_get`；宿主 `Module.symvers` `00124fcf…`）；G2 官方奇偶 **36/36**；B-02 frame-types 矩阵 **22/22**（PVC ACC_FRM 0x2210 三态）；哨兵 A/B **8/8**；回归 B-01/IF-07/SW-11/IT-BR-02 V **65/65**；C1/C2/C5 有界；`fp_bridge_active`=1、`fp_bridge_counter`=[12, 1272, 0, 0]；PPP/monitor 秒级；C19 mode-0 silent + mode-1×2（drop/back m0=31.1/44.1、m1r1=31.1/44.1、m1r2=31.1/44.1）。
+- G6：验证 boot 14/14，`/export` 0/0、write-sect 0/0、无残留、0 crash、0 `symbol_get`；断电 hold 32 s、relay `c110…`、ping 100% loss、板卡 OFF、锁 FREE。
+- 台账：`4c6cb1746da6…`（1441 行）→ `8880507b9e40…`（1452 行），+11 行，batch `WP12S11R7`。
+- 异常/判据修正：staged FIT 的 0x88000000 装载地址因体积增长与 fdt 0x8fc00000 重叠，改由 boot-time 0x87000000 装载（同一 FIT，未重建）；G1 首跑缺 `ROS_*` 凭据/驱动日志 4 项 FAIL，补齐后 83/83（首跑保留）；宿主 `ppp_generic.ko` 被 #146 构建刷新，交付 ramdisk 成员不变。
+- 证据：`$S/board31_wp12c49/`；仓库 `docs/board/reports/board31_wp12c49/`、`docs/campaign/bridge2_fidelity/wp12s11r7_*`、`modules/bridge2/`、`kernel/patches/0004-kconfig-bridge2-module-deps.patch`。

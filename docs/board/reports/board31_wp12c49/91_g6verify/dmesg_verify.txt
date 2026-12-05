@@ -1,0 +1,33 @@
+~ # 0
+0
+[   15.876426] portinfo: get_drvinfo #1 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1
+[   15.884316] portinfo: get_drvinfo #2 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1
+[   15.892577] portinfo: get_drvinfo #3 dev=eth5 cmd=3 driver='en7581_fp' -> flags=0x1
+[   15.998052] en7581_fp 1fb50000.ethernet eth1: Caught tx_queue_len zero misconfig
+[   16.005689] en7581_fp 1fb50000.ethernet eth0: Caught tx_queue_len zero misconfig
+[   16.013266] eth2: Caught tx_queue_len zero misconfig
+[   16.018450] eth3: Caught tx_queue_len zero misconfig
+[   16.023778] eth4: Caught tx_queue_len zero misconfig
+[   16.028926] en7581_fp 1fb50000.ethernet eth5: Caught tx_queue_len zero misconfig
+[   16.293031] roscompat: flash unknown ioctl 0x4624
+[   16.684083] eth2: phy link up (1000/full)
+[   16.688493] eth3: phy link up (1000/full)
+[   17.284780] en7581_fp 1fb50000.ethernet eth1: Link is Up - 1Gbps/Full - flow control rx/tx
+[   17.763753] platform fitblk: deferred probe pending: (reason unknown)
+[   26.837498] roscompat: flash unknown ioctl 0x4631
+[   27.274200] roscompat: flash unknown ioctl 0x4631
+[   27.312316] roscompat: flash unknown ioctl 0x4631
+[   27.318706] roscompat: flash unknown ioctl 0x4631
+[   27.349326] skb_bin: max frame length 65920
+[   27.353670] traffic_gen: loaded (4 CPUs)
+[   30.021266] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.029856] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.038218] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.046572] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.054933] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.063285] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.071642] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.080001] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.088388] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   30.096748] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+DM_END

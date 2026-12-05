@@ -1,0 +1,4 @@
+~ # ACT=1
+CTR=6 636 0 0
+FPA14=1 0
+SYS_END

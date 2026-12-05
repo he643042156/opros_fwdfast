@@ -1,0 +1,117 @@
+{
+ "mode": "gate",
+ "tag": "gate",
+ "initrd": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/initrd-gate-k146-br2.cpio",
+ "initrd_sha": "a9960bc22a372aa99dceea45f5aa9f4cf4f3d7fc0e92606ad96b8b33aa3b6ff7",
+ "checks": [
+  {
+   "name": "gate_result_present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "c19_result",
+   "ok": true,
+   "detail": "wp12merge_gate: C19 RESULT pass=42 fail=0"
+  },
+  {
+   "name": "c1_result",
+   "ok": true,
+   "detail": "wp12merge_gate: C1 RESULT pass=47 fail=0"
+  },
+  {
+   "name": "c2_result",
+   "ok": true,
+   "detail": "wp12merge_gate: C2 RESULT pass=11 fail=0"
+  },
+  {
+   "name": "c3_result",
+   "ok": true,
+   "detail": "wp12merge_gate: C3 RESULT pass=12 fail=0"
+  },
+  {
+   "name": "c4_result",
+   "ok": true,
+   "detail": "wp12merge_gate: C4 RESULT pass=11 fail=0"
+  },
+  {
+   "name": "c5_result",
+   "ok": true,
+   "detail": "wp12merge_gate: C5 RESULT pass=9 fail=0"
+  },
+  {
+   "name": "p4_result",
+   "ok": true,
+   "detail": "wp12merge_gate: P4 RESULT pass=23 fail=0"
+  },
+  {
+   "name": "q1_result",
+   "ok": true,
+   "detail": "wp12merge_gate: Q1 RESULT pass=34 fail=0"
+  },
+  {
+   "name": "merge_fail_zero",
+   "ok": true,
+   "detail": "wp12merge_gate: RESULT M1=34/0 M3=12/0 M4=47/0 M5=11/0 M6=11/0 M7=9/0"
+  },
+  {
+   "name": "zero_gate_fail",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "no_crash",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "utc": "2026-12-05T14:13:13Z",
+ "console_sha": "0a06227082888355f113bd899c23a460554a01c191d862e14e6753b6d6638dbb",
+ "console_size": 31480,
+ "markers": {
+  "C19": {
+   "pass": 42,
+   "fail": 0,
+   "line": "wp12merge_gate: C19 RESULT pass=42 fail=0"
+  },
+  "C1": {
+   "pass": 47,
+   "fail": 0,
+   "line": "wp12merge_gate: C1 RESULT pass=47 fail=0"
+  },
+  "C2": {
+   "pass": 11,
+   "fail": 0,
+   "line": "wp12merge_gate: C2 RESULT pass=11 fail=0"
+  },
+  "C3": {
+   "pass": 12,
+   "fail": 0,
+   "line": "wp12merge_gate: C3 RESULT pass=12 fail=0"
+  },
+  "C4": {
+   "pass": 11,
+   "fail": 0,
+   "line": "wp12merge_gate: C4 RESULT pass=11 fail=0"
+  },
+  "C5": {
+   "pass": 9,
+   "fail": 0,
+   "line": "wp12merge_gate: C5 RESULT pass=9 fail=0"
+  },
+  "P4": {
+   "pass": 23,
+   "fail": 0,
+   "line": "wp12merge_gate: P4 RESULT pass=23 fail=0"
+  },
+  "Q1": {
+   "pass": 34,
+   "fail": 0,
+   "line": "wp12merge_gate: Q1 RESULT pass=34 fail=0"
+  }
+ },
+ "m_line": "wp12merge_gate: RESULT M1=34/0 M3=12/0 M4=47/0 M5=11/0 M6=11/0 M7=9/0",
+ "crash_lines": [],
+ "verdict": "PASS",
+ "utc_done": "2026-12-05T14:13:23Z"
+}

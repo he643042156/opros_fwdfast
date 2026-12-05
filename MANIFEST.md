@@ -2,7 +2,9 @@
 
 - 仓库名：`opros_fwdfast`（用户 2026-12-04 命名指令）
 - 交付快照时间：2026-12-05（CST，服务器 `ax3lab`）
-- 快照点：**items-2/3/4 终局闭环（Boot #48）**
+- 快照点：**bridge2 模块化上板（Boot #49）**
+  （生产 FIT `b4729890…`/133,886,483 B = 内核 `#146` `b73a1054…`/17,088,750 B（`CONFIG_BRIDGE=n`）+ 独立 `bridge2.ko` `1937f186…`/3,241,824 B（switch 之后装载）；`Module.symvers` 新基线 `00124fcf…`/565,007 B；G0 34/34、G1 83/83、G2 36/36；B-02 frame-types 矩阵 + PVC ACC_FRM + 哨兵 A/B、B-01/IF-07/SW-11/IT-BR-02 V1/V2×5/V5、C1/C2/C5、fp_bridge_active=1、PPP/monitor、C19（mode-0 silent + mode-1×2）全 PASS；G6 验证 boot `/export` 0/0、write-sect 0/0、板卡 OFF、锁 FREE；台账 → `WP12S11R7`）
+- 上一快照点：**items-2/3/4 终局闭环（Boot #48）**
   （生产 FIT `6cd30b70…`/127,523,887 B = 内核 `#142` `44b7a414…` +
   packet_hook `315586dc…`（两处，GPL 导出修复）+ `en7581_fp 9b87d899…`；
   fp_bridge_active 板级门 **PASS**（桥 up 后 =1、实 punt 6 帧 →
@@ -13,24 +15,39 @@
   （NOT-CLOSED）；B-02(b) 台账行追加；G6 验证 boot `/export` 0/0、
   write-sect 0/0、板卡 OFF、锁 FREE；台账 `9804500e…` → `4c6cb174…`）
 
-- 文件总数：**1108**；总字节：**32,480,106**（约 30.98 MiB）
-  —— 统计 **不含本文件 `MANIFEST.md` 与各 `SHA256SUMS` 清单（顶层、`modules/`、报告目录）**（由交付流程生成）。`modules/` 的 170 个文件也不含其自身的 `SHA256SUMS.modules`。
+- 文件总数：**1523**；总字节：**35,746,078**（约 34.09 MiB）
+  —— 统计 **不含本文件 `MANIFEST.md` 与各 `SHA256SUMS` 清单（顶层、`modules/`、报告目录）**（由交付流程生成）。`modules/` 的 213 个文件也不含其自身的 `SHA256SUMS.modules`。
 
 ## 1. 分节统计
 
 | 分节 | 文件数 | 字节数 |
 |---|---:|---:|
 | `base/` | 2 | 3,037 |
-| `kernel/` | 42 | 1,515,229 |
-| `modules/` | 170 | 2,962,492 |
+| `kernel/` | 45 | 1,654,140 |
+| `modules/` | 213 | 3,833,675 |
 | `ponwrt/` | 6 | 612,092 |
 | `build/` | 22 | 122,764 |
 | `harness/` | 65 | 732,805 |
-| `docs/` | 799 | 26,515,830 |
-| 顶层（`README.md`、`.gitignore`） | 2 | 15,857 |
-| **合计** | **1108** | **32,480,106** |
+| `docs/` | 1168 | 28,787,565 |
+| 顶层（`README.md`、`.gitignore`） | 2 | 16,324 |
+| **合计** | **1523** | **35,746,078** |
 
 文档分节：`docs/notes` 88、`docs/board` 676（含 board 报告）、`docs/campaign` 21、`docs/exemptions` 6、`docs/handoff` 3、`docs/` 顶层 5。
+
+### 1.0 本次追加快照（Boot #49，2026-12-05）
+
+| 文件 | 变更 | sha256 |
+|---|---|---|
+| `docs/board/reports/board31_wp12c49/wp12c49_board49_report.md` | **新增** Boot #49 板级验收报告 | 见 `SHA256SUMS.board49` |
+| 同目录 `SHA256SUMS.board49` | **新增** 证据清单 | 见文件 |
+| 同目录证据树（result JSON / dmesg / transcript / 串口文本） | **新增** Boot #49 全量文本证据（排除工具/构建产物） | 见 `SHA256SUMS.board49` |
+| `modules/bridge2/`（41 源文件 + Makefile + `bridge2-vs-intree.patch`） | **新增** bridge2 独立模块树 | 见 `modules/SHA256SUMS.modules` |
+| `kernel/patches/0004-kconfig-bridge2-module-deps.patch` | **新增** Kconfig 可见化补丁（`80ac502a…`） | 见 `SHA256SUMS` |
+| `kernel/config/wp12s11r7_bridge_n.diff`、`kernel/config/xg-040g-md-realdev-bridge2-module.config` | **新增** `CONFIG_BRIDGE=n` config diff 与 #146 有效配置 | 见 `SHA256SUMS` |
+| `docs/campaign/bridge2_fidelity/wp12s11r7_bridge2_moduleization.md` + `wp12s11r7_evidence/` | **新增** 模块化验收记录与 QEMU/REA 证据（47 文件，文本） | 见 `SHA256SUMS` |
+| `docs/RESEARCH-STATE.md` | 追加 Boot #49 快照/§12 | 见 `SHA256SUMS` |
+| `docs/board/BOARD_BOOT_LEDGER.md` | 追加 Boot #49 条目 | 见 `SHA256SUMS` |
+| `docs/campaign/ledger/results.jsonl` | 台账副本（1452 行，batch `WP12S11R7`） | `8880507b9e40b266a65478afb34e43c98a59d95cd4fff0c9feefdf5d3547e067` |
 
 ### 1.0 本次追加快照（Boot #48，2026-12-05）
 
@@ -246,6 +263,14 @@ QEMU initrd = `59376287…`/113,585,792 B。
 - 强模式 `(password|passwd|secret|token)[[:space:]]*[:=][[:space:]]*
   [A-Za-z0-9_./+-]{12,}`：**0 命中**；`BEGIN ... PRIVATE KEY` 实际材料：
   **0**；`*.pem`/`*.key`/`id_rsa*`：**0**。
+- 结论：本次增量 **0 真实凭据（零容忍通过）**。
+
+### 4.5 Boot #49 增量扫描
+
+- 范围：`modules/bridge2/`、`kernel/patches/0004-…patch`、两份 `kernel/config/` 文件、`docs/campaign/bridge2_fidelity/wp12s11r7_bridge2_moduleization.md` 与 `wp12s11r7_evidence/`（47 文件）、Boot #49 报告目录、`RESEARCH-STATE.md`、`BOARD_BOOT_LEDGER.md`、台账副本。
+- 弱模式（`password|passwd|token|secret|credential|SSHPASS|sshpass|BEGIN.*PRIVATE KEY|ADMIN_PW|PPP_PASS`，大小写不敏感）：模块化证据增量 **5 行命中**，全部为内核文案/配置符号：`MPTCP token hash table`（QEMU 控制台 ×3）、`CONFIG_SECRETMEM is not set`（dotconfig ×2）；无任何真实凭据值。
+- 强模式 `(password|passwd|secret|token)[[:space:]]*[:=][[:space:]]*[A-Za-z0-9_./+-]{12,}`：**0 命中**；`BEGIN … PRIVATE KEY` 实际材料：**0**；`*.pem`/`*.key`/`id_rsa*`：**0**。
+- Boot #49 报告目录增量：串口/dmesg/transcript 中 `password`/`secret` 术语均为测试对象名或内核文案；台账行不含凭据值。
 - 结论：本次增量 **0 真实凭据（零容忍通过）**。
 
 ## 5. 明确排除的内容及原因

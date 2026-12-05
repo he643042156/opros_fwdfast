@@ -1,0 +1,130 @@
+{
+ "stage": "B49-b02",
+ "utc_start": "2026-12-05T15:29:11Z",
+ "checks": [
+  {
+   "name": "B02_lan2_lan3_link_ok",
+   "ok": true,
+   "detail": "{\"ether3\": \"link-ok\", \"lan2\": \"link-ok\", \"lan3\": \"link-ok\", \"lan4\": \"link-ok\"}"
+  },
+  {
+   "name": "B02_probe_upload",
+   "ok": true,
+   "detail": "3c459632e04ec339c056b2af7795ad4686cb0216cbfeacff115cfeb4b1842682"
+  },
+  {
+   "name": "B02_port_hw_offload",
+   "ok": true,
+   "detail": "Flags: H - HW-OFFLOAD\n0 H ;;; b49-b02\n    interface=lan2 bridge=b49b02 priority=0x80 edge=auto point-to-point=auto\n    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no\n    restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes\n    unknown-unicast-flood=yes unknown-multicast-flood=yes broadcast-flood=yes\n    tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no trust"
+  },
+  {
+   "name": "B02_vtu_snapshot_recorded",
+   "ok": true,
+   "detail": "vids=[0] vtu100=[]"
+  },
+  {
+   "name": "B02_vtu100_officially_aligned",
+   "ok": true,
+   "detail": "VTU100=[] (absence = official F5 semantics, not a defect)"
+  },
+  {
+   "name": "B02_all_tag_frame_types_applied",
+   "ok": true,
+   "detail": "Flags: H - HW-OFFLOAD\n0 H ;;; b49-b02\n    interface=lan2 bridge=b49b02 priority=0x80 edge=auto point-to-point=auto\n    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no\n    restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes\n    unknown-unicast-flood=yes unknown-mult"
+  },
+  {
+   "name": "B02_all_tag_tagged",
+   "ok": true,
+   "detail": "frame-types=admit-all br0_delta={'eth2': 0, 'eth3': 0, 'br0': 10} eth2_mib={'rx unicast': 0, 'rx packet': 10} accfrm=2164261312"
+  },
+  {
+   "name": "B02_all_untag_frame_types_applied",
+   "ok": true,
+   "detail": "Flags: H - HW-OFFLOAD\n0 H ;;; b49-b02\n    interface=lan2 bridge=b49b02 priority=0x80 edge=auto point-to-point=auto\n    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no\n    restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes\n    unknown-unicast-flood=yes unknown-mult"
+  },
+  {
+   "name": "B02_all_untag_untagged",
+   "ok": true,
+   "detail": "frame-types=admit-all br0_delta={'eth2': 0, 'eth3': 7, 'br0': 19} eth2_mib={'rx unicast': 0, 'rx packet': 22} accfrm=2164261312"
+  },
+  {
+   "name": "B02_untag_tag_frame_types_applied",
+   "ok": true,
+   "detail": "Flags: H - HW-OFFLOAD\n0 H ;;; b49-b02\n    interface=lan2 bridge=b49b02 priority=0x80 edge=auto point-to-point=auto\n    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no\n    restricted-tcn=no pvid=1\n    frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes\n    unkn"
+  },
+  {
+   "name": "B02_untag_tag_tagged",
+   "ok": true,
+   "detail": "frame-types=admit-only-untagged br0_delta={'eth2': 0, 'eth3': 0, 'br0': 0} eth2_mib={'rx unicast': 0, 'rx packet': 10} accfrm=2164261314"
+  },
+  {
+   "name": "B02_untag_untag_frame_types_applied",
+   "ok": true,
+   "detail": "Flags: H - HW-OFFLOAD\n0 H ;;; b49-b02\n    interface=lan2 bridge=b49b02 priority=0x80 edge=auto point-to-point=auto\n    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no\n    restricted-tcn=no pvid=1\n    frame-types=admit-only-untagged-and-priority-tagged ingress-filtering=yes\n    unkn"
+  },
+  {
+   "name": "B02_untag_untag_untagged",
+   "ok": true,
+   "detail": "frame-types=admit-only-untagged br0_delta={'eth2': 0, 'eth3': 7, 'br0': 16} eth2_mib={'rx unicast': 0, 'rx packet': 22} accfrm=2164261314"
+  },
+  {
+   "name": "B02_vlan_tag_frame_types_applied",
+   "ok": true,
+   "detail": "Flags: H - HW-OFFLOAD\n0 H ;;; b49-b02\n    interface=lan2 bridge=b49b02 priority=0x80 edge=auto point-to-point=auto\n    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no\n    restricted-tcn=no pvid=1 frame-types=admit-only-vlan-tagged\n    ingress-filtering=yes unknown-unicast-flood=yes"
+  },
+  {
+   "name": "B02_vlan_tag_tagged",
+   "ok": true,
+   "detail": "frame-types=admit-only-vlan-tagged br0_delta={'eth2': 0, 'eth3': 0, 'br0': 0} eth2_mib={'rx unicast': 0, 'rx packet': 10} accfrm=2164261313"
+  },
+  {
+   "name": "B02_vlan_untag_frame_types_applied",
+   "ok": true,
+   "detail": "Flags: H - HW-OFFLOAD\n0 H ;;; b49-b02\n    interface=lan2 bridge=b49b02 priority=0x80 edge=auto point-to-point=auto\n    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no\n    restricted-tcn=no pvid=1 frame-types=admit-only-vlan-tagged\n    ingress-filtering=yes unknown-unicast-flood=yes"
+  },
+  {
+   "name": "B02_vlan_untag_untagged",
+   "ok": true,
+   "detail": "frame-types=admit-only-vlan-tagged br0_delta={'eth2': 0, 'eth3': 0, 'br0': 0} eth2_mib={'rx unicast': 0, 'rx packet': 10} accfrm=2164261313"
+  },
+  {
+   "name": "B02_vlan_tag_official_semantics",
+   "ok": true,
+   "detail": "{\"frame_types\": \"admit-only-vlan-tagged\", \"kind\": \"tagged\", \"delta\": {\"eth2\": 0, \"eth3\": 0, \"br0\": 0}, \"mib\": {\"rx unicast\": 0, \"rx packet\": 10}, \"acc_frm\": 2164261313, \"ok\": true}"
+  },
+  {
+   "name": "B02_acc_frm_register_states",
+   "ok": true,
+   "detail": "['0x810001c0', '0x810001c0', '0x810001c2', '0x810001c2', '0x810001c1', '0x810001c1']"
+  },
+  {
+   "name": "B02_eth3_addr_restored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B02_lan2_lan3_link_ok_after",
+   "ok": true,
+   "detail": "{\"ether3\": \"link-ok\", \"lan2\": \"link-ok\", \"lan3\": \"link-ok\", \"lan4\": \"link-ok\"}"
+  },
+  {
+   "name": "B02_matrix_verdict",
+   "ok": true,
+   "detail": "[{\"frame_types\": \"admit-all\", \"kind\": \"tagged\", \"ok\": true}, {\"frame_types\": \"admit-all\", \"kind\": \"untagged\", \"ok\": true}, {\"frame_types\": \"admit-only-untagged\", \"kind\": \"tagged\", \"ok\": true}, {\"frame_types\": \"admit-only-untagged\", \"kind\": \"untagged\", \"ok\": true}, {\"frame_types\": \"admit-only-vlan-tagged\", \"kind\": \"tagged\", \"ok\": true}, {\"frame_types\": \"admit-only-vlan-tagged\", \"kind\": \"untagged\", \"ok\": true}]"
+  }
+ ],
+ "rows": [
+  {
+   "item": "WP12S11R7-B-02",
+   "path": "interface/bridge/vlan (GSW tagged VLAN)",
+   "action": "Boot #49 frame-types matrix on H port + PVC ACC_FRM",
+   "status": "PASS",
+   "note": "tagged/untagged matrix=[True, True, True, True, True, True]; ACC_FRM 0x2210=[0x810001c0,0x810001c0,0x810001c2,0x810001c2,0x810001c1,0x810001c1]; VTU100=False",
+   "evidence": "$S/board31_wp12c49/30_b02",
+   "utc": "2026-12-05T15:31:04Z"
+  }
+ ],
+ "utc_end": "2026-12-05T15:31:04Z",
+ "elapsed_s": 112.3,
+ "ncmd": 49
+}

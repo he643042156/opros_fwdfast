@@ -1,0 +1,1 @@
+note: v2-v4 intermediate initrds used the pre-fix mode; v5 (0644) used S_IFREG default and is the validated B-02 initrd

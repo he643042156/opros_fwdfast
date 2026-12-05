@@ -1,0 +1,64 @@
+{
+ "C2": {
+  "base": 0,
+  "set_1M": 16418703,
+  "cleared": 0
+ },
+ "C1": {
+  "base": {
+   "cfc": 64,
+   "en": false,
+   "mon": 0
+  },
+  "target3": {
+   "cfc": 720960,
+   "en": true,
+   "mon": 3
+  },
+  "cleared": {
+   "cfc": 64,
+   "en": false,
+   "mon": 0
+  },
+  "target4": {
+   "cfc": 786496,
+   "en": true,
+   "mon": 4
+  }
+ },
+ "C5": [
+  {
+   "idx": 1,
+   "dt_s": 0.044,
+   "err": null,
+   "count": 4,
+   "table": 2048,
+   "truncated": 0,
+   "seq": 32,
+   "rows": 4,
+   "raw_head": "~ # count=4 table=2048 truncated=0 seq=32\nMAC               VID  port_mask aging static\nf4:1e:57:6b:f5:39    0 0x10 132 0\nb0:4a:39:db:8e:c1    0 0x10 136 0\nd0:d3:e0:c0:18:6c    0 0x10 136 0\n3c:6a:48:13:80:03    0 0x10 131 0\nATU_END"
+  },
+  {
+   "idx": 2,
+   "dt_s": 0.043,
+   "err": null,
+   "count": 4,
+   "table": 2048,
+   "truncated": 0,
+   "seq": 33,
+   "rows": 4,
+   "raw_head": "~ # count=4 table=2048 truncated=0 seq=33\nMAC               VID  port_mask aging static\nf4:1e:57:6b:f5:39    0 0x10 132 0\nb0:4a:39:db:8e:c1    0 0x10 136 0\nd0:d3:e0:c0:18:6c    0 0x10 136 0\n3c:6a:48:13:80:03    0 0x10 131 0\nATU_END"
+  },
+  {
+   "idx": 3,
+   "dt_s": 0.043,
+   "err": null,
+   "count": 4,
+   "table": 2048,
+   "truncated": 0,
+   "seq": 34,
+   "rows": 4,
+   "raw_head": "~ # count=4 table=2048 truncated=0 seq=34\nMAC               VID  port_mask aging static\nf4:1e:57:6b:f5:39    0 0x10 132 0\nb0:4a:39:db:8e:c1    0 0x10 136 0\nd0:d3:e0:c0:18:6c    0 0x10 136 0\n3c:6a:48:13:80:03    0 0x10 131 0\nATU_END"
+  }
+ ]
+}

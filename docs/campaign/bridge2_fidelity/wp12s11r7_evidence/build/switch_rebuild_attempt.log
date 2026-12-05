@@ -1,0 +1,9 @@
+make: Entering directory '/home/free/xg-040g-md/fwdfast_rea/ros-kernel/linux-6.18.60-realdev'
+make[1]: Entering directory '/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/zz_tmp_b2_rebuild/switch'
+  MODPOST Module.symvers
+WARNING: modpost: missing MODULE_DESCRIPTION() in switch.o
+  CC [M]  switch.mod.o
+  CC [M]  .module-common.o
+  LD [M]  switch.ko
+make[1]: Leaving directory '/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/zz_tmp_b2_rebuild/switch'
+make: Leaving directory '/home/free/xg-040g-md/fwdfast_rea/ros-kernel/linux-6.18.60-realdev'

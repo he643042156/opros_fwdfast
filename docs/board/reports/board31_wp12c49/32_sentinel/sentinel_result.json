@@ -1,0 +1,60 @@
+{
+ "stage": "B49-sentinel",
+ "utc_start": "2026-12-05T15:31:36Z",
+ "checks": [
+  {
+   "name": "sentinel_helper_upload",
+   "ok": true,
+   "detail": "99b264241c9d84fcc6da9b2080bfe8f3502fcb3152bc7acb4701d12dae996322"
+  },
+  {
+   "name": "sentinel_peer_vlan_up",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sentinel_software_port_not_hw",
+   "ok": true,
+   "detail": "0  ;;; b49-sw\n   interface=ether3 bridge=b49sd priority=0x80 edge=auto point-to-point=auto\n   learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no\n   restricted-tcn=no pvid=1 frame-types=admit-only-untagged-and-priority-tagged\n   ingress-filtering=yes unknown-unicast-flood=yes unknown-multicast-flood=yes\n   broadcast-flood=yes tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no\n   "
+  },
+  {
+   "name": "sentinel_frame_types_applied",
+   "ok": true,
+   "detail": "0  ;;; b49-sw\n   interface=ether3 bridge=b49sd priority=0x80 edge=auto point-to-point=auto\n   learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no\n   restricted-tcn=no pvid=1 frame-types=admit-only-untagged-and-priority-tagged\n   ingress-filtering=yes unknown-unicast-flood=yes unknown-multicast-flood=yes\n   broadcast-flood=yes tag-stacking=no bpdu-guard=no trusted=no trusted-ra=no\n   "
+  },
+  {
+   "name": "sentinel_ioctl_sentinel_ok",
+   "ok": true,
+   "detail": "~ # BR=br0 PORT=eth1\nOK bridge=br0 port=eth1 ifindex=8 group=0xffff flag=0\nASG_RC=0\nASG_END"
+  },
+  {
+   "name": "sentinel_ioctl_realgroup_ok",
+   "ok": true,
+   "detail": "~ # BR=br0 PORT=eth1\nOK bridge=br0 port=eth1 ifindex=8 group=0x0 flag=0\nASG_RC=0\nASG_END"
+  },
+  {
+   "name": "sentinel_group_ffff_enforced",
+   "ok": true,
+   "detail": "group=0xffff relearn=False"
+  },
+  {
+   "name": "sentinel_group_0_skips",
+   "ok": true,
+   "detail": "group=0 relearn=True"
+  }
+ ],
+ "rows": [
+  {
+   "item": "WP12S11R7-B-02-SENTINEL",
+   "path": "interface/bridge (switch_group ABI)",
+   "action": "official ABI 0xffff vs 0 + FDB relearn discrimination",
+   "status": "PASS",
+   "note": "0xffff learned=False; 0 learned=True",
+   "evidence": "$S/board31_wp12c49/32_sentinel",
+   "utc": "2026-12-05T15:32:46Z"
+  }
+ ],
+ "utc_end": "2026-12-05T15:32:55Z",
+ "elapsed_s": 78.4,
+ "ncmd": 19
+}

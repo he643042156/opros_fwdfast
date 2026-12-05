@@ -1,0 +1,9 @@
+Flags: R - RUNNING
+0 R ;;; b49-item3
+    name="fb49-test" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:11:22:33:44:55 protocol-mode=none
+    fast-forward=yes igmp-snooping=no auto-mac=no admin-mac=02:11:22:33:44:55
+    ageing-time=5m vlan-filtering=no dhcp-snooping=no dhcpv6-snooping=no
+    ra-guard=no port-cost-mode=long forward-reserved-addresses=no
+    max-learned-entries=auto mlag-peer-port=none mlag-priority=128
+    mlag-heartbeat=5s mlag-init-delay=1m mlag-lacp-fallback=yes

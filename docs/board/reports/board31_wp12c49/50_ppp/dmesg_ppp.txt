@@ -1,0 +1,22 @@
+~ # CRASHCOUNT=1
+[ 1700.888876] br0: port 1(eth2) entered forwarding state
+[ 1700.949951] eth2: set isolation from 0 to 1
+[ 1737.917867] eth2: set isolation from 1 to 0
+[ 1737.922376] eth2: left allmulticast mode
+[ 1737.926344] br0: port 1(eth2) entered disabled state
+[ 1738.073366] traffic_gen: unregister device: br0
+[ 1853.896869] br0: port 1(eth2) entered blocking state
+[ 1853.901967] br0: port 1(eth2) entered disabled state
+[ 1853.907156] eth2: entered allmulticast mode
+[ 1853.911696] br0: port 1(eth2) entered blocking state
+[ 1853.916758] br0: port 1(eth2) entered forwarding state
+[ 1853.923769] br0: port 1(eth2) entered forwarding state
+[ 1853.984833] eth2: set isolation from 0 to 1
+[ 1890.962188] eth2: set isolation from 1 to 0
+[ 1890.966658] eth2: left allmulticast mode
+[ 1890.970598] br0: port 1(eth2) entered disabled state
+[ 1891.119656] traffic_gen: unregister device: br0
+[ 1972.295095] PPP generic driver version 2.4.2
+[ 1972.301528] NET: Registered PF_PPPOX protocol family
+[ 1980.759718] traffic_gen: unregister device: ppp0
+DM_END

@@ -1,0 +1,4 @@
+add=('', 0.16775822639465332, None)
+mdbprint='Flags: D - DYNAMIC\n0 D group=ff02::2 interface="" bridge=s49mdb on-interface=s49mdb\n \n1 D group=ff02::6a interface="" bridge=s49mdb on-interface=s49mdb\n \n2 D group=ff02::1:ff00:0 interface="" bridge=s49mdb on-interface=s49mdb\n \n3 D group=ff02::1:ffd4:b6a2 interface="" bridge=s49mdb on-interface=s49mdb\n \n4   ;;; b49-if07\n    group=239.1.1.1 interface=lan2 bridge=s49mdb vid=1 on-interface=lan2'
+base=[]
+entry=[{'mac': '01:00:5e:01:01:01', 'vid': 1, 'port_mask': 4, 'aging': 255, 'static': 1}]

@@ -1,0 +1,36 @@
+FIT description: xg-md-fwdfast-p0-wp12s11r7-br2
+Created:         Sat Dec  5 22:41:58 2026
+ Image 0 (kernel)
+  Description:  k
+  Created:      Sat Dec  5 22:41:58 2026
+  Type:         Kernel Image
+  Compression:  gzip compressed
+  Data Size:    17088750 Bytes = 16688.23 KiB = 16.30 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: 0x82000000
+  Entry Point:  0x82000000
+ Image 1 (fdt)
+  Description:  d
+  Created:      Sat Dec  5 22:41:58 2026
+  Type:         Flat Device Tree
+  Compression:  uncompressed
+  Data Size:    24293 Bytes = 23.72 KiB = 0.02 MiB
+  Architecture: AArch64
+  Load Address: 0x8fc00000
+ Image 2 (ramdisk)
+  Description:  r
+  Created:      Sat Dec  5 22:41:58 2026
+  Type:         RAMDisk Image
+  Compression:  uncompressed
+  Data Size:    116771640 Bytes = 114034.80 KiB = 111.36 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: 0x90000000
+  Entry Point:  unavailable
+ Default Configuration: 'conf'
+ Configuration 0 (conf)
+  Description:  unavailable
+  Kernel:       kernel
+  Init Ramdisk: ramdisk
+  FDT:          fdt

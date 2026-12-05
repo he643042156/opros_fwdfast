@@ -1,0 +1,3 @@
+path=/srv/tftp/xg-md/xg-md-fwdfast-p0-wp12s11r7-br2.itb
+sha256=b4729890bdc0ff38ec7029bddcf9b5723e493248b47fb1af6eba762438c554f2
+size=133886483

@@ -1,0 +1,104 @@
+{
+ "ssh_port": "24554",
+ "dbgsh_port": "24555",
+ "bridge": "b02",
+ "kernel_bridge": "br0",
+ "port": "ether1",
+ "port_kernel": "eth0",
+ "steps": [
+  {
+   "step": "all_tag",
+   "frame_types": "admit-all",
+   "inject_vid": 100,
+   "rx_before": 0,
+   "rx_after": 10,
+   "delta": 10,
+   "expect": "admit",
+   "verdict": "PASS"
+  },
+  {
+   "step": "untag_tag",
+   "frame_types": "admit-only-untagged",
+   "inject_vid": 100,
+   "rx_before": 10,
+   "rx_after": 10,
+   "delta": 0,
+   "expect": "drop",
+   "verdict": "PASS"
+  },
+  {
+   "step": "vlan_tag1",
+   "frame_types": "admit-only-vlan-tagged",
+   "inject_vid": 100,
+   "rx_before": 10,
+   "rx_after": 20,
+   "delta": 10,
+   "expect": "admit",
+   "verdict": "PASS"
+  },
+  {
+   "step": "vlan_prio0",
+   "frame_types": "admit-only-vlan-tagged",
+   "inject_vid": 0,
+   "rx_before": 20,
+   "rx_after": 20,
+   "delta": 0,
+   "expect": "drop",
+   "verdict": "PASS"
+  },
+  {
+   "step": "all_prio0",
+   "frame_types": "admit-all",
+   "inject_vid": 0,
+   "rx_before": 20,
+   "rx_after": 30,
+   "delta": 10,
+   "expect": "admit",
+   "verdict": "PASS"
+  }
+ ],
+ "sentinel": [
+  {
+   "case": "grp_0xffff_official_sentinel",
+   "switch_group_arg": "0xffff",
+   "ioctl": "OK bridge=br0 port=eth0 ifindex=2 group=0xffff flag=0\n~ #",
+   "rx_before": 30,
+   "rx_after": 30,
+   "delta": 0,
+   "expect": "drop",
+   "verdict": "PASS"
+  },
+  {
+   "case": "grp_0xffffffff_our_noswitch",
+   "switch_group_arg": "0xffffffff",
+   "ioctl": "OK bridge=br0 port=eth0 ifindex=2 group=0xffffffff flag=0\n~ #",
+   "rx_before": 30,
+   "rx_after": 30,
+   "delta": 0,
+   "expect": "drop",
+   "verdict": "PASS"
+  },
+  {
+   "case": "grp_0_real_hw_group",
+   "switch_group_arg": "0",
+   "ioctl": "OK bridge=br0 port=eth0 ifindex=2 group=0x0 flag=0\n~ #",
+   "rx_before": 30,
+   "rx_after": 40,
+   "delta": 10,
+   "expect": "admit",
+   "verdict": "PASS"
+  },
+  {
+   "case": "grp_0xffff_repeat",
+   "switch_group_arg": "0xffff",
+   "ioctl": "OK bridge=br0 port=eth0 ifindex=2 group=0xffff flag=0\n~ #",
+   "rx_before": 40,
+   "rx_after": 40,
+   "delta": 0,
+   "expect": "drop",
+   "verdict": "PASS"
+  }
+ ],
+ "initial_reset": "OK bridge=br0 port=eth0 ifindex=2 group=0xffffffff flag=0\n~ #",
+ "overall": "PASS"
+}

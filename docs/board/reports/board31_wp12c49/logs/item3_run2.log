@@ -1,0 +1,32 @@
+PASS ITEM3_oob_armed | peer nc 192.168.70.1 2222
+PASS ITEM3_no_eth_p_all_tap | proto0003_lines=0 []
+PASS ITEM3_fp_allowed14_is_1 | fpa14=1
+PASS ITEM3_active_before_bridge | active=1
+PASS ITEM3_bridge_running | Flags: R - RUNNING
+0 R ;;; b49-item3
+    name="fb49-test" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled
+    arp-timeout=auto mac-address=02:11:22:33:44:55 protocol-mode=none
+    fast-forward=yes igmp-snooping=no auto-mac=no admin-mac=02:11:22:33:44:55
+    ageing-time=5m vlan-filtering=no dhcp-sno
+PASS ITEM3_port_in_bridge_hw | Flags: H - HW-OFFLOAD
+0 H ;;; b49-item3
+    interface=lan2 bridge=fb49-test priority=0x80 edge=auto point-to-point=auto
+    learn=auto horizon=none hw=yes auto-isolate=no restricted-role=no
+    restricted-tcn=no pvid=1 frame-types=admit-all ingress-filtering=yes
+    unknown-unicast-flood=yes unknown
+PASS ITEM3_G2b_fp_bridge_active_1 | active=1
+PASS ITEM3_counter_file_readable | ctr=[6, 636, 0, 0]
+[item3] frame 0 active=1 ctr=[7, 742, 0, 0] eth2rx=1
+[item3] frame 1 active=1 ctr=[8, 848, 0, 0] eth2rx=2
+[item3] frame 2 active=1 ctr=[9, 954, 0, 0] eth2rx=3
+[item3] frame 3 active=1 ctr=[10, 1060, 0, 0] eth2rx=12
+[item3] frame 4 active=1 ctr=[11, 1166, 0, 0] eth2rx=13
+[item3] frame 5 active=1 ctr=[12, 1272, 0, 0] eth2rx=14
+PASS ITEM3_G3b_counter_increments | bridge_packets_delta=6 bridge_bytes_delta=636 counter=[12, 1272, 0, 0]
+PASS ITEM3_G3b_bytes_increment | bridge_bytes_delta=636
+PASS ITEM3_traffic_punted | authoritative fp_bridge_counter per-frame deltas=[1, 2, 3, 4, 5, 6]; eth2_rx=[1, 2, 3, 12, 13, 14]
+PASS ITEM3_active_still_1_under_traffic | active=1
+PASS ITEM3_mgmt_alive | tcp22+ping
+ROW WP12S11R7-FPBA PASS
+ITEM3_DONE checks=13 fails=0
+B49-item3_DONE checks_fail=0 rows=1

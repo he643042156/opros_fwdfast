@@ -1,0 +1,14 @@
+== official ksymtab section sizes ==
+  [ 1] __ksymtab         PROGBITS        0000000000000000 000040 00000c 00   A  0   0  4
+  [ 2] .rela__ksymtab    RELA            0000000000000000 03a010 000048 18   I 37   1  8
+  [ 3] __ksymtab_gpl     PROGBITS        0000000000000000 00004c 0000f0 00   A  0   0  4
+  [ 4] .rela__ksymtab_gpl RELA            0000000000000000 03a058 0005a0 18   I 37   3  8
+  [19] __ksymtab_strings PROGBITS        0000000000000000 02a12c 0001d2 01 AMS  0   0  1
+  [33] .modinfo          PROGBITS        0000000000000000 02c7e8 000074 00   A  0   0  1
+== ours ==
+  [ 1] __ksymtab         PROGBITS        0000000000000000 000040 00000c 00   A  0   0  8
+  [ 2] .rela__ksymtab    RELA            0000000000000000 1e4100 000048 18   I 66   1  8
+  [ 3] __ksymtab_gpl     PROGBITS        0000000000000000 000050 0000f0 00   A  0   0  8
+  [ 4] .rela__ksymtab_gpl RELA            0000000000000000 1e4148 0005a0 18   I 66   3  8
+  [47] .modinfo          PROGBITS        0000000000000000 1d3560 00007b 00   A  0   0  1
+  [62] __ksymtab_strings PROGBITS        0000000000000000 1d3ae4 0001d2 01 AMS  0   0  1

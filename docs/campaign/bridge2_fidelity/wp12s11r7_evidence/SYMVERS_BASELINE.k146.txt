@@ -1,0 +1,8 @@
+WP12S11R7 Module.symvers baseline registration
+date=2026-12-05
+kernel=6.18.60 #146
+path=/home/free/xg-040g-md/fwdfast_rea/ros-kernel/linux-6.18.60-realdev/Module.symvers
+sha256=00124fcfb2ab4d3896b38c84c1b10723ad74e3ba3fd2828a9a6f2a677a4b6c2a
+size=565007
+previous_baseline_sha256=8d6da9db5ce4ff59b5532d0db282842a2d023a1846e6c8a7a08d148c90476b7f
+reason=CONFIG_BRIDGE=n removes the 26 net/bridge exports plus 6 ebtables module exports and 15 bridge tracepoint exports from vmlinux; all surviving symbols retain their CRCs (delta=47 removed, 0 added)

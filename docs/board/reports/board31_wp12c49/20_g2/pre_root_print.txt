@@ -1,0 +1,3 @@
+Columns: NAME, TYPE
+# NAME     TYPE             
+0 switch1  MediaTek-MT7531AE

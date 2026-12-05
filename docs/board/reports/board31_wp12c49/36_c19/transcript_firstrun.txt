@@ -1,0 +1,437 @@
+>>> /ip address print detail
+Flags: I - INVALID
+0  I ;;; lab
+     address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2
+     vrf=main
+ 
+1    ;;; b49-eth3
+     address=192.168.70.1/24 network=192.168.70.0 interface=ether3
+     actual-interface=ether3 vrf=main
+>>> PEER ["printf 'echo OOB_ARMED\\n' | nc 192.168.70.1 2222"]
+printf 'echo OOB_ARMED\n' | nc 192.168.70.1 2222
+sh: can't access tty; job control turned off
+~ # OOB_ARMED
+~ # 
+root@OpenWrt:/# 
+>>> DBG chmod 755 /tmp/b46_probe
+~ # ~ # D_END
+>>> DBG chmod 755 /tmp/b46_probe; echo CHMOD_DONE
+~ # CHMOD_DONE
+>>> /system scheduler remove [find where name=b49-c19]
+
+>>> /system script remove [find where name=b49-c19-src]
+
+>>> /system scheduler remove [find where name=b49-safety]
+
+>>> /system script remove [find where name=b49-safety-src]
+
+>>> /interface bonding remove [find where name=b49-c19]
+
+>>> /system script add name=b49-c19-src source="/interface bonding add name=b49-c19 slaves=lan3,lan4; :delay 10s; /interface bonding remove [find name=b49-c19]; /system scheduler disable [find name=b49-c19]"
+<e=b49-c19-src source="/interface bonding add name=b49-c19 slaves=lan3,lan4; :>
+<g add name=b49-c19 slaves=lan3,lan4; :de                                      
+<g add name=b49-c19 slaves=lan3,lan4; :delay 10s; /interface bonding remove [fi
+<g add name=b49-c19 slaves=lan3,lan4; :delay 10s; /interface bonding remove [f>
+<elay 10s; /interface bonding remove [fin                                      
+<elay 10s; /interface bonding remove [find name=b49-c19]; /system scheduler dis
+<elay 10s; /interface bonding remove [find name=b49-c19]; /system scheduler di>
+<nd name=b49-c19]; /system scheduler disa                                      
+<nd name=b49-c19]; /system scheduler disable [find name=b49-c19]"
+<nd name=b49-c19]; /system scheduler disable [find name=b49-c19]"
+>>> /system scheduler add name=b49-c19 interval=30s on-event="/system script run b49-c19-src"
+
+>>> /system script add name=b49-safety-src source="/system scheduler disable [find name=b49-safety]; :if ([/ping 192.168.50.1 count=1] = 0) do={ /interface ethernet set [find name=lan3] disabled=yes; :delay 1s; /interface ethernet set [find name=lan3] disabled=no; :delay 1s; /interface ethernet set [find name=lan4] disabled=yes; :delay 1s; /interface ethernet set [find name=lan4] disabled=no }"
+<e=b49-safety-src source="/system scheduler disable [find name=b49-safety]; :i>
+<ler disable [find name=b49-safety]; :if                                       
+<ler disable [find name=b49-safety]; :if ([/ping 192.168.50.1 count=1] = 0) do=
+<ler disable [find name=b49-safety]; :if ([/ping 192.168.50.1 count=1] = 0) do>
+< ([/ping 192.168.50.1 count=1] = 0) do={                                      
+< ([/ping 192.168.50.1 count=1] = 0) do={ /interface ethernet set [find name=la
+< ([/ping 192.168.50.1 count=1] = 0) do={ /interface ethernet set [find name=l>
+<{ /interface ethernet set [find name=lan                                      
+<{ /interface ethernet set [find name=lan3] disabled=yes; :delay 1s; /interface
+<{ /interface ethernet set [find name=lan3] disabled=yes; :delay 1s; /interfac>
+<n3] disabled=yes; :delay 1s; /interface                                       
+<n3] disabled=yes; :delay 1s; /interface ethernet set [find name=lan3] disabled
+<n3] disabled=yes; :delay 1s; /interface ethernet set [find name=lan3] disable>
+< ethernet set [find name=lan3] disabled=                                      
+< ethernet set [find name=lan3] disabled=no; :delay 1s; /interface ethernet set
+< ethernet set [find name=lan3] disabled=no; :delay 1s; /interface ethernet se>
+<=no; :delay 1s; /interface ethernet set                                       
+<=no; :delay 1s; /interface ethernet set [find name=lan4] disabled=yes; :delay 
+<=no; :delay 1s; /interface ethernet set [find name=lan4] disabled=yes; :delay>
+< [find name=lan4] disabled=yes; :delay 1                                      
+< [find name=lan4] disabled=yes; :delay 1s; /interface ethernet set [find name=
+< [find name=lan4] disabled=yes; :delay 1s; /interface ethernet set [find name>
+<1s; /interface ethernet set [find name=l                                      
+<1s; /interface ethernet set [find name=lan4] disabled=no }"
+<1s; /interface ethernet set [find name=lan4] disabled=no }"
+>>> /system scheduler add name=b49-safety interval=180s on-event="/system script run b49-safety-src"
+
+>>> /system script run b49-safety-src
+  SEQ HOST                                     SIZE TTL TIME       STATUS      
+    0 192.168.50.1                               56  64 372us     
+    sent=1 received=1 packet-loss=0% min-rtt=372us avg-rtt=372us 
+   max-rtt=372us 
+>>> /system scheduler print detail where name=b49-safety
+Flags: X - DISABLED
+0  X name="b49-safety" start-date=2026-11-18 start-time=12:49:14 interval=3m
+     on-event=/system script run b49-safety-src owner="admin"
+     policy=ftp,reboot,read,write,policy,test,password,sniff,sensitive,romon
+     run-count=0
+>>> /system scheduler enable [find name=b49-safety]
+
+>>> /system scheduler remove [find where name=b49-safety]
+
+>>> /system script remove [find where name=b49-safety-src]
+
+>>> /interface bonding print detail
+
+>>> /interface print where name=lan3
+Flags: R - RUNNING
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#   NAME  TYPE   ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+0 R lan3  ether        1500   1500       9198  02:DD:57:D4:B6:A3
+>>> /interface print where name=lan4
+Flags: R - RUNNING
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#   NAME  TYPE   ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+1 R lan4  ether        1500   1500       9198  02:DD:57:D4:B6:A4
+>>> /ip address print detail
+Flags: I - INVALID
+0  I ;;; lab
+     address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2
+     vrf=main
+ 
+1    ;;; b49-eth3
+     address=192.168.70.1/24 network=192.168.70.0 interface=ether3
+     actual-interface=ether3 vrf=main
+>>> /ip route print detail
+Flags: D - DYNAMIC; I - INACTIVE, A - ACTIVE; c - CONNECT, s - STATIC
+0   Is ;;; lab
+       dst-address=0.0.0.0/0 routing-table=main gateway=10.0.2.2
+       immediate-gw="" distance=1 scope=30 target-scope=10
+ 
+   DAc dst-address=192.168.70.0/24 routing-table=main gateway=ether3
+       immediate-gw=ether3 distance=0 scope=10 target-scope=5
+       local-address=192.168.70.1%ether3
+>>> DBG for i in eth3 eth4; do echo FLAG $i $(cat /sys/class/net/$i/flags 2>/dev/null); ip -br addr show $i 2>/dev/null; done; ip route show 2>/dev/null; echo FLAGS_END
+~ # FLAG eth3 0x1003
+eth3             UP             fe80::dd:57ff:fed4:b6a3/64 
+FLAG eth4 0x1003
+eth4             UP             192.168.50.136/24 fe80::dd:57ff:fed4:b6a4/64 
+192.168.50.0/24 dev eth4 proto kernel scope link src 192.168.50.136 
+192.168.70.0/24 dev eth1 scope link 
+192.168.70.0/24 nhid 196618 dev eth1 proto static scope link metric 1 
+192.168.99.0/24 via 192.168.70.2 dev eth1 
+FLAGS_END
+>>> PEER_DBG if [ ! -e /sys/kernel/debug/en7581_gsw/probe ]; then mount -t debugfs none /sys/kernel/debug 2>/dev/null; fi; echo 8960 > /sys/kernel/debug/en7581_gsw/probe 2>/dev/null; dmesg | tail -2; echo REG_END
+
+~ # [ 2197.724018] eth4: phy link up (1000/full)
+[ 2212.147791] en7581_fp: probe read 0x2300 = 0x0000ffff
+REG_END
+~ # 
+>>> PEER_DBG if [ ! -e /sys/kernel/debug/en7581_gsw/probe ]; then mount -t debugfs none /sys/kernel/debug 2>/dev/null; fi; echo 8964 > /sys/kernel/debug/en7581_gsw/probe 2>/dev/null; dmesg | tail -2; echo REG_END
+
+~ # [ 2212.147791] en7581_fp: probe read 0x2300 = 0x0000ffff
+[ 2220.190733] en7581_fp: probe read 0x2304 = 0x00400000
+REG_END
+~ # 
+>>> PEER_DBG if [ ! -e /sys/kernel/debug/en7581_gsw/probe ]; then mount -t debugfs none /sys/kernel/debug 2>/dev/null; fi; echo 9216 > /sys/kernel/debug/en7581_gsw/probe 2>/dev/null; dmesg | tail -2; echo REG_END
+
+~ # [ 2220.190733] en7581_fp: probe read 0x2304 = 0x00400000
+[ 2228.179064] en7581_fp: probe read 0x2400 = 0x0000ffff
+REG_END
+~ # 
+>>> PEER_DBG if [ ! -e /sys/kernel/debug/en7581_gsw/probe ]; then mount -t debugfs none /sys/kernel/debug 2>/dev/null; fi; echo 9220 > /sys/kernel/debug/en7581_gsw/probe 2>/dev/null; dmesg | tail -2; echo REG_END
+
+~ # [ 2228.179064] en7581_fp: probe read 0x2400 = 0x0000ffff
+[ 2236.169502] en7581_fp: probe read 0x2404 = 0x00400000
+REG_END
+~ # 
+>>> /interface bonding remove [find where name=b49-c19]
+
+>>> /system scheduler remove [find where name=b49-c19]
+
+>>> /system script remove [find where name=b49-c19-src]
+
+>>> /system scheduler remove [find where name=b49-safety]
+
+>>> /system script remove [find where name=b49-safety-src]
+
+>>> /interface bonding remove [find where name=b49-c19]
+
+>>> /system script add name=b49-c19-src source="/interface bonding add name=b49-c19 mode=active-backup slaves=lan3,lan4; :delay 10s; /interface bonding remove [find name=b49-c19]; /system scheduler disable [find name=b49-c19]"
+<e=b49-c19-src source="/interface bonding add name=b49-c19 mode=active-backup >
+<g add name=b49-c19 mode=active-backup sl                                      
+<g add name=b49-c19 mode=active-backup slaves=lan3,lan4; :delay 10s; /interface
+<g add name=b49-c19 mode=active-backup slaves=lan3,lan4; :delay 10s; /interfac>
+<laves=lan3,lan4; :delay 10s; /interface                                       
+<laves=lan3,lan4; :delay 10s; /interface bonding remove [find name=b49-c19]; /s
+<laves=lan3,lan4; :delay 10s; /interface bonding remove [find name=b49-c19]; />
+< bonding remove [find name=b49-c19]; /sy                                      
+< bonding remove [find name=b49-c19]; /system scheduler disable [find name=b49-
+< bonding remove [find name=b49-c19]; /system scheduler disable [find name=b49>
+<ystem scheduler disable [find name=b49-c                                      
+<ystem scheduler disable [find name=b49-c19]"
+<ystem scheduler disable [find name=b49-c19]"
+>>> /system scheduler add name=b49-c19 interval=30s on-event="/system script run b49-c19-src"
+
+>>> /system script add name=b49-safety-src source="/system scheduler disable [find name=b49-safety]; :if ([/ping 192.168.50.1 count=1] = 0) do={ /interface ethernet set [find name=lan3] disabled=yes; :delay 1s; /interface ethernet set [find name=lan3] disabled=no; :delay 1s; /interface ethernet set [find name=lan4] disabled=yes; :delay 1s; /interface ethernet set [find name=lan4] disabled=no }"
+<e=b49-safety-src source="/system scheduler disable [find name=b49-safety]; :i>
+<ler disable [find name=b49-safety]; :if                                       
+<ler disable [find name=b49-safety]; :if ([/ping 192.168.50.1 count=1] = 0) do=
+<ler disable [find name=b49-safety]; :if ([/ping 192.168.50.1 count=1] = 0) do>
+< ([/ping 192.168.50.1 count=1] = 0) do={                                      
+< ([/ping 192.168.50.1 count=1] = 0) do={ /interface ethernet set [find name=la
+< ([/ping 192.168.50.1 count=1] = 0) do={ /interface ethernet set [find name=l>
+<{ /interface ethernet set [find name=lan                                      
+<{ /interface ethernet set [find name=lan3] disabled=yes; :delay 1s; /interface
+<{ /interface ethernet set [find name=lan3] disabled=yes; :delay 1s; /interfac>
+<n3] disabled=yes; :delay 1s; /interface                                       
+<n3] disabled=yes; :delay 1s; /interface ethernet set [find name=lan3] disabled
+<n3] disabled=yes; :delay 1s; /interface ethernet set [find name=lan3] disable>
+< ethernet set [find name=lan3] disabled=                                      
+< ethernet set [find name=lan3] disabled=no; :delay 1s; /interface ethernet set
+< ethernet set [find name=lan3] disabled=no; :delay 1s; /interface ethernet se>
+<=no; :delay 1s; /interface ethernet set                                       
+<=no; :delay 1s; /interface ethernet set [find name=lan4] disabled=yes; :delay 
+<=no; :delay 1s; /interface ethernet set [find name=lan4] disabled=yes; :delay>
+< [find name=lan4] disabled=yes; :delay 1                                      
+< [find name=lan4] disabled=yes; :delay 1s; /interface ethernet set [find name=
+< [find name=lan4] disabled=yes; :delay 1s; /interface ethernet set [find name>
+<1s; /interface ethernet set [find name=l                                      
+<1s; /interface ethernet set [find name=lan4] disabled=no }"
+<1s; /interface ethernet set [find name=lan4] disabled=no }"
+>>> /system scheduler add name=b49-safety interval=180s on-event="/system script run b49-safety-src"
+
+>>> /system script run b49-safety-src
+  SEQ HOST                                     SIZE TTL TIME       STATUS      
+    0 192.168.50.1                               56  64 387us     
+    sent=1 received=1 packet-loss=0% min-rtt=387us avg-rtt=387us 
+   max-rtt=387us 
+>>> /system scheduler print detail where name=b49-safety
+Flags: X - DISABLED
+0  X name="b49-safety" start-date=2026-11-18 start-time=12:50:44 interval=3m
+     on-event=/system script run b49-safety-src owner="admin"
+     policy=ftp,reboot,read,write,policy,test,password,sniff,sensitive,romon
+     run-count=0
+>>> /system scheduler enable [find name=b49-safety]
+
+>>> /system scheduler remove [find where name=b49-safety]
+
+>>> /system script remove [find where name=b49-safety-src]
+
+>>> /interface bonding print detail
+
+>>> /interface print where name=lan3
+Flags: R - RUNNING
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#   NAME  TYPE   ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+0 R lan3  ether        1500   1500       9198  02:DD:57:D4:B6:A3
+>>> /interface print where name=lan4
+Flags: R - RUNNING
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#   NAME  TYPE   ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+1 R lan4  ether        1500   1500       9198  02:DD:57:D4:B6:A4
+>>> /ip address print detail
+Flags: I - INVALID
+0  I ;;; lab
+     address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2
+     vrf=main
+ 
+1    ;;; b49-eth3
+     address=192.168.70.1/24 network=192.168.70.0 interface=ether3
+     actual-interface=ether3 vrf=main
+>>> /ip route print detail
+Flags: D - DYNAMIC; I - INACTIVE, A - ACTIVE; c - CONNECT, s - STATIC
+0   Is ;;; lab
+       dst-address=0.0.0.0/0 routing-table=main gateway=10.0.2.2
+       immediate-gw="" distance=1 scope=30 target-scope=10
+ 
+   DAc dst-address=192.168.70.0/24 routing-table=main gateway=ether3
+       immediate-gw=ether3 distance=0 scope=10 target-scope=5
+       local-address=192.168.70.1%ether3
+>>> DBG for i in eth3 eth4; do echo FLAG $i $(cat /sys/class/net/$i/flags 2>/dev/null); ip -br addr show $i 2>/dev/null; done; ip route show 2>/dev/null; echo FLAGS_END
+~ # FLAG eth3 0x1003
+eth3             UP             fe80::dd:57ff:fed4:b6a3/64 
+FLAG eth4 0x1003
+eth4             UP             192.168.50.136/24 fe80::dd:57ff:fed4:b6a4/64 
+192.168.50.0/24 dev eth4 proto kernel scope link src 192.168.50.136 
+192.168.70.0/24 dev eth1 scope link 
+192.168.70.0/24 nhid 196618 dev eth1 proto static scope link metric 1 
+192.168.99.0/24 via 192.168.70.2 dev eth1 
+FLAGS_END
+>>> PEER_DBG if [ ! -e /sys/kernel/debug/en7581_gsw/probe ]; then mount -t debugfs none /sys/kernel/debug 2>/dev/null; fi; echo 8960 > /sys/kernel/debug/en7581_gsw/probe 2>/dev/null; dmesg | tail -2; echo REG_END
+
+~ # [ 2287.724000] eth4: phy link up (1000/full)
+[ 2301.171893] en7581_fp: probe read 0x2300 = 0x0000ffff
+REG_END
+~ # 
+>>> PEER_DBG if [ ! -e /sys/kernel/debug/en7581_gsw/probe ]; then mount -t debugfs none /sys/kernel/debug 2>/dev/null; fi; echo 8964 > /sys/kernel/debug/en7581_gsw/probe 2>/dev/null; dmesg | tail -2; echo REG_END
+
+~ # [ 2301.171893] en7581_fp: probe read 0x2300 = 0x0000ffff
+[ 2309.181968] en7581_fp: probe read 0x2304 = 0x00400000
+REG_END
+~ # 
+>>> PEER_DBG if [ ! -e /sys/kernel/debug/en7581_gsw/probe ]; then mount -t debugfs none /sys/kernel/debug 2>/dev/null; fi; echo 9216 > /sys/kernel/debug/en7581_gsw/probe 2>/dev/null; dmesg | tail -2; echo REG_END
+
+~ # [ 2309.181968] en7581_fp: probe read 0x2304 = 0x00400000
+[ 2317.168198] en7581_fp: probe read 0x2400 = 0x0000ffff
+REG_END
+~ # 
+>>> PEER_DBG if [ ! -e /sys/kernel/debug/en7581_gsw/probe ]; then mount -t debugfs none /sys/kernel/debug 2>/dev/null; fi; echo 9220 > /sys/kernel/debug/en7581_gsw/probe 2>/dev/null; dmesg | tail -2; echo REG_END
+
+~ # [ 2317.168198] en7581_fp: probe read 0x2400 = 0x0000ffff
+[ 2325.146295] en7581_fp: probe read 0x2404 = 0x00400000
+REG_END
+~ # 
+>>> /interface bonding remove [find where name=b49-c19]
+
+>>> /system scheduler remove [find where name=b49-c19]
+
+>>> /system script remove [find where name=b49-c19-src]
+
+>>> /system scheduler remove [find where name=b49-safety]
+
+>>> /system script remove [find where name=b49-safety-src]
+
+>>> /interface bonding remove [find where name=b49-c19]
+
+>>> /system script add name=b49-c19-src source="/interface bonding add name=b49-c19 mode=active-backup slaves=lan3,lan4; :delay 10s; /interface bonding remove [find name=b49-c19]; /system scheduler disable [find name=b49-c19]"
+<e=b49-c19-src source="/interface bonding add name=b49-c19 mode=active-backup >
+<g add name=b49-c19 mode=active-backup sl                                      
+<g add name=b49-c19 mode=active-backup slaves=lan3,lan4; :delay 10s; /interface
+<g add name=b49-c19 mode=active-backup slaves=lan3,lan4; :delay 10s; /interfac>
+<laves=lan3,lan4; :delay 10s; /interface                                       
+<laves=lan3,lan4; :delay 10s; /interface bonding remove [find name=b49-c19]; /s
+<laves=lan3,lan4; :delay 10s; /interface bonding remove [find name=b49-c19]; />
+< bonding remove [find name=b49-c19]; /sy                                      
+< bonding remove [find name=b49-c19]; /system scheduler disable [find name=b49-
+< bonding remove [find name=b49-c19]; /system scheduler disable [find name=b49>
+<ystem scheduler disable [find name=b49-c                                      
+<ystem scheduler disable [find name=b49-c19]"
+<ystem scheduler disable [find name=b49-c19]"
+>>> /system scheduler add name=b49-c19 interval=30s on-event="/system script run b49-c19-src"
+
+>>> /system script add name=b49-safety-src source="/system scheduler disable [find name=b49-safety]; :if ([/ping 192.168.50.1 count=1] = 0) do={ /interface ethernet set [find name=lan3] disabled=yes; :delay 1s; /interface ethernet set [find name=lan3] disabled=no; :delay 1s; /interface ethernet set [find name=lan4] disabled=yes; :delay 1s; /interface ethernet set [find name=lan4] disabled=no }"
+<e=b49-safety-src source="/system scheduler disable [find name=b49-safety]; :i>
+<ler disable [find name=b49-safety]; :if                                       
+<ler disable [find name=b49-safety]; :if ([/ping 192.168.50.1 count=1] = 0) do=
+<ler disable [find name=b49-safety]; :if ([/ping 192.168.50.1 count=1] = 0) do>
+< ([/ping 192.168.50.1 count=1] = 0) do={                                      
+< ([/ping 192.168.50.1 count=1] = 0) do={ /interface ethernet set [find name=la
+< ([/ping 192.168.50.1 count=1] = 0) do={ /interface ethernet set [find name=l>
+<{ /interface ethernet set [find name=lan                                      
+<{ /interface ethernet set [find name=lan3] disabled=yes; :delay 1s; /interface
+<{ /interface ethernet set [find name=lan3] disabled=yes; :delay 1s; /interfac>
+<n3] disabled=yes; :delay 1s; /interface                                       
+<n3] disabled=yes; :delay 1s; /interface ethernet set [find name=lan3] disabled
+<n3] disabled=yes; :delay 1s; /interface ethernet set [find name=lan3] disable>
+< ethernet set [find name=lan3] disabled=                                      
+< ethernet set [find name=lan3] disabled=no; :delay 1s; /interface ethernet set
+< ethernet set [find name=lan3] disabled=no; :delay 1s; /interface ethernet se>
+<=no; :delay 1s; /interface ethernet set                                       
+<=no; :delay 1s; /interface ethernet set [find name=lan4] disabled=yes; :delay 
+<=no; :delay 1s; /interface ethernet set [find name=lan4] disabled=yes; :delay>
+< [find name=lan4] disabled=yes; :delay 1                                      
+< [find name=lan4] disabled=yes; :delay 1s; /interface ethernet set [find name=
+< [find name=lan4] disabled=yes; :delay 1s; /interface ethernet set [find name>
+<1s; /interface ethernet set [find name=l                                      
+<1s; /interface ethernet set [find name=lan4] disabled=no }"
+<1s; /interface ethernet set [find name=lan4] disabled=no }"
+>>> /system scheduler add name=b49-safety interval=180s on-event="/system script run b49-safety-src"
+
+>>> /system script run b49-safety-src
+  SEQ HOST                                     SIZE TTL TIME       STATUS      
+    0 192.168.50.1                               56  64 406us     
+    sent=1 received=1 packet-loss=0% min-rtt=406us avg-rtt=406us 
+   max-rtt=406us 
+>>> /system scheduler print detail where name=b49-safety
+Flags: X - DISABLED
+0  X name="b49-safety" start-date=2026-11-18 start-time=12:52:13 interval=3m
+     on-event=/system script run b49-safety-src owner="admin"
+     policy=ftp,reboot,read,write,policy,test,password,sniff,sensitive,romon
+     run-count=0
+>>> /system scheduler enable [find name=b49-safety]
+
+>>> /system scheduler remove [find where name=b49-safety]
+
+>>> /system script remove [find where name=b49-safety-src]
+
+>>> /interface bonding print detail
+
+>>> /interface print where name=lan3
+Flags: R - RUNNING
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#   NAME  TYPE   ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+0 R lan3  ether        1500   1500       9198  02:DD:57:D4:B6:A3
+>>> /interface print where name=lan4
+Flags: R - RUNNING
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#   NAME  TYPE   ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+1 R lan4  ether        1500   1500       9198  02:DD:57:D4:B6:A4
+>>> /ip address print detail
+Flags: I - INVALID
+0  I ;;; lab
+     address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2
+     vrf=main
+ 
+1    ;;; b49-eth3
+     address=192.168.70.1/24 network=192.168.70.0 interface=ether3
+     actual-interface=ether3 vrf=main
+>>> /ip route print detail
+Flags: D - DYNAMIC; I - INACTIVE, A - ACTIVE; c - CONNECT, s - STATIC
+0   Is ;;; lab
+       dst-address=0.0.0.0/0 routing-table=main gateway=10.0.2.2
+       immediate-gw="" distance=1 scope=30 target-scope=10
+ 
+   DAc dst-address=192.168.70.0/24 routing-table=main gateway=ether3
+       immediate-gw=ether3 distance=0 scope=10 target-scope=5
+       local-address=192.168.70.1%ether3
+>>> DBG for i in eth3 eth4; do echo FLAG $i $(cat /sys/class/net/$i/flags 2>/dev/null); ip -br addr show $i 2>/dev/null; done; ip route show 2>/dev/null; echo FLAGS_END
+~ # FLAG eth3 0x1003
+eth3             UP             fe80::dd:57ff:fed4:b6a3/64 
+FLAG eth4 0x1003
+eth4             UP             192.168.50.136/24 fe80::dd:57ff:fed4:b6a4/64 
+192.168.50.0/24 dev eth4 proto kernel scope link src 192.168.50.136 
+192.168.70.0/24 dev eth1 scope link 
+192.168.70.0/24 nhid 196618 dev eth1 proto static scope link metric 1 
+192.168.99.0/24 via 192.168.70.2 dev eth1 
+FLAGS_END
+>>> PEER_DBG if [ ! -e /sys/kernel/debug/en7581_gsw/probe ]; then mount -t debugfs none /sys/kernel/debug 2>/dev/null; fi; echo 8960 > /sys/kernel/debug/en7581_gsw/probe 2>/dev/null; dmesg | tail -2; echo REG_END
+
+~ # [ 2376.652667] eth4: phy link up (1000/full)
+[ 2390.163753] en7581_fp: probe read 0x2300 = 0x0000ffff
+REG_END
+~ # 
+>>> PEER_DBG if [ ! -e /sys/kernel/debug/en7581_gsw/probe ]; then mount -t debugfs none /sys/kernel/debug 2>/dev/null; fi; echo 8964 > /sys/kernel/debug/en7581_gsw/probe 2>/dev/null; dmesg | tail -2; echo REG_END
+
+~ # [ 2390.163753] en7581_fp: probe read 0x2300 = 0x0000ffff
+[ 2398.149976] en7581_fp: probe read 0x2304 = 0x00400000
+REG_END
+~ # 
+>>> PEER_DBG if [ ! -e /sys/kernel/debug/en7581_gsw/probe ]; then mount -t debugfs none /sys/kernel/debug 2>/dev/null; fi; echo 9216 > /sys/kernel/debug/en7581_gsw/probe 2>/dev/null; dmesg | tail -2; echo REG_END
+
+~ # [ 2398.149976] en7581_fp: probe read 0x2304 = 0x00400000
+[ 2406.165607] en7581_fp: probe read 0x2400 = 0x0000ffff
+REG_END
+~ # 
+>>> PEER_DBG if [ ! -e /sys/kernel/debug/en7581_gsw/probe ]; then mount -t debugfs none /sys/kernel/debug 2>/dev/null; fi; echo 9220 > /sys/kernel/debug/en7581_gsw/probe 2>/dev/null; dmesg | tail -2; echo REG_END
+
+~ # [ 2406.165607] en7581_fp: probe read 0x2400 = 0x0000ffff
+[ 2414.147634] en7581_fp: probe read 0x2404 = 0x00400000
+REG_END
+~ # 
+>>> /interface bonding remove [find where name=b49-c19]
+
+>>> /system scheduler remove [find where name=b49-safety]
+
+>>> /system script remove [find where name=b49-safety-src]
+
+>>> /interface bonding remove [find where name=b49-c19]
+
+>>> /system scheduler remove [find where name=b49-c19]
+
+>>> /system script remove [find where name=b49-c19-src]
+
