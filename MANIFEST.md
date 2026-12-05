@@ -32,8 +32,8 @@
 
 | 文件 | 变更 | sha256 |
 |---|---|---|
-| `docs/board/reports/board29_wp12c47/wp12c47_board47_report.md` | **新增** Boot #47 板级报告 | `82dc207a1feb458b841d6244b3eed9a03636d64bd3459e73a17c0ec1ac8165c8` |
-| 同目录 `SHA256SUMS.board47` | **新增** 314 文件证据清单（排除临时 __pycache__） | `de1f975ee5514a5e866a1133416498324abf09c417f6720efc1942965e31c117` |
+| `docs/board/reports/board29_wp12c47/wp12c47_board47_report.md` | **新增** Boot #47 板级报告 | `7209c05289793cc18d7f94c5fe8d59376f092411243b63b06854dbd275440c67` |
+| 同目录 `SHA256SUMS.board47` | **新增** 315 文件证据清单（排除临时 __pycache__） | `7f9c4cc753672610c9a5e651fa367d2feeabfe8ee2406d0493b667dc66913f1e` |
 | `docs/campaign/bridge2_fidelity/wp12s11r3_bridge2_frametypes_fix.md` | **新增** B-02 frame-types REA/修复设计 | `d9a782625e0fd94f84e6b466b8c6bed0554ee767f5ca82cadca0f82e6810367e` |
 | `docs/campaign/bridge2_fidelity/wp12s11r4_b02_fix_impl.md` | **新增** B-02 实施与 QEMU 验收 | `dddfa23d813bb57ec80140f0ad21de960d10b258b19351e6716fc2f3eb4c367d` |
 | `docs/campaign/punt_race/wp12s11r3_punt_harness.md` | **新增** IT-BR-01 统计 harness 交付 | `d63398fbf5ebc2f14c55ded131735f0c7197de354cf9a0a273d0ab256142c993` |

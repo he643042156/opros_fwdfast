@@ -289,7 +289,7 @@ tagged 注入：从 `b47v100` 广播 ping `192.168.100.255` ×10；untagged 注�
 - 串口（主轮）：`/home/free/real/wp11/wp12c47-boot47.log`，590,422 B（`46355a9e…`，含复位）与 Boot #47b 297,331 B（`b6d0d2a8…`）；
   0 Oops/panic/BUG/NETDEV WATCHDOG/restart_task。
 - 异常/缺陷（全部保留原样并修复留证）：
-  1. G1 首跑未注入 `SSHPASS` → `cli_login_ok` FAIL；以 `rosenv.sh` 重跑 66/66。
+  1. G1 首跑未注入 `SSHPASS` → `cli_login_ok` FAIL；以 `rosenv.sh` 重跑 69/69。
   2. 布板 harness `board_preflight.py` 三处板级缺陷：`detail[:80]` 对 dict
      切片（`fc2ad1df…` → 修复后 `1e25896b…`）、ethtool MIB 名称在
      `head -80` 之外（第 99 行，改为 grep 名称）、dbgsh 输出保留 `~ # `
