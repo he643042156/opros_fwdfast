@@ -1,0 +1,82 @@
+{
+ "utc": "2026-12-05T00:52:31Z",
+ "openwrt": {
+  "uname": "Linux OpenWrt 4.4.60 #116 SMP PREEMPT armv7l",
+  "release": "Chaos Calmer 15.05.1",
+  "revision": "5471411+r49254",
+  "target": "ipq/ipq60xx"
+ },
+ "peer_eth4": {
+  "ipv4": "192.168.70.2/24",
+  "mac": "02:de:ad:be:ef:07",
+  "speed": "100Mb/s",
+  "duplex": "full",
+  "link_detected": false,
+  "vlan_subifs": {
+   "eth4.100": "192.168.100.2/24",
+   "eth4.200": "192.168.200.2/24"
+  },
+  "live_negotiated": "1000Mb/s full (serial: eth4 phy link up (1000/full))",
+  "speed_note": "ethtool reported 100Mb/s while the link was down; live negotiation is 1000Mb/s full"
+ },
+ "peer_ip_resolved": "192.168.70.2",
+ "board_eth3_ip": "192.168.70.1",
+ "tools": {
+  "iperf3": "no",
+  "iperf": "yes 2.0.5",
+  "udhcpc": "yes",
+  "udhcpd": "no",
+  "dnsmasq": "yes 2.80 (DHCP+DHCPv6)",
+  "pppd": "yes 2.4.7",
+  "rp-pppoe_plugin": "yes",
+  "pppoe": "no",
+  "pppoe-client": "no",
+  "tcpdump": "no",
+  "nc": "yes",
+  "snmpd": "no",
+  "ntpd": "yes (running)",
+  "radvd": "no",
+  "odhcpd": "yes (not running)",
+  "bird": "no",
+  "bgpd": "no",
+  "zebra": "yes",
+  "strongswan": "no",
+  "ipsec": "yes",
+  "l2tpd": "no",
+  "xl2tpd": "yes",
+  "radiusd": "no",
+  "freeradius": "no",
+  "httpd": "no",
+  "uhttpd": "yes (running :80)",
+  "python3": "no",
+  "curl": "no",
+  "wget": "yes",
+  "tftp": "yes",
+  "nslookup": "yes",
+  "ipv6": "yes",
+  "8021q": "yes"
+ },
+ "services_running": [
+  "dropbear:22",
+  "uhttpd:80/443",
+  "dnsmasq:53",
+  "ntpd",
+  "samba:139/445",
+  "netdata?:2601"
+ ],
+ "conditional_decisions": {
+  "SYS-02": "peer ntpd present; config-level PASS; /system ntp client monitor is not a command in 7.26beta7 -> sync dimension E (DIFF-V)",
+  "SYS-13": "peer snmpd absent -> community lifecycle PASS; snmp-get E, downgraded to B-31",
+  "SYS-14": "peer uhttpd :80 -> data-plane fetch executed",
+  "IF-10": "peer eth4.100 192.168.100.2/24 exists -> VLAN data plane executed",
+  "IP-04": "peer dnsmasq/nslookup present -> data-plane query executed",
+  "IP-07": "peer dnsmasq DHCP server startable on eth4 -> client data plane attempted",
+  "IP-08": "peer udhcpc present -> server data plane executed",
+  "IP6-04": "peer dnsmasq DHCPv6+RA startable -> client attempted; server/relay config-level",
+  "RT-02": "peer has zebra only, no bgpd/bird -> BGP config-level PASS; session data plane E -> B-13",
+  "RT-07": "no RPKI validator -> config-level only",
+  "PPP-02/05": "peer pppd 2.4.7 + rp-pppoe.so + kernel pppoe -> live PPPoE attempted",
+  "Q-03": "peer iperf3 absent (iperf v2 present); no board iperf server -> dd/nc throughput method (deviation recorded)",
+  "TOOL-07": "no peer bandwidth-test client -> server config-level; throughput E -> B-26"
+ }
+}

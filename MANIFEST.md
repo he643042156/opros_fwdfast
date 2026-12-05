@@ -1,13 +1,14 @@
 # MANIFEST — 交付清单、验证与排除记录
 
 - 仓库名：`opros_fwdfast`（用户 2026-12-04 命名指令）
-- 交付快照时间：2026-12-04（CST，服务器 `ax3lab`）
-- 快照点：**S-10 PARTIAL 闭环战役完成 + K1 PPP 生命周期修复（Boot #43）终态**
-  （内核 `#141`、latest-by-id PARTIAL = 0、四个修复门硬件 PROVEN、
-  7 个模块恢复缺口登记、`XG040G-PPP-LIFECYCLE-001` CLOSED）
-- 文件总数：**431**；总字节：**10,777,920**（约 10.3 MiB；磁盘约 11 MB）
-  —— 统计 **不含本文件 `MANIFEST.md` 与两份 `SHA256SUMS` 清单（顶层与 `modules/`）**
-  （由交付流程生成）。`modules/` 的 168 个文件也不含其自身的 `SHA256SUMS.modules`。
+- 交付快照时间：2026-12-05（CST，服务器 `ax3lab`）
+- 快照点：**S-11 官方 CLI 全面验收完成（Boot #44/#45）**
+  （内核 `#141`；Cat-A 96 = 82 PASS / 8 E / 3 DIFF-V / 3 NOT-CLOSED /
+  0 FAIL；G0 29/29、G1 69/69、G2 36/36；Boot #45 G6 `/export` 0/0、
+  write-sect 0/0、板卡 OFF、锁 FREE；台账 `7bdb95de…` → `c72c351f…`）
+
+- 文件总数：**437**；总字节：**11,015,054**（约 10.5 MiB）
+  —— 统计 **不含本文件 `MANIFEST.md` 与两份 `SHA256SUMS` 清单（顶层与 `modules/`）**（由交付流程生成）。`modules/` 的 168 个文件也不含其自身的 `SHA256SUMS.modules`。
 
 ## 1. 分节统计
 
@@ -19,13 +20,11 @@
 | `ponwrt/` | 6 | 612,092 |
 | `build/` | 22 | 122,764 |
 | `harness/` | 51 | 617,342 |
-| `docs/` | 139 | 4,935,926 |
+| `docs/` | 145 | 5,173,060 |
 | 顶层（`README.md`、`.gitignore`） | 2 | 15,560 |
-| **合计** | **431** | **10,777,920** |
+| **合计** | **437** | **11,015,054** |
 
-文档分节：`docs/notes` 86（含 `wp12c19u_bond_del_reprogram_notes.md`、
-`notes/ppp/wp12s10_*`）、`docs/board` 26（reports 24）、`docs/campaign` 16、`docs/exemptions` 3、
-`docs/handoff` 3、`docs/` 顶层 5。
+文档分节：`docs/notes` 87、`docs/board` 31（含 board 报告）、`docs/campaign` 16、`docs/exemptions` 3、`docs/handoff` 3、`docs/` 顶层 5。
 
 ### 1.1 本次追加快照（S-10 战役收口，2026-12-04）变更文件
 
@@ -80,6 +79,21 @@ QEMU initrd = `59376287…`/113,585,792 B。
 说明：Boot #42 的完整证据树（串口日志、原始 JSON、`attempts/`、pcap）仍在实验室服务器
 `$S/board25_wp12c42/` 与 `$S/partial_closure/`；仓库按既有结构仅保留文本报告。
 `docs/board/reports/board24_wp12c41/` 未变（与服务器逐字节相同，`8aba6f9a…`）。
+
+### 1.3 本次追加快照（S-11 验收，2026-12-05）
+
+| 文件 | 变更 | sha256 |
+|---|---|---|
+| `docs/board/reports/board27_wp12c44/wp12c44_board44_report.md` | S-11 验收报告 | `44c6a21d520ecfbf4b951b7ef3b4a5a58d7d1306635f3d3bb8368e0d8a6bd072` |
+| `docs/board/reports/board27_wp12c44/peer_caps.json` | PRE-01 对端能力 | `4ac46a645273e4ead302402a2b0145c1ad71300ce24d62c054b322ae5ff56275` |
+| `docs/board/reports/board27_wp12c44/ledger_append.json` | 台账追加快照 | `de7f9c6af26e937c52d40f576291df862121164343b39cf484b4aa70ea3e0080` |
+| `docs/board/reports/board27_wp12c44/g6_boot45_verify.json` | Boot #45 G6 复核 | `a6d9806abbd0c46499561a03138a3f33229d3e0ef44bdd228bec944d5b25b29d` |
+| `docs/board/reports/board27_wp12c44/g6_result.json` | Boot #44 G6 | `f79bc2700c42fd19fe8c415f6c60939cbaa3638e4e21488edfbfb48537f0bb5a` |
+| `docs/notes/acceptance/wp12s11_acceptance_plan.md` | S-11 验收计划 | `9371d9abd8edb2614c0e496cb6845269feb0b91490899bb056075d4fc98116b7` |
+| `docs/campaign/ledger/results.jsonl` | 台账全量快照 | `c72c351f22fccdbcd8452b471e24928f430ca92148ffbb5f55f7c329542ebdbe` |
+| `docs/campaign/ledger/README.md` | 台账快照说明 | `650a9f9709c6f4a7e1b2964caf2738ce21649100f2abb178edbc7f1f533ac224` |
+| `docs/RESEARCH-STATE.md` | 追加 §8 + 快照点 | `c95790d8c8f3ea2d1f6a27337a581718b5dbe537e1986f46b32dc2d08f845c9c` |
+| `docs/board/BOARD_BOOT_LEDGER.md` | 追加 Boot #44/#45 | `8df073c39dd2a87c429129bee67a436b197fe5aa5865e5cad0c06ffba09d8d5c` |
 
 ## 2. 关键哈希
 

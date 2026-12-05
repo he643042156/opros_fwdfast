@@ -10,7 +10,7 @@
 | `AGENT_RULES.md` | 项目代理规则（R-01 REA-first、R-03 冻结、R-10 证据纪律、S-1 对齐、S-10 PARTIAL 清零等） |
 | `NOTES_WP7_REALDEV.md` | realdev 长跑记录（WP1–WP12 主线；含 Boot #42/S-10 终态与 WireGuard 私钥语义更正） |
 | `SWITCH_OFFLOAD_CAPABILITY_MATRIX.md` | 交换机卸载能力矩阵（2026-12-04 最终，`a58abb4e…`） |
-| `RESEARCH-STATE.md` | **交付后终态快照**（S-10 战役完成 + K1 PPP 生命周期闭环、Boot #43、内核 `#141`、latest-by-id PARTIAL = 0、四个硬件修复门、7 个模块恢复缺口） |
+| `RESEARCH-STATE.md` | **交付后终态快照**（S-11 官方 CLI 验收完成，Boot #44/#45、内核 `#141`、Cat-A 96 = 82 PASS/8 E/3 DIFF-V/3 NOT-CLOSED/0 FAIL、G2 36/36、Boot #45 G6 export 0/0；S-10/K1 历史闭环保留） |
 
 ## `notes/` — 设计/实现笔记
 
@@ -28,7 +28,8 @@
 
 - `wp12e_baseline_exemptions.md`：正式基线豁免登记册（B.7-1…B.7-5）；
 - `wp12ai_classb_s1_design.md`：Class B 与 S-1 设计对齐记录；
-- `wp12c43_ppp_generic_k1_exemption.md`：K1 `SIOCGPPPSTATS` 44 B 豁免（Boot #43）。
+- `wp12c43_ppp_generic_k1_exemption.md`：K1 `SIOCGPPPSTATS` 44 B 豁免（Boot #43）；
+- `acceptance/wp12s11_acceptance_plan.md`：S-11 官方 CLI 全面验收计划（Cat-A 96 项，Boot #44）。
 
 ## `handoff/` — 交接
 
@@ -36,9 +37,9 @@
 
 ## `board/` — 板级记录
 
-- `BOARD_BOOT_LEDGER.md`：Boot 总账（文本，至 Boot #43；K1 条目）；
+- `BOARD_BOOT_LEDGER.md`：Boot 总账（文本，至 Boot #45；S-11/Boot #44 验收与 G6 复核条目）；
 - `reports/`：各 Boot 波次报告（按 board 目录保留原名；含
-  `board24_wp12c41/`、`board25_wp12c42/`、`board26_wp12c43/`）；
+  `board24_wp12c41/`、`board25_wp12c42/`、`board26_wp12c43/`、`board27_wp12c44/`）；
 - `entries/`：Boot #37/#39 等总账条目。
 
 ## `campaign/` — 战役记录

@@ -1,8 +1,10 @@
-# RESEARCH-STATE — 交付后终态（S-10 战役完成 + K1 PPP 生命周期闭环，Boot #43，2026-12-04）
+# RESEARCH-STATE — 交付后终态（S-11 官方 CLI 验收完成，Boot #44/#45，2026-12-05）
 
 本文件是仓库的“当前状态快照”，优先级高于各历史报告中的旧结论。历史文档保留原样，
 以保留审计链；冲突时以本文件 + 最新 Boot 记录（`docs/board/BOARD_BOOT_LEDGER.md`）
 为准。
+
+- **S-11 快照点（2026-12-05）**：官方 CLI 全面验收 Boot #44 完成（Cat-A 96：**82 PASS / 8 E / 3 DIFF-V / 3 NOT-CLOSED / 0 FAIL**）；Boot #45 G6 复核 `/export` 0/0、write-sect 0/0、板卡 OFF、锁 FREE；台账 `7bdb95de…` → `c72c351f…`（+164 行，append-only）。详细见 §8 与 `docs/board/reports/board27_wp12c44/`。
 
 ## 1. 平台与基线
 
@@ -27,6 +29,7 @@
 | K1 ppp_generic | `ppp_generic.ko` = `6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb`（556,816 B；`SIOCGPPPSTATS` 44 B，对齐官方 `970e0d34…`/44,440 B；补丁 `42270065…`） |
 | 上一镜像（Boot #41） | FIT `00663149…`/127,489,079 B；initrd `4df645fe…`/110,252,860 B；kernel `#140` `14d27265…` |
 | 验收台账 | `cli_test_726/results.jsonl` = `7bdb95de95c126492119f8b9cb35dd80390769cd769457162454b9152475bffc`（705,746 B；BOOT43 +4 行全 PASS；append-only；仓库快照 `docs/campaign/ledger/results.jsonl`） |
+| S-11 验收（Boot #44/#45） | 报告 `docs/board/reports/board27_wp12c44/`；Cat-A 96 = 82 PASS / 8 E / 3 DIFF-V / 3 NOT-CLOSED / 0 FAIL；台账 `c72c351f22fccdbcd8452b471e24928f430ca92148ffbb5f55f7c329542ebdbe`（804,733 B；+164 行）；Boot #45 G6 export 0/0 |
 
 ### 1.1 内核基线 `#140` → `#141` 的由来
 
@@ -246,3 +249,30 @@ arm64 NPK 同一（`29d3e0c2…`）实测：官方 NPK 确实随包提供
 最终能力矩阵见 `docs/SWITCH_OFFLOAD_CAPABILITY_MATRIX.md`（2026-12-04 最终，
 `a58abb4e…`）。本文件与 `docs/board/BOARD_BOOT_LEDGER.md`（`d5807fba…`）冲突时，
 以本文件 + 最新 Boot 记录为准；历史报告保留原样以维持审计链。
+
+## 8. S-11 官方 CLI 全面验收（Boot #44/#45，2026-12-05）
+
+- **范围与判据**：按 `docs/notes/acceptance/wp12s11_acceptance_plan.md`
+  （sha256 `9371d9ab…`，499 行）执行 Cat-A 96 项 + PRE-01/02/03；官方 CLI
+  为验收仪器，Linux/debugfs 仅观察；RAM-only；负结果原样保留。
+- **结果**：PASS 82、E 8、DIFF-V 3、NOT-CLOSED 3、FAIL 0。
+  - E（8）：IF-06/IF-07/SW-02/SW-03/SW-08/SW-11（lan2/lan3 无电缆，D-04）、
+    IP6-04（DHCPv6 客户端未 bound，配置级 PASS）、TOOL-03（`/tool profile`
+    could not start）。
+  - DIFF-V（3）：SW-05（无 aging-time 属性）、RT-04（`/routing filter`
+    无对象表）、TOOL-07（无 bandwidth-test server 模式）。
+  - NOT-CLOSED（3）：SW-12（storm-rate 为 `bad parameter`，与位图模型
+    `storm rate not supported` 不符）、SW-13（40 个 DiFF-V 探针实为
+    20 absent / 17 empty / 3 accessible）、TOOL-06（inject-pcap 先提示
+    interface/file，未进入 device-mode 判定）。
+- **现场确认**：`/ip vrf` 成功 → **C-09 关闭**；RSTP 首次板级验收
+  （inactive↔disabled）；mirror CFC EN/monitor 正确、PCR RX_MIR 仅 0x89F5
+  路径（Boot #35 parity）；C19 软件 LAG 串口 enabled ports 3+4 → released、
+  管理自愈 45.1 s；DHCP client/server、IPv6、firewall、VLAN、fetch、PPPoE、
+  队列整形均在 ether3↔OpenWrt 实测通过。
+- **稳定性观察**：Boot #44 最终清理的快速连续 CLI 命令触发官方 console
+  进程一次崩溃/重连（用户态，内核 0 crash），Boot #45 干净复核 0/0。
+- **台账/仓库**：`results.jsonl` `7bdb95de…` → `c72c351f…`（+164 行）；
+  仓库报告 `docs/board/reports/board27_wp12c44/`；计划
+  `docs/notes/acceptance/`；Boot #44/#45 已入
+  `docs/board/BOARD_BOOT_LEDGER.md`。

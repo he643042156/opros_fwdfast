@@ -1,0 +1,599 @@
+{
+ "utc": "2026-12-05T02:09:21Z",
+ "steps": [
+  {
+   "cmd": "/interface bridge port remove [find where bridge~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface bridge vlan remove [find where bridge~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface bridge msti remove [find where bridge~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface bridge remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface bonding remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface vlan remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface macvlan remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface vxlan remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface vpls remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface vrrp remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface wireguard remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface l2tp-client remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface l2tp-server remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface pptp-client remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface pptp-server remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface sstp-client remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface sstp-server remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface ovpn-server server remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface l2tp-ether remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface xfrm remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface dot1x client remove [find where identity~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface list member remove [find where list~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface list remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface pppoe-server server remove [find where service-name=s11]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface ethernet set [find name=lan2] disabled=no",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface ethernet set [find name=lan3] disabled=no",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface ethernet switch set [find name=switch1] mirror-source=none mirror-target=none",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface ethernet switch set [find name=switch1] aging-time=300",
+   "out": "bad parameter aging-time (line 1 column 66)",
+   "err": null
+  },
+  {
+   "cmd": "/interface ethernet switch port set [find name=lan2] egress-rate=0",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface ethernet switch port set [find name=lan2] ingress-rate=0",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface ethernet switch port set [find name=lan2] default-vlan-id=1",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/interface dot1x server unset [find] guest-vlan-id",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip address remove [find where address~\"192.168.181\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip address remove [find where address~\"192.168.97.1\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip address remove [find where address~\"192.168.100.1\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip address remove [find where address~\"192.168.71.1\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip address remove [find where address~\"192.168.70.1\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip arp remove [find where address=192.168.70.99]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip arp remove [find where address=192.168.97.2]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip route rule remove [find where dst-address~\"10.99\"]",
+   "out": "expected end of command (line 1 column 47)",
+   "err": null
+  },
+  {
+   "cmd": "/routing rule remove [find where dst-address~\"10.99\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip route remove [find where table=s11t]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip route remove [find where routing-table=s11t]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip route remove [find where dst-address~\"10.99\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/routing table remove [find where name=s11t]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip dns static remove [find where name=s11.test]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip dns set servers=\"\"",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip dns set allow-remote-requests=no",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip firewall filter remove [find where comment~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip firewall nat remove [find where comment~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip firewall mangle remove [find where comment~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip firewall raw remove [find where comment~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ipv6 firewall filter remove [find where comment~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip dhcp-client remove [find where interface=ether3]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip dhcp-server remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip dhcp-server network remove [find where address~\"192.168.71\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip pool remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip dhcp-relay remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip kid-control remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip smb shares remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ip vrf remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ipv6 address remove [find where address~\"fd00:9\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ipv6 pool remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ipv6 dhcp-client remove [find where interface=ether3]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ipv6 dhcp-server remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ipv6 dhcp-relay remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ipv6 nd remove [find where interface=ether3]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ipv6 settings set accept-router-advertisements=yes-if-forwarding-disabled",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/routing bgp vpn remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/routing bgp connection remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/routing bgp template remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/routing bgp instance remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/routing ospf interface-template remove [find where interfaces~\"ether3\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/routing ospf area remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/routing ospf instance remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/routing rip interface-template remove [find where interfaces~\"ether3\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/routing rip instance remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/routing filter remove [find where chain=s11]",
+   "out": "bad parameter chain (line 1 column 45)",
+   "err": null
+  },
+  {
+   "cmd": "/routing igmp-proxy interface remove [find where interface=ether3]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/routing pimsm interface-template remove [find where interfaces~\"ether3\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/routing rpki session remove [find]",
+   "out": "in:                                                                            \nin: :put \"###MK000081###\"\nin: :put \"###MK000081###\"\n\nbad command name remove (line 1 column 23)",
+   "err": null
+  },
+  {
+   "cmd": "/routing rpki group remove [find where name~\"s11\"]",
+   "out": "expected end of command (line 1 column 45)",
+   "err": null
+  },
+  {
+   "cmd": "/routing rpki remove [find]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/mpls ldp local-mapping remove [find]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/mpls ldp interface remove [find]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/mpls mangle remove [find]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/mpls traffic-eng interface remove [find]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/mpls traffic-eng remove [find]",
+   "out": "in:                                                                            \nin: :put \"###MK000088###\"\nin: :put \"###MK000088###\"\n\nbad command name remove (line 1 column 19)",
+   "err": null
+  },
+  {
+   "cmd": "/mpls interface remove [find]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ppp secret remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/ppp profile remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/queue tree remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/queue simple remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/tool netwatch remove [find where host=192.168.70.2]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/tool traffic-monitor remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/tool wol remove [find where name~\"s11\"]",
+   "out": "expected end of command (line 1 column 18)",
+   "err": null
+  },
+  {
+   "cmd": "/tool sniffer stop",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/certificate scep-server requests print",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/certificate scep-server remove [find]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/certificate scep-server ra remove [find]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/certificate remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/system scheduler remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/system script remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/user remove [find where name=s11u]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/snmp community remove [find where name=s11ro]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/file remove [find where name~\"s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/file remove [find where name~\"wp12s11\"]",
+   "out": "",
+   "err": null
+  },
+  {
+   "cmd": "/system identity set name=ax3-lab",
+   "out": "",
+   "err": null
+  }
+ ],
+ "checks": [
+  {
+   "name": "export_diff",
+   "detail": {
+    "added": [
+     "/ipv6settingssetmax-neighbor-entries=16384min-neighbor-entries=4096soft-max-neighbor-entries=8192\u001b7\u001b8Consolehascrashed,attemptingtoreconnect...success"
+    ],
+    "removed": [
+     "/ipv6settingssetmax-neighbor-entries=16384min-neighbor-entries=4096soft-max-neighbor-entries=8192",
+     "/ipsshsethost-key-type=rsaknown-hosts-validation=no",
+     "/interfaceethernetset[finddefault-name=ether1]name=ether2",
+     "/interfaceethernetset[finddefault-name=ether2]name=ether3",
+     "/iprouteaddcomment=labdst-address=0.0.0.0/0gateway=10.0.2.2",
+     "/systemidentitysetname=ax3-lab",
+     "/systemloggingactionset1disk-file-name=flash/log",
+     "/ipaddressaddaddress=10.0.2.15/24comment=labinterface=*2network=10.0.2.0",
+     "/systemresourceirqrpsadddisabled=nointerface=*2"
+    ],
+    "n_added": 1,
+    "n_removed": 9
+   }
+  },
+  {
+   "name": "write_sect",
+   "detail": [
+    "0",
+    "0"
+   ]
+  },
+  {
+   "name": "dmesg_crash",
+   "detail": "~ # 0\nDMG_END"
+  }
+ ],
+ "relay_off": "action=off wrote=2 len=13 hex=c1100000000100000000000000\n",
+ "power_off": {
+  "hold_s": 32.0,
+  "ping": "PING 192.168.50.136 (192.168.50.136) 56(84) bytes of data.\n\n--- 192.168.50.136 ping statistics ---\n2 packets transmitted, 0 received, 100% packet loss, time 1025ms\n\n",
+  "relay_query": "action=query wrote=2 len=13 hex=c1100000000100000000000000\n",
+  "relay_hex": "c1100000000100000000000000",
+  "ok": true
+ },
+ "driver_after": "0",
+ "lock_release": {
+  "pid": 3162967,
+  "free": false
+ },
+ "utc_end": "2026-12-05T02:14:01Z",
+ "verdict": {
+  "export_clean": false,
+  "power_off": true,
+  "lock_released": false,
+  "peer_clean": false
+ }
+}

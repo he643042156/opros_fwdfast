@@ -1052,3 +1052,62 @@ dirs `07_rate_test/` and `08_cleanup_diff/` are empty — that evidence lives in
 - **交付**：`$S/board26_wp12c43/wp12c43_board43_report.md`；补丁
   `$S/ppp_lifecycle/patches/K1_ppp_siocgpppstats_44b.patch`（`42270065…`）；
   仓库 commit/push 见报告 §6。
+
+## Boot #44 — S-11 官方 CLI 全面验收（2026-12-05）
+
+- **镜像**：`xg-md-fwdfast-p0-wp12c43-mem.itb` = `13b17800…` / 127,519,347 B
+  （与 Boot #43 同一交付件；内核 #141 `6b8e4630…`；模块 en7581_fp
+  `5b900d15…`、packet_hook `b6f4d15f…`（两路径）、bonding `f684d450…`、
+  switch `678f0e0d…`、ppp_generic `6f9851ac…`；官方 5.6.3 ppp_generic
+  `970e0d34…` 未动；`.mem 5a566ab8…`）。
+- **门结果**：G0 preflight 29/29；G1 **69/69**（#141、5 模块哈希、18+ 模块
+  Live、write-sect 0/0、0 crash）；G2 官方奇偶 **36/36**。
+- **Cat-A 96 项**：**PASS 82 / E 8 / DIFF-V 3 / NOT-CLOSED 3 / FAIL 0**。
+  14 项条件项按 PRE-01 对端探针决策；A(R) 拒绝-parity 与 A(OOB) 管理风险
+  项均执行（SW-14 mirror target=lan4、SW-15 C19）。
+- **关键现场结论**：`/ip vrf` 实测成功 → **C-09 关闭**（B2 旧 FAIL 行被现场
+  证据取代）；RSTP **首次板级验收 PASS**（port status inactive↔disabled；
+  无链路下 forwarding/blocking 不可观测，已限定口径）；mirror（SW-07/14）
+  CFC EN/monitor 正确、清除回基线 0x40，PCR RX_MIR 仅 0x89F5 路径置位
+  （Boot #35 parity）；C19 软件 LAG 串口证
+  `LAG group 0 enabled: ports 3+4 (bond 1)` → `disabled (member 3 left);
+  remaining member restored`，管理链路自愈 **45.1 s**，SSP 0xffff / PCR
+  0x00400000。
+- **数据面实测（ether3 ↔ OpenWrt Chaos Calmer 15.05.1）**：DHCP client
+  `status=bound`（pool 内）与 DHCP server（peer udhcpc 获 192.168.71.150，
+  lease bound + 日志）；IPv6 DAc + 双向 ping6；IPv4/IPv6 firewall
+  accept/drop 计数；VLAN100 双向 ping；peer uhttpd `/tool fetch` code 200；
+  PPPoE 活会话（peer pppd/rp-pppoe）server monitor、活会话 `server remove`
+  **0.172 s**、active 空；5M 队列整形（queued 2.68 Mbps vs no-queue
+  268 Mbps）。GSW lan2/lan3 无电缆项按 **D-04 记 E**（IF-06/07、
+  SW-02/03/08/11）。
+- **诚实缺口**：SW-12 storm-rate 属性为 `bad parameter`（与位图模型不符）→
+  NOT-CLOSED；SW-13 40 个 DIFF-V 探针中 20 absent / 17 empty / 3 accessible
+  → NOT-CLOSED（候选台账修正/REA）；TOOL-06 `inject-pcap` 先提示
+  interface/file 后才检查 device-mode → NOT-CLOSED；IP6-04 DHCPv6 客户端
+  未 bound（配置级 PASS、数据维度 E）；TOOL-03 `/tool profile`
+  `could not start`（E）；TOOL-07 无 server 模式（DIFF-V）；SW-05
+  aging-time 属性不存在（DIFF-V）；RT-04 `/routing filter` 无对象表
+  （DIFF-V）。
+- **台账**：`results.jsonl` `7bdb95de…` → `c72c351f…`（追加 164 行，
+  append-only 前缀校验通过）；latest-by-id **PASS 552 / E 121 / DIFF-V 98 /
+  NOT-CLOSED 4 / FAIL 8（历史）**，物理行 1,406 / 唯一 ID 1,233。
+- **G6**：最终清理以 ~120 条快速连续 CLI 命令执行时，官方 console 进程一次
+  `Console has crashed, attempting to reconnect... success`（用户态，不是
+  内核 panic；dmesg 0 crash），当次 `/export` 被转义串污染。**Boot #45**
+  同 FIT 复核：`/export` 对 #17 基线 **0/0**、write-sect **0/0**、identity
+  ax3-lab、0 crash/0 console-crash；断电 35.4 s、板卡 OFF、锁 FREE。
+- **交付**：`$S/board27_wp12c44/wp12c44_board44_report.md`；仓库
+  `docs/board/reports/board27_wp12c44/`；计划
+  `docs/notes/acceptance/wp12s11_acceptance_plan.md`。
+
+## Boot #45 — S-11 G6 复核（2026-12-05）
+
+- 同一 FIT `13b17800…`；Boot #44 最终清理 console 崩溃后的干净复核启动。
+- G0/G1 快速复核：`/export` 对 #17 基线 **0/0**；write-sect **0/0**；
+  identity ax3-lab；内核 #141；en7581_fp/switch 哈希一致。
+- 串口 `wp12c45-boot45.log`：1×`Starting kernel`、0 Oops/panic/BUG/
+  Unknown symbol、0 console-crash。
+- relay 断电 hold 35.4 s、`c1 10`、ping 100% loss；板卡 **OFF**；单飞锁
+  **FREE**（holder 进程组终止后 `flock -n` rc=0）。
+- 证据：`$S/board27_wp12c44/90_cleanup/g6_boot45_verify.json`。
