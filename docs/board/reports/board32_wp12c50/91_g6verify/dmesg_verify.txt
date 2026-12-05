@@ -1,0 +1,33 @@
+~ # 0
+0
+[   63.221967] roscompat: flash unknown ioctl 0x4631
+[   63.274059] roscompat: flash unknown ioctl 0x4631
+[   63.280429] roscompat: flash unknown ioctl 0x4631
+[   63.659181] skb_bin: max frame length 65920
+[   63.663569] traffic_gen: loaded (4 CPUs)
+[   65.993504] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   66.001878] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   66.010251] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   66.018630] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   66.026988] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   66.035345] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   66.043704] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   66.052058] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   66.060417] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[   66.068776] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  110.649624] roscompat: flash unknown ioctl 0x4631
+[  111.138167] roscompat: flash unknown ioctl 0x4631
+[  111.192239] roscompat: flash unknown ioctl 0x4631
+[  111.198666] roscompat: flash unknown ioctl 0x4631
+[  114.232899] gsw_valid_off: 1994 callbacks suppressed
+[  114.232915] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  114.247216] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  114.255570] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  114.263934] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  114.272285] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  114.280649] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  114.289009] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  114.297579] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  114.305937] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  114.314296] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+DM_END

@@ -1,0 +1,29 @@
+echo ANA_BEGIN
+ANA_BEGIN
+root@OpenWrt:/etc/easy-rsa# tcpdump -r /tmp/b50_macsec_wire.pcap -e -n 2>/dev/nu
+
+ll | head -40; echo ANA_LIST_END
+ANA_LIST_END
+root@OpenWrt:/etc/easy-rsa# echo -n 'COUNT_88E5='; tcpdump -r /tmp/b50_macsec_wi
+
+re.pcap -e -n 2>/dev/null | grep -c 88e5; echo -n 'COUNT_ICMP='; tcpdump -r /tmp
+
+/b50_macsec_wire.pcap -e -n 2>/dev/null | grep -ci icmp; echo -n 'COUNT_888E='; 
+
+tcpdump -r /tmp/b50_macsec_wire.pcap -e -n 2>/dev/null | grep -c 888e
+COUNT_88E5=0
+COUNT_ICMP=0
+COUNT_888E=0
+root@OpenWrt:/etc/easy-rsa# echo -n 'MKA_888E='; tcpdump -r /tmp/b50_macsec_mka.
+
+pcap -e -n 2>/dev/null | grep -c 888e; echo -n 'MKA_88E5='; tcpdump -r /tmp/b50_
+
+macsec_mka.pcap -e -n 2>/dev/null | grep -c 88e5; tcpdump -r /tmp/b50_macsec_mka
+
+.pcap -e -n 2>/dev/null | head -8; echo MKA_LIST_END
+MKA_888E=0
+MKA_88E5=0
+MKA_LIST_END
+root@OpenWrt:/etc/easy-rsa# echo ANA_END
+ANA_END
+root@OpenWrt:/etc/easy-rsa# 

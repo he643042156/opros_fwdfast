@@ -1,0 +1,13 @@
+rm -f /tmp/b50_9aaa.pcap /tmp/b50_9aaa_td.log
+root@OpenWrt:/etc/easy-rsa# tcpdump -i eth4 -e -n -s 160 -w /tmp/b50_9aaa.pcap "
+
+ether proto 0x9aaa" > /tmp/b50_9aaa_td.log 2>&1 & echo TD_PID=$!
+TD_PID=25703
+root@OpenWrt:/etc/easy-rsa# sleep 2; ps | grep tcpdump | grep -v grep; ls -l /tm
+
+p/b50_9aaa.pcap; cat /tmp/b50_9aaa_td.log; echo TD_STARTED
+ls: /tmp/b50_9aaa.pcap: No such file or directory
+/bin/ash: tcpdump: not found
+TD_STARTED
+[6]+  Done(127)                  tcpdump -i eth4 -e -n -s 160 -w /tmp/b50_9aaa.pcap "ether proto 0x9aaa" 1>/tmp/b50_9aaa_td.log 2>&1
+root@OpenWrt:/etc/easy-rsa# 

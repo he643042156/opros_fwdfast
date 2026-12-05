@@ -1,0 +1,527 @@
+Secure key does not exist
+
+AN7581DRAMC V0.9
+pkg_type is BGA2
+MPLL setting done !!!
+dram_type = PCDDR4, data_rate = 2666
+DIV mode = 1
+APHY RG Setting
+DelayCellTimex100 (cell=1013)
+MRW RK0 MR#2 = 0x830
+MRW RK0 MR#3 = 0x200
+MRW RK0 MR#1 = 0x101
+MRW RK0 MR#4 = 0x800
+MRW RK0 MR#5 = 0x400
+MRW RK0 MR#6 = 0xce0
+MRW RK0 MR#6 = 0xce0
+MRW RK0 MR#6 = 0xc60
+MRW RK0 MR#0 = 0xf44
+[Dramc] PCDDR AC Timing update 
+DRVP driving setting info: 40
+ODTP driving setting info: 40
+DRVN driving setting info: 61
+ODTN driving setting info: 61
+MRW RK0 MR#2 = 0x30
+MRW RK0 MR#1 = 0x181
+MRW RK0 MR#1 = 0x101
+MRW RK0 MR#2 = 0x830
+MRW RK0 MR#3 = 0x204
+MRW RK0 MR#3 = 0x200
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xc40
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcc2
+MRW RK0 MR#6 = 0xc42
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcc4
+MRW RK0 MR#6 = 0xc44
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcc6
+MRW RK0 MR#6 = 0xc46
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcc8
+MRW RK0 MR#6 = 0xc48
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcca
+MRW RK0 MR#6 = 0xc4a
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xccc
+MRW RK0 MR#6 = 0xc4c
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcce
+MRW RK0 MR#6 = 0xc4e
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcd0
+MRW RK0 MR#6 = 0xc50
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcd2
+MRW RK0 MR#6 = 0xc52
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcd4
+MRW RK0 MR#6 = 0xc54
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcd6
+MRW RK0 MR#6 = 0xc56
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcd8
+MRW RK0 MR#6 = 0xc58
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcda
+MRW RK0 MR#6 = 0xc5a
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcdc
+MRW RK0 MR#6 = 0xc5c
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcde
+MRW RK0 MR#6 = 0xc5e
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xce0
+MRW RK0 MR#6 = 0xc60
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xce2
+MRW RK0 MR#6 = 0xc62
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xce4
+MRW RK0 MR#6 = 0xc64
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xce6
+MRW RK0 MR#6 = 0xc66
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xce8
+MRW RK0 MR#6 = 0xc68
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcea
+MRW RK0 MR#6 = 0xc6a
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcec
+MRW RK0 MR#6 = 0xc6c
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcee
+MRW RK0 MR#6 = 0xc6e
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcf0
+MRW RK0 MR#6 = 0xc70
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xcf2
+MRW RK0 MR#6 = 0xc72
+MRW RK0 MR#6 = 0xcc0
+MRW RK0 MR#6 = 0xce8
+MRW RK0 MR#6 = 0xc68
+DRAM FLOW DONE!!!
+Secure key does not exist
+L2C_type:512K_L2C
+
+
+U-Boot 2025.01 (Oct 01 2025 - 09:07:19 +0800)
+
+CPU:   Airoha AN7581
+DRAM:  512 MiB
+Core:  23 devices, 18 uclasses, devicetree: separate
+MMC:   mmc@1fa0e000: 0
+Loading Environment from MTD... spi-nand: spi_nand nand@0: skyhigh SPI NAND was found.
+spi-nand: spi_nand nand@0: 256 MiB, block size: 128 KiB, page size: 2048, OOB size: 128
+*** Warning - bad CRC, using default environment
+
+In:    serial
+Out:   serial
+Err:   serial
+Net:   
+Warning: ethernet@1fb50000 (eth0) using random MAC address - 3a:f9:71:45:cb:ab
+eth0: ethernet@1fb50000
+Check Reset button status
+Hit any key to stop autoboot:  3  0
+AN758X> mw.l 0x1fb5f01c 0x80a51840
+AN758X> md.l 0x1fb5f01c 1
+1fb5f01c: 00a51840                             @...
+AN758X> md.l 0x1fb5b208 1
+1fb5b208: 00000000                             ....
+AN758X> setenv serverip 192.168.50.112
+AN758X> setenv ipaddr 192.168.50.135
+AN758X> setenv netmask 255.255.255.0
+AN758X> setenv gatewayip 192.168.50.1
+AN758X> setenv bootargs "console=ttyS0,115200 ignore_loglevel rdinit=/bin/sh mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.ueventinject=1 ros.netif=eth4 ros.cpuhide=1 ros.norename=1 ros.dbgsh=2222 ros.ip=192.168.50.136 ros.netmask=255.255.255.0 ros.gw=192.168.50.1 ros.insmoddelay=45 ros.insmod=/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/air_en8811h.ko,/en7581_fp.ko,/xt_misc.ko,/cls_linear.ko,/cls_fw.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/portinfo.ko,/ipip.ko,/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/imq.ko ros.kroute=192.168.70.0/24,192.168.77.0/24,192.168.99.0/24>192.168.70.2,192.168.100.0/24,10.10.10.0/24 sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0"
+AN758X> tftpboot 0x87000000 xg-md/xg-md-fwdfast-p0-wp12s11r10-boot50.itb
+Using ethernet@1fb50000 device
+TFTP from server 192.168.50.112; our IP address is 192.168.50.135
+Filename 'xg-md/xg-md-fwdfast-p0-wp12s11r10-boot50.itb'.
+Load address: 0x87000000
+Loading: *#################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 ############################################
+	 5.2 MiB/s
+done
+Bytes transferred = 138042735 (83a5d6f hex)
+AN758X> bootm 0x87000000
+## Loading kernel from FIT Image at 87000000 ...
+   Using 'conf' configuration
+   Trying 'kernel' kernel subimage
+     Description:  k
+     Type:         Kernel Image
+     Compression:  gzip compressed
+     Data Start:   0x870000d4
+     Data Size:    17089243 Bytes = 16.3 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x82000000
+     Entry Point:  0x82000000
+   Verifying Hash Integrity ... OK
+## Loading ramdisk from FIT Image at 87000000 ...
+   Using 'conf' configuration
+   Trying 'ramdisk' ramdisk subimage
+     Description:  r
+     Type:         RAMDisk Image
+     Compression:  uncompressed
+     Data Start:   0x880523a8
+     Data Size:    120927380 Bytes = 115.3 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x90000000
+     Entry Point:  unavailable
+   Verifying Hash Integrity ... OK
+   Loading ramdisk from 0x880523a8 to 0x90000000
+## Loading fdt from FIT Image at 87000000 ...
+   Using 'conf' configuration
+   Trying 'fdt' fdt subimage
+     Description:  d
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x8804c448
+     Data Size:    24293 Bytes = 23.7 KiB
+     Architecture: AArch64
+     Load Address: 0x8fc00000
+   Verifying Hash Integrity ... OK
+   Loading fdt from 0x8804c448 to 0x8fc00000
+   Booting using the fdt blob at 0x8fc00000
+Working FDT set to 8fc00000
+   Uncompressing Kernel Image to 82000000
+   Loading Ramdisk to 97759000, end 9eaac494 ... OK
+   Loading Device Tree to 0000000097750000, end 0000000097758ee4 ... OK
+Working FDT set to 97750000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.000000] Linux version 6.18.60 (free@ubuntu) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 toolchain-0336f60730) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #147 SMP Sat Dec  5 23:41:18 CST 2026
+[    0.000000] KASLR disabled due to lack of seed
+[    0.000000] Machine model: Nokia XG-040G-MD (UBI)
+[    0.000000] printk: debug: ignoring loglevel setting.
+[    0.000000] OF: reserved mem: Reserved memory: failed to reserve memory for node 'npu-binary@84000000': base 0x0000000084000000, size 10 MiB
+[    0.000000] OF: reserved mem: 0x0000000080000000..0x00000000801fffff (2048 KiB) nomap non-reusable atf@80000000
+[    0.000000] OF: reserved mem: 0x0000000084000000..0x00000000849fffff (10240 KiB) nomap non-reusable npu-binary@84000000
+[    0.000000] OF: reserved mem: 0x0000000087000000..0x0000000088ffffff (32768 KiB) nomap non-reusable qdma0-buf@87000000
+[    0.000000] OF: reserved mem: 0x0000000089000000..0x0000000089ffffff (16384 KiB) nomap non-reusable qdma1-buf@89000000
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000080000000-0x000000009fffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x00000000801fffff]
+[    0.000000]   node   0: [mem 0x0000000080200000-0x0000000086ffffff]
+[    0.000000]   node   0: [mem 0x0000000087000000-0x0000000089ffffff]
+[    0.000000]   node   0: [mem 0x000000008a000000-0x000000009fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x000000009fffffff]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.2
+[    0.000000] percpu: Embedded 58 pages/cpu s76952 r131072 d29544 u237568
+[    0.000000] pcpu-alloc: s76952 r131072 d29544 u237568 alloc=58*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: kernel page table isolation disabled by kernel configuration
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyS0,115200 ignore_loglevel rdinit=/bin/sh mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.ueventinject=1 ros.netif=eth4 ros.cpuhide=1 ros.norename=1 ros.dbgsh=2222 ros.ip=192.168.50.136 ros.netmask=255.255.255.0 ros.gw=192.168.50.1 ros.insmoddelay=45 ros.insmod=/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/air_en8811h.ko,/en7581_fp.ko,/xt_misc.ko,/cls_linear.ko,/cls_fw.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/portinfo.ko,/ipip.ko,/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/imq.ko ros.kroute=192.168.70.0/24,192.168.77.0/24,192.168.99.0/24>192.168.70.2,192.168.100.0/24,10.10.10.0/24 sysrq_always_enabled=1 ros.netlater=10 panic=0 panic_on_warn=0 ubi.fm_autoconvert=1
+[    0.000000] sysrq: sysrq always enabled.
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 0MB
+[    0.000000] software IO TLB: area num 4.
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 1MB
+[    0.000000] software IO TLB: mapped [mem 0x000000009f418000-0x000000009f518000] (1MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 131072
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 256 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=0
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x0000000009080000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.000000] arch_timer: cp15 timer running at 25.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x5c40939b5, max_idle_ns: 440795202646 ns
+[    0.000000] sched_clock: 56 bits at 25MHz, resolution 40ns, wraps every 4398046511100ns
+[    0.000158] Calibrating delay loop (skipped), value calculated using timer frequency.. 50.00 BogoMIPS (lpj=250000)
+[    0.000167] pid_max: default: 32768 minimum: 301
+[    0.002982] Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.002991] Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.009694] rcu: Hierarchical SRCU implementation.
+[    0.009701] rcu: 	Max phase no-delay instances is 1000.
+[    0.009938] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.010421] smp: Bringing up secondary CPUs ...
+[    0.010854] Detected VIPT I-cache on CPU1
+[    0.010947] GICv3: CPU1: found redistributor 1 region 0:0x00000000090a0000
+[    0.010979] CPU1: Booted secondary processor 0x0000000001 [0x410fd034]
+[    0.011473] Detected VIPT I-cache on CPU2
+[    0.011545] GICv3: CPU2: found redistributor 2 region 0:0x00000000090c0000
+[    0.011564] CPU2: Booted secondary processor 0x0000000002 [0x410fd034]
+[    0.012016] Detected VIPT I-cache on CPU3
+[    0.012085] GICv3: CPU3: found redistributor 3 region 0:0x00000000090e0000
+[    0.012102] CPU3: Booted secondary processor 0x0000000003 [0x410fd034]
+[    0.012162] smp: Brought up 1 node, 4 CPUs
+[    0.012167] SMP: Total of 4 processors activated.
+[    0.012170] CPU: All CPU(s) started at EL2
+[    0.012173] CPU features: detected: 32-bit EL0 Support
+[    0.012176] CPU features: detected: CRC32 instructions
+[    0.012207] alternatives: applying system-wide alternatives
+[    0.012393] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[    0.012965] Memory: 298248K/524288K available (10048K kernel code, 1346K rwdata, 2932K rodata, 26432K init, 322K bss, 222660K reserved, 0K cma-reserved)
+[    0.013621] devtmpfs: initialized
+[    0.017826] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.017959] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+[    0.018027] 22448 pages in range for non-PLT usage
+[    0.018030] 513968 pages in range for PLT usage
+[    0.019372] pinctrl core: initialized pinctrl subsystem
+[    0.020800] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.021317] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.021344] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.021378] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.021637] thermal_sys: Registered thermal governor 'step_wise'
+[    0.021851] ASID allocator initialised with 65536 entries
+[    0.021906] Serial: AMBA PL011 UART driver
+[    0.024263] /soc/interrupt-controller@9000000: Fixed dependency cycle(s) with /soc/interrupt-controller@9000000
+[    0.043724] clocksource: Switched to clocksource arch_sys_counter
+[    0.114324] NET: Registered PF_INET protocol family
+[    0.114452] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.116158] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    0.116172] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.116187] TCP established hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.116220] TCP bind hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    0.116369] TCP: Hash tables configured (established 4096 bind 4096)
+[    0.116597] MPTCP token hash table entries: 512 (order: 2, 12288 bytes, linear)
+[    0.116715] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.116742] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.117116] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.117145] PCI: CLS 0 bytes, default 64
+[    0.125097] workingset: timestamp_bits=46 max_order=17 bucket_order=0
+[    0.132593] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.132606] jffs2: version 2.2 (NAND) (SUMMARY) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+[    0.198703] Serial: 8250/16550 driver, 5 ports, IRQ sharing enabled
+[    0.202033] printk: legacy console [ttyS0] disabled
+[    0.202933] 1fbf0000.serial: ttyS0 at MMIO 0x1fbf0000 (irq = 15, base_baud = 115200) is a 16550
+[    0.202985] printk: legacy console [ttyS0] enabled
+[    0.221892] Unpacking initramfs...
+[    0.235146] random: crng init done
+[    0.564813] Freeing initrd memory: 118092K
+[    1.065259] spi-nand spi0.0: SkyHigh SPI NAND was found.
+[    1.070589] spi-nand spi0.0: 256 MiB, block size: 128 KiB, page size: 2048, OOB size: 128
+[    1.078909] 3 fixed-partitions partitions found on MTD device spi0.0
+[    1.085466] Creating 3 MTD partitions on "spi0.0":
+[    1.090259] 0x000000000000-0x000010000000 : "all_flash"
+[    1.657077] 0x000000000000-0x000000020000 : "bl2"
+[    1.662224] 0x000000020000-0x000010000000 : "ubi"
+[    1.667806] ubi0: default fastmap pool size: 100
+[    1.672426] ubi0: default fastmap WL pool size: 50
+[    1.677224] ubi0: attaching mtd3
+[    1.866048] ubi0: fixable bit-flip detected at PEB 257
+[    2.094866] ubi0 error: scan_peb: bad image sequence number 1755713388 in PEB 741, expected 1854686369
+[    2.104188] Erase counter header dump:
+[    2.107930] 	magic          0x55424923
+[    2.111672] 	version        1
+[    2.114640] 	ec             1
+[    2.117600] 	vid_hdr_offset 2048
+[    2.120821] 	data_offset    4096
+[    2.124050] 	image_seq      1755713388
+[    2.127792] 	hdr_crc        0x6a64864b
+[    2.131533] erase counter header hexdump:
+[    2.135543] 00000000: 55 42 49 23 01 00 00 00 00 00 00 00 00 00 00 01 00 00 08 00 00 00 10 00 68 a6 0f 6c 00 00 00 00  UBI#....................h..l....
+[    2.149108] 00000020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 6a 64 86 4b  ............................jd.K
+[    2.162775] ubi0 error: ubi_attach_mtd_dev: failed to attach mtd3, error -22
+[    2.173239] i2c_dev: i2c /dev entries driver
+[    2.178156] i2c-mt7621 1fbf8000.i2c0: clock 100 kHz
+[    2.196671] cpufreq: cpufreq_policy_online: ->get() failed
+[    2.202232] cpufreq: cpufreq_policy_online: ->get() failed
+[    2.207818] cpufreq: cpufreq_policy_online: ->get() failed
+[    2.213361] cpufreq: cpufreq_policy_online: ->get() failed
+[    2.218889] cpufreq-dt cpufreq-dt: failed register driver: -19
+[    2.225737] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    2.232845] xt_time: kernel timezone is -0000
+[    2.237331] gre: GRE over IPv4 demultiplexer driver
+[    2.242211] ip_gre: GRE over IPv4 tunneling driver
+[    2.247914] Initializing XFRM netlink socket
+[    2.252199] IPsec XFRM device driver
+[    2.255905] NET: Registered PF_INET6 protocol family
+[    2.261729] Segment Routing with IPv6
+[    2.265437] In-situ OAM (IOAM) with IPv6
+[    2.269482] NET: Registered PF_PACKET protocol family
+[    2.274553] NET: Registered PF_KEY protocol family
+[    2.279676] 8021q: 802.1Q VLAN Support v1.8
+[    2.298492] clk: Disabling unused clocks
+[    2.303748] PM: genpd: Disabling unused power domains
+[    2.325799] Freeing unused kernel memory: 26432K
+[    2.330584] Run /bin/sh as init process
+[    2.334434]   with arguments:
+[    2.337401]     /bin/sh
+[    2.339840]   with environment:
+[    2.342974]     HOME=/
+[    2.345331]     TERM=linux
+
+
+BusyBox v1.38.0 (2026-05-13 02:19:59 UTC) built-in shell (ash)
+
+/bin/sh: can't access tty; job control turned off
+~ # [   12.643867] platform fitblk: deferred probe pending: (reason unknown)

@@ -1220,3 +1220,14 @@ dirs `07_rate_test/` and `08_cleanup_diff/` are empty — that evidence lives in
 - 台账：`4c6cb1746da6…`（1441 行）→ `8880507b9e40…`（1452 行），+11 行，batch `WP12S11R7`。
 - 异常/判据修正：staged FIT 的 0x88000000 装载地址因体积增长与 fdt 0x8fc00000 重叠，改由 boot-time 0x87000000 装载（同一 FIT，未重建）；G1 首跑缺 `ROS_*` 凭据/驱动日志 4 项 FAIL，补齐后 83/83（首跑保留）；宿主 `ppp_generic.ko` 被 #146 构建刷新，交付 ramdisk 成员不变。
 - 证据：`$S/board31_wp12c49/`；仓库 `docs/board/reports/board31_wp12c49/`、`docs/campaign/bridge2_fidelity/wp12s11r7_*`、`modules/bridge2/`、`kernel/patches/0004-kconfig-bridge2-module-deps.patch`。
+
+## Boot #50 — mesh/ovpn/macsec 真实数据流上板验收（kernel #147，2026-12-06）
+
+- 生产 FIT `c8986d49…`/138,042,735 B（kernel `#147` `1d9d8c86…`；`mesh.ko` `f12cb6d7…`/320,992 B、`ovpn.ko` `e59b61cf…`/511,408 B、`macsec.ko` `a985c919…`/454,456 B 双路径）。
+- 装载：0x86000000 被 U-Boot LMB 拒绝（trying to overwrite reserved memory，未启动内核）→ 同一 FIT 从 **0x87000000** 装载成功（tftp_bytes=138,042,735）。
+- Boot #50 initrd 使 147.3 MiB rootfs 满载（GC/cfg-store 错误、mode/crossfig 退出、/ipv6 缺失；#49 无此问题）；RAM-only `rdinit=/bin/sh` 删除未使用 5.6.3 参考模块树（+11.7 MiB）后 `exec /init`，userspace 全功能（export 0/0）。
+- 门禁：G0 54/54；G1 **91/91**；G2 官方奇偶 **35/35**（export 0/0）；mesh daemon A/B + DHCP 跨短接真实 L2 **PASS**（192.168.111.110 bound、stats/FDB 增长）、0x9aaa 内核封装 **PASS**（50/50；对端 eth4 RX 12 s +54 帧 vs 控制 46 s 8 帧）、0x89f1 **E**；macsec 内核 SecY `prove` **PASS**（0x88E5/0x88B5、计数 +24/+24）、官方 dot1x↔peer MKA **E**（peer QCA SecY 初始化失败）；ovpn 内核 selftest **PASS**、官方 client add **E**（RouterOS action timed out）、peer OpenVPN 2.4.7 + 证书交付/导入 PASS。
+- G6：清理 + 验证 boot **15/15**（/export 0/0、write-sect 0/0、无残留、0 crash、0 symbol_get）；断电 hold 32 s、relay `c110…`、ping 100% loss、板卡 OFF、锁 FREE。
+- 台账：`8880507b…`（1,452 行）→ `139d74e4…`（1,465 行），+13 行，batch `WP12S11R10`。
+- 异常/仪器：0x86000000 被 LMB 拒绝；initrd 满载；peer 无 tcpdump/timeout（pcap 不可用，改对端 RX 计数器）；peer QCA MACsec SecY 失败；ovpn active add 超时；RouterOS sniffer pcap 28 B（0 帧）；client.key 403→chmod 644；uhttpd redirect 临时关闭并恢复。
+- 证据：`$S/board32_wp12c50/`；仓库 `docs/board/reports/board32_wp12c50/`。

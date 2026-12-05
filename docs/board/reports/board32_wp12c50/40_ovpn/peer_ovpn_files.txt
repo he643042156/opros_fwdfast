@@ -1,0 +1,24 @@
+echo FILES_BEGIN
+FILES_BEGIN
+root@OpenWrt:/etc/easy-rsa# mkdir -p /www/b50 /etc/openvpn/b50
+root@OpenWrt:/etc/easy-rsa# cp -f /etc/easy-rsa/keys/ca.crt /www/b50/; cp -f /et
+
+c/easy-rsa/keys/b50cli.crt /www/b50/client.crt; cp -f /etc/easy-rsa/keys/b50cli.
+
+key /www/b50/client.key; cp -f /etc/easy-rsa/keys/ca.crt /etc/openvpn/b50/; cp -
+
+f /etc/easy-rsa/keys/b50srv.crt /etc/openvpn/b50/; cp -f /etc/easy-rsa/keys/b50s
+
+rv.key /etc/openvpn/b50/;
+root@OpenWrt:/etc/easy-rsa# printf '%s\n' 'B50-OVPN-TUNNEL-DATA-0123456789' > /w
+
+ww/b50test.txt; ls -l /www/b50 /www/b50test.txt
+-rw-r--r--    1 root     root            32 Dec  5 20:01 [0;0m/www/b50test.txt[m
+
+/www/b50:
+-rw-r--r--    1 root     root          1809 Dec  5 20:01 [0;0mca.crt[m
+-rw-r--r--    1 root     root          5521 Dec  5 20:01 [0;0mclient.crt[m
+-rw-------    1 root     root          1708 Dec  5 20:01 [0;0mclient.key[m
+root@OpenWrt:/etc/easy-rsa# echo FILES_END
+FILES_END
+root@OpenWrt:/etc/easy-rsa# 

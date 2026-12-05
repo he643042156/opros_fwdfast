@@ -1,0 +1,81 @@
+{
+ "utc": "2026-12-05T20:36:37Z",
+ "checks": {
+  "peer_counters_readable": {
+   "ok": true,
+   "detail": "{'rx_bytes': 9527585379, 'rx_packets': 8746168, 'tx_bytes': 8200642861, 'tx_packets': 6383477}"
+  },
+  "control_window_small": {
+   "ok": true,
+   "detail": "{'pkt': 0, 'bytes': 0}"
+  },
+  "mesh_probe_encap_all_pass": {
+   "ok": true,
+   "detail": "5"
+  },
+  "peer_rx_delta_matches_probe_frames": {
+   "ok": false,
+   "detail": "2/5 probes matched (pkt>=1, bytes>=frame+20)"
+  },
+  "peer_rx_total_frames": {
+   "ok": true,
+   "detail": "[0, 0, 4, 0, 4]"
+  },
+  "FOCUSED_9AAA_COUNTER_VERDICT": {
+   "ok": false,
+   "detail": "peer eth4 RX counter correlation"
+  }
+ },
+ "probes": [
+  {
+   "payload_len": 15,
+   "frame_len": 35,
+   "encap_ok": true,
+   "delta_packets": 0,
+   "delta_bytes": 0,
+   "probe_out": "D (cfg 0x23a02) ret=0 errno=0\nPASS: PORT_SETCFG 0x23a02 ret=0 errno=0\nPASS: FDB_ADD src flags 0x20400 ret=0 errno=0\nPASS: REXMIT broadcast ret=0 errno=0\nINFO: expect wire dst=ff:ff:ff:ff:ff:ff src=02:11:22:33:44:55 ethertype=9aaa inner=88b5 payload=MESH-9AAA-PROBE\nRESULT PASS: 0 failure(s)\nTOOL_RC=0",
+   "match": false
+  },
+  {
+   "payload_len": 25,
+   "frame_len": 45,
+   "encap_ok": true,
+   "delta_packets": 0,
+   "delta_bytes": 0,
+   "probe_out": "3a02) ret=0 errno=0\nPASS: PORT_SETCFG 0x23a02 ret=0 errno=0\nPASS: FDB_ADD src flags 0x20400 ret=0 errno=0\nPASS: REXMIT broadcast ret=0 errno=0\nINFO: expect wire dst=ff:ff:ff:ff:ff:ff src=02:11:22:33:44:55 ethertype=9aaa inner=88b5 payload=MESH-9AAA-PROBE0123456789\nRESULT PASS: 0 failure(s)\nTOOL_RC=0",
+   "match": false
+  },
+  {
+   "payload_len": 35,
+   "frame_len": 55,
+   "encap_ok": true,
+   "delta_packets": 4,
+   "delta_bytes": 723,
+   "probe_out": "0 errno=0\nPASS: PORT_SETCFG 0x23a02 ret=0 errno=0\nPASS: FDB_ADD src flags 0x20400 ret=0 errno=0\nPASS: REXMIT broadcast ret=0 errno=0\nINFO: expect wire dst=ff:ff:ff:ff:ff:ff src=02:11:22:33:44:55 ethertype=9aaa inner=88b5 payload=MESH-9AAA-PROBE01234567890123456789\nRESULT PASS: 0 failure(s)\nTOOL_RC=0",
+   "match": true
+  },
+  {
+   "payload_len": 45,
+   "frame_len": 65,
+   "encap_ok": true,
+   "delta_packets": 0,
+   "delta_bytes": 0,
+   "probe_out": "PASS: PORT_SETCFG 0x23a02 ret=0 errno=0\nPASS: FDB_ADD src flags 0x20400 ret=0 errno=0\nPASS: REXMIT broadcast ret=0 errno=0\nINFO: expect wire dst=ff:ff:ff:ff:ff:ff src=02:11:22:33:44:55 ethertype=9aaa inner=88b5 payload=MESH-9AAA-PROBE012345678901234567890123456789\nRESULT PASS: 0 failure(s)\nTOOL_RC=0",
+   "match": false
+  },
+  {
+   "payload_len": 55,
+   "frame_len": 75,
+   "encap_ok": true,
+   "delta_packets": 4,
+   "delta_bytes": 723,
+   "probe_out": "_SETCFG 0x23a02 ret=0 errno=0\nPASS: FDB_ADD src flags 0x20400 ret=0 errno=0\nPASS: REXMIT broadcast ret=0 errno=0\nINFO: expect wire dst=ff:ff:ff:ff:ff:ff src=02:11:22:33:44:55 ethertype=9aaa inner=88b5 payload=MESH-9AAA-PROBE0123456789012345678901234567890123456789\nRESULT PASS: 0 failure(s)\nTOOL_RC=0",
+   "match": true
+  }
+ ],
+ "batch": "WP12S11R10",
+ "control": {
+  "pkt": 0,
+  "bytes": 0
+ }
+}

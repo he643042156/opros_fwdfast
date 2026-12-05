@@ -2,7 +2,9 @@
 
 - 仓库名：`opros_fwdfast`（用户 2026-12-04 命名指令）
 - 交付快照时间：2026-12-06（CST，服务器 `ax3lab`）
-- 快照点：**Boot #50 备料（服务器侧，未上板）**
+- 快照点：**Boot #50 上板验收（2026-12-06，板级单飞）**
+  （FIT `c8986d49…`/138,042,735 B；kernel `#147`；实际装载 **0x87000000**（0x86000000 被 U-Boot LMB 拒绝）；G1 **91/91**、G2 **35/35**；mesh 真实 L2 + 0x9aaa **PASS**、0x89f1 **E**；macsec/ovpn 内核数据面 **PASS**、官方互通门 **E**（精确阶段留证）；G6 验证 boot **15/15**、write-sect 0/0、板卡 OFF、锁 FREE；台账 `8880507b…`→`139d74e4…`（+13 行，`WP12S11R10`）；报告 `docs/board/reports/board32_wp12c50/`）
+- 上一备料快照点（Boot #50 集成，服务器侧）
   （内核 `#147` `1d9d8c86…`/17,089,243 B + `mesh.ko` `f12cb6d7…`/320,992 B + `ovpn.ko` `e59b61cf…`/511,408 B + macsec `a985c919…`/454,456 B；组合 initrd `3383bcd4…`/120,927,380 B（1,578 成员）；FIT `c8986d49…`/138,042,735 B，装载基址 0x86000000；QEMU：模块顺序 12/12 + 0 符号错误、mesh 双客机数据面 4/5+5/5 + 0x9aaa 内核探针、ovpn selftest PASS、macsec open-encrypted + 0x88E5/0x88B5、merge gate 123/123 0 FAIL、最终 FIT loader-shim 精确地址整机 boot；`Module.symvers` 基线 `b2d2f7c8…`/565,219 B；零上板、板卡 OFF）
 - 上一快照点（Boot #49）：**bridge2 模块化上板**
   （生产 FIT `b4729890…`/133,886,483 B = 内核 `#146` `b73a1054…`/17,088,750 B（`CONFIG_BRIDGE=n`）+ 独立 `bridge2.ko` `1937f186…`/3,241,824 B（switch 之后装载）；`Module.symvers` 新基线 `00124fcf…`/565,007 B；G0 34/34、G1 83/83、G2 36/36；B-02 frame-types 矩阵 + PVC ACC_FRM + 哨兵 A/B、B-01/IF-07/SW-11/IT-BR-02 V1/V2×5/V5、C1/C2/C5、fp_bridge_active=1、PPP/monitor、C19（mode-0 silent + mode-1×2）全 PASS；G6 验证 boot `/export` 0/0、write-sect 0/0、板卡 OFF、锁 FREE；台账 → `WP12S11R7`）
@@ -35,6 +37,19 @@
 | **合计** | **1557** | **36,180,279** |
 
 文档分节：`docs/notes` 88、`docs/board` 997（含 board 报告）、`docs/campaign` 69、`docs/exemptions` 7、`docs/handoff` 4、`docs/recovery` 4、`docs/` 顶层 5。
+
+### 1.0 本次追加快照（Boot #50 上板验收，2026-12-06）
+
+| 文件 | 变更 | sha256 |
+|---|---|---|
+| `docs/board/reports/board32_wp12c50/wp12c50_board50_report.md` | **新增** Boot #50 板级验收报告 | `4bdb7ccb70c6d3c8ec1c953c8dd538c84631ad0c9dbbc045eb8b6f00e19be565` |
+| 同目录 `SHA256SUMS` / `SHA256SUMS.board50` | **新增** 293 文件文本证据清单（排除 tools 二进制/构建产物） | `90f9db7f551a2bda11a1e811ed391e2698869557a9d0f15294a018fcbe552cd8` |
+| 同目录证据树（G0/G1/G2/macsec/ovpn/mesh/G6 结果 JSON、串口、transcript） | **新增** Boot #50 全量文本证据 | 见 `SHA256SUMS.board50` |
+| 凭据脱敏 | 证据中一次性 ovpn 测试口令替换为 `password_REDACTED`（credscan 0 命中） | — |
+| 凭据扫描 | `sshpass -p`/`SSHPASS=`/`password=`/私钥头 0 命中；唯一 `token` 命中为内核 dmesg 的 "MPTCP token hash table" 假阳性 | — |
+| `docs/RESEARCH-STATE.md` | 更新 Boot #50 上板判定/§5.2/§6 | 见 `SHA256SUMS` |
+| `docs/board/BOARD_BOOT_LEDGER.md` | 追加 Boot #50 条目 | 见 `SHA256SUMS` |
+| `docs/campaign/ledger/results.jsonl` | 台账副本（1,465 行，batch `WP12S11R10`） | `139d74e47e73ac273a36946ceeb85f475b13ddc770d888333c1b2198d8b1e44d` |
 
 ### 1.0 本次追加快照（Boot #50 备料，2026-12-06）
 

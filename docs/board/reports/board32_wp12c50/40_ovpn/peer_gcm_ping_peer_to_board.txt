@@ -1,0 +1,12 @@
+echo PPING_BEGIN
+PPING_BEGIN
+root@OpenWrt:/etc/easy-rsa# ping -c 5 -W 2 192.168.98.2; echo PPING_RC=$?
+PING 192.168.98.2 (192.168.98.2): 56 data bytes
+echo PPING_END
+
+--- 192.168.98.2 ping statistics ---
+5 packets transmitted, 0 packets received, 100% packet loss
+PPING_RC=1
+root@OpenWrt:/etc/easy-rsa# echo PPING_END
+PPING_END
+root@OpenWrt:/etc/easy-rsa# 

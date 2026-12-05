@@ -1,0 +1,4 @@
+~ # PASS: PORT_DEL ret=0 errno=0
+PASS: IFACE_DEL ret=0 errno=0
+RESULT PASS: 0 failure(s)
+CLEANUP_END

@@ -1,0 +1,270 @@
+ 2026-11-18 12:13:35 interface,info lo link up
+ 2026-11-18 12:13:35 system,error,critical router was rebooted without proper shu
+tdown
+ 2026-11-18 12:13:36 interface,info lan2 link up
+ 2026-11-18 12:13:36 interface,info lan3 link up
+ 2026-11-18 12:13:36 system,error,critical open /dev/panics failed
+ 2026-11-18 12:13:37 interface,info ether3 link up
+ 2026-11-18 12:13:54 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:14:08 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:19:09 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:19:20 system,info address added by ssh:admin@192.168.50.112 (*2 = 
+/ip address add address=192.168.70.1/24 comment=b50-oob interface=ether3)
+ 2026-11-18 12:19:28 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:20:25 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:20:37 system,info address removed by ssh:admin@192.168.50.112/acti
+on:0 (/ip address remove *2)
+ 2026-11-18 12:20:37 system,info address added by ssh:admin@192.168.50.112 (*3 = 
+/ip address add address=192.168.70.1/24 comment=b50-oob interface=ether3)
+ 2026-11-18 12:20:44 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:20:56 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:21:15 system,info address removed by ssh:admin@192.168.50.112/acti
+on:1 (/ip address remove *3)
+ 2026-11-18 12:21:19 system,info address added by ssh:admin@192.168.50.112 (*4 = 
+/ip address add address=192.168.70.1/24 comment=b50-oob interface=ether3)
+ 2026-11-18 12:21:19 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:21:43 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:22:03 system,info address removed by ssh:admin@192.168.50.112/acti
+on:2 (/ip address remove *4)
+ 2026-11-18 12:22:07 system,info address added by ssh:admin@192.168.50.112 (*5 = 
+/ip address add address=192.168.70.1/24 comment=b50-oob interface=ether3)
+ 2026-11-18 12:22:07 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:23:43 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:23:53 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:24:46 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:24:56 system,info device added by ssh:admin@192.168.50.112 (*9 = /
+interface macsec add ckn=0102030405060708090A0B0C0D0E0F10 interface=ether3 name=
+b50ms)
+ 2026-11-18 12:26:00 system,info address added by ssh:admin@192.168.50.112 (*6 = 
+/ip address add address=192.168.71.1/24 comment=b50-macsec interface=b50ms)
+ 2026-11-18 12:26:37 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:29:01 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:29:11 system,info device removed by ssh:admin@192.168.50.112/actio
+n:0 (/interface macsec remove *9)
+ 2026-11-18 12:29:11 system,info device added by ssh:admin@192.168.50.112 (*A = /
+interface macsec add ckn=0102030405060708090A0B0C0D0E0F10 interface=ether3 name=
+b50ms)
+ 2026-11-18 12:30:22 system,info address added by ssh:admin@192.168.50.112 (*7 = 
+/ip address add address=192.168.71.1/24 comment=b50-macsec interface=b50ms)
+ 2026-11-18 12:31:28 system,info address removed by ssh:admin@192.168.50.112/acti
+on:1 (/ip address remove *6)
+ 2026-11-18 12:31:28 system,info address removed by ssh:admin@192.168.50.112/acti
+on:1 (/ip address remove *7)
+ 2026-11-18 12:31:28 system,info device removed by ssh:admin@192.168.50.112/actio
+n:2 (/interface macsec remove *A)
+ 2026-11-18 12:31:29 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:31:29 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:31:39 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:33:14 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:34:19 fetch,info Download from 192.168.70.2 FAILED: Connection ref
+used
+ 2026-11-18 12:35:19 fetch,info Download from 192.168.70.2 FAILED: Connection ref
+used
+ 2026-11-18 12:36:19 fetch,info Download from 192.168.70.2 FAILED: Connection ref
+used
+ 2026-11-18 12:39:24 fetch,info Download from 192.168.98.1 FAILED: Invalid argume
+nt
+ 2026-11-18 12:40:52 fetch,info Download from 192.168.70.2 FAILED: Connection ref
+used
+ 2026-11-18 12:41:52 fetch,info Download from 192.168.70.2 FAILED: Connection ref
+used
+ 2026-11-18 12:42:52 fetch,info Download from 192.168.70.2 FAILED: Connection ref
+used
+ 2026-11-18 12:45:57 fetch,info Download from 192.168.98.1 FAILED: Invalid argume
+nt
+ 2026-11-18 12:46:46 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:48:30 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:48:40 fetch,info Download from 192.168.70.2 FINISHED
+ 2026-11-18 12:49:41 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:50:11 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:51:16 fetch,info Download from 192.168.70.2 FINISHED
+ 2026-11-18 12:51:36 fetch,info Download from 192.168.70.2 FINISHED
+ 2026-11-18 12:51:56 fetch,info Download from 192.168.70.2 FAILED: Status 403, Fo
+rbidden
+ 2026-11-18 12:54:47 fetch,info Download from 192.168.98.1 FAILED: Invalid argume
+nt
+ 2026-11-18 12:56:15 fetch,info Download from 192.168.70.2 FINISHED
+ 2026-11-18 12:56:35 fetch,info Download from 192.168.70.2 FINISHED
+ 2026-11-18 12:56:55 fetch,info Download from 192.168.70.2 FAILED: Status 403, Fo
+rbidden
+ 2026-11-18 12:57:16 certificate,warning certificate exists: 7db66d5f06addb256aaa
+b8b36e99f00cc9d45177:b50ca:US:Fort-Funston:MyOrganizationalUnit:CA:SanFrancisco 
+rsa-size:2048 usage:0 valid:3650 skid:b426bfb74874560194ed5a102c26b35a29e0829b
+ 2026-11-18 12:57:16 certificate,warning certificate exists: 02:b50cli:US:Fort-Fu
+nston:MyOrganizationalUnit:CA:SanFrancisco rsa-size:2048 usage:40000001 valid:36
+50 skid:1fd78ea3866f0473e36614c0e7c58f4c3c77fd27
+ 2026-11-18 12:59:46 fetch,info Download from 192.168.98.1 FAILED: Invalid argume
+nt
+ 2026-11-18 13:00:35 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 13:01:54 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 13:02:04 fetch,info Download from 192.168.70.2 FINISHED
+ 2026-11-18 13:04:19 fetch,info Download from 192.168.98.1 FAILED: Invalid argume
+nt
+ 2026-11-18 13:04:20 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 13:04:35 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 13:04:46 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 13:05:06 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 13:05:36 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 13:05:36 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 13:06:06 script,error executing script from sshd failed, please check
+ it manually
+ 2026-11-18 13:06:06 script,error,debug (ssh-cmd:admin@192.168.50.112) action tim
+ed out - try again, if error continues contact MikroTik support and send a supou
+t file (13) (/interface/ovpn-client/add; line 1)
+ 2026-11-18 13:06:06 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 13:06:48 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 13:06:58 pppoe,ppp,info b50ppp: initializing...
+ 2026-11-18 13:06:58 pppoe,ppp,info b50ppp: connecting...
+ 2026-11-18 13:06:58 system,info device added by ssh:admin@192.168.50.112 (*11 = 
+/interface pppoe-client add disabled=no interface=lan3 name=b50ppp)
+ 2026-11-18 13:07:00 pppoe,ppp,info b50ppp: terminating...
+ 2026-11-18 13:07:01 pppoe,ppp,info b50ppp: disabled
+ 2026-11-18 13:07:01 system,info device removed by ssh:admin@192.168.50.112/actio
+n:0 (/interface pppoe-client remove *11)
+ 2026-11-18 13:07:01 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 13:07:12 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 13:08:49 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 13:09:28 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 13:09:39 pppoe,ppp,info b50ppp: initializing...
+ 2026-11-18 13:09:39 pppoe,ppp,info b50ppp: connecting...
+ 2026-11-18 13:09:39 system,info device added by ssh:admin@192.168.50.112 (*13 = 
+/interface pppoe-client add disabled=no interface=lan3 name=b50ppp)
+ 2026-11-18 13:09:41 pppoe,ppp,info b50ppp: terminating...
+ 2026-11-18 13:09:41 pppoe,ppp,info b50ppp: disabled
+ 2026-11-18 13:09:41 system,info device removed by ssh:admin@192.168.50.112/actio
+n:0 (/interface pppoe-client remove *13)
+ 2026-11-18 13:09:41 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 13:10:01 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 13:10:11 pppoe,ppp,info b50ppp: initializing...
+ 2026-11-18 13:10:11 pppoe,ppp,info b50ppp: connecting...
+ 2026-11-18 13:10:11 system,info device added by ssh:admin@192.168.50.112 (*14 = 
+/interface pppoe-client add disabled=no interface=lan3 name=b50ppp)
+ 2026-11-18 13:10:12 pppoe,ppp,info b50ppp: initializing...
+ 2026-11-18 13:10:12 pppoe,ppp,info b50ppp: connecting...
+ 2026-11-18 13:10:22 pppoe,ppp,info b50ppp: terminating... - disconnected
+ 2026-11-18 13:10:22 pppoe,ppp,info b50ppp: disconnected
+ 2026-11-18 13:10:22 pppoe,ppp,info b50ppp: initializing...
+ 2026-11-18 13:10:22 pppoe,ppp,info b50ppp: connecting...
+ 2026-11-18 13:10:32 pppoe,ppp,info b50ppp: terminating... - disconnected
+ 2026-11-18 13:10:32 pppoe,ppp,info b50ppp: disconnected
+ 2026-11-18 13:10:32 pppoe,ppp,info b50ppp: initializing...
+ 2026-11-18 13:10:32 pppoe,ppp,info b50ppp: connecting...
+ 2026-11-18 13:10:42 pppoe,ppp,info b50ppp: terminating... - disconnected
+ 2026-11-18 13:10:42 pppoe,ppp,info b50ppp: disconnected
+ 2026-11-18 13:10:43 pppoe,ppp,info b50ppp: initializing...
+ 2026-11-18 13:10:43 pppoe,ppp,info b50ppp: connecting...
+ 2026-11-18 13:10:53 pppoe,ppp,info b50ppp: terminating... - disconnected
+ 2026-11-18 13:10:53 pppoe,ppp,info b50ppp: disconnected
+ 2026-11-18 13:10:54 pppoe,ppp,info b50ppp: initializing...
+ 2026-11-18 13:10:54 pppoe,ppp,info b50ppp: connecting...
+ 2026-11-18 13:11:05 pppoe,ppp,info b50ppp: terminating... - disconnected
+ 2026-11-18 13:11:05 pppoe,ppp,info b50ppp: disconnected
+ 2026-11-18 13:11:08 pppoe,ppp,info b50ppp: initializing...
+ 2026-11-18 13:11:08 pppoe,ppp,info b50ppp: connecting...
+ 2026-11-18 13:11:18 pppoe,ppp,info b50ppp: terminating... - disconnected
+ 2026-11-18 13:11:18 pppoe,ppp,info b50ppp: disconnected
+ 2026-11-18 13:11:24 pppoe,ppp,info b50ppp: initializing...
+ 2026-11-18 13:11:24 pppoe,ppp,info b50ppp: connecting...
+ 2026-11-18 13:11:28 pppoe,ppp,info b50ppp: terminating...
+ 2026-11-18 13:11:28 pppoe,ppp,info b50ppp: disabled
+ 2026-11-18 13:11:28 system,info device removed by ssh:admin@192.168.50.112/actio
+n:1 (/interface pppoe-client remove *14)
+ 2026-11-18 13:11:29 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 13:11:57 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 13:13:30 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 13:13:49 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 13:13:59 system,info device added by ssh:admin@192.168.50.112 (*17 = 
+/interface ovpn-client add certificate=client.crt_0 connect-to=192.168.70.2 disa
+bled=yes name=b50oc user=":put \"###MK000001###\"")
+ 2026-11-18 13:15:47 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 13:16:15 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 13:16:25 system,info device removed by ssh:admin@192.168.50.112/actio
+n:0 (/interface ovpn-client remove *17)
+ 2026-11-18 13:17:26 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 13:17:56 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 13:18:07 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 13:18:24 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 13:20:08 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 13:20:58 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 13:21:09 system,info device added by ssh:admin@192.168.50.112 (*1A = 
+/interface mesh add name=b50ma)
+ 2026-11-18 13:21:09 system,info device added by ssh:admin@192.168.50.112 (*1B = 
+/interface mesh add name=b50mb)
+ 2026-11-18 13:21:09 system,info mesh port added by ssh:admin@192.168.50.112 (*80
+000001 = /interface mesh port add interface=lan2 mesh=b50ma)
+ 2026-11-18 13:21:09 system,info mesh port added by ssh:admin@192.168.50.112 (*80
+000002 = /interface mesh port add interface=lan3 mesh=b50mb)
+ 2026-11-18 13:21:11 system,info address added by ssh:admin@192.168.50.112 (*8 = 
+/ip address add address=192.168.111.1/24 comment=b50-mesh interface=b50ma)
+ 2026-11-18 13:21:11 system,info address added by ssh:admin@192.168.50.112 (*9 = 
+/ip address add address=192.168.111.2/24 comment=b50-mesh interface=b50mb)
+ 2026-11-18 13:21:11 system,info pool b50pool added by ssh:admin@192.168.50.112 (
+*1 = /ip pool add name=b50pool ranges=192.168.111.100-192.168.111.110)
+ 2026-11-18 13:21:11 system,info dhcp server b50ds added by ssh:admin@192.168.50.
+112 (*1 = /ip dhcp-server add address-pool=b50pool disabled=no interface=b50mb n
+ame=b50ds)
+ 2026-11-18 13:21:12 system,info dhcp network added by ssh:admin@192.168.50.112 (
+*1 = /ip dhcp-server network add address=192.168.111.0/24 dns-server=192.168.111
+.2 gateway=192.168.111.2)
+ 2026-11-18 13:21:14 system,info item changed by ssh:admin@192.168.50.112 (/tool 
+sniffer set file-name=b50m_discover.pcap filter-interface=lan2 memory-limit=1024
+KiB)
+ 2026-11-18 13:21:14 system,info dhcp client added by ssh:admin@192.168.50.112 (*
+1 = /ip dhcp-client add add-default-route=no disabled=no interface=b50ma)
+ 2026-11-18 13:21:15 dhcp,info b50ds assigned 192.168.111.110 for 02:DD:57:D4:B6:
+A2 ax3-lab
+ 2026-11-18 13:21:15 dhcp,info client1 on b50ma got IP address 192.168.111.110
+ 2026-11-18 13:21:28 system,info item changed by ssh:admin@192.168.50.112 (/tool 
+sniffer set file-name=b50m_offer.pcap filter-interface=lan3 memory-limit=1024KiB
+)

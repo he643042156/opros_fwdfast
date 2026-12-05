@@ -1,0 +1,162 @@
+{
+  "initrd": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/mom_impl/integration/fit/initrd-boot50-k147-mesh-ovpn-macsec.cpio",
+  "members_total": 1579,
+  "expected": {
+    "lib/modules/6.18.60/mesh.ko": {
+      "present": true,
+      "sha256": "f12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4",
+      "size": 320992,
+      "mode": "100644",
+      "match": true
+    },
+    "ros/lib/modules/6.18.60/mesh.ko": {
+      "present": true,
+      "sha256": "f12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4",
+      "size": 320992,
+      "mode": "100644",
+      "match": true
+    },
+    "lib/modules/6.18.60/misc/ovpn.ko": {
+      "present": true,
+      "sha256": "e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141",
+      "size": 511408,
+      "mode": "100644",
+      "match": true
+    },
+    "ros/lib/modules/6.18.60/misc/ovpn.ko": {
+      "present": true,
+      "sha256": "e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141",
+      "size": 511408,
+      "mode": "100644",
+      "match": true
+    },
+    "lib/modules/6.18.60/kernel/drivers/net/macsec.ko": {
+      "present": true,
+      "sha256": "a985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd",
+      "size": 454456,
+      "mode": "100644",
+      "match": true
+    },
+    "ros/lib/modules/6.18.60/kernel/drivers/net/macsec.ko": {
+      "present": true,
+      "sha256": "a985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd",
+      "size": 454456,
+      "mode": "100644",
+      "match": true
+    },
+    "ros/macsec.ko": {
+      "present": true,
+      "sha256": "a985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd",
+      "size": 454456,
+      "mode": "100644",
+      "match": true
+    },
+    "ros/lib/macsec_probe": {
+      "present": true,
+      "sha256": "12caae0dc19204d2d8932817ce701290a463c6d0a2575cb8f4db3785fad685c9",
+      "size": 408904,
+      "mode": "100755",
+      "match": true
+    },
+    "ros/lib/ovpn_selftest": {
+      "present": true,
+      "sha256": "e5fc4a6ecc46cfff39207073a5253c90fda0d382ceff96aa7719dc0153691389",
+      "size": 308728,
+      "mode": "100755",
+      "match": true
+    },
+    "ros/lib/mesh_probe": {
+      "present": true,
+      "sha256": "c68031567b1a86f8477a5e6271daa419861da56b1973899e5c9f4f2e584e432d",
+      "size": 408520,
+      "mode": "100755",
+      "match": true
+    },
+    "ros/packet_hook.ko": {
+      "present": true,
+      "sha256": "315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e",
+      "size": 1308744,
+      "mode": "100664",
+      "match": true
+    },
+    "ros/lib/modules/6.18.60/drivers/net/packet_hook.ko": {
+      "present": true,
+      "sha256": "315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e",
+      "size": 1308744,
+      "mode": "100664",
+      "match": true
+    },
+    "ros/bridge2.ko": {
+      "present": true,
+      "sha256": "1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027",
+      "size": 3241824,
+      "mode": "100644",
+      "match": true
+    },
+    "ros/lib/modules/6.18.60/net/bridge/bridge2.ko": {
+      "present": true,
+      "sha256": "1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027",
+      "size": 3241824,
+      "mode": "100644",
+      "match": true
+    },
+    "ros/en7581_fp.ko": {
+      "present": true,
+      "sha256": "9b87d899dc4f8bf8e383cb7db14ea0dd5f8aa4edf1cc3c73599b973f1eaa6450",
+      "size": 1359848,
+      "mode": "100664",
+      "match": true
+    },
+    "ros/switch.ko": {
+      "present": true,
+      "sha256": "678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039",
+      "size": 549336,
+      "mode": "100664",
+      "match": true
+    },
+    "ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko": {
+      "present": true,
+      "sha256": "f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac",
+      "size": 1280216,
+      "mode": "100664",
+      "match": true
+    },
+    "ros/lib/modules/5.6.3/kernel/drivers/net/bonding/bonding.ko": {
+      "present": true,
+      "sha256": "a316a3a964025f60ca383b0ba3c5471d6425171259e4ce402932f3c31132b42c",
+      "size": 164416,
+      "mode": "100644",
+      "match": true
+    },
+    "lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko": {
+      "present": true,
+      "sha256": "6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb",
+      "size": 556816,
+      "mode": "100644",
+      "match": true
+    },
+    "ros/lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko": {
+      "present": true,
+      "sha256": "6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb",
+      "size": 556816,
+      "mode": "100664",
+      "match": true
+    },
+    "ros/bndl/ppp/lib/modules/5.6.3/kernel/drivers/net/ppp/ppp_generic.ko": {
+      "present": true,
+      "sha256": "970e0d3458c031ec76b51b666649e9f87cf9656fc8a57201cedcbdd910d0e77c",
+      "size": 44440,
+      "mode": "100644",
+      "match": true
+    },
+    "ros/nova/lib/console/1073741824.mem": {
+      "present": true,
+      "sha256": "5a566ab8d959db12f317ed55a3b80462d2e18b94ac044a50f45b2f7619200b13",
+      "size": 2162712,
+      "mode": "100755",
+      "match": true
+    }
+  },
+  "errors": [],
+  "verdict": "PASS"
+}

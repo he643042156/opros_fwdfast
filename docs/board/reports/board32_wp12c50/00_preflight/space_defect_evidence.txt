@@ -1,0 +1,88 @@
+=== Boot #50 attempt A (0x87000000) userspace space defect ===
+Sat Dec  5 07:13:16 PM UTC 2026
+--- serial boot section (GC/cfg store/console db) ---
+mtd1: 10000000 00020000 "all_flash"
+mtd2: 00020000 00020000 "bl2"
+mtd3: 0ffe0000 00020000 "ubi"
+compat: MBR image written to /dev/mtd2
+compat: mtdblock2 size 131072
+compat: cannot open ELF
+compat: console db not patched (open failed)
+compat: no /trace.so
+compat: /nova/bin/loader: magic=7f454c46 class=1 machine=40 type=2
+compat: netfilter extensions preloaded
+compat: bg /nova/bin/sstore
+GCCHECK: forcing GC, junk 5746 free 0
+GC! junk=5746, sz=18440
+run
+GC STEP 1 chunks=2
+writev: No space left on device
+GC ERROR: not enough space!
+GC STEP 1 chunks=2
+writev: No space left on device
+GC ERROR: not enough space!
+GC STEP 1 chunks=2
+writev: No space left on device
+GC ERROR: not enough space!
+GC STEP 1 chunks=2
+writev: No space left on device
+GC ERROR: not enough space!
+GC STEP 1 chunks=2
+writev: No space left on device
+GC ERROR: not enough space!
+[   12.351519] skb_bin: max frame length 2112
+[   12.357329] en7581_fp 1fb50000.ethernet: QDMA0 started: 32 RX rings, 4 TX rings, RX slot capacity 1664 B
+[   12.367262] eth4: phy reg access: 61080ns
+[   12.371268] eth4: phy already enabled
+compat: using netdev from ros.netif
+compat: keeping kernel netdev name
+compat: netdev default route failed
+compat: netdev eth4 192.168.50.136 netmask 255.255.255.0 gw 192.168.50.1
+compat: storereg ready
+compat: bg /nova/bin/mode
+GC STEP 1 chunks=2
+writev: No space left on device
+GC ERROR: not enough space!
+rosmode:1 wr 157
+writev: No space left on device
+Logger: connect: No such file or directory
+Logger: connect: No such file or directory
+ERROR: not enough storage space available (errno -28)
+cfg store ERROR
+compat: bg /nova/bin/crossfig
+crossfig will upgrade version 6 configuration
+net/vrf:0 wr 0
+writev: No space left on device
+Logger: connect: No such file or directory
+ERROR: not enough storage space available (errno -28)
+cfg store ERROR
+net/vrf:-2 wr 0
+writev: No space left on device
+Logger: connect: No such file or directory
+ERROR: not enough storage space available (errno -28)
+cfg store ERROR
+r5/routing/ubgp/cfg:1 wr 0
+writev: No space left on device
+Logger: connect: No such file or directory
+ERROR: not enough storage space available (errno -28)
+cfg store ERROR
+GC STEP 1 chunks=2
+writev: No space left on device
+GC ERROR: not enough space!
+net/vrf:-2 wr 15
+writev: No space left on device
+Logger: connect: No such file or directory
+ERROR: not enough storage space available (errno -28)
+cfg store ERROR
+v6 filter store empty
+objs::load: /nova/store/mpls/instance ordered 0
+  does not exist
+--- df/ps at diagnosis time ---
+rootfs 150812k used 150812k avail 0 (100%)
+ps: only /nova/bin/sstore and /nova/bin/loader survived; mode/crossfig exited
+--- after freeing /ros/lib/modules/5.6.3 + bndl 5.6.3 ---
+df: 139052 used, 11760 avail (92%)
+manual chroot mode: ERROR: ROSMode::save failed (exited)
+manual crossfig: completed upgrade; menu still bad command name ipv6
+--- Boot #49 comparison ---
+B49 console_db_not_patched=1 GC_ERROR=0 cfg_store_ERROR=0; ipv6 settings line present in B49 G2 export

@@ -1,0 +1,146 @@
+action timed out - try again, if error continues contact MikroTik support and sen
+d a supout file (13)
+
+
+
+
+[admin@ax3-lab] >                                                              
+[admin@ax3-lab] > :put "###MK000044###"
+[admin@ax3-lab] > :put "###MK000044###"
+
+###MK000044###
+
+
+
+
+[admin@ax3-lab] >                                                              
+[admin@ax3-lab] > :put "###MK000044###"
+[admin@ax3-lab] > :put "###MK000044###"
+
+###MK000044###
+
+
+
+
+[admin@ax3-lab] >                                                              
+[admin@ax3-lab] > /log print without-paging
+[admin@ax3-lab] > /log print without-paging
+
+ 2026-11-18 12:13:35 interface,info lo link up
+ 2026-11-18 12:13:35 system,error,critical router was rebooted without proper shu
+tdown
+ 2026-11-18 12:13:36 interface,info lan2 link up
+ 2026-11-18 12:13:36 interface,info lan3 link up
+ 2026-11-18 12:13:36 system,error,critical open /dev/panics failed
+ 2026-11-18 12:13:37 interface,info ether3 link up
+ 2026-11-18 12:13:54 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:14:08 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:19:09 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:19:20 system,info address added by ssh:admin@192.168.50.112 (*2 = 
+/ip address add address=192.168.70.1/24 comment=b50-oob interface=ether3)
+ 2026-11-18 12:19:28 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:20:25 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:20:37 system,info address removed by ssh:admin@192.168.50.112/acti
+on:0 (/ip address remove *2)
+ 2026-11-18 12:20:37 system,info address added by ssh:admin@192.168.50.112 (*3 = 
+/ip address add address=192.168.70.1/24 comment=b50-oob interface=ether3)
+ 2026-11-18 12:20:44 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:20:56 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:21:15 system,info address removed by ssh:admin@192.168.50.112/acti
+on:1 (/ip address remove *3)
+ 2026-11-18 12:21:19 system,info address added by ssh:admin@192.168.50.112 (*4 = 
+/ip address add address=192.168.70.1/24 comment=b50-oob interface=ether3)
+ 2026-11-18 12:21:19 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:21:43 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:22:03 system,info address removed by ssh:admin@192.168.50.112/acti
+on:2 (/ip address remove *4)
+ 2026-11-18 12:22:07 system,info address added by ssh:admin@192.168.50.112 (*5 = 
+/ip address add address=192.168.70.1/24 comment=b50-oob interface=ether3)
+ 2026-11-18 12:22:07 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:23:43 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:23:53 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:24:46 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:24:56 system,info device added by ssh:admin@192.168.50.112 (*9 = /
+interface macsec add ckn=0102030405060708090A0B0C0D0E0F10 interface=ether3 name=
+b50ms)
+ 2026-11-18 12:26:00 system,info address added by ssh:admin@192.168.50.112 (*6 = 
+/ip address add address=192.168.71.1/24 comment=b50-macsec interface=b50ms)
+ 2026-11-18 12:26:37 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:29:01 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:29:11 system,info device removed by ssh:admin@192.168.50.112/actio
+n:0 (/interface macsec remove *9)
+ 2026-11-18 12:29:11 system,info device added by ssh:admin@192.168.50.112 (*A = /
+interface macsec add ckn=0102030405060708090A0B0C0D0E0F10 interface=ether3 name=
+b50ms)
+ 2026-11-18 12:30:22 system,info address added by ssh:admin@192.168.50.112 (*7 = 
+/ip address add address=192.168.71.1/24 comment=b50-macsec interface=b50ms)
+ 2026-11-18 12:31:28 system,info address removed by ssh:admin@192.168.50.112/acti
+on:1 (/ip address remove *6)
+ 2026-11-18 12:31:28 system,info address removed by ssh:admin@192.168.50.112/acti
+on:1 (/ip address remove *7)
+ 2026-11-18 12:31:28 system,info device removed by ssh:admin@192.168.50.112/actio
+n:2 (/interface macsec remove *A)
+ 2026-11-18 12:31:29 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:31:29 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:31:39 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:33:14 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:34:19 fetch,info Download from 192.168.70.2 FAILED: Connection ref
+used
+ 2026-11-18 12:35:19 fetch,info Download from 192.168.70.2 FAILED: Connection ref
+used
+ 2026-11-18 12:36:19 fetch,info Download from 192.168.70.2 FAILED: Connection ref
+used
+ 2026-11-18 12:39:24 fetch,info Download from 192.168.98.1 FAILED: Invalid argume
+nt
+ 2026-11-18 12:40:52 fetch,info Download from 192.168.70.2 FAILED: Connection ref
+used
+ 2026-11-18 12:41:52 fetch,info Download from 192.168.70.2 FAILED: Connection ref
+used
+ 2026-11-18 12:42:52 fetch,info Download from 192.168.70.2 FAILED: Connection ref
+used
+ 2026-11-18 12:45:57 fetch,info Download from 192.168.98.1 FAILED: Invalid argume
+nt
+ 2026-11-18 12:46:46 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:48:30 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:48:40 fetch,info Download from 192.168.70.2 FINISHED
+ 2026-11-18 12:49:41 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:50:11 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:51:16 fetch,info Download from 192.168.70.2 FINISHED
+ 2026-11-18 12:51:36 fetch,info Download from 192.168.70.2 FINISHED
+ 2026-11-18 12:51:56 fetch,info Download from 192.168.70.2 FAILED: Status 403, Fo
+rbidden
+ 2026-11-18 12:54:47 fetch,info Download from 192.168.98.1 FAILED: Invalid argume
+nt
+ 2026-11-18 12:56:15 fetch,info Download from 192.168.70.2 FINISHED
+ 2026-11-18 12:56:35 fetch,info Download from 192.168.70.2 FINISHED
+ 2026-11-18 12:56:55 fetch,info Download from 192.168.70.2 FAILED: Status 403, Fo
+rbidden
+ 2026-11-18 12:57:16 certificate,warning certificate exists: 7db66d5f06addb256aaa
+b8b36e99f00cc9d45177:b50ca:US:Fort-Funston:MyOrganizationalUnit:CA:SanFrancisco 
+rsa-size:2048 usage:0 valid:3650 skid:b426bfb74874560194ed5a102c26b35a29e0829b
+ 2026-11-18 12:57:16 certificate,warning certificate exists: 02:b50cli:US:Fort-Fu
+nston:MyOrganizationalUnit:CA:SanFrancisco rsa-size:2048 usage:40000001 valid:36
+50 skid:1fd78ea3866f0473e36614c0e7c58f4c3c77fd27

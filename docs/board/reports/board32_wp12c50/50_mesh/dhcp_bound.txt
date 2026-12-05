@@ -1,0 +1,14 @@
+0  name="client1" interface=b50ma add-default-route=no
+   default-route-tables=default check-gateway=none use-peer-dns=yes
+   use-peer-ntp=yes allow-reconfigure=no use-broadcast=both
+   dhcp-options=hostname,clientid status=bound address=192.168.111.110/24
+   gateway=192.168.111.2 dhcp-server=192.168.111.2 primary-dns=192.168.111.2
+   expires-after=29m48s
+Flags: D - DYNAMIC
+0  D address=192.168.111.110 mac-address=02:DD:57:D4:B6:A2
+     client-id="1:2:dd:57:d4:b6:a2" address-lists="" server=b50ds
+     dhcp-option="" agent-circuit-id="" agent-remote-id="" status=bound
+     expires-after=29m48s last-seen=12s age=12s active-address=192.168.111.110
+     active-mac-address=02:DD:57:D4:B6:A2 active-client-id="1:2:dd:57:d4:b6:a2"
+     active-server=b50ds active-agent-circuit-id="" active-agent-remote-id=""
+     host-name="ax3-lab"

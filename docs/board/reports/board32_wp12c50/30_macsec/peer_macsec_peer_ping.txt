@@ -1,0 +1,9 @@
+echo PPING_BEGIN
+PPING_BEGIN
+root@OpenWrt:/etc/easy-rsa# ping -c 5 -W 2 192.168.71.1; echo PPING_RC=$?
+PING 192.168.71.1 (192.168.71.1): 56 data bytes
+ping: sendto: Network unreachable
+PPING_RC=1
+root@OpenWrt:/etc/easy-rsa# echo PPING_END
+PPING_END
+root@OpenWrt:/etc/easy-rsa# 

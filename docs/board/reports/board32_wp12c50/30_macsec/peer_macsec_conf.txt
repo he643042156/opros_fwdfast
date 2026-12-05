@@ -1,0 +1,24 @@
+echo CONF_BEGIN
+CONF_BEGIN
+root@OpenWrt:/etc/easy-rsa# printf 'ctrl_interface=/var/run/wpa_supplicant-macse
+
+c-eth4\neapol_version=3\nap_scan=0\nnetwork={\nkey_mgmt=NONE\nmka_cak=0011223344
+
+5566778899aabbccddeeff\nmka_ckn=0102030405060708090a0b0c0d0e0f10\nmacsec_policy=
+
+1\nmka_priority=0\n}\n' > /var/run/wpa_supplicant-macsec-eth4.conf; cat /var/run
+
+/wpa_supplicant-macsec-eth4.conf
+ctrl_interface=/var/run/wpa_supplicant-macsec-eth4
+eapol_version=3
+ap_scan=0
+network={
+key_mgmt=NONE
+mka_cak=00112233445566778899aabbccddeeff
+mka_ckn=0102030405060708090a0b0c0d0e0f10
+macsec_policy=1
+mka_priority=0
+}
+root@OpenWrt:/etc/easy-rsa# echo CONF_END
+CONF_END
+root@OpenWrt:/etc/easy-rsa# 

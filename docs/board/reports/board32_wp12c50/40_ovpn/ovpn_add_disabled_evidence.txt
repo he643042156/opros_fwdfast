@@ -1,0 +1,9 @@
+ADD_ERR=None
+ADD_OUT='user:                                                                          '
+PRINT:
+Flags: X - DISABLED
+0  X name="b50oc" mac-address=FE:DE:74:52:41:CE max-mtu=1500
+     connect-to=192.168.70.2 port=1194 mode=ip protocol=tcp
+     user=":put "###MK000002###"" profile=default certificate=client.crt_0
+     verify-server-certificate=no tls-version=any auth=sha1 cipher=blowfish128
+     use-peer-dns=yes add-default-route=no route-nopull=no

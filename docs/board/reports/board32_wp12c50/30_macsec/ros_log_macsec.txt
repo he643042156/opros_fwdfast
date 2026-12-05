@@ -1,0 +1,63 @@
+ 2026-11-18 12:13:35 interface,info lo link up
+ 2026-11-18 12:13:35 system,error,critical router was rebooted without proper shu
+tdown
+ 2026-11-18 12:13:36 interface,info lan2 link up
+ 2026-11-18 12:13:36 interface,info lan3 link up
+ 2026-11-18 12:13:36 system,error,critical open /dev/panics failed
+ 2026-11-18 12:13:37 interface,info ether3 link up
+ 2026-11-18 12:13:54 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:14:08 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:19:09 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:19:20 system,info address added by ssh:admin@192.168.50.112 (*2 = 
+/ip address add address=192.168.70.1/24 comment=b50-oob interface=ether3)
+ 2026-11-18 12:19:28 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:20:25 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:20:37 system,info address removed by ssh:admin@192.168.50.112/acti
+on:0 (/ip address remove *2)
+ 2026-11-18 12:20:37 system,info address added by ssh:admin@192.168.50.112 (*3 = 
+/ip address add address=192.168.70.1/24 comment=b50-oob interface=ether3)
+ 2026-11-18 12:20:44 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:20:56 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:21:15 system,info address removed by ssh:admin@192.168.50.112/acti
+on:1 (/ip address remove *3)
+ 2026-11-18 12:21:19 system,info address added by ssh:admin@192.168.50.112 (*4 = 
+/ip address add address=192.168.70.1/24 comment=b50-oob interface=ether3)
+ 2026-11-18 12:21:19 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:21:43 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:22:03 system,info address removed by ssh:admin@192.168.50.112/acti
+on:2 (/ip address remove *4)
+ 2026-11-18 12:22:07 system,info address added by ssh:admin@192.168.50.112 (*5 = 
+/ip address add address=192.168.70.1/24 comment=b50-oob interface=ether3)
+ 2026-11-18 12:22:07 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:23:43 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:23:53 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:24:46 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:24:56 system,info device added by ssh:admin@192.168.50.112 (*9 = /
+interface macsec add ckn=0102030405060708090A0B0C0D0E0F10 interface=ether3 name=
+b50ms)
+ 2026-11-18 12:26:00 system,info address added by ssh:admin@192.168.50.112 (*6 = 
+/ip address add address=192.168.71.1/24 comment=b50-macsec interface=b50ms)
+ 2026-11-18 12:26:37 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:29:01 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:29:11 system,info device removed by ssh:admin@192.168.50.112/actio
+n:0 (/interface macsec remove *9)
+ 2026-11-18 12:29:11 system,info device added by ssh:admin@192.168.50.112 (*A = /
+interface macsec add ckn=0102030405060708090A0B0C0D0E0F10 interface=ether3 name=
+b50ms)
+ 2026-11-18 12:30:22 system,info address added by ssh:admin@192.168.50.112 (*7 = 
+/ip address add address=192.168.71.1/24 comment=b50-macsec interface=b50ms)

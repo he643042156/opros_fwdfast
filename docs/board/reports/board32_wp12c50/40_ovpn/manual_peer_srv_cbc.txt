@@ -1,0 +1,17 @@
+killall openvpn 2>/dev/null; sleep 1
+root@OpenWrt:/etc/easy-rsa# /usr/sbin/openvpn --config /etc/openvpn/b50/b50srv.c
+
+onf > /tmp/b50_ovpn.log 2>&1 & echo PID=$!
+PID=25638
+root@OpenWrt:/etc/easy-rsa# sleep 3; ps | grep /usr/sbin/openvpn | grep -v grep;
+
+ tail -6 /tmp/b50_ovpn.log; echo SRV_DONE
+25638 root      3404 S    /usr/sbin/openvpn --config /etc/openvpn/b50/b50srv.c
+Sat Dec  5 20:12:32 2026 us=521201 Socket Buffers: R=[163840->163840] S=[163840->163840]
+Sat Dec  5 20:12:32 2026 us=521325 UDPv4 link local (bound): [AF_INET]192.168.70.2:1194
+Sat Dec  5 20:12:32 2026 us=521437 UDPv4 link remote: [AF_UNSPEC]
+Sat Dec  5 20:12:32 2026 us=521562 MULTI: multi_init called, r=256 v=256
+Sat Dec  5 20:12:32 2026 us=521795 IFCONFIG POOL: base=192.168.98.2 size=252, ipv6=0
+Sat Dec  5 20:12:32 2026 us=522063 Initialization Sequence Completed
+SRV_DONE
+root@OpenWrt:/etc/easy-rsa# 

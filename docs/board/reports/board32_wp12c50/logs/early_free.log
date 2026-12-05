@@ -1,0 +1,6 @@
+03:13:51 EARLY_FREE_START utc=2026-12-05T19:13:51Z
+03:13:53 board_down_confirmed after 1.9s
+03:15:17 dbgsh_port_open after 85.7s
+03:15:17 attempt=0 err=None out='~ # rootfs                  150812    139052     11760  92% /\nEF_END'
+03:15:17 FREED avail_kb=11760 at 85.7s after watcher start
+03:15:25 EARLY_FREE_DONE freed=True utc=2026-12-05T19:15:25Z

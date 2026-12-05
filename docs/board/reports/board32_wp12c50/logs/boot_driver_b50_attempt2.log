@@ -1,0 +1,14 @@
+EV prompt_confirmed
+EV CMD setenv serverip 192.168.50.112
+EV CMD setenv ipaddr 192.168.50.135
+EV CMD setenv netmask 255.255.255.0
+EV CMD setenv gatewayip 192.168.50.1
+EV CMD setenv bootargs "console=ttyS0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k
+EV loadaddr=0x87000000
+EV CMD tftpboot 0x87000000 xg-md/xg-md-fwdfast-p0-wp12s11r10-boot50.itb
+EV tftp_fit_ok
+EV tftp_bytes=138042735
+EV CMD bootm 0x87000000
+EV bootm_sent_drain_330s
+EV drain_done
+DONE size=144691 rc=0

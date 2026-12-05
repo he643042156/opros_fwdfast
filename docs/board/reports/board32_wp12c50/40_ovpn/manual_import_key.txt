@@ -1,0 +1,5 @@
+     certificates-imported: 0
+     private-keys-imported: 1
+            files-imported: 1
+       decryption-failures: 0
+  keys-with-no-certificate: 0

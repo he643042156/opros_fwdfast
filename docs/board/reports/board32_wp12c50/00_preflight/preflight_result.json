@@ -1,0 +1,224 @@
+{
+ "utc": "2026-12-05T18:54:21Z",
+ "checks": {
+  "external_lock_held": {
+   "ok": true,
+   "detail": "flock -n probe"
+  },
+  "external_lock_holder_alive": {
+   "ok": true,
+   "detail": "pid=3617964"
+  },
+  "board_136_powered_off_ping_loss": {
+   "ok": true,
+   "detail": "['--- 192.168.50.136 ping statistics ---', '2 packets transmitted, 0 received, 100% packet loss, time 1055ms']"
+  },
+  "uboot_135_powered_off_ping_loss": {
+   "ok": true,
+   "detail": "['--- 192.168.50.135 ping statistics ---', '2 packets transmitted, 0 received, 100% packet loss, time 1002ms']"
+  },
+  "relay_C001_reply_c1": {
+   "ok": true,
+   "detail": "action=query wrote=2 len=13 hex=c1100000000100000000000000"
+  },
+  "relay_reply_13b": {
+   "ok": true,
+   "detail": "c1100000000100000000000000"
+  },
+  "relay_state_powered_off": {
+   "ok": true,
+   "detail": "c1100000000100000000000000"
+  },
+  "itb_sha_c8986d49": {
+   "ok": true,
+   "detail": "c8986d491a6a97aba83a8091082dcb890303e9eff5f4ecdfb68268481e0317b8 size=138042735"
+  },
+  "itb_size_138042735": {
+   "ok": true,
+   "detail": "138042735"
+  },
+  "loadaddr_0x86000000_fit_below_fdt": {
+   "ok": true,
+   "detail": "fit_end=0x8E3A5D6F fdt=0x8FC00000 margin=25535121"
+  },
+  "loadaddr_kernel_end_below_fit_base": {
+   "ok": true,
+   "detail": "kernel_end=0x84850000 base=0x86000000 margin=24838144"
+  },
+  "fit_members_kernel_1d9d8c86": {
+   "ok": true,
+   "detail": "{'size': 17089243, 'sha256': '1d9d8c86f71ce388c4511e8d8bf58f4e6eda9c73440a627c724d943cc1dc25a5', 'expected': '1d9d8c86f71ce388c4511e8d8bf58f4e6eda9c73440a627c724d943cc1dc25a5', 'match': True}"
+  },
+  "fit_members_fdt_83ba0217": {
+   "ok": true,
+   "detail": "{'size': 24293, 'sha256': '83ba0217c931c0115f9da549663cd678ee8fff9b0731c7c9ff303ab7d76f7d08', 'expected': '83ba0217c931c0115f9da549663cd678ee8fff9b0731c7c9ff303ab7d76f7d08', 'match': True}"
+  },
+  "fit_members_ramdisk_3383bcd4": {
+   "ok": true,
+   "detail": "{'size': 120927380, 'sha256': '3383bcd4a9a37e88d4ffe4e3fc2a2bc9728ba645d0ee45e2f84e5eb3dc9624b7', 'expected': '3383bcd4a9a37e88d4ffe4e3fc2a2bc9728ba645d0ee45e2f84e5eb3dc9624b7', 'match': True}"
+  },
+  "fit_member_proof_verdict": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "initrd_mesh_lib": {
+   "ok": true,
+   "detail": "{'present': True, 'sha256': 'f12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4', 'size': 320992, 'mode': '100644', 'match': True}"
+  },
+  "initrd_mesh_ros": {
+   "ok": true,
+   "detail": "{'present': True, 'sha256': 'f12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4', 'size': 320992, 'mode': '100644', 'match': True}"
+  },
+  "initrd_ovpn_lib": {
+   "ok": true,
+   "detail": "{'present': True, 'sha256': 'e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141', 'size': 511408, 'mode': '100644', 'match': True}"
+  },
+  "initrd_ovpn_ros": {
+   "ok": true,
+   "detail": "{'present': True, 'sha256': 'e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141', 'size': 511408, 'mode': '100644', 'match': True}"
+  },
+  "initrd_macsec_lib": {
+   "ok": true,
+   "detail": "{'present': True, 'sha256': 'a985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd', 'size': 454456, 'mode': '100644', 'match': True}"
+  },
+  "initrd_macsec_ros": {
+   "ok": true,
+   "detail": "{'present': True, 'sha256': 'a985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd', 'size': 454456, 'mode': '100644', 'match': True}"
+  },
+  "initrd_macsec_rosroot": {
+   "ok": true,
+   "detail": "{'present': True, 'sha256': 'a985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd', 'size': 454456, 'mode': '100644', 'match': True}"
+  },
+  "initrd_mesh_probe": {
+   "ok": true,
+   "detail": "{'present': True, 'sha256': 'c68031567b1a86f8477a5e6271daa419861da56b1973899e5c9f4f2e584e432d', 'size': 408520, 'mode': '100755', 'match': True}"
+  },
+  "initrd_ovpn_selftest": {
+   "ok": true,
+   "detail": "{'present': True, 'sha256': 'e5fc4a6ecc46cfff39207073a5253c90fda0d382ceff96aa7719dc0153691389', 'size': 308728, 'mode': '100755', 'match': True}"
+  },
+  "initrd_macsec_probe": {
+   "ok": true,
+   "detail": "{'present': True, 'sha256': '12caae0dc19204d2d8932817ce701290a463c6d0a2575cb8f4db3785fad685c9', 'size': 408904, 'mode': '100755', 'match': True}"
+  },
+  "initrd_member_proof_verdict": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "host_image_k147": {
+   "ok": true,
+   "detail": "1d9d8c86f71ce388c4511e8d8bf58f4e6eda9c73440a627c724d943cc1dc25a5 size=17089243"
+  },
+  "host_image_size": {
+   "ok": true,
+   "detail": "17089243"
+  },
+  "host_symvers_b2d2f7c8": {
+   "ok": true,
+   "detail": "b2d2f7c81da1dc42e8ec57c07081a56504f136dcf1211a874a24f853e3b2754b size=565219"
+  },
+  "host_symvers_size_565219": {
+   "ok": true,
+   "detail": "565219"
+  },
+  "mesh_ko_src_sha": {
+   "ok": true,
+   "detail": "f12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4 size=320992"
+  },
+  "mesh_ko_src_size": {
+   "ok": true,
+   "detail": "320992"
+  },
+  "ovpn_ko_src_sha": {
+   "ok": true,
+   "detail": "e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141 size=511408"
+  },
+  "ovpn_ko_src_size": {
+   "ok": true,
+   "detail": "511408"
+  },
+  "macsec_ko_src_sha": {
+   "ok": true,
+   "detail": "a985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd size=454456"
+  },
+  "macsec_ko_src_size": {
+   "ok": true,
+   "detail": "454456"
+  },
+  "bootargs_file_present": {
+   "ok": true,
+   "detail": "/home/free/real/wp11/wp12a_bootargs_b49.txt"
+  },
+  "bootargs_bridge2_after_switch": {
+   "ok": true,
+   "detail": "console=ttyS0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.ueventinject=1 ros.netif=eth4 ros.cpuhide=1 ros.norename=1 ros.dbgsh=2222 ros.ip=192.168.50.136 ros.netmask=255.255.255.0 ros.gw"
+  },
+  "bootargs_no_new_modules_in_insmod": {
+   "ok": true,
+   "detail": "mesh/ovpn/macsec loaded by daemons, not ros.insmod"
+  },
+  "bootargs_insmod_19_modules": {
+   "ok": true,
+   "detail": "/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/air_en8811h.ko,/en7581_fp.ko,/xt_misc.ko,/cls_linear.ko,/cls_fw.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/portinfo.ko,/ipip.ko,/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/imq.ko ros.kroute=192.168.70.0/24,192.168.77.0/24,192.168.99"
+  },
+  "no_competing_boot_driver": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_console_responds": {
+   "ok": true,
+   "detail": "rc=0"
+  },
+  "peer_wpa_supplicant_macsec": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_openvpn_247": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_tcpdump": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_base64": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_iptables": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_tun_present": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_eth4_192_168_70_2": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_no_service_running_pre": {
+   "ok": true,
+   "detail": "[\"root@OpenWrt:/etc/easy-rsa# ps > /tmp/b50_ps_pre.txt; echo -n 'PROC_OVPN='; grep\", \" -c '/usr/sbin/openvpn' /tmp/b50_ps_pre.txt; echo -n 'PROC_WPA='; grep -c 'wpa_s\", 'PROC_OVPN=0', 'PROC_WPA=0']"
+  },
+  "peer_pki_present": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_iptables_baseline_saved": {
+   "ok": true,
+   "detail": ""
+  },
+  "baseline_export_present": {
+   "ok": true,
+   "detail": "792 bytes"
+  },
+  "G0_verdict": {
+   "ok": true,
+   "detail": "53/53"
+  }
+ },
+ "batch": "WP12S11R10",
+ "peer_rc": 0,
+ "utc_last": "2026-12-05T18:54:54Z"
+}

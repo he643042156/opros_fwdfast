@@ -1,0 +1,13 @@
+rm -f /tmp/b50_macsec_wire.pcap /tmp/b50_macsec_td.l
+
+og
+root@OpenWrt:/etc/easy-rsa# timeout 35 tcpdump -i eth4 -e -n -s 160 -w /tmp/b50_
+
+macsec_wire.pcap 'ether proto 0x88e5 or icmp' > /tmp/b50_macsec_td.log 2>&1 & ec
+
+ho TD_PID=$!
+TD_PID=25222
+root@OpenWrt:/etc/easy-rsa# echo TD_STARTED
+TD_STARTED
+[6]+  Done(127)                  timeout 35 tcpdump -i eth4 -e -n -s 160 -w /tmp/b50_macsec_wire.pcap "ether proto 0x88e5 or icmp" 1>/tmp/b50_macsec_td.log 2>&1
+root@OpenWrt:/etc/easy-rsa# 

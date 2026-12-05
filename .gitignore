@@ -36,3 +36,7 @@ __pycache__/
 !docs/board/reports/board31_wp12c49/**/*.log
 # Boot #49 bridge2 moduleization QEMU/console evidence logs
 !docs/campaign/bridge2_fidelity/wp12s11r7_evidence/**/*.log
+
+# Boot #50 board evidence logs are tracked (report + SHA256SUMS reference them)
+!docs/board/reports/board32_wp12c50/*.log
+!docs/board/reports/board32_wp12c50/**/*.log

@@ -1,0 +1,7 @@
+echo PIF_BEGIN
+PIF_BEGIN
+root@OpenWrt:/etc/easy-rsa# ip link | grep -i macsec; echo GREP_DONE
+GREP_DONE
+root@OpenWrt:/etc/easy-rsa# echo PIF_END
+PIF_END
+root@OpenWrt:/etc/easy-rsa# 

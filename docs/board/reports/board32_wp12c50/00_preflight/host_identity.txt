@@ -1,0 +1,6 @@
+image=/home/free/xg-040g-md/fwdfast_rea/ros-kernel/linux-6.18.60-realdev/arch/arm64/boot/Image.gz
+image_sha=1d9d8c86f71ce388c4511e8d8bf58f4e6eda9c73440a627c724d943cc1dc25a5
+image_size=17089243
+symvers=/home/free/xg-040g-md/fwdfast_rea/ros-kernel/linux-6.18.60-realdev/Module.symvers
+symvers_sha=b2d2f7c81da1dc42e8ec57c07081a56504f136dcf1211a874a24f853e3b2754b
+symvers_size=565219

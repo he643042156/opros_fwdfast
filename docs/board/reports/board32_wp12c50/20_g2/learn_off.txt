@@ -1,0 +1,2 @@
+~ # wp12y_learn: dev=eth4 arg=0 ret=0 errno=0 desc=00000008 00000000
+LEARN_RC=0

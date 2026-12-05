@@ -1,0 +1,54 @@
+echo PCLEAN_BEGIN
+PCLEAN_BEGIN
+root@OpenWrt:/etc/easy-rsa# killall openvpn 2>/dev/null; killall wpa_supplicant-
+
+macsec 2>/dev/null; sleep 1; ps | grep -E 'openvpn|wpa_supplicant-macsec' | grep
+
+ -v grep; echo PROC_DONE
+PROC_DONE
+root@OpenWrt:/etc/easy-rsa# iptables -D INPUT -i tun0 -j ACCEPT 2>/dev/null; ipt
+
+ables -D INPUT -i eth4 -p icmp -j ACCEPT 2>/dev/null; iptables -D INPUT -i eth4 
+
+-p tcp --dport 80 -j ACCEPT 2>/dev/null; iptables -D INPUT -i eth4 -p udp --dpor
+
+t 1194 -j ACCEPT 2>/dev/null; echo IPT_DEL_DONE
+IPT_DEL_DONE
+root@OpenWrt:/etc/easy-rsa# iptables -S > /tmp/b50_ipt_now.txt; diff -q /tmp/b50
+
+_iptables_baseline.txt /tmp/b50_ipt_now.txt && echo IPT_RESTORED || echo IPT_DIF
+
+F
+/bin/ash: diff: not found
+IPT_DIFF
+root@OpenWrt:/etc/easy-rsa# rm -rf /www/b50 /etc/openvpn/b50 /www/b50 /www/b50te
+
+st.txt /var/run/wpa_supplicant-macsec-eth4.conf /tmp/b50_* /tmp/b50_ipt_now.txt 
+
+2>/dev/null; echo RM_DONE
+RM_DONE
+root@OpenWrt:/etc/easy-rsa# uci set uhttpd.main.redirect_https=1; uci commit uht
+
+tpd; /etc/init.d/uhttpd restart; sleep 1; uci get uhttpd.main.redirect_https; ec
+
+ho UHTTPD_RESTORED
+1
+UHTTPD_RESTORED
+root@OpenWrt:/etc/easy-rsa# rm -rf /etc/easy-rsa/keys; mkdir -m 755 /etc/easy-rs
+
+a/keys; : > /etc/easy-rsa/keys/index.txt; printf '01\n' > /etc/easy-rsa/keys/ser
+
+ial; chmod 644 /etc/easy-rsa/keys/index.txt /etc/easy-rsa/keys/serial; ls -la /e
+
+tc/easy-rsa/keys; wc -c /etc/easy-rsa/keys/index.txt; cat /etc/easy-rsa/keys/ser
+
+ial
+drwxr-xr-x    2 root     root           296 Dec  5 20:43 [1;34m.[m
+drwxr-xr-x    1 root     root           224 Dec  5 20:43 [1;34m..[m
+-rw-r--r--    1 root     root             0 Dec  5 20:43 [0;0mindex.txt[m
+-rw-r--r--    1 root     root             3 Dec  5 20:43 [0;0mserial[m
+0 /etc/easy-rsa/keys/index.txt
+01
+root@OpenWrt:/etc/easy-rsa# echo PCLEAN_END
+PCLEAN_END
+root@OpenWrt:/etc/easy-rsa# 

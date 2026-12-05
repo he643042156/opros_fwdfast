@@ -1,0 +1,3 @@
+path=/srv/tftp/xg-md/xg-md-fwdfast-p0-wp12s11r10-boot50.itb
+sha256=c8986d491a6a97aba83a8091082dcb890303e9eff5f4ecdfb68268481e0317b8
+size=138042735

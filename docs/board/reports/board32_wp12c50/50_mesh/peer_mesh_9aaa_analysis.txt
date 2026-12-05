@@ -1,0 +1,23 @@
+sleep 2; killall tcpdump 2>/dev/null; sleep 1
+echo ANA9_BEGIN
+root@OpenWrt:/etc/easy-rsa# echo ANA9_BEGIN
+ANA9_BEGIN
+root@OpenWrt:/etc/easy-rsa# echo -n 'COUNT_9AAA='; tcpdump -r /tmp/b50_9aaa.pcap
+
+ -e -n 2>/dev/null | grep -c 9aaa
+COUNT_9AAA=0
+root@OpenWrt:/etc/easy-rsa# echo -n 'COUNT_PAYLOAD='; tcpdump -r /tmp/b50_9aaa.p
+
+cap -A 2>/dev/null | grep -c MESH-9AAA-PROBE
+COUNT_PAYLOAD=0
+root@OpenWrt:/etc/easy-rsa# tcpdump -r /tmp/b50_9aaa.pcap -e -n 2>/dev/null | he
+
+ad -5; echo LIST_END
+LIST_END
+root@OpenWrt:/etc/easy-rsa# tcpdump -r /tmp/b50_9aaa.pcap -e -x 2>/dev/null | he
+
+ad -12; echo HEX_END
+HEX_END
+root@OpenWrt:/etc/easy-rsa# echo ANA9_END
+ANA9_END
+root@OpenWrt:/etc/easy-rsa# 

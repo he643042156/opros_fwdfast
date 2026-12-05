@@ -1,0 +1,151 @@
+{
+ "utc": "2026-12-05T19:39:01Z",
+ "checks": {
+  "external_lock_held": {
+   "ok": true,
+   "detail": "external holder"
+  },
+  "peer_supplicant_started": {
+   "ok": true,
+   "detail": " failed 2\nnetlink socket status failed 2\nnetlink socket status failed 65535\nnetlink socket status failed 192\nnetlink socket status failed 192\neth4: Associated with 01:80:c2:00:00:03\neth4: CTRL-EVENT-CONNECTED - Connection to 01:80:c2:00:00:03 completed [id=0 id_str=]\neth4: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0\nroot@OpenWrt:/etc/easy-rsa# ip -br link | grep -i -E 'macsec|eth4'\nOption \"-br\" is unknown, try \"ip -help\".\nroot@OpenWrt:/etc/easy-rsa# echo WPA_END\nWPA_END\nroot@OpenWrt:/etc/easy-rsa# "
+  },
+  "cli_connected": {
+   "ok": true,
+   "detail": "10s"
+  },
+  "official_add_rc_ok": {
+   "ok": true,
+   "detail": "dt=0.2 err=None"
+  },
+  "macsec_module_loaded_by_dot1x": {
+   "ok": true,
+   "detail": "~ # 1\nMOD_END"
+  },
+  "official_status_open_encrypted": {
+   "ok": false,
+   "detail": "status=None"
+  },
+  "official_monitor_ok": {
+   "ok": true,
+   "detail": "    key-server: no       \n  cipher-suite: (unknown)"
+  },
+  "peer_macsec_netdev_present": {
+   "ok": false,
+   "detail": "iface=None peer_text='echo PIF_BEGIN\\nPIF_BEGIN\\nroot@OpenWrt:/etc/easy-rsa# ip link | grep -i macsec; echo GREP_DONE\\nGREP_DONE\\nroot@OpenWrt:/etc/easy-rsa# echo PIF_END\\nPIF_END\\nroot@OpenWrt:/etc/easy-rsa# '"
+  },
+  "official_ping_board_to_peer": {
+   "ok": false,
+   "detail": "dt=4.0 err=None '\\n    3                                                              22 (Inval...\\n    4                                                              22 (Inval...\\n    sent=5 received=0 packet-loss=100% '"
+  },
+  "official_ping_peer_to_board": {
+   "ok": false,
+   "detail": "echo PPING_BEGIN\nPPING_BEGIN\nroot@OpenWrt:/etc/easy-rsa# ping -c 5 -W 2 192.168.71.1; echo PPING_RC=$?\nPING 192.168.71.1 (192.168.71.1): 56 data bytes\nping: sendto: Network unreachable\nPPING_RC=1\nroot@OpenWrt:/etc/easy-rsa# echo PPING_END\nPPING_END\nroot@OpenWrt:/etc/easy-rsa# "
+  },
+  "official_stats_tx_growth": {
+   "ok": false,
+   "detail": "0 -> 0"
+  },
+  "official_stats_rx_growth": {
+   "ok": false,
+   "detail": "0 -> 0"
+  },
+  "official_peer_wire_88e5_seen": {
+   "ok": false,
+   "detail": "0x88e5=0"
+  },
+  "official_peer_wire_plain_icmp_absent": {
+   "ok": true,
+   "detail": "plain_icmp=0"
+  },
+  "official_peer_mka_888e_seen": {
+   "ok": false,
+   "detail": "mka_888e=0"
+  },
+  "prove_lan_ifnames_resolved": {
+   "ok": true,
+   "detail": "lan2=eth2 lan3=eth3 map={'ether3': 'eth1', 'lan2': 'eth2', 'lan3': 'eth3'}"
+  },
+  "prove_tool_rc0": {
+   "ok": false,
+   "detail": "1"
+  },
+  "prove_all_genl_err0": {
+   "ok": false,
+   "detail": "[]"
+  },
+  "prove_A2B_check_line": {
+   "ok": false,
+   "detail": "missing"
+  },
+  "prove_B2A_check_line": {
+   "ok": false,
+   "detail": "missing"
+  },
+  "prove_dump_before_after": {
+   "ok": false,
+   "detail": "0"
+  },
+  "MACSEC_OFFICIAL_VERDICT": {
+   "ok": false,
+   "detail": "E"
+  },
+  "MACSEC_PROBE_DATAPATH_VERDICT": {
+   "ok": false,
+   "detail": "6 prove checks"
+  },
+  "MACSEC_MODULE_VERDICT": {
+   "ok": false,
+   "detail": "official=False probe=False"
+  }
+ },
+ "phases": {
+  "add": {
+   "dt": 0.15,
+   "err": null,
+   "out": "<name=b50ms interface=ether3 cak=00112233445566778899aabbccddeeff ckn=01020304>\n<3445566778899aabbccddeeff ckn=0102030405                                      \n<3445566778899aabbccddeeff ckn=0102030405060708090a0b0c0d0e0f10\n<3445566778899aabbccddeeff ckn=0102030405060708090a0b0c0d0e0f10"
+  },
+  "status": null,
+  "peer_macsec_if": null,
+  "stats": {
+   "before": {
+    "tx": 0,
+    "rx": 0,
+    "lines": [
+     "tx-sc-encrypted-packet:     0",
+     "rx-sc-ok:     0"
+    ]
+   },
+   "after": {
+    "tx": 0,
+    "rx": 0,
+    "lines": [
+     "tx-sc-encrypted-packet:     0",
+     "rx-sc-ok:     0"
+    ]
+   }
+  },
+  "peer_wire": {
+   "0x88e5": 0,
+   "plain_icmp": 0,
+   "mka_0x888e": 0,
+   "mka_0x88e5": 0,
+   "text": "echo ANA_BEGIN\nANA_BEGIN\nroot@OpenWrt:/etc/easy-rsa# tcpdump -r /tmp/b50_macsec_wire.pcap -e -n 2>/dev/nu\n\nll | head -40; echo ANA_LIST_END\nANA_LIST_END\nroot@OpenWrt:/etc/easy-rsa# echo -n 'COUNT_88E5='; tcpdump -r /tmp/b50_macsec_wi\n\nre.pcap -e -n 2>/dev/null | grep -c 88e5; echo -n 'COUNT_ICMP='; tcpdump -r /tmp\n\n/b50_macsec_wire.pcap -e -n 2>/dev/null | grep -ci icmp; echo -n 'COUNT_888E='; \n\ntcpdump -r /tmp/b50_macsec_wire.pcap -e -n 2>/dev/null | grep -c 888e\nCOUNT_88E5=0\nCOUNT_ICMP=0\nCOUNT_888E=0\nroot@OpenWrt:/etc/easy-rsa# echo -n 'MKA_888E='; tcpdump -r /tmp/b50_macsec_mka.\n\npcap -e -n 2>/dev/null | grep -c 888e; echo -n 'MKA_88E5='; tcpdump -r /tmp/b50_\n\nmacsec_mka.pcap -e -n 2>/dev/null | grep -c 88e5; tcpdump -r /tmp/b50_macsec_mka\n\n.pcap -e -n 2>/dev/null | head -8; echo MKA_LIST_END\nMKA_888E=0\nMKA_88E5=0\nMKA_LIST_END\nroot@OpenWrt:/etc/easy-rsa# echo ANA_END\nANA_END\nroot@OpenWrt:/etc/easy-rsa# "
+  },
+  "official_verdict": "E",
+  "prove_rc": 1,
+  "prove_errs": [],
+  "prove_dumps": 0
+ },
+ "batch": "WP12S11R10",
+ "if_map": {
+  "ether3": "eth1",
+  "lan2": "eth2",
+  "lan3": "eth3"
+ },
+ "cli_macs": {
+  "ether3": "02:dd:57:d4:b6:f8",
+  "lan2": "02:dd:57:d4:b6:a2",
+  "lan3": "02:dd:57:d4:b6:a3"
+ },
+ "utc_last": "2026-12-05T19:42:30Z"
+}

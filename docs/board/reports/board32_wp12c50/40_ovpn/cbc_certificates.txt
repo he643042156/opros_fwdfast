@@ -1,0 +1,25 @@
+Flags: T - TRUSTED
+0 T name="ca.crt_0" trust-store=all digest-algorithm=sha256 trusted=yes
+    common-name="b50ca" organization="Fort-Funston" unit="MyOrganizationalUnit"
+    locality="SanFrancisco" state="CA" country="US" subject-alt-name=""
+    issuer=C=US,S=CA,L=SanFrancisco,O=Fort-Funston,OU=MyOrganizationalUnit,
+       CN=b50ca key-type=rsa key-size=2048 days-valid=3650
+    invalid-before=2026-12-05 18:37:50 invalid-after=2036-12-02 18:37:50
+    serial-number="7db66d5f06addb256aaab8b36e99f00cc9d45177"
+    akid=B426BFB74874560194ED5A102C26B35A29E0829B
+    skid=B426BFB74874560194ED5A102C26B35A29E0829B
+    fingerprint="413be0b86539cae263acf0e9b66daa2655210f500fc26ef0f3b1ed3f498fc7
+       3d" expires-after=523w6d5h45m33s
+ 
+1 T name="client.crt_0" trust-store=all digest-algorithm=sha256 trusted=yes
+    common-name="b50cli" organization="Fort-Funston"
+    unit="MyOrganizationalUnit" locality="SanFrancisco" state="CA" country="US"
+    subject-alt-name=""
+    issuer=C=US,S=CA,L=SanFrancisco,O=Fort-Funston,OU=MyOrganizationalUnit,
+       CN=b50ca key-type=rsa key-size=2048
+    key-usage=digital-signature,tls-client days-valid=3650
+    invalid-before=2026-12-05 18:38:24 invalid-after=2036-12-02 18:38:24
+    serial-number="02" akid=B426BFB74874560194ED5A102C26B35A29E0829B
+    skid=1FD78EA3866F0473E36614C0E7C58F4C3C77FD27
+    fingerprint="0ce8a9520ccbd0a3732ea3dc662c5d60107bfce45662d99e762712b8bf689b
+       a0" expires-after=523w6d5h46m7s

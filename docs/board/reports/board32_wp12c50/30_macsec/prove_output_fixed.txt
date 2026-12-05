@@ -1,0 +1,27 @@
+PROVE family id=30 version=1
+PROVE create msx0 over eth2 addr=02:00:00:00:00:0a err=0
+PROVE create msx1 over eth3 addr=02:00:00:00:00:0b err=0
+PROVE msx0 idx=45 mac=02:00:00:00:00:0a sci=0x01000a0000000002
+PROVE msx1 idx=46 mac=02:00:00:00:00:0b sci=0x01000b0000000002
+PROVE add_txsa msx0 err=0
+PROVE add_txsa msx1 err=0
+PROVE add_rxsc msx0 sciB err=0
+PROVE add_rxsc msx1 sciA err=0
+PROVE add_rxsa msx0 err=0
+PROVE add_rxsa msx1 err=0
+DUMP before ndevs=2
+DEV msx0 idx=45 sci=0x01000a0000000002 tx_sa=1 active=1 pn=2 tx_prot=0 tx_enc=2 rx_sa=1 rx_ok=1 rx_invalid=0 rx_sci=0x01000b0000000002
+DEV msx1 idx=46 sci=0x01000b0000000002 tx_sa=1 active=1 pn=3 tx_prot=0 tx_enc=1 rx_sa=1 rx_ok=2 rx_invalid=0 rx_sci=0x01000a0000000002
+PAIR devA=msx0 lowerA=eth2 devB=msx1 lowerB=eth3
+XFER A2B sent=20 wire_frames=22 plain_frames=22
+XFER B2A sent=20 wire_frames=25 plain_frames=25
+CHECK A2B wire_0x88e5=22 magic_in_wire=0 plain_0x88b5=20 magic_in_plain=1
+CHECK B2A wire_0x88e5=25 magic_in_wire=0 plain_0x88b5=20 magic_in_plain=1
+PCAP /tmp/macsec_wire.pcap frames=22
+PCAP /tmp/macsec_wire_B2A.pcap frames=25
+PCAP /tmp/macsec_plain.pcap frames=20
+PCAP /tmp/macsec_plain_B2A.pcap frames=20
+DUMP after ndevs=2
+DEV msx0 idx=45 sci=0x01000a0000000002 tx_sa=1 active=1 pn=25 tx_prot=0 tx_enc=26 rx_sa=1 rx_ok=24 rx_invalid=0 rx_sci=0x01000b0000000002
+DEV msx1 idx=46 sci=0x01000b0000000002 tx_sa=1 active=1 pn=27 tx_prot=0 tx_enc=24 rx_sa=1 rx_ok=26 rx_invalid=0 rx_sci=0x01000a0000000002
+TOOL_RC=0

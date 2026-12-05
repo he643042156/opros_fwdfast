@@ -1,0 +1,3 @@
+path=/home/free/real/wp11/wp12c50-boot50-accept.log
+size=87218
+sha256=cb72fffe7193208061d009e744320d8eca098832edece8848f6ba6a698a8cf59

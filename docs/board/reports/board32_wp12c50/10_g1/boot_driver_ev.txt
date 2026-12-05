@@ -1,0 +1,27 @@
+EV pre_relay_query state=powered_expected
+EV relay_C001 wrote=2 reply_len=0 hex=
+EV power_off
+EV power_off_hold=32s console_bytes_during_off=0
+EV power_on
+EV prompt=1
+EV CMD mw.l 0x1fb5f01c 0x80a51840
+EV CMD md.l 0x1fb5f01c 1
+EV CMD md.l 0x1fb5b208 1
+EV phy10_readback_bmcr_ok=1 pmsr_link_down_ok=1
+EV CMD setenv serverip 192.168.50.112
+EV CMD setenv ipaddr 192.168.50.135
+EV CMD setenv netmask 255.255.255.0
+EV CMD setenv gatewayip 192.168.50.1
+EV CMD setenv bootargs "console=ttyS0,115200 ignore_loglevel rdinit=/bin/sh mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ro
+EV loadaddr=0x87000000
+EV CMD tftpboot 0x87000000 xg-md/xg-md-fwdfast-p0-wp12s11r10-boot50.itb
+EV tftp_fit_ok
+EV tftp_bytes=138042735
+EV CMD bootm 0x87000000
+EV bootm_sent_wait_rdinit_shell
+EV rdinit_shell_present=1
+EV CMD echo REPAIR_SHELL_OK
+EV CMD rm -rf /ros/lib/modules/5.6.3 /ros/bndl/ppp/lib/modules/5.6.3
+EV CMD df -k /; echo REPAIR_OK
+EV repair_cmd_failed
+DONE size=29321 rc=6

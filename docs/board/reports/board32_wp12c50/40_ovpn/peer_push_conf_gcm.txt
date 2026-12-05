@@ -1,0 +1,30 @@
+mkdir -p $(dirname /etc/openvpn/b50/b50srv.conf); rm
+
+ -f /tmp/b50_upload.b64
+root@OpenWrt:/etc/easy-rsa# printf '%s' 'ZGV2IHR1bgpwcm90byB1ZHAKcG9ydCAxMTk0Cmx
+
+vY2FsIDE5Mi4xNjguNzAuMgpzZXJ2ZXIgMTkyLjE2OC45OC4wIDI1NS4yNTUuMjU1LjAKdG9wb2xvZ3k
+
+gc3VibmV0CmNhIC9ldGMvb3BlbnZwbi9iNTAvY2EuY3J0CmNlcnQgL2V0Yy9v' >> /tmp/b50_uploa
+
+d.b64
+root@OpenWrt:/etc/easy-rsa# printf '%s' 'cGVudnBuL2I1MC9iNTBzcnYuY3J0CmtleSAvZXR
+
+jL29wZW52cG4vYjUwL2I1MHNydi5rZXkKZGggbm9uZQphdXRoIFNIQTI1NgpjaXBoZXIgQUVTLTI1Ni1
+
+HQ00KbmNwLWNpcGhlcnMgQUVTLTI1Ni1HQ00Ka2VlcGFsaXZlIDEwIDYwCnBl' >> /tmp/b50_uploa
+
+d.b64
+root@OpenWrt:/etc/easy-rsa# printf '%s' 'cnNpc3Qta2V5CnBlcnNpc3QtdHVuCnN0YXR1cyA
+
+vdG1wL2I1MF9vdnBuX3N0YXR1cy5sb2cgNQp2ZXJiIDQKbXV0ZSAxMAo=' >> /tmp/b50_upload.b6
+
+4
+root@OpenWrt:/etc/easy-rsa# base64 -d /tmp/b50_upload.b64 > /etc/openvpn/b50/b50
+
+srv.conf; rm -f /tmp/b50_upload.b64; wc -c /etc/openvpn/b50/b50srv.conf; sha256s
+
+um /etc/openvpn/b50/b50srv.conf
+341 /etc/openvpn/b50/b50srv.conf
+7e3567be3daace631c6d723a1df829fde5bab44d2c871b950a149c18cc506071  /etc/openvpn/b50/b50srv.conf
+root@OpenWrt:/etc/easy-rsa# 

@@ -1,0 +1,5 @@
+~ # -rw-r--r--    1 root     root          1424 Nov 18 12:32 /tmp/macsec_plain.pcap
+-rw-r--r--    1 root     root          1424 Nov 18 12:32 /tmp/macsec_plain_B2A.pcap
+-rw-r--r--    1 root     root          2356 Nov 18 12:32 /tmp/macsec_wire.pcap
+-rw-r--r--    1 root     root          2874 Nov 18 12:32 /tmp/macsec_wire_B2A.pcap
+LS_END

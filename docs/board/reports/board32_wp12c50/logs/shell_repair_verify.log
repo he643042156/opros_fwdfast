@@ -1,0 +1,10 @@
+EV shell_prompt_confirmed
+EV CMD echo REPAIR_SHELL_OK
+EV CMD rm -rf /ros/lib/modules/5.6.3 /ros/bndl/ppp/lib/modules/5.6.3
+EV CMD df -k /
+EV CMD echo REPAIR_OK
+EV repair_cmd_done
+EV CMD exec /init
+EV exec_init_sent_drain_320s
+EV drain_done
+DONE size=81142 rc=0

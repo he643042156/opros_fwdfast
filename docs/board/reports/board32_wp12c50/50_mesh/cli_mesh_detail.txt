@@ -1,0 +1,18 @@
+Flags: R - RUNNING
+0 R ;;; same mac-address as lan2
+    name="b50ma" mtu=1500 arp=enabled arp-timeout=auto
+    mac-address=02:DD:57:D4:B6:A2 auto-mac=yes admin-mac=00:00:00:00:00:00
+    mesh-portal=no hwmp-default-hoplimit=32 hwmp-preq-waiting-time=4s
+    hwmp-preq-retries=2 hwmp-preq-destination-only=yes
+    hwmp-preq-reply-and-forward=yes hwmp-prep-lifetime=5m
+    hwmp-rann-interval=10s hwmp-rann-propagation-delay=0.5
+    hwmp-rann-lifetime=22s reoptimize-paths=no
+ 
+1 R ;;; same mac-address as lan3
+    name="b50mb" mtu=1500 arp=enabled arp-timeout=auto
+    mac-address=02:DD:57:D4:B6:A3 auto-mac=yes admin-mac=00:00:00:00:00:00
+    mesh-portal=no hwmp-default-hoplimit=32 hwmp-preq-waiting-time=4s
+    hwmp-preq-retries=2 hwmp-preq-destination-only=yes
+    hwmp-preq-reply-and-forward=yes hwmp-prep-lifetime=5m
+    hwmp-rann-interval=10s hwmp-rann-propagation-delay=0.5
+    hwmp-rann-lifetime=22s reoptimize-paths=no

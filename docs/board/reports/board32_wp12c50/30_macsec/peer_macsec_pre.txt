@@ -1,0 +1,21 @@
+echo MACSEC_PRE_BEGIN
+MACSEC_PRE_BEGIN
+root@OpenWrt:/etc/easy-rsa# iptables -C INPUT -i eth4 -p udp --dport 1194 -j ACC
+
+EPT 2>/dev/null || iptables -I INPUT 1 -i eth4 -p udp --dport 1194 -j ACCEPT
+root@OpenWrt:/etc/easy-rsa# iptables -C INPUT -i eth4 -p tcp --dport 80 -j ACCEP
+
+T 2>/dev/null || iptables -I INPUT 1 -i eth4 -p tcp --dport 80 -j ACCEPT
+root@OpenWrt:/etc/easy-rsa# iptables -C INPUT -i eth4 -p icmp -j ACCEPT 2>/dev/n
+
+ull || iptables -I INPUT 1 -i eth4 -p icmp -j ACCEPT
+root@OpenWrt:/etc/easy-rsa# iptables -S | head -5; iptables -S | wc -l
+-P INPUT ACCEPT
+-P FORWARD DROP
+-P OUTPUT ACCEPT
+-N MINIUPNPD
+-N delegate_forward
+611
+root@OpenWrt:/etc/easy-rsa# echo MACSEC_PRE_END
+MACSEC_PRE_END
+root@OpenWrt:/etc/easy-rsa# 

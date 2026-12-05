@@ -1,0 +1,64 @@
+{
+ "utc": "2026-12-05T19:43:17Z",
+ "rc": 0,
+ "checks": {
+  "prove_all_genl_err0": {
+   "ok": true,
+   "detail": "['0', '0', '0', '0', '0', '0', '0', '0']"
+  },
+  "prove_A2B_wire_88e5": {
+   "ok": true,
+   "detail": "('22', '0', '20', '1')"
+  },
+  "prove_A2B_wire_no_plaintext": {
+   "ok": true,
+   "detail": "('22', '0', '20', '1')"
+  },
+  "prove_A2B_plain_88b5": {
+   "ok": true,
+   "detail": "('22', '0', '20', '1')"
+  },
+  "prove_A2B_plain_magic": {
+   "ok": true,
+   "detail": "('22', '0', '20', '1')"
+  },
+  "prove_B2A_wire_88e5": {
+   "ok": true,
+   "detail": "('25', '0', '20', '1')"
+  },
+  "prove_B2A_wire_no_plaintext": {
+   "ok": true,
+   "detail": "('25', '0', '20', '1')"
+  },
+  "prove_B2A_plain_88b5": {
+   "ok": true,
+   "detail": "('25', '0', '20', '1')"
+  },
+  "prove_B2A_plain_magic": {
+   "ok": true,
+   "detail": "('25', '0', '20', '1')"
+  },
+  "prove_tool_rc0": {
+   "ok": true,
+   "detail": "0"
+  },
+  "PROBE_VERDICT": {
+   "ok": true,
+   "detail": ""
+  }
+ },
+ "seen": {
+  "A2B": {
+   "wire_0x88e5": 22,
+   "magic_in_wire": 0,
+   "plain_0x88b5": 20,
+   "magic_in_plain": 1
+  },
+  "B2A": {
+   "wire_0x88e5": 25,
+   "magic_in_wire": 0,
+   "plain_0x88b5": 20,
+   "magic_in_plain": 1
+  }
+ }
+}
