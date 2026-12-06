@@ -26,7 +26,7 @@
 
 - `SHA256SUMS`：全部 tracked 内容文件（`SHA256SUMS` 自身除外）。
 - `modules/SHA256SUMS.modules`：模块源码逐文件哈希（本波按拆分后模块集重生成）。
-- credscan：@CREDSCAN@。
+- credscan（2026-12-06）：**PASS** —— 高信号模式（glpat/私钥/SSH 公钥/ROS_PASSWORD/SSHPASS）与赋值型 secret 扫描 0 命中；本仓无硬编码凭据。
 
 ## 关键去向（拆分后）
 
