@@ -1,0 +1,3 @@
+Flags: R - RUNNING
+0  R name="b51ms" mtu=1468 interface=ether3 status="open-encrypted"
+     ckn=0102030405060708090A0B0C0D0E0F10 profile=default

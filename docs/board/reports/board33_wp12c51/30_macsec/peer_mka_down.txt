@@ -1,0 +1,15 @@
+echo MDOWN_BEGIN
+MDOWN_BEGIN
+root@OpenWrt:/# sh /tmp/peer_mka_down.sh
+[ 4210.345011] device eth4 left promiscuous mode
+sleep 1; ps | grep wpa_supplicant_r11 | grep -v grep; echo WPA_GONE
+MKA_CLEAN_DONE
+root@OpenWrt:/# sleep 1; ps | grep wpa_supplicant_r11 | grep -v grep; echo WPA_G
+
+ONE
+WPA_GONE
+root@OpenWrt:/# ip -o link | grep -i macsec; echo MACSEC_GONE
+MACSEC_GONE
+root@OpenWrt:/# echo MDOWN_END
+MDOWN_END
+root@OpenWrt:/# 

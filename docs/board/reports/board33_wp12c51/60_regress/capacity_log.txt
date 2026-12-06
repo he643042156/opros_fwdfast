@@ -1,0 +1,727 @@
+ 2026-11-18 12:13:35 system,error,critical router was rebooted without proper shu
+tdown
+ 2026-11-18 12:13:36 interface,info lo link up
+ 2026-11-18 12:13:36 interface,info lan3 link up
+ 2026-11-18 12:13:36 interface,info lan2 link up
+ 2026-11-18 12:13:36 system,error,critical open /dev/panics failed
+ 2026-11-18 12:13:37 interface,info ether3 link up
+ 2026-11-18 12:21:04 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:21:14 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:21:20 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:21:31 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:22:02 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:22:13 system,info changed system note settings by ssh:admin@192.16
+8.50.112 (/system note set note=xg040g-b51-cfgstore)
+ 2026-11-18 12:22:13 system,info changed system note settings by ssh:admin@192.16
+8.50.112 (/system note set note="")
+ 2026-11-18 12:22:15 system,info address added by ssh:admin@192.168.50.112 (*2 = 
+/ip address add address=192.168.70.1/24 comment=b51-oob interface=ether3)
+ 2026-11-18 12:22:22 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:23:41 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:23:51 system,info changed system note settings by ssh:admin@192.16
+8.50.112 (/system note set note=xg040g-b51-cfgstore)
+ 2026-11-18 12:23:52 system,info changed system note settings by ssh:admin@192.16
+8.50.112 (/system note set note="")
+ 2026-11-18 12:23:53 system,info address removed by ssh:admin@192.168.50.112/acti
+on:0 (/ip address remove *2)
+ 2026-11-18 12:23:53 system,info address added by ssh:admin@192.168.50.112 (*3 = 
+/ip address add address=192.168.70.1/24 comment=b51-oob interface=ether3)
+ 2026-11-18 12:24:00 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:24:52 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:25:12 system,info address removed by ssh:admin@192.168.50.112/acti
+on:0 (/ip address remove *3)
+ 2026-11-18 12:25:16 system,info address added by ssh:admin@192.168.50.112 (*4 = 
+/ip address add address=192.168.70.1/24 comment=b51-oob interface=ether3)
+ 2026-11-18 12:25:16 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:26:49 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:27:00 system,info device added by ssh:admin@192.168.50.112 (*9 = /
+interface macsec add ckn=0102030405060708090A0B0C0D0E0F10 interface=ether3 name=
+b51ms)
+ 2026-11-18 12:28:48 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:30:10 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:30:21 system,info device removed by ssh:admin@192.168.50.112/actio
+n:0 (/interface macsec remove *9)
+ 2026-11-18 12:30:21 system,info device added by ssh:admin@192.168.50.112 (*A = /
+interface macsec add ckn=0102030405060708090A0B0C0D0E0F10 interface=ether3 name=
+b51ms)
+ 2026-11-18 12:30:55 system,info address added by ssh:admin@192.168.50.112 (*5 = 
+/ip address add address=192.168.71.1/24 comment=b51-macsec interface=b51ms)
+ 2026-11-18 12:32:54 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:32:54 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:33:04 system,info address removed by ssh:admin@192.168.50.112/acti
+on:2 (/ip address remove *5)
+ 2026-11-18 12:33:04 system,info device removed by ssh:admin@192.168.50.112/actio
+n:3 (/interface macsec remove *A)
+ 2026-11-18 12:33:05 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:35:22 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:35:33 fetch,info Download from 192.168.70.2 FAILED: Connection ref
+used
+ 2026-11-18 12:35:53 fetch,info Download from 192.168.70.2 FAILED: Connection ref
+used
+ 2026-11-18 12:36:13 fetch,info Download from 192.168.70.2 FAILED: Connection ref
+used
+ 2026-11-18 12:36:28 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:37:06 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:37:18 fetch,info Download from 192.168.70.2 FAILED: Connection ref
+used
+ 2026-11-18 12:37:59 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:40:15 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:40:26 fetch,info Download from 192.168.70.2 FINISHED
+ 2026-11-18 12:40:46 fetch,info Download from 192.168.70.2 FINISHED
+ 2026-11-18 12:41:06 fetch,info Download from 192.168.70.2 FINISHED
+ 2026-11-18 12:42:07 ovpn,info b51oc: initializing...
+ 2026-11-18 12:42:07 ovpn,info b51oc: connecting...
+ 2026-11-18 12:42:07 system,info device added by ssh:admin@192.168.50.112 (*B = /
+interface ovpn-client add auth=sha256 certificate=client.crt_0 cipher=aes256-cbc
+ connect-to=192.168.70.2 mode=ip name=b51oc port=1194 protocol=udp user=b51u ver
+ify-server-certificate=no)
+ 2026-11-18 12:42:08 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:42:08 ovpn,info b51oc: connected
+ 2026-11-18 12:42:18 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:42:18 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:42:18 ovpn,info b51oc: disconnected
+ 2026-11-18 12:42:18 ovpn,info b51oc: initializing...
+ 2026-11-18 12:42:18 ovpn,info b51oc: connecting...
+ 2026-11-18 12:42:18 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:42:18 ovpn,info b51oc: connected
+ 2026-11-18 12:42:28 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:42:28 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:42:28 ovpn,info b51oc: disconnected
+ 2026-11-18 12:42:28 ovpn,info b51oc: initializing...
+ 2026-11-18 12:42:28 ovpn,info b51oc: connecting...
+ 2026-11-18 12:42:28 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:42:28 ovpn,info b51oc: connected
+ 2026-11-18 12:42:38 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:42:38 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:42:39 ovpn,info b51oc: disconnected
+ 2026-11-18 12:42:39 ovpn,info b51oc: initializing...
+ 2026-11-18 12:42:39 ovpn,info b51oc: connecting...
+ 2026-11-18 12:42:39 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:42:39 ovpn,info b51oc: connected
+ 2026-11-18 12:42:49 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:42:49 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:42:49 ovpn,info b51oc: disconnected
+ 2026-11-18 12:42:49 ovpn,info b51oc: initializing...
+ 2026-11-18 12:42:49 ovpn,info b51oc: connecting...
+ 2026-11-18 12:42:49 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:42:49 ovpn,info b51oc: connected
+ 2026-11-18 12:42:59 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:42:59 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:43:00 ovpn,info b51oc: disconnected
+ 2026-11-18 12:43:00 ovpn,info b51oc: initializing...
+ 2026-11-18 12:43:00 ovpn,info b51oc: connecting...
+ 2026-11-18 12:43:00 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:43:00 ovpn,info b51oc: connected
+ 2026-11-18 12:43:02 fetch,info Download from 192.168.98.1 FAILED: timeout connec
+ting
+ 2026-11-18 12:43:10 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:43:10 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:43:10 ovpn,info b51oc: disconnected
+ 2026-11-18 12:43:10 ovpn,info b51oc: initializing...
+ 2026-11-18 12:43:10 ovpn,info b51oc: connecting...
+ 2026-11-18 12:43:10 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:43:10 ovpn,info b51oc: connected
+ 2026-11-18 12:43:20 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:43:20 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:43:20 ovpn,info b51oc: disconnected
+ 2026-11-18 12:43:20 ovpn,info b51oc: initializing...
+ 2026-11-18 12:43:20 ovpn,info b51oc: connecting...
+ 2026-11-18 12:43:20 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:43:20 ovpn,info b51oc: connected
+ 2026-11-18 12:43:31 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:43:31 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:43:31 ovpn,info b51oc: disconnected
+ 2026-11-18 12:43:31 ovpn,info b51oc: initializing...
+ 2026-11-18 12:43:31 ovpn,info b51oc: connecting...
+ 2026-11-18 12:43:31 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:43:31 ovpn,info b51oc: connected
+ 2026-11-18 12:43:37 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:43:41 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:43:41 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:43:41 ovpn,info b51oc: disconnected
+ 2026-11-18 12:43:41 ovpn,info b51oc: initializing...
+ 2026-11-18 12:43:41 ovpn,info b51oc: connecting...
+ 2026-11-18 12:43:41 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:43:41 ovpn,info b51oc: connected
+ 2026-11-18 12:43:47 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:43:51 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:43:51 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:43:52 ovpn,info b51oc: disconnected
+ 2026-11-18 12:43:52 ovpn,info b51oc: initializing...
+ 2026-11-18 12:43:52 ovpn,info b51oc: connecting...
+ 2026-11-18 12:43:52 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:43:52 ovpn,info b51oc: connected
+ 2026-11-18 12:44:02 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:44:02 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:44:02 ovpn,info b51oc: disconnected
+ 2026-11-18 12:44:02 ovpn,info b51oc: initializing...
+ 2026-11-18 12:44:02 ovpn,info b51oc: connecting...
+ 2026-11-18 12:44:02 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:44:02 ovpn,info b51oc: connected
+ 2026-11-18 12:44:12 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:44:12 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:44:12 ovpn,info b51oc: disconnected
+ 2026-11-18 12:44:12 ovpn,info b51oc: initializing...
+ 2026-11-18 12:44:12 ovpn,info b51oc: connecting...
+ 2026-11-18 12:44:13 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:44:13 ovpn,info b51oc: connected
+ 2026-11-18 12:44:23 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:44:23 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:44:23 ovpn,info b51oc: disconnected
+ 2026-11-18 12:44:23 ovpn,info b51oc: initializing...
+ 2026-11-18 12:44:23 ovpn,info b51oc: connecting...
+ 2026-11-18 12:44:23 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:44:23 ovpn,info b51oc: connected
+ 2026-11-18 12:44:33 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:44:33 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:44:33 ovpn,info b51oc: disconnected
+ 2026-11-18 12:44:33 ovpn,info b51oc: initializing...
+ 2026-11-18 12:44:33 ovpn,info b51oc: connecting...
+ 2026-11-18 12:44:33 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:44:33 ovpn,info b51oc: connected
+ 2026-11-18 12:44:43 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:44:43 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:44:44 ovpn,info b51oc: disconnected
+ 2026-11-18 12:44:44 ovpn,info b51oc: initializing...
+ 2026-11-18 12:44:44 ovpn,info b51oc: connecting...
+ 2026-11-18 12:44:44 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:44:44 ovpn,info b51oc: connected
+ 2026-11-18 12:44:49 ovpn,info b51oc: disconnected <administrator request>
+ 2026-11-18 12:44:49 ovpn,info b51oc: terminating... - administrator request
+ 2026-11-18 12:44:49 ovpn,info b51oc: disabled
+ 2026-11-18 12:44:49 system,info device removed by ssh:admin@192.168.50.112/actio
+n:3 (/interface ovpn-client remove *B)
+ 2026-11-18 12:45:32 ovpn,info b51oc: initializing...
+ 2026-11-18 12:45:32 ovpn,info b51oc: connecting...
+ 2026-11-18 12:45:32 system,info device added by ssh:admin@192.168.50.112 (*C = /
+interface ovpn-client add auth=sha256 certificate=client.crt_0 cipher=aes256-gcm
+ connect-to=192.168.70.2 mode=ip name=b51oc port=1194 protocol=udp user=b51u ver
+ify-server-certificate=no)
+ 2026-11-18 12:45:33 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:45:33 ovpn,info b51oc: connected
+ 2026-11-18 12:45:43 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:45:43 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:45:43 ovpn,info b51oc: disconnected
+ 2026-11-18 12:45:43 ovpn,info b51oc: initializing...
+ 2026-11-18 12:45:43 ovpn,info b51oc: connecting...
+ 2026-11-18 12:45:43 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:45:43 ovpn,info b51oc: connected
+ 2026-11-18 12:45:53 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:45:53 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:45:53 ovpn,info b51oc: disconnected
+ 2026-11-18 12:45:53 ovpn,info b51oc: initializing...
+ 2026-11-18 12:45:53 ovpn,info b51oc: connecting...
+ 2026-11-18 12:45:53 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:45:53 ovpn,info b51oc: connected
+ 2026-11-18 12:46:03 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:46:03 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:46:04 ovpn,info b51oc: disconnected
+ 2026-11-18 12:46:04 ovpn,info b51oc: initializing...
+ 2026-11-18 12:46:04 ovpn,info b51oc: connecting...
+ 2026-11-18 12:46:04 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:46:04 ovpn,info b51oc: connected
+ 2026-11-18 12:46:14 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:46:14 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:46:14 ovpn,info b51oc: disconnected
+ 2026-11-18 12:46:14 ovpn,info b51oc: initializing...
+ 2026-11-18 12:46:14 ovpn,info b51oc: connecting...
+ 2026-11-18 12:46:14 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:46:14 ovpn,info b51oc: connected
+ 2026-11-18 12:46:24 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:46:24 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:46:25 ovpn,info b51oc: disconnected
+ 2026-11-18 12:46:25 ovpn,info b51oc: initializing...
+ 2026-11-18 12:46:25 ovpn,info b51oc: connecting...
+ 2026-11-18 12:46:25 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:46:25 ovpn,info b51oc: connected
+ 2026-11-18 12:46:27 fetch,info Download from 192.168.98.1 FAILED: timeout connec
+ting
+ 2026-11-18 12:46:35 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:46:35 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:46:35 ovpn,info b51oc: disconnected
+ 2026-11-18 12:46:35 ovpn,info b51oc: initializing...
+ 2026-11-18 12:46:35 ovpn,info b51oc: connecting...
+ 2026-11-18 12:46:35 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:46:35 ovpn,info b51oc: connected
+ 2026-11-18 12:46:45 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:46:45 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:46:45 ovpn,info b51oc: disconnected
+ 2026-11-18 12:46:45 ovpn,info b51oc: initializing...
+ 2026-11-18 12:46:45 ovpn,info b51oc: connecting...
+ 2026-11-18 12:46:46 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:46:46 ovpn,info b51oc: connected
+ 2026-11-18 12:46:56 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:46:56 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:46:56 ovpn,info b51oc: disconnected
+ 2026-11-18 12:46:56 ovpn,info b51oc: initializing...
+ 2026-11-18 12:46:56 ovpn,info b51oc: connecting...
+ 2026-11-18 12:46:56 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:46:56 ovpn,info b51oc: connected
+ 2026-11-18 12:47:06 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:47:06 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:47:06 ovpn,info b51oc: disconnected
+ 2026-11-18 12:47:06 ovpn,info b51oc: initializing...
+ 2026-11-18 12:47:06 ovpn,info b51oc: connecting...
+ 2026-11-18 12:47:06 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:47:06 ovpn,info b51oc: connected
+ 2026-11-18 12:47:16 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:47:16 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:47:17 ovpn,info b51oc: disconnected
+ 2026-11-18 12:47:17 ovpn,info b51oc: initializing...
+ 2026-11-18 12:47:17 ovpn,info b51oc: connecting...
+ 2026-11-18 12:47:17 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:47:17 ovpn,info b51oc: connected
+ 2026-11-18 12:47:27 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:47:27 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:47:27 ovpn,info b51oc: disconnected
+ 2026-11-18 12:47:27 ovpn,info b51oc: initializing...
+ 2026-11-18 12:47:27 ovpn,info b51oc: connecting...
+ 2026-11-18 12:47:27 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:47:27 ovpn,info b51oc: connected
+ 2026-11-18 12:47:37 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:47:37 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:47:38 ovpn,info b51oc: disconnected
+ 2026-11-18 12:47:38 ovpn,info b51oc: initializing...
+ 2026-11-18 12:47:38 ovpn,info b51oc: connecting...
+ 2026-11-18 12:47:38 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:47:38 ovpn,info b51oc: connected
+ 2026-11-18 12:47:48 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:47:48 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:47:48 ovpn,info b51oc: disconnected
+ 2026-11-18 12:47:48 ovpn,info b51oc: initializing...
+ 2026-11-18 12:47:48 ovpn,info b51oc: connecting...
+ 2026-11-18 12:47:48 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:47:48 ovpn,info b51oc: connected
+ 2026-11-18 12:47:58 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:47:58 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:47:58 ovpn,info b51oc: disconnected
+ 2026-11-18 12:47:58 ovpn,info b51oc: initializing...
+ 2026-11-18 12:47:58 ovpn,info b51oc: connecting...
+ 2026-11-18 12:47:59 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:47:59 ovpn,info b51oc: connected
+ 2026-11-18 12:48:09 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:48:09 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:48:09 ovpn,info b51oc: disconnected
+ 2026-11-18 12:48:09 ovpn,info b51oc: initializing...
+ 2026-11-18 12:48:09 ovpn,info b51oc: connecting...
+ 2026-11-18 12:48:09 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:48:09 ovpn,info b51oc: connected
+ 2026-11-18 12:48:14 ovpn,info b51oc: disconnected <administrator request>
+ 2026-11-18 12:48:14 ovpn,info b51oc: terminating... - administrator request
+ 2026-11-18 12:48:14 ovpn,info b51oc: disabled
+ 2026-11-18 12:48:14 system,info device removed by ssh:admin@192.168.50.112/actio
+n:8 (/interface ovpn-client remove *C)
+ 2026-11-18 12:48:18 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:48:54 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:49:04 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:50:12 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:50:23 system,info device added by ssh:admin@192.168.50.112 (*D = /
+interface mesh add name=b51ma)
+ 2026-11-18 12:50:24 system,info device added by ssh:admin@192.168.50.112 (*E = /
+interface mesh add name=b51mb)
+ 2026-11-18 12:50:24 system,info mesh port added by ssh:admin@192.168.50.112 (*80
+000001 = /interface mesh port add interface=lan2 mesh=b51ma)
+ 2026-11-18 12:50:24 system,info mesh port added by ssh:admin@192.168.50.112 (*80
+000002 = /interface mesh port add interface=lan3 mesh=b51mb)
+ 2026-11-18 12:50:25 system,info address added by ssh:admin@192.168.50.112 (*28 =
+ /ip address add address=192.168.111.1/24 comment=b51-mesh interface=b51ma)
+ 2026-11-18 12:50:25 system,info address added by ssh:admin@192.168.50.112 (*29 =
+ /ip address add address=192.168.111.2/24 comment=b51-mesh interface=b51mb)
+ 2026-11-18 12:50:26 system,info pool b51pool added by ssh:admin@192.168.50.112 (
+*1 = /ip pool add name=b51pool ranges=192.168.111.100-192.168.111.110)
+ 2026-11-18 12:50:26 system,info dhcp server b51ds added by ssh:admin@192.168.50.
+112 (*1 = /ip dhcp-server add address-pool=b51pool disabled=no interface=b51mb n
+ame=b51ds)
+ 2026-11-18 12:50:26 system,info dhcp network added by ssh:admin@192.168.50.112 (
+*1 = /ip dhcp-server network add address=192.168.111.0/24 dns-server=192.168.111
+.2 gateway=192.168.111.2)
+ 2026-11-18 12:50:28 system,info item changed by ssh:admin@192.168.50.112 (/tool 
+sniffer set file-name=b51m_discover.pcap filter-interface=lan2 memory-limit=1024
+KiB)
+ 2026-11-18 12:50:28 system,info dhcp client added by ssh:admin@192.168.50.112 (*
+1 = /ip dhcp-client add add-default-route=no disabled=no interface=b51ma)
+ 2026-11-18 12:50:31 dhcp,info b51ds assigned 192.168.111.110 for 02:DD:57:D4:B6:
+A2 ax3-lab
+ 2026-11-18 12:50:31 dhcp,info client1 on b51ma got IP address 192.168.111.110
+ 2026-11-18 12:50:42 system,info item changed by ssh:admin@192.168.50.112 (/tool 
+sniffer set file-name=b51m_offer.pcap filter-interface=lan3 memory-limit=1024KiB
+)
+ 2026-11-18 12:50:54 dhcp,info client1 on b51ma lost IP address 192.168.111.110 -
+ lease stopped locally
+ 2026-11-18 12:50:54 system,info dhcp client removed by ssh:admin@192.168.50.112/
+action:11 (/ip dhcp-client remove *1)
+ 2026-11-18 12:50:55 dhcp,info dhcp deassigned 192.168.111.110 for 02:DD:57:D4:B6
+:A2 ax3-lab
+ 2026-11-18 12:50:55 system,info dhcp server b51ds removed by ssh:admin@192.168.5
+0.112/action:12 (/ip dhcp-server remove *1)
+ 2026-11-18 12:50:55 system,info dhcp network removed by ssh:admin@192.168.50.112
+/action:13 (/ip dhcp-server network remove *1)
+ 2026-11-18 12:50:55 system,info pool b51pool removed by ssh:admin@192.168.50.112
+/action:14 (/ip pool remove *1)
+ 2026-11-18 12:50:55 system,info address removed by ssh:admin@192.168.50.112/acti
+on:15 (/ip address remove *28)
+ 2026-11-18 12:50:55 system,info address removed by ssh:admin@192.168.50.112/acti
+on:15 (/ip address remove *29)
+ 2026-11-18 12:50:55 system,info mesh port removed by ssh:admin@192.168.50.112/ac
+tion:16 (/interface mesh port remove *80000001)
+ 2026-11-18 12:50:55 system,info mesh port removed by ssh:admin@192.168.50.112/ac
+tion:17 (/interface mesh port remove *80000002)
+ 2026-11-18 12:50:56 system,info device removed by ssh:admin@192.168.50.112/actio
+n:18 (/interface mesh remove *D)
+ 2026-11-18 12:50:56 system,info device removed by ssh:admin@192.168.50.112/actio
+n:18 (/interface mesh remove *E)
+ 2026-11-18 12:50:56 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:53:51 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:54:15 system,info device added by ssh:admin@192.168.50.112 (*F = /
+interface bridge add admin-mac=02:11:22:33:44:55 auto-mac=no comment=b51-b01 nam
+e=s51bd protocol-mode=none)
+ 2026-11-18 12:54:15 system,info bridge port added by ssh:admin@192.168.50.112 (*
+0 = /interface bridge port add bridge=s51bd comment=b51-b01 interface=lan2)
+ 2026-11-18 12:54:15 bridge,info hardware offloading activated on bridge "s51bd" 
+ports: lan2
+ 2026-11-18 12:54:16 system,info address added by ssh:admin@192.168.50.112 (*2B =
+ /ip address add address=192.168.71.1/24 comment=b51-b01 interface=s51bd)
+ 2026-11-18 12:54:16 system,info address added by ssh:admin@192.168.50.112 (*2C =
+ /ip address add address=192.168.72.1/24 comment=b51-b01 interface=lan3)
+ 2026-11-18 12:54:34 system,info address removed by ssh:admin@192.168.50.112/acti
+on:37 (/ip address remove *2B)
+ 2026-11-18 12:54:34 system,info bridge port removed by ssh:admin@192.168.50.112/
+action:38 (/interface bridge port remove *0)
+ 2026-11-18 12:54:35 system,info device removed by ssh:admin@192.168.50.112/actio
+n:42 (/interface bridge remove *F)
+ 2026-11-18 12:54:37 system,info address removed by ssh:admin@192.168.50.112/acti
+on:43 (/ip address remove *2C)
+ 2026-11-18 12:54:41 bridge,info "s51mdb" mac address changed to 1A:F0:03:0F:72:5
+2
+ 2026-11-18 12:54:41 system,info device added by ssh:admin@192.168.50.112 (*10 = 
+/interface bridge add comment=b51-if07 igmp-snooping=yes name=s51mdb protocol-mo
+de=none)
+ 2026-11-18 12:54:41 bridge,info "s51mdb" mac address changed to 02:DD:57:D4:B6:A
+2
+ 2026-11-18 12:54:41 system,info bridge port added by ssh:admin@192.168.50.112 (*
+1 = /interface bridge port add bridge=s51mdb comment=b51-if07 interface=lan2)
+ 2026-11-18 12:54:43 system,info item added by ssh:admin@192.168.50.112 (*5 = /in
+terface bridge mdb add bridge=s51mdb comment=b51-if07 group=239.1.1.1 interface=
+lan2 vid=1)
+ 2026-11-18 12:54:45 system,info item removed by ssh:admin@192.168.50.112/action:
+49 (/interface bridge mdb remove *5)
+ 2026-11-18 12:54:46 system,info item added by ssh:admin@192.168.50.112 (*6 = /in
+terface bridge mdb add bridge=s51mdb comment=b51-if07 group=239.1.1.1 interface=
+lan2 vid=1)
+ 2026-11-18 12:54:48 system,info item removed by ssh:admin@192.168.50.112/action:
+50 (/interface bridge mdb remove *6)
+ 2026-11-18 12:54:53 system,info bridge port removed by ssh:admin@192.168.50.112/
+action:51 (/interface bridge port remove *1)
+ 2026-11-18 12:54:54 system,info device removed by ssh:admin@192.168.50.112/actio
+n:55 (/interface bridge remove *10)
+ 2026-11-18 12:55:00 bridge,info "s51v" mac address changed to CA:9E:9F:7D:9C:3E
+ 2026-11-18 12:55:00 system,info device added by ssh:admin@192.168.50.112 (*11 = 
+/interface bridge add comment=b51-v name=s51v protocol-mode=none vlan-filtering=
+no)
+ 2026-11-18 12:55:00 bridge,info "s51v" mac address changed to 02:DD:57:D4:B6:A2
+ 2026-11-18 12:55:00 system,info bridge port added by ssh:admin@192.168.50.112 (*
+2 = /interface bridge port add bridge=s51v comment=b51-v interface=lan2)
+ 2026-11-18 12:55:00 bridge,info hardware offloading activated on bridge "s51v" p
+orts: lan2
+ 2026-11-18 12:55:00 system,info address added by ssh:admin@192.168.50.112 (*2D =
+ /ip address add address=192.168.181.1/24 comment=b51-v interface=s51v)
+ 2026-11-18 12:55:01 system,info device changed by ssh:admin@192.168.50.112/actio
+n:62 (/interface bridge set s51v vlan-filtering=yes)
+ 2026-11-18 12:55:01 bridge,info hardware offloading activated on bridge "s51v" p
+orts: lan2
+ 2026-11-18 12:55:17 system,info address removed by ssh:admin@192.168.50.112/acti
+on:63 (/ip address remove *2D)
+ 2026-11-18 12:55:17 system,info bridge port removed by ssh:admin@192.168.50.112/
+action:64 (/interface bridge port remove *2)
+ 2026-11-18 12:55:18 system,info device removed by ssh:admin@192.168.50.112/actio
+n:68 (/interface bridge remove *11)
+ 2026-11-18 12:55:20 bridge,info "s51v" mac address changed to BA:C3:9F:45:C0:60
+ 2026-11-18 12:55:20 system,info device added by ssh:admin@192.168.50.112 (*12 = 
+/interface bridge add comment=b51-v name=s51v protocol-mode=none vlan-filtering=
+no)
+ 2026-11-18 12:55:20 bridge,info "s51v" mac address changed to 02:DD:57:D4:B6:A2
+ 2026-11-18 12:55:20 system,info bridge port added by ssh:admin@192.168.50.112 (*
+3 = /interface bridge port add bridge=s51v comment=b51-v interface=lan2)
+ 2026-11-18 12:55:20 bridge,info hardware offloading activated on bridge "s51v" p
+orts: lan2
+ 2026-11-18 12:55:20 system,info item added by ssh:admin@192.168.50.112 (*2 = /in
+terface bridge vlan add bridge=s51v comment=b51-v tagged=lan2 untagged=s51v vlan
+-ids=100)
+ 2026-11-18 12:55:21 system,info device changed by ssh:admin@192.168.50.112/actio
+n:69 (/interface bridge set s51v vlan-filtering=yes)
+ 2026-11-18 12:55:21 bridge,info hardware offloading activated on bridge "s51v" p
+orts: lan2
+ 2026-11-18 12:55:34 system,info address added by ssh:admin@192.168.50.112 (*2E =
+ /ip address add address=192.168.181.1/24 comment=b51-v interface=s51v)
+ 2026-11-18 12:55:37 system,info address removed by ssh:admin@192.168.50.112/acti
+on:70 (/ip address remove *2E)
+ 2026-11-18 12:55:38 system,info bridge port removed by ssh:admin@192.168.50.112/
+action:71 (/interface bridge port remove *3)
+ 2026-11-18 12:55:38 system,info item removed by ssh:admin@192.168.50.112/action:
+72 (/interface bridge vlan remove *2)
+ 2026-11-18 12:55:38 system,info device removed by ssh:admin@192.168.50.112/actio
+n:75 (/interface bridge remove *12)
+ 2026-11-18 12:55:43 bridge,info "s51v" mac address changed to 36:0A:7E:BC:02:36
+ 2026-11-18 12:55:43 system,info device added by ssh:admin@192.168.50.112 (*13 = 
+/interface bridge add comment=b51-v name=s51v protocol-mode=none vlan-filtering=
+no)
+ 2026-11-18 12:55:43 bridge,info "s51v" mac address changed to 02:DD:57:D4:B6:A2
+ 2026-11-18 12:55:43 system,info bridge port added by ssh:admin@192.168.50.112 (*
+4 = /interface bridge port add bridge=s51v comment=b51-v interface=lan2)
+ 2026-11-18 12:55:44 bridge,info hardware offloading activated on bridge "s51v" p
+orts: lan2
+ 2026-11-18 12:55:44 system,info item added by ssh:admin@192.168.50.112 (*4 = /in
+terface bridge vlan add bridge=s51v comment=b51-v tagged=lan2 untagged=s51v vlan
+-ids=100)
+ 2026-11-18 12:55:44 system,info device changed by ssh:admin@192.168.50.112/actio
+n:82 (/interface bridge set s51v vlan-filtering=yes)
+ 2026-11-18 12:55:44 bridge,info hardware offloading activated on bridge "s51v" p
+orts: lan2
+ 2026-11-18 12:55:57 system,info address added by ssh:admin@192.168.50.112 (*2F =
+ /ip address add address=192.168.181.1/24 comment=b51-v interface=s51v)
+ 2026-11-18 12:56:01 system,info address removed by ssh:admin@192.168.50.112/acti
+on:83 (/ip address remove *2F)
+ 2026-11-18 12:56:01 system,info bridge port removed by ssh:admin@192.168.50.112/
+action:84 (/interface bridge port remove *4)
+ 2026-11-18 12:56:01 system,info item removed by ssh:admin@192.168.50.112/action:
+85 (/interface bridge vlan remove *4)
+ 2026-11-18 12:56:02 system,info device removed by ssh:admin@192.168.50.112/actio
+n:88 (/interface bridge remove *13)
+ 2026-11-18 12:56:06 bridge,info "s51v" mac address changed to 3E:EB:2E:DD:FC:FB
+ 2026-11-18 12:56:07 system,info device added by ssh:admin@192.168.50.112 (*14 = 
+/interface bridge add comment=b51-v name=s51v protocol-mode=none vlan-filtering=
+no)
+ 2026-11-18 12:56:07 bridge,info "s51v" mac address changed to 02:DD:57:D4:B6:A2
+ 2026-11-18 12:56:07 system,info bridge port added by ssh:admin@192.168.50.112 (*
+5 = /interface bridge port add bridge=s51v comment=b51-v interface=lan2)
+ 2026-11-18 12:56:07 bridge,info hardware offloading activated on bridge "s51v" p
+orts: lan2
+ 2026-11-18 12:56:07 system,info item added by ssh:admin@192.168.50.112 (*6 = /in
+terface bridge vlan add bridge=s51v comment=b51-v tagged=lan2 untagged=s51v vlan
+-ids=100)
+ 2026-11-18 12:56:07 system,info device changed by ssh:admin@192.168.50.112/actio
+n:95 (/interface bridge set s51v vlan-filtering=yes)
+ 2026-11-18 12:56:07 bridge,info hardware offloading activated on bridge "s51v" p
+orts: lan2
+ 2026-11-18 12:56:20 system,info address added by ssh:admin@192.168.50.112 (*30 =
+ /ip address add address=192.168.181.1/24 comment=b51-v interface=s51v)
+ 2026-11-18 12:56:24 system,info address removed by ssh:admin@192.168.50.112/acti
+on:96 (/ip address remove *30)
+ 2026-11-18 12:56:24 system,info bridge port removed by ssh:admin@192.168.50.112/
+action:97 (/interface bridge port remove *5)
+ 2026-11-18 12:56:24 system,info item removed by ssh:admin@192.168.50.112/action:
+98 (/interface bridge vlan remove *6)
+ 2026-11-18 12:56:25 system,info device removed by ssh:admin@192.168.50.112/actio
+n:101 (/interface bridge remove *14)
+ 2026-11-18 12:56:29 bridge,info "s51v" mac address changed to 5A:7F:FD:DF:CD:97
+ 2026-11-18 12:56:30 system,info device added by ssh:admin@192.168.50.112 (*15 = 
+/interface bridge add comment=b51-v name=s51v protocol-mode=none vlan-filtering=
+no)
+ 2026-11-18 12:56:30 bridge,info "s51v" mac address changed to 02:DD:57:D4:B6:A2
+ 2026-11-18 12:56:30 system,info bridge port added by ssh:admin@192.168.50.112 (*
+6 = /interface bridge port add bridge=s51v comment=b51-v interface=lan2)
+ 2026-11-18 12:56:30 bridge,info hardware offloading activated on bridge "s51v" p
+orts: lan2
+ 2026-11-18 12:56:30 system,info item added by ssh:admin@192.168.50.112 (*8 = /in
+terface bridge vlan add bridge=s51v comment=b51-v tagged=lan2 untagged=s51v vlan
+-ids=100)
+ 2026-11-18 12:56:30 system,info device changed by ssh:admin@192.168.50.112/actio
+n:108 (/interface bridge set s51v vlan-filtering=yes)
+ 2026-11-18 12:56:30 bridge,info hardware offloading activated on bridge "s51v" p
+orts: lan2
+ 2026-11-18 12:56:43 system,info address added by ssh:admin@192.168.50.112 (*31 =
+ /ip address add address=192.168.181.1/24 comment=b51-v interface=s51v)
+ 2026-11-18 12:56:47 system,info address removed by ssh:admin@192.168.50.112/acti
+on:109 (/ip address remove *31)
+ 2026-11-18 12:56:47 system,info bridge port removed by ssh:admin@192.168.50.112/
+action:110 (/interface bridge port remove *6)
+ 2026-11-18 12:56:47 system,info item removed by ssh:admin@192.168.50.112/action:
+111 (/interface bridge vlan remove *8)
+ 2026-11-18 12:56:48 system,info device removed by ssh:admin@192.168.50.112/actio
+n:114 (/interface bridge remove *15)
+ 2026-11-18 12:56:53 bridge,info "s51v" mac address changed to 8A:1A:98:DF:62:CF
+ 2026-11-18 12:56:53 system,info device added by ssh:admin@192.168.50.112 (*16 = 
+/interface bridge add comment=b51-v name=s51v protocol-mode=none vlan-filtering=
+no)
+ 2026-11-18 12:56:53 bridge,info "s51v" mac address changed to 02:DD:57:D4:B6:A2
+ 2026-11-18 12:56:53 system,info bridge port added by ssh:admin@192.168.50.112 (*
+7 = /interface bridge port add bridge=s51v comment=b51-v interface=lan2)
+ 2026-11-18 12:56:53 bridge,info hardware offloading activated on bridge "s51v" p
+orts: lan2
+ 2026-11-18 12:56:53 system,info item added by ssh:admin@192.168.50.112 (*A = /in
+terface bridge vlan add bridge=s51v comment=b51-v tagged=lan2 untagged=s51v vlan
+-ids=100)
+ 2026-11-18 12:56:53 system,info device changed by ssh:admin@192.168.50.112/actio
+n:121 (/interface bridge set s51v vlan-filtering=yes)
+ 2026-11-18 12:56:53 bridge,info hardware offloading activated on bridge "s51v" p
+orts: lan2
+ 2026-11-18 12:57:06 system,info address added by ssh:admin@192.168.50.112 (*32 =
+ /ip address add address=192.168.181.1/24 comment=b51-v interface=s51v)
+ 2026-11-18 12:58:17 system,info address removed by ssh:admin@192.168.50.112/acti
+on:122 (/ip address remove *32)
+ 2026-11-18 12:58:17 system,info bridge port removed by ssh:admin@192.168.50.112/
+action:123 (/interface bridge port remove *7)
+ 2026-11-18 12:58:17 system,info item removed by ssh:admin@192.168.50.112/action:
+124 (/interface bridge vlan remove *A)
+ 2026-11-18 12:58:18 system,info device removed by ssh:admin@192.168.50.112/actio
+n:125 (/interface bridge remove *16)
+ 2026-11-18 12:58:28 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 12:58:38 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 12:58:50 system,info device added by ssh:admin@192.168.50.112 (*17 = 
+/interface bridge add admin-mac=02:11:22:33:44:55 auto-mac=no comment=b51-b02 na
+me=b51b02 protocol-mode=none vlan-filtering=no)
+ 2026-11-18 12:58:50 system,info bridge port added by ssh:admin@192.168.50.112 (*
+0 = /interface bridge port add bridge=b51b02 comment=b51-b02 interface=lan2)
+ 2026-11-18 12:58:51 bridge,info hardware offloading activated on bridge "b51b02"
+ ports: lan2
+ 2026-11-18 12:58:52 system,info device changed by ssh:admin@192.168.50.112/actio
+n:134 (/interface bridge set b51b02 vlan-filtering=yes)
+ 2026-11-18 12:58:52 bridge,info hardware offloading activated on bridge "b51b02"
+ ports: lan2
+ 2026-11-18 12:59:00 system,info item added by ssh:admin@192.168.50.112 (*2 = /in
+terface bridge vlan add bridge=b51b02 comment=b51-b02 tagged=lan2 untagged=b51b0
+2 vlan-ids=100)
+ 2026-11-18 12:59:00 system,info item added by ssh:admin@192.168.50.112 (*3 = /in
+terface bridge vlan add bridge=b51b02 comment=b51-b02 untagged=b51b02 vlan-ids=1
+)
+ 2026-11-18 12:59:00 system,info address added by ssh:admin@192.168.50.112 (*33 =
+ /ip address add address=192.168.100.1/24 comment=b51-b02 interface=b51b02)
+ 2026-11-18 12:59:00 interface,info b51v100 link up
+ 2026-11-18 12:59:00 system,info device added by ssh:admin@192.168.50.112 (*18 = 
+/interface vlan add comment=b51-b02 interface=lan3 name=b51v100 vlan-id=100)
+ 2026-11-18 12:59:00 system,info address added by ssh:admin@192.168.50.112 (*34 =
+ /ip address add address=192.168.100.2/24 comment=b51-b02 interface=b51v100)
+ 2026-11-18 12:59:01 system,info address added by ssh:admin@192.168.50.112 (*35 =
+ /ip address add address=192.168.73.2/24 comment=b51-b02 interface=lan3)
+ 2026-11-18 12:59:07 system,info bridge port changed by ssh:admin@192.168.50.112/
+action:135 (/interface bridge port set *0 frame-types=admit-all)
+ 2026-11-18 12:59:20 system,info bridge port changed by ssh:admin@192.168.50.112/
+action:136 (/interface bridge port set *0 frame-types=admit-all)
+ 2026-11-18 12:59:32 system,info bridge port changed by ssh:admin@192.168.50.112/
+action:137 (/interface bridge port set *0 frame-types=admit-only-untagged-and-pr
+iority-tagged)
+ 2026-11-18 12:59:45 system,info bridge port changed by ssh:admin@192.168.50.112/
+action:138 (/interface bridge port set *0 frame-types=admit-only-untagged-and-pr
+iority-tagged)
+ 2026-11-18 12:59:58 system,info bridge port changed by ssh:admin@192.168.50.112/
+action:139 (/interface bridge port set *0 frame-types=admit-only-vlan-tagged)
+ 2026-11-18 13:00:11 system,info bridge port changed by ssh:admin@192.168.50.112/
+action:140 (/interface bridge port set *0 frame-types=admit-only-vlan-tagged)
+ 2026-11-18 13:00:24 system,info bridge port changed by ssh:admin@192.168.50.112/
+action:141 (/interface bridge port set *0 frame-types=admit-all)
+ 2026-11-18 13:00:25 system,info bridge port removed by ssh:admin@192.168.50.112/
+action:142 (/interface bridge port remove *0)
+ 2026-11-18 13:00:25 system,info item removed by ssh:admin@192.168.50.112/action:
+143 (/interface bridge vlan remove *2)
+ 2026-11-18 13:00:25 system,info item removed by ssh:admin@192.168.50.112/action:
+143 (/interface bridge vlan remove *3)
+ 2026-11-18 13:00:25 interface,info b51v100 link down
+ 2026-11-18 13:00:25 system,info device removed by ssh:admin@192.168.50.112/actio
+n:144 (/interface vlan remove *18)
+ 2026-11-18 13:00:25 system,info device removed by ssh:admin@192.168.50.112/actio
+n:145 (/interface bridge remove *17)
+ 2026-11-18 13:00:25 system,info address removed by ssh:admin@192.168.50.112/acti
+on:146 (/ip address remove *33)
+ 2026-11-18 13:00:25 system,info address removed by ssh:admin@192.168.50.112/acti
+on:146 (/ip address remove *34)
+ 2026-11-18 13:00:26 system,info address removed by ssh:admin@192.168.50.112/acti
+on:147 (/ip address remove *35)
+ 2026-11-18 13:00:28 system,info,account user admin logged out from 192.168.50.11
+2 via ssh
+ 2026-11-18 13:00:28 system,info,account user admin logged in from 192.168.50.112
+ via ssh
+ 2026-11-18 13:00:39 system,info changed system note settings by ssh:admin@192.16
+8.50.112 (/system note set note=xg040g-b51-capcheck)
+ 2026-11-18 13:00:39 system,info changed system note settings by ssh:admin@192.16
+8.50.112 (/system note set note="")

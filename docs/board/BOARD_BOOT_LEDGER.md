@@ -1231,3 +1231,15 @@ dirs `07_rate_test/` and `08_cleanup_diff/` are empty — that evidence lives in
 - 台账：`8880507b…`（1,452 行）→ `139d74e4…`（1,465 行），+13 行，batch `WP12S11R10`。
 - 异常/仪器：0x86000000 被 LMB 拒绝；initrd 满载；peer 无 tcpdump/timeout（pcap 不可用，改对端 RX 计数器）；peer QCA MACsec SecY 失败；ovpn active add 超时；RouterOS sniffer pcap 28 B（0 帧）；client.key 403→chmod 644；uhttpd redirect 临时关闭并恢复。
 - 证据：`$S/board32_wp12c50/`；仓库 `docs/board/reports/board32_wp12c50/`。
+
+## Boot #51 — 三合一板级终验（macsec 标准 MKA 首次互通 / ovpn add 修复与数据面首检 / 容量复核，2026-12-06）
+
+- 生产 FIT `e9b97f20…`/126,866,183 B（kernel `#147` `1d9d8c86…`；fdt `83ba0217…`；initrd `b6c836f2…`/109,750,828 B/1,178 成员；`/init` `a61e2478…`）；装载 **0x87000000**（`tftp_bytes=126,866,183`），banner #147。
+- G0（预检）与 G1/G2：G1 **84/84**、G2 **37/37**（export 0/0）；rootfs 可用 **15992 KiB**（stat -f /；free-hdd 15.6MiB）、`/ipv6` 与 cfg-store 正常、0 ENOSPC；19 模块按序、双路径哈希、guards/params、dmesg 0 crash/0 symbol_get。
+- **Gate 1 macsec（PASS）**：peer staged `macsec1155.ko` + `wpa_supplicant_r11`（`macsec_linux`，CAK/CKN，priority 255；staged 启动脚本 `-f` 缺陷以 RAM-only 修正，新 sha `767a7a73…`）。board `/interface macsec add` 0.2 s → `open-encrypted`、key-server yes、`aes-gcm-128`；双向 ping 5/5；板计数 tx-sc-encrypted 20→44、rx-sc-ok 7→19；peer SecY tx_enc 7→19、rx_ok 28→48、rx_invalid=0；peer eth4 349→409/454→520、macsec0 40→60/14→26。**hostap 标准 MKA ↔ RouterOS dot1x 首次线上互通**。
+- **Gate 2 ovpn（官方 add/控制面 PASS；数据面 E）**：CBC/GCM 两轮 add 均 ~0.2 s、无超时；client `b51oc`、ppp 存活、ovpn.ko refcount 1、`/ros/dev/ovpn`；TLS 1.3（CN=b51cli）、PUSH_REPLY、192.168.98.2、monitor connected（AES-256-CBC/SHA256、AES-256-GCM/SHA256）。真实密文数据面双向失败：板 `ovpn_process_rx: decrypt error -74 (EBADMSG)`（39 行）；peer `Authenticate/Decrypt packet error: bad packet ID`/`unknown IP version`；B→P 与 P→B ping 0/5、隧道 TCP fetch 超时；CBC 与 GCM 同型 → ovpn.ko 数据通道（V1/V2 帧格式或密钥安装）真实缺陷（Boot #50 selftest 仅 null crypto），待模块波次 REA 修复后复测。
+- **Gate 3/回归**：mesh daemon A/B + DHCP 真实 L2（192.168.111.110 bound）、stats/FDB 增长、0x9aaa 内核 encap 50/50 + peer eth4 burst（控制 8 帧/46 s vs 50 帧/12 s，额外 47.9）**PASS**；0x89f1 E；IT-BR-02 V/B-01/IF-07/SW-11 **65/65**、B-02 **22/22**；容量复核 **9/9**。
+- G6：board 对象/地址/证书/文件/sniffer 设置归零；初清 `/export` 仅余 1 行 sniffer 运行态，验证 boot（同一 FIT，只读）后 `/export` 0/0、write-sect 0/0、无残留、0 crash/0 `symbol_get`；peer 服务停止、iptables sha 还原（`b1c60222…`/87 行）、系统 uhttpd/easy-rsa 未动；断电 hold 32 s、relay `c110…`、ping 100% loss、板卡 OFF、锁 FREE。
+- 判据修正（首跑保留）：macsec SecY dump 正则（tx_prot）；ovpn cert-fetch 表/ping 回显/`downloaded: 0KiB`/cipher 正则；mesh 模块依赖字段/固定列宽换行。
+- 台账：`139d74e4…`（1,465 行）→ `f2b6963300da368eb931a8c442d8a9e0b30acae3425710dd08e0727ea5b84538`（1475 行），+10 行，batch `WP12S11R12`。
+- 证据：`$S/board33_wp12c51/`；仓库 `docs/board/reports/board33_wp12c51/`。

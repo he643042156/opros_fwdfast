@@ -1,0 +1,9 @@
+echo HTUN_BEGIN
+HTUN_BEGIN
+root@OpenWrt:/tmp/b51pki# uhttpd -f -p 192.168.98.1:8081 -h /tmp/b51www > /tmp/b
+
+51_http8081_gcm.log 2>&1 & echo HTTP8081_PID=$!
+HTTP8081_PID=5677
+root@OpenWrt:/tmp/b51pki# sleep 1; cat /tmp/b51_http8081_gcm.log; echo HTUN_END
+HTUN_END
+root@OpenWrt:/tmp/b51pki# 

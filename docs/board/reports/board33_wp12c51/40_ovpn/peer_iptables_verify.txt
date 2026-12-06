@@ -1,0 +1,4 @@
+Boot #51 ovpn gate iptables restore verification (peer, 2026-12-06)
+baseline /tmp/b51_iptables_baseline.txt : sha256 b1c602222a053052172bd78cd3ca7ff3df9f6c2e3960c08ed65a95f1003549e5, 87 lines
+after    /tmp/b51_iptables_after.txt    : sha256 b1c602222a053052172bd78cd3ca7ff3df9f6c2e3960c08ed65a95f1003549e5, 87 lines
+VERDICT: RESTORED (byte-identical; peer busybox has no diff, hash comparison used)

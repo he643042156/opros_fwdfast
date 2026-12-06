@@ -1,0 +1,218 @@
+static(sshd)local(DEAD)peer(8,ffffffff,,BADID)  run!  started, pid 1372
+static(sshd pid=1372)local(DEAD)peer(8,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1372)local(WAITING)peer(8,ffffffff,,BADID)  entering READY
+static(sshd pid=1372)local(READY)peer(8,ffffffff,,BADID)  sending READY_CONFIRM message
+static(sshd pid=1372)local(READY)peer(8,ffffffff,,BADID)  flushing queue
+static(sshd pid=1372)local(READY)peer(8,ffffffff,,BADID)  entering RUNNING
+static(sshd pid=1372)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+static(user)local(DEAD)peer(13,ffffffff,,BADID)  run!  started, pid 1373
+static(user pid=1373)local(DEAD)peer(13,ffffffff,,BADID)  entering WAITING
+static(sshd pid=1372)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+static(user pid=1373)local(WAITING)peer(13,ffffffff,,BADID)  entering READY
+static(user pid=1373)local(READY)peer(13,ffffffff,,BADID)  sending READY_CONFIRM message
+static(user pid=1373)local(READY)peer(13,ffffffff,,BADID)  flushing queue
+static(user pid=1373)local(READY)peer(13,ffffffff,,BADID)  entering RUNNING
+user:1 wr 165
+user:1 wr 194
+building dynamic peer
+dynamic(14)local(READY)peer(1051,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(14)local(READY)peer(1051,ffffffff,,BADID)  flushing queue
+static(parser)local(DEAD)peer(48,ffffffff,,BADID)  run!  started, pid 1376
+static(parser pid=1376)local(DEAD)peer(48,ffffffff,,BADID)  entering WAITING
+static(parser pid=1376)local(WAITING)peer(48,ffffffff,,BADID)  entering READY
+static(parser pid=1376)local(READY)peer(48,ffffffff,,BADID)  sending READY_CONFIRM message
+static(parser pid=1376)local(READY)peer(48,ffffffff,,BADID)  flushing queue
+static(parser pid=1376)local(READY)peer(48,ffffffff,,BADID)  entering RUNNING
+static(parser pid=1376)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+NEWID is!!
+static(parser pid=1376)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:0
+[  703.931196] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6020 rejected (absent on EN7581)
+[  703.939592] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6020 rejected (absent on EN7581)
+[  703.947948] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6020 rejected (absent on EN7581)
+[  703.956307] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6020 rejected (absent on EN7581)
+[  703.964668] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6020 rejected (absent on EN7581)
+[  703.973107] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6020 rejected (absent on EN7581)
+[  703.981468] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6020 rejected (absent on EN7581)
+[  703.989821] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6020 rejected (absent on EN7581)
+[  703.998182] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6020 rejected (absent on EN7581)
+[  704.006540] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6020 rejected (absent on EN7581)
+static(ping)local(DEAD)peer(22,ffffffff,,BADID)  run!  started, pid 1396
+static(ping pid=1396)local(DEAD)peer(22,ffffffff,,BADID)  entering WAITING
+static(ping pid=1396)local(WAITING)peer(22,ffffffff,,BADID)  entering READY
+static(ping pid=1396)local(READY)peer(22,ffffffff,,BADID)  sending READY_CONFIRM message
+static(ping pid=1396)local(READY)peer(22,ffffffff,,BADID)  flushing queue
+static(ping pid=1396)local(READY)peer(22,ffffffff,,BADID)  entering RUNNING
+static(ping pid=1396)local(RUNNING)peer(22,ffffffff,,BADID)  SETUP timeout to:1000
+static(ping pid=1396)local(RUNNING)peer(22,ffffffff,,BADID)  SETUP timeout to:0
+static(ping pid=1396)local(RUNNING)peer(22,ffffffff,,BADID)  SETUP timeout to:1000
+net/addrs:3 wr 0
+[  713.092746] roscompat: flash unknown ioctl 0x4631
+static(led)local(DEAD)peer(118,ffffffff,,BADID)  run!  started, pid 1413
+static(led pid=1413)local(DEAD)peer(118,ffffffff,,BADID)  entering WAITING
+static(bridge2)local(DEAD)peer(16,ffffffff,,BADID)  run!  started, pid 1414
+static(bridge2 pid=1414)local(DEAD)peer(16,ffffffff,,BADID)  entering WAITING
+static(led pid=1413)local(WAITING)peer(118,ffffffff,,BADID)  entering READY
+static(led pid=1413)local(READY)peer(118,ffffffff,,BADID)  sending READY_CONFIRM message
+static(led pid=1413)local(READY)peer(118,ffffffff,,BADID)  flushing queue
+static(bridge2 pid=1414)local(WAITING)peer(16,ffffffff,,BADID)  entering READY
+static(bridge2 pid=1414)local(READY)peer(16,ffffffff,,BADID)  sending READY_CONFIRM message
+static(bridge2 pid=1414)local(READY)peer(16,ffffffff,,BADID)  flushing queue
+static(led pid=1413)local(READY)peer(118,ffffffff,,BADID)  entering RUNNING
+static(led pid=1413)local(RUNNING)peer(118,ffffffff,,BADID)  SETUP timeout to:1000
+could not find destination 58
+request to reply with error to NON-REQUEST message [118]->[58, 1]
+static(bridge2 pid=1414)local(READY)peer(16,ffffffff,,BADID)  entering RUNNING
+static(bridge2 pid=1414)local(RUNNING)peer(16,ffffffff,,BADID)  SETUP timeout to:1000
+static(dot1x)local(DEAD)peer(130,ffffffff,,BADID)  run!  started, pid 1416
+static(dot1x pid=1416)local(DEAD)peer(130,ffffffff,,BADID)  entering WAITING
+static(dot1x pid=1416)local(WAITING)peer(130,ffffffff,,BADID)  entering READY
+static(dot1x pid=1416)local(READY)peer(130,ffffffff,,BADID)  sending READY_CONFIRM message
+static(dot1x pid=1416)local(READY)peer(130,ffffffff,,BADID)  flushing queue
+static(dot1x pid=1416)local(READY)peer(130,ffffffff,,BADID)  entering RUNNING
+static(dot1x pid=1416)local(RUNNING)peer(130,ffffffff,,BADID)  SETUP timeout to:1000
+static(dhcpclient)local(DEAD)peer(43,ffffffff,,BADID)  run!  started, pid 1417
+static(dhcpclient pid=1417)local(DEAD)peer(43,ffffffff,,BADID)  entering WAITING
+static(dhcpclient pid=1417)local(WAITING)peer(43,ffffffff,,BADID)  entering READY
+static(dhcpclient pid=1417)local(READY)peer(43,ffffffff,,BADID)  sending READY_CONFIRM message
+static(dhcpclient pid=1417)local(READY)peer(43,ffffffff,,BADID)  flushing queue
+static(dhcpclient pid=1417)local(READY)peer(43,ffffffff,,BADID)  entering RUNNING
+static(dhcpclient pid=1417)local(RUNNING)peer(43,ffffffff,,BADID)  SETUP timeout to:1100
+static(ipsec)local(DEAD)peer(85,ffffffff,,BADID)  run!  started, pid 1418
+static(ipsec pid=1418)local(DEAD)peer(85,ffffffff,,BADID)  entering WAITING
+static(ipsec pid=1418)local(WAITING)peer(85,ffffffff,,BADID)  entering READY
+static(ipsec pid=1418)local(READY)peer(85,ffffffff,,BADID)  sending READY_CONFIRM message
+static(ipsec pid=1418)local(READY)peer(85,ffffffff,,BADID)  flushing queue
+static(ipsec pid=1418)local(READY)peer(85,ffffffff,,BADID)  entering RUNNING
+static(ipsec pid=1418)local(RUNNING)peer(85,ffffffff,,BADID)  SETUP timeout to:1000
+static(cerm)local(DEAD)peer(19,ffffffff,,BADID)  run!  started, pid 1612
+static(cerm pid=1612)local(DEAD)peer(19,ffffffff,,BADID)  entering WAITING
+static(cerm pid=1612)local(WAITING)peer(19,ffffffff,,BADID)  entering READY
+static(cerm pid=1612)local(READY)peer(19,ffffffff,,BADID)  sending READY_CONFIRM message
+static(cerm pid=1612)local(READY)peer(19,ffffffff,,BADID)  flushing queue
+static(cerm pid=1612)local(READY)peer(19,ffffffff,,BADID)  entering RUNNING
+static(cerm pid=1612)local(RUNNING)peer(19,ffffffff,,BADID)  SETUP timeout to:1000
+qkd/settings:1000 wr 71
+qkd/settings:1000 wr 71
+ipsec_qkd/version:0 wr 7
+static(wproxy)local(DEAD)peer(96,ffffffff,,BADID)  run!  started, pid 1613
+static(wproxy pid=1613)local(DEAD)peer(96,ffffffff,,BADID)  entering WAITING
+static(wproxy pid=1613)local(WAITING)peer(96,ffffffff,,BADID)  entering READY
+static(wproxy pid=1613)local(READY)peer(96,ffffffff,,BADID)  sending READY_CONFIRM message
+static(wproxy pid=1613)local(READY)peer(96,ffffffff,,BADID)  flushing queue
+static(wproxy pid=1613)local(READY)peer(96,ffffffff,,BADID)  entering RUNNING
+static(wproxy pid=1613)local(RUNNING)peer(96,ffffffff,,BADID)  SETUP timeout to:1000
+static(dhcp)local(DEAD)peer(23,ffffffff,,BADID)  run!  started, pid 1614
+static(dhcp pid=1614)local(DEAD)peer(23,ffffffff,,BADID)  entering WAITING
+static(dhcp pid=1614)local(WAITING)peer(23,ffffffff,,BADID)  entering READY
+static(dhcp pid=1614)local(READY)peer(23,ffffffff,,BADID)  sending READY_CONFIRM message
+static(dhcp pid=1614)local(READY)peer(23,ffffffff,,BADID)  flushing queue
+static(dhcp pid=1614)local(READY)peer(23,ffffffff,,BADID)  entering RUNNING
+static(dhcp pid=1614)local(RUNNING)peer(23,ffffffff,,BADID)  SETUP timeout to:1100
+static(ippool6)local(DEAD)peer(30,ffffffff,,BADID)  run!  started, pid 1615
+static(ippool6 pid=1615)local(DEAD)peer(30,ffffffff,,BADID)  entering WAITING
+static(ippool)local(DEAD)peer(84,ffffffff,,BADID)  run!  started, pid 1616
+static(ippool pid=1616)local(DEAD)peer(84,ffffffff,,BADID)  entering WAITING
+static(ippool pid=1616)local(WAITING)peer(84,ffffffff,,BADID)  entering READY
+static(ippool pid=1616)local(READY)peer(84,ffffffff,,BADID)  sending READY_CONFIRM message
+static(ippool pid=1616)local(READY)peer(84,ffffffff,,BADID) [  713.581284] roscompat: flash unknown ioctl 0x4631
+ flushing queue
+static(ippool6 pid=1615)local(WAITING)peer(30,ffffffff,,BADID)  entering READY
+static(ippool6 pid=1615)local(READY)peer(30,ffffffff,,BADID)  sending READY_CONFIRM message
+static(ippool6 pid=1615)local(READY)peer(30,ffffffff,,BADID)  flushing queue
+NEWID is!!
+static(ippool6 pid=1615)local(READY)peer(30,ffffffff,,BADID)  entering RUNNING
+static(ippool6 pid=1615)local(RUNNING)[  713.620564] roscompat: flash unknown ioctl 0x4631
+peer(30,ffffffff,,BA[  713.626980] roscompat: flash unknown ioctl 0x4631
+DID)  SETUP timeout to:1000
+static(ippool pid=1616)local(READY)peer(84,ffffffff,,BADID)  entering RUNNING
+static(ippool pid=1616)local(RUNNING)peer(84,ffffffff,,BADID)  SETUP timeout to:1000
+static(portman)local(DEAD)peer(52,ffffffff,,BADID)  run!  started, pid 1617
+static(portman pid=1617)local(DEAD)peer(52,ffffffff,,BADID)  entering WAITING
+static(portman pid=1617)local(WAITING)peer(52,ffffffff,,BADID)  entering READY
+static(portman pid=1617)local(READ[  713.671945] skb_bin: max frame length 65920
+Y)[  713.676296] traffic_gen: loaded (4 CPUs)
+peer(52,ffffffff,,BADID)  sending READY_CONFIRM message
+static(portman pid=1617)local(READY)peer(52,ffffffff,,BADID)  flushing queue
+static(portman pid=1617)local(READY)peer(52,ffffffff,,BADID)  entering RUNNING
+static(portman pid=1617)local(RUNNING)peer(52,ffffffff,,BADID)  SETUP timeout to:2000
+static(ppp)local(DEAD)peer(27,ffffffff,,BADID)  run!  started, pid 1620
+static(ppp pid=1620)local(DEAD)peer(27,ffffffff,,BADID)  entering WAITING
+static(ppp pid=1620)local(WAITING)peer(27,ffffffff,,BADID)  entering READY
+static(ppp pid=1620)local(READY)peer(27,ffffffff,,BADID)  sending READY_CONFIRM message
+static(ppp pid=1620)local(READY)peer(27,ffffffff,,BADID)  flushing queue
+static(ppp pid=1620)local(READY)peer(27,ffffffff,,BADID)  entering RUNNING
+static(ppp pid=1620)local(RUNNING)peer(27,ffffffff,,BADID)  SETUP timeout to:1000
+static(upnp)local(DEAD)peer(28,ffffffff,,BADID)  run!  started, pid 1621
+static(upnp pid=1621)local(DEAD)peer(28,ffffffff,,BADID)  entering WAITING
+static(upnp pid=1621)local(WAITING)peer(28,ffffffff,,BADID)  entering READY
+static(upnp pid=1621)local(READY)peer(28,ffffffff,,BADID)  sending READY_CONFIRM message
+static(upnp pid=1621)local(READY)peer(28,ffffffff,,BADID)  flushing queue
+static(upnp pid=1621)local(READY)peer(28,ffffffff,,BADID)  entering RUNNING
+static(upnp pid=1621)local(RUNNING)peer(28,ffffffff,,BADID)  SETUP timeout to:1000
+static(snmp)local(DEAD)peer(34,ffffffff,,BADID)  run!  started, pid 1622
+static(snmp pid=1622)local(DEAD)peer(34,ffffffff,,BADID)  entering WAITING
+static(snmp pid=1622)local(WAITING)peer(34,ffffffff,,BADID)  entering READY
+static(snmp pid=1622)local(READY)peer(34,ffffffff,,BADID)  sending READY_CONFIRM message
+static(snmp pid=1622)local(READY)peer(34,ffffffff,,BADID)  flushing queue
+static(snmp pid=1622)local(READY)peer(34,ffffffff,,BADID)  entering RUNNING
+static(snmp pid=1622)local(RUNNING)peer(34,ffffffff,,BADID)  SETUP timeout to:1000
+NEWID is!!
+static(ntp)local(DEAD)peer(47,ffffffff,,BADID)  run!  started, pid 1623
+static(ntp pid=1623)local(DEAD)peer(47,ffffffff,,BADID)  entering WAITING
+static(ntp pid=1623)local(WAITING)peer(47,ffffffff,,BADID)  entering READY
+static(ntp pid=1623)local(READY)peer(47,ffffffff,,BADID)  sending READY_CONFIRM message
+static(ntp pid=1623)local(READY)peer(47,ffffffff,,BADID)  flushing queue
+static(ntp pid=1623)local(READY)peer(47,ffffffff,,BADID)  entering RUNNING
+static(ntp pid=1623)local(RUNNING)peer(47,ffffffff,,BADID)  SETUP timeout to:100
+static(apptraffic)local(DEAD)peer(117,ffffffff,,BADID)  run!  started, pid 1624
+static(apptraffic pid=1624)local(DEAD)peer(117,ffffffff,,BADID)  entering WAITING
+static(apptraffic pid=1624)local(WAITING)peer(117,ffffffff,,BADID)  entering READY
+static(apptraffic pid=1624)local(READY)peer(117,ffffffff,,BADID)  sending READY_CONFIRM message
+static(apptraffic pid=1624)local(READY)peer(117,ffffffff,,BADID)  flushing queue
+static(apptraffic pid=1624)local(READY)peer(117,ffffffff,,BADID)  entering RUNNING
+static(apptraffic pid=1624)local(RUNNING)peer(117,ffffffff,,BADID)  SETUP timeout to:1000
+static(trafficgen)local(DEAD)peer(119,ffffffff,,BADID)  run!  started, pid 1626
+static(trafficgen pid=1626)local(DEAD)peer(119,ffffffff,,BADID)  entering WAITING
+static(trafficgen pid=1626)local(WAITING)peer(119,ffffffff,,BADID)  entering READY
+static(trafficgen pid=1626)local(READY)peer(119,ffffffff,,BADID)  sending READY_CONFIRM message
+static(trafficgen pid=1626)local(READY)peer(119,ffffffff,,BADID)  flushing queue
+static(trafficgen pid=1626)local(READY)peer(119,ffffffff,,BADID)  entering RUNNING
+static(trafficgen pid=1626)local(RUNNING)peer(119,ffffffff,,BADID)  SETUP timeout to:1000
+read failed (EOF)
+static(trafficgen pid=1626)local(RUNNING)peer(119,ffffffff,,BADID)  entering WAITSIG
+static(trafficgen)local(WAITSIG)peer(119,ffffffff,,BADID)  SIGCHLD, status 0x100
+static(trafficgen)local(WAITSIG)peer(77,ffffffff,,BADID)  entering DEAD
+static(ntp pid=1623)local(RUNNING)peer(47,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(ntp pid=1623)local(RUNNING)peer(47,ffffffff,,BADID)  entering TRYTERM
+static(ntp pid=1623)local(TRYTERM)peer(47,ffffffff,,BADID)  sending TERM message
+static(ntp pid=1623)local(TRYTERM)peer(47,ffffffff,,BADID)  TERMOK, terminating
+read failed (EOF)
+static(ntp pid=1623)local(TRYTERM)peer(47,ffffffff,,BADID)  entering WAITSIG
+static(ntp)local(WAITSIG)peer(47,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(ntp)local(WAITSIG)peer(2f,ffffffff,,BADID)  entering DEAD
+[  716.338174] gsw_valid_off: 992 callbacks suppressed
+[  716.338190] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  716.351437] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  716.359796] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  716.368158] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  716.376515] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  716.384874] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  716.393227] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  716.401582] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  716.410164] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+[  716.418521] en7581_fp: Port 6 SGMII + undecoded hole reg 0x6040 rejected (absent on EN7581)
+net/addrs:4 wr 65
+static(trafficgen)local(DEAD)peer(119,ffffffff,,BADID)  run!  started, pid 1631
+static(trafficgen pid=1631)local(DEAD)peer(119,ffffffff,,BADID)  entering WAITING
+static(trafficgen pid=1631)local(WAITING)peer(119,ffffffff,,BADID)  entering READY
+static(trafficgen pid=1631)local(READY)peer(119,ffffffff,,BADID)  sending READY_CONFIRM message
+static(trafficgen pid=1631)local(READY)peer(119,ffffffff,,BADID)  flushing queue
+static(trafficgen pid=1631)local(READY)peer(119,ffffffff,,BADID)  entering RUNNING
+static(trafficgen pid=1631)local(RUNNING)peer(119,ffffffff,,BADID)  SETUP timeout to:1000
+compat: kroute 192.168.70.0 dev eth1
+compat: kroute 192.168.99.0 via 192.168.70.2 dev eth1
+dynamic(14)local(READY)peer(1051,ffffffff,,BADID)  TERMREQ, entering MUSTTERM
+dynamic(14)local(MUSTTERM)peer(1051,ffffffff,,BADID)  sending TERM message
+static(parser pid=1376)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:1000
+dynamic(14)local(MUSTTERM)peer(1051,ffffffff,,BADID)  flushing queue
+dynamic(14)local(MUSTTERM)peer(1051,ffffffff,,BADID)  TERMFAILED, goint to DELAYTERM

@@ -1,0 +1,453 @@
+{
+ "utc": "2026-12-06T02:19:53Z",
+ "checks": {
+  "external_lock_held": {
+   "ok": true,
+   "detail": "external holder"
+  },
+  "cleanup_cli_connected": {
+   "ok": true,
+   "detail": "cli"
+  },
+  "board_tmp_clean": {
+   "ok": true,
+   "detail": "~ # 0\nTMPCLEAN_END"
+  },
+  "export_diff_0_0": {
+   "ok": false,
+   "detail": "{'added': ['/toolsniffersetmemory-limit=1000KiB'], 'removed': [], 'n_added': 1, 'n_removed': 0}"
+  },
+  "write_sect_0_0": {
+   "ok": true,
+   "detail": "0/0"
+  },
+  "no_test_residue": {
+   "ok": true,
+   "detail": "\n\n\n\nFlags: I - INVALID\nColumns: ADDRESS, NETWORK, INTERFACE, VRF\n#   ADDRESS       NETWORK   INTERFACE  VRF \n;;; lab\n0 I 10.0.2.15/24  10.0.2.0  *2         main"
+  },
+  "dmesg_no_crash": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "mgmt_alive": {
+   "ok": true,
+   "detail": "tcp22+ping"
+  },
+  "peer_services_stopped": {
+   "ok": true,
+   "detail": "1 /tmp/macsec_probe_r11 /tmp/ttyrecv_r11 /tmp/noecho_r11 /tmp/b51_ipt\n\n_now.txt\nroot@OpenWrt:/# ls -d /tmp/b51* /tmp/macsec1155.ko /tmp/wpa_supplicant_r11 2>&1 \n\n| head -3; echo RM_DONE\nls: /tmp/b51*: No such file or directory\nls: /tmp/macsec1155.ko: No such file or directory\nls: /tmp/wpa_supplicant_r11: No such file or directory\nRM_DONE\nroot@OpenWrt:/# echo -n EASYRSA_INDEX=; wc -c < /etc/easy-rsa/keys/index.txt; ec\n\nho -n EASYRSA_SERIAL=; cat /etc/easy-rsa/keys/serial; echo EASYRSA_DONE\nEASYRSA_INDEX=0\nEASYRSA_SERIAL=01\nEASYRSA_DONE\nroot@OpenWrt:/# echo PCLEAN_END\nPCLEAN_END\nroot@OpenWrt:/# "
+  },
+  "peer_firewall_restored": {
+   "ok": true,
+   "detail": "[\"; A=$(sha256sum /tmp/b51_ipt_now.txt | awk '{print $1}'); echo IPT_SHA_B=$B; ech\", 'o IPT_SHA_A=$A; [ \"$B\" = \"$A\" ] && echo IPT_RESTORED || echo IPT_DIFF', 'IPT_SHA_B=b1c602222a053052172bd78cd3ca7ff3df9f6c2e3960c08ed65a95f1003549e5', 'IPT_SHA_A=b1c602222a053052172bd78cd3ca7ff3df9f6c2e3960c08ed65a95f1003549e5', 'IPT_RESTORED']"
+  },
+  "peer_uhttpd_untouched": {
+   "ok": true,
+   "detail": "['root@OpenWrt:/# echo -n REDIRECT_HTTPS=; uci get uhttpd.main.redirect_https', 'REDIRECT_HTTPS=1']"
+  },
+  "peer_test_files_removed": {
+   "ok": true,
+   "detail": " No such file or directory\nls: /tmp/macsec1155.ko: No such file or directory\nls: /tmp/wpa_supplicant_r11: No such file or directory\nRM_DONE\nroot@OpenWrt:/# echo -n EASYRSA_INDEX=; wc -c < /etc/easy-rsa/keys/index.txt; ec\n\nho -n EASYRSA_SERIAL=; cat /etc/easy-rsa/keys/serial; echo EASYRSA_DONE\nEASYRSA_INDEX=0\nEASYRSA_SERIAL=01\nEASYRSA_DONE\nroot@OpenWrt:/# echo PCLEAN_END\nPCLEAN_END\nroot@OpenWrt:/# "
+  },
+  "peer_easyrsa_untouched": {
+   "ok": true,
+   "detail": "['root@OpenWrt:/# echo -n EASYRSA_INDEX=; wc -c < /etc/easy-rsa/keys/index.txt; ec', 'ho -n EASYRSA_SERIAL=; cat /etc/easy-rsa/keys/serial; echo EASYRSA_DONE', 'EASYRSA_INDEX=0', 'EASYRSA_SERIAL=01', 'EASYRSA_DONE']"
+  },
+  "serial_no_crash": {
+   "ok": true,
+   "detail": "{'bytes': 570320, 'oops': 0, 'panic': 0, 'bug': 0, 'watchdog': 0, 'unknown': 0, 'oom': 0, 'symbol_get': 0}"
+  },
+  "relay_power_off_hold_ge_32": {
+   "ok": true,
+   "detail": "32.3s"
+  },
+  "relay_state_c110_off": {
+   "ok": false,
+   "detail": ""
+  },
+  "board_ping_100pct_loss_off": {
+   "ok": true,
+   "detail": "['--- 192.168.50.136 ping statistics ---', '4 packets transmitted, 0 received, 100% packet loss, time 3089ms']"
+  },
+  "G6_verdict": {
+   "ok": false,
+   "detail": "15/17"
+  }
+ },
+ "steps": [
+  {
+   "cmd": "/interface mesh port remove [find where interface=lan2]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface mesh port remove [find where interface=lan3]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface mesh port remove [find where mesh~\"b51\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface mesh remove [find where name~\"b51\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface ovpn-client remove [find where name~\"b51\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface macsec remove [find where name~\"b51\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/ip dhcp-client remove [find where interface~\"b51\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/ip dhcp-server remove [find where name~\"b51\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/ip dhcp-server network remove [find where address~\"192.168.111\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/ip pool remove [find where name~\"b51\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/ip address remove [find where address~\"192.168.111\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/ip address remove [find where address~\"192.168.71.1\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/ip address remove [find where address~\"192.168.98.2\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/ip address remove [find where address~\"192.168.70.1\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/ip address remove [find where comment~\"b51\"]",
+   "dt": 0.15,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/certificate remove [find where name~\"ca.crt\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/certificate remove [find where name~\"client.crt\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/file remove [find where name~\"ca.crt\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/file remove [find where name~\"client.crt\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/file remove [find where name~\"client.key\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/file remove [find where name~\"b51test\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/file remove [find where name~\"b51m\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface bridge port remove [find where bridge~\"b51\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface bridge vlan remove [find where bridge~\"b51\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface bridge remove [find where name~\"b51\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface vlan remove [find where name~\"b51\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface bridge port remove [find where bridge~\"s51\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface bridge vlan remove [find where bridge~\"s51\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface bridge mdb remove [find where bridge~\"s51\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface bridge remove [find where name~\"s51\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface vlan remove [find where name~\"s51\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/tool sniffer stop",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/tool sniffer set file-name=\"\" filter-interface=\"\" filter-ip-address=\"\" filter-ipv6-address=\"\" filter-mac-address=\"\" filter-mac-protocol=\"\" filter-port=\"\" filter-vlan=\"\" memory-limit=1000 filter-stream=no",
+   "dt": 0.15,
+   "err": null,
+   "out": "=\"\" filter-vlan=\"\" memory-li                                      \n< filter-port=\"\" filter-vlan=\"\" memory-limit=1000 filter-stream=no\n< filter-port=\"\" filter-vlan=\"\" memory-limit=1000 filter-stream=no"
+  },
+  {
+   "cmd": "/interface bridge port remove [find where bridge~\"s11\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface bridge vlan remove [find where bridge~\"s11\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface bridge remove [find where name~\"s11\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface bridge remove [find where name~\"br-test\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface bridge remove [find where name~\"b49\"]",
+   "dt": 0.15,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface bridge remove [find where name~\"s49\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface bridge remove [find where name~\"fb49\"]",
+   "dt": 0.15,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface bonding remove [find where name~\"b48\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface bonding remove [find where name~\"b49\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface vlan remove [find where name~\"b49\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface vlan remove [find where name~\"s11\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface pppoe-client remove [find where name~\"b49\"]",
+   "dt": 0.15,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/system scheduler remove [find where name~\"s11\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/system scheduler remove [find where name~\"b49\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/system script remove [find where name~\"s11\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/system script remove [find where name~\"b49\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/ip firewall filter remove [find where comment~\"s11\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/ip firewall nat remove [find where comment~\"s11\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/ip firewall mangle remove [find where comment~\"s11\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/queue tree remove [find where name~\"s11\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/queue simple remove [find where name~\"s11\"]",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface ethernet switch set [find name=switch1] mirror-source=none mirror-target=none",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface ethernet switch port unset [find name=lan2] egress-rate",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface ethernet switch port unset [find name=lan3] egress-rate",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface ethernet set [find name=lan2] disabled=no",
+   "dt": 0.16,
+   "err": null,
+   "out": ""
+  },
+  {
+   "cmd": "/interface ethernet set [find name=lan3] disabled=no",
+   "dt": 0.15,
+   "err": null,
+   "out": ""
+  }
+ ],
+ "batch": "WP12S11R12",
+ "export_diff": {
+  "added": [
+   "/toolsniffersetmemory-limit=1000KiB"
+  ],
+  "removed": [],
+  "n_added": 1,
+  "n_removed": 0
+ },
+ "serial": {
+  "bytes": 570320,
+  "oops": 0,
+  "panic": 0,
+  "bug": 0,
+  "watchdog": 0,
+  "unknown": 0,
+  "oom": 0,
+  "symbol_get": 0
+ },
+ "utc_last": "2026-12-06T02:21:50Z"
+}

@@ -1,0 +1,284 @@
+ 2026-11-18 12:42:07 ovpn,info b51oc: initializing...
+ 2026-11-18 12:42:07 ovpn,info b51oc: connecting...
+ 2026-11-18 12:42:08 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:42:08 ovpn,info b51oc: connected
+ 2026-11-18 12:42:18 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:42:18 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:42:18 ovpn,info b51oc: disconnected
+ 2026-11-18 12:42:18 ovpn,info b51oc: initializing...
+ 2026-11-18 12:42:18 ovpn,info b51oc: connecting...
+ 2026-11-18 12:42:18 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:42:18 ovpn,info b51oc: connected
+ 2026-11-18 12:42:28 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:42:28 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:42:28 ovpn,info b51oc: disconnected
+ 2026-11-18 12:42:28 ovpn,info b51oc: initializing...
+ 2026-11-18 12:42:28 ovpn,info b51oc: connecting...
+ 2026-11-18 12:42:28 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:42:28 ovpn,info b51oc: connected
+ 2026-11-18 12:42:38 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:42:38 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:42:39 ovpn,info b51oc: disconnected
+ 2026-11-18 12:42:39 ovpn,info b51oc: initializing...
+ 2026-11-18 12:42:39 ovpn,info b51oc: connecting...
+ 2026-11-18 12:42:39 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:42:39 ovpn,info b51oc: connected
+ 2026-11-18 12:42:49 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:42:49 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:42:49 ovpn,info b51oc: disconnected
+ 2026-11-18 12:42:49 ovpn,info b51oc: initializing...
+ 2026-11-18 12:42:49 ovpn,info b51oc: connecting...
+ 2026-11-18 12:42:49 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:42:49 ovpn,info b51oc: connected
+ 2026-11-18 12:42:59 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:42:59 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:43:00 ovpn,info b51oc: disconnected
+ 2026-11-18 12:43:00 ovpn,info b51oc: initializing...
+ 2026-11-18 12:43:00 ovpn,info b51oc: connecting...
+ 2026-11-18 12:43:00 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:43:00 ovpn,info b51oc: connected
+ 2026-11-18 12:43:10 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:43:10 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:43:10 ovpn,info b51oc: disconnected
+ 2026-11-18 12:43:10 ovpn,info b51oc: initializing...
+ 2026-11-18 12:43:10 ovpn,info b51oc: connecting...
+ 2026-11-18 12:43:10 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:43:10 ovpn,info b51oc: connected
+ 2026-11-18 12:43:20 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:43:20 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:43:20 ovpn,info b51oc: disconnected
+ 2026-11-18 12:43:20 ovpn,info b51oc: initializing...
+ 2026-11-18 12:43:20 ovpn,info b51oc: connecting...
+ 2026-11-18 12:43:20 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:43:20 ovpn,info b51oc: connected
+ 2026-11-18 12:43:31 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:43:31 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:43:31 ovpn,info b51oc: disconnected
+ 2026-11-18 12:43:31 ovpn,info b51oc: initializing...
+ 2026-11-18 12:43:31 ovpn,info b51oc: connecting...
+ 2026-11-18 12:43:31 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:43:31 ovpn,info b51oc: connected
+ 2026-11-18 12:43:41 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:43:41 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:43:41 ovpn,info b51oc: disconnected
+ 2026-11-18 12:43:41 ovpn,info b51oc: initializing...
+ 2026-11-18 12:43:41 ovpn,info b51oc: connecting...
+ 2026-11-18 12:43:41 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:43:41 ovpn,info b51oc: connected
+ 2026-11-18 12:43:51 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:43:51 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:43:52 ovpn,info b51oc: disconnected
+ 2026-11-18 12:43:52 ovpn,info b51oc: initializing...
+ 2026-11-18 12:43:52 ovpn,info b51oc: connecting...
+ 2026-11-18 12:43:52 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:43:52 ovpn,info b51oc: connected
+ 2026-11-18 12:44:02 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:44:02 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:44:02 ovpn,info b51oc: disconnected
+ 2026-11-18 12:44:02 ovpn,info b51oc: initializing...
+ 2026-11-18 12:44:02 ovpn,info b51oc: connecting...
+ 2026-11-18 12:44:02 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:44:02 ovpn,info b51oc: connected
+ 2026-11-18 12:44:12 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:44:12 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:44:12 ovpn,info b51oc: disconnected
+ 2026-11-18 12:44:12 ovpn,info b51oc: initializing...
+ 2026-11-18 12:44:12 ovpn,info b51oc: connecting...
+ 2026-11-18 12:44:13 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:44:13 ovpn,info b51oc: connected
+ 2026-11-18 12:44:23 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:44:23 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:44:23 ovpn,info b51oc: disconnected
+ 2026-11-18 12:44:23 ovpn,info b51oc: initializing...
+ 2026-11-18 12:44:23 ovpn,info b51oc: connecting...
+ 2026-11-18 12:44:23 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:44:23 ovpn,info b51oc: connected
+ 2026-11-18 12:44:33 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:44:33 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:44:33 ovpn,info b51oc: disconnected
+ 2026-11-18 12:44:33 ovpn,info b51oc: initializing...
+ 2026-11-18 12:44:33 ovpn,info b51oc: connecting...
+ 2026-11-18 12:44:33 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:44:33 ovpn,info b51oc: connected
+ 2026-11-18 12:44:43 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:44:43 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:44:44 ovpn,info b51oc: disconnected
+ 2026-11-18 12:44:44 ovpn,info b51oc: initializing...
+ 2026-11-18 12:44:44 ovpn,info b51oc: connecting...
+ 2026-11-18 12:44:44 ovpn,info b51oc: using encoding - AES-256-CBC/SHA256
+ 2026-11-18 12:44:44 ovpn,info b51oc: connected
+ 2026-11-18 12:44:49 ovpn,info b51oc: disconnected <administrator request>
+ 2026-11-18 12:44:49 ovpn,info b51oc: terminating... - administrator request
+ 2026-11-18 12:44:49 ovpn,info b51oc: disabled
+ 2026-11-18 12:45:32 ovpn,info b51oc: initializing...
+ 2026-11-18 12:45:32 ovpn,info b51oc: connecting...
+ 2026-11-18 12:45:33 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:45:33 ovpn,info b51oc: connected
+ 2026-11-18 12:45:43 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:45:43 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:45:43 ovpn,info b51oc: disconnected
+ 2026-11-18 12:45:43 ovpn,info b51oc: initializing...
+ 2026-11-18 12:45:43 ovpn,info b51oc: connecting...
+ 2026-11-18 12:45:43 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:45:43 ovpn,info b51oc: connected
+ 2026-11-18 12:45:53 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:45:53 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:45:53 ovpn,info b51oc: disconnected
+ 2026-11-18 12:45:53 ovpn,info b51oc: initializing...
+ 2026-11-18 12:45:53 ovpn,info b51oc: connecting...
+ 2026-11-18 12:45:53 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:45:53 ovpn,info b51oc: connected
+ 2026-11-18 12:46:03 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:46:03 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:46:04 ovpn,info b51oc: disconnected
+ 2026-11-18 12:46:04 ovpn,info b51oc: initializing...
+ 2026-11-18 12:46:04 ovpn,info b51oc: connecting...
+ 2026-11-18 12:46:04 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:46:04 ovpn,info b51oc: connected
+ 2026-11-18 12:46:14 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:46:14 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:46:14 ovpn,info b51oc: disconnected
+ 2026-11-18 12:46:14 ovpn,info b51oc: initializing...
+ 2026-11-18 12:46:14 ovpn,info b51oc: connecting...
+ 2026-11-18 12:46:14 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:46:14 ovpn,info b51oc: connected
+ 2026-11-18 12:46:24 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:46:24 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:46:25 ovpn,info b51oc: disconnected
+ 2026-11-18 12:46:25 ovpn,info b51oc: initializing...
+ 2026-11-18 12:46:25 ovpn,info b51oc: connecting...
+ 2026-11-18 12:46:25 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:46:25 ovpn,info b51oc: connected
+ 2026-11-18 12:46:35 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:46:35 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:46:35 ovpn,info b51oc: disconnected
+ 2026-11-18 12:46:35 ovpn,info b51oc: initializing...
+ 2026-11-18 12:46:35 ovpn,info b51oc: connecting...
+ 2026-11-18 12:46:35 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:46:35 ovpn,info b51oc: connected
+ 2026-11-18 12:46:45 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:46:45 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:46:45 ovpn,info b51oc: disconnected
+ 2026-11-18 12:46:45 ovpn,info b51oc: initializing...
+ 2026-11-18 12:46:45 ovpn,info b51oc: connecting...
+ 2026-11-18 12:46:46 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:46:46 ovpn,info b51oc: connected
+ 2026-11-18 12:46:56 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:46:56 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:46:56 ovpn,info b51oc: disconnected
+ 2026-11-18 12:46:56 ovpn,info b51oc: initializing...
+ 2026-11-18 12:46:56 ovpn,info b51oc: connecting...
+ 2026-11-18 12:46:56 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:46:56 ovpn,info b51oc: connected
+ 2026-11-18 12:47:06 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:47:06 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:47:06 ovpn,info b51oc: disconnected
+ 2026-11-18 12:47:06 ovpn,info b51oc: initializing...
+ 2026-11-18 12:47:06 ovpn,info b51oc: connecting...
+ 2026-11-18 12:47:06 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:47:06 ovpn,info b51oc: connected
+ 2026-11-18 12:47:16 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:47:16 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:47:17 ovpn,info b51oc: disconnected
+ 2026-11-18 12:47:17 ovpn,info b51oc: initializing...
+ 2026-11-18 12:47:17 ovpn,info b51oc: connecting...
+ 2026-11-18 12:47:17 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:47:17 ovpn,info b51oc: connected
+ 2026-11-18 12:47:27 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:47:27 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:47:27 ovpn,info b51oc: disconnected
+ 2026-11-18 12:47:27 ovpn,info b51oc: initializing...
+ 2026-11-18 12:47:27 ovpn,info b51oc: connecting...
+ 2026-11-18 12:47:27 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:47:27 ovpn,info b51oc: connected
+ 2026-11-18 12:47:37 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:47:37 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:47:38 ovpn,info b51oc: disconnected
+ 2026-11-18 12:47:38 ovpn,info b51oc: initializing...
+ 2026-11-18 12:47:38 ovpn,info b51oc: connecting...
+ 2026-11-18 12:47:38 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:47:38 ovpn,info b51oc: connected
+ 2026-11-18 12:47:48 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:47:48 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:47:48 ovpn,info b51oc: disconnected
+ 2026-11-18 12:47:48 ovpn,info b51oc: initializing...
+ 2026-11-18 12:47:48 ovpn,info b51oc: connecting...
+ 2026-11-18 12:47:48 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:47:48 ovpn,info b51oc: connected
+ 2026-11-18 12:47:58 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:47:58 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:47:58 ovpn,info b51oc: disconnected
+ 2026-11-18 12:47:58 ovpn,info b51oc: initializing...
+ 2026-11-18 12:47:58 ovpn,info b51oc: connecting...
+ 2026-11-18 12:47:59 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:47:59 ovpn,info b51oc: connected
+ 2026-11-18 12:48:09 ovpn,info b51oc: disconnected <nothing received for a while>
+
+ 2026-11-18 12:48:09 ovpn,info b51oc: terminating... - nothing received for a whi
+le
+ 2026-11-18 12:48:09 ovpn,info b51oc: disconnected
+ 2026-11-18 12:48:09 ovpn,info b51oc: initializing...
+ 2026-11-18 12:48:09 ovpn,info b51oc: connecting...
+ 2026-11-18 12:48:09 ovpn,info b51oc: using encoding - AES-256-GCM/SHA256
+ 2026-11-18 12:48:09 ovpn,info b51oc: connected
+ 2026-11-18 12:48:14 ovpn,info b51oc: disconnected <administrator request>
+ 2026-11-18 12:48:14 ovpn,info b51oc: terminating... - administrator request
+ 2026-11-18 12:48:14 ovpn,info b51oc: disabled

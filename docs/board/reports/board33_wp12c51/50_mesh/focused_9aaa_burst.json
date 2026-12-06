@@ -1,0 +1,38 @@
+{
+ "utc": "2026-12-06T02:06:52Z",
+ "checks": {
+  "all_probe_encaps_passed": {
+   "ok": true,
+   "detail": "50/50"
+  },
+  "peer_rx_rate_increase": {
+   "ok": true,
+   "detail": "ctrl=0.17 pkt/s burst=4.17 pkt/s"
+  },
+  "peer_rx_extra_frames_near_probe_count": {
+   "ok": true,
+   "detail": "extra=47.9 frames (expected ~50)"
+  },
+  "BURST_9AAA_VERDICT": {
+   "ok": true,
+   "detail": "3/3"
+  }
+ },
+ "batch": "WP12S11R12",
+ "control": {
+  "duration_s": 46.0,
+  "pkts": 8,
+  "bytes": 1446
+ },
+ "burst": {
+  "duration_s": 12.0,
+  "n_probes": 50,
+  "encap_ok": 50,
+  "pkts": 50,
+  "bytes": 3200
+ },
+ "rates": {
+  "control_pkt_s": 0.17398943135407546,
+  "burst_pkt_s": 4.173968591978624
+ }
+}

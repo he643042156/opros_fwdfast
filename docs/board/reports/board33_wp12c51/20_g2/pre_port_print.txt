@@ -1,0 +1,7 @@
+Flags: R - RUNNING
+Columns: NAME, SWITCH, DEFAULT-VLAN-ID
+#   NAME         SWITCH   DEFAULT-VLAN-ID
+0 R lan2         switch1                1
+1 R lan3         switch1                1
+2 R lan4         switch1                1
+3 R switch1-cpu  switch1                1

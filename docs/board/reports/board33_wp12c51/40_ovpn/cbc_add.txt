@@ -1,0 +1,10 @@
+< add name=b51oc connect-to=192.168.70.2 port=1194 mode=ip protocol=udp user=b>
+< port=1194 mode=ip protocol=udp user=b51                                      
+< port=1194 mode=ip protocol=udp user=b51u password=REDACTED certificate=client.
+< port=1194 mode=ip protocol=udp user=b51u password=REDACTED certificate=client>
+<1u password=REDACTED certificate=client.c                                      
+<1u password=REDACTED certificate=client.crt_0 auth=sha256 cipher=aes256-cbc ver
+<1u password=REDACTED certificate=client.crt_0 auth=sha256 cipher=aes256-cbc ve>
+<crt_0 auth=sha256 cipher=aes256-cbc veri                                      
+<crt_0 auth=sha256 cipher=aes256-cbc verify-server-certificate=no
+<crt_0 auth=sha256 cipher=aes256-cbc verify-server-certificate=no

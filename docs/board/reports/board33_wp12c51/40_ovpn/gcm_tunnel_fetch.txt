@@ -1,0 +1,34 @@
+  status: connecting
+-- [Q quit|D dump|C-z pause]
+
+  status: connecting
+-- [Q quit|D dump|C-z pause]
+
+  status: connecting
+-- [Q quit|D dump|C-z pause]
+
+  status: connecting
+-- [Q quit|D dump|C-z pause]
+
+  status: connecting
+-- [Q quit|D dump|C-z pause]
+
+  status: connecting
+-- [Q quit|D dump|C-z pause]
+
+  status: connecting
+-- [Q quit|D dump|C-z pause]
+
+  status: connecting
+-- [Q quit|D dump|C-z pause]
+
+  status: connecting
+-- [Q quit|D dump|C-z pause]
+
+  status: connecting
+-- [Q quit|D dump|C-z pause]
+
+      status: failed
+  downloaded: 0KiB  
+
+failure: timeout connecting

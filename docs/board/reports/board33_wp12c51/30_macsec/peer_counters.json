@@ -1,0 +1,28 @@
+{
+ "eth4_before": {
+  "RXB": 50712,
+  "TXB": 133392,
+  "RXP": 349,
+  "TXP": 454
+ },
+ "eth4_after": {
+  "RXB": 60006,
+  "TXB": 147330,
+  "RXP": 409,
+  "TXP": 520
+ },
+ "macsec_before": {
+  "RXB": 4929,
+  "TXB": 1924,
+  "RXP": 40,
+  "TXP": 14
+ },
+ "macsec_after": {
+  "RXB": 6977,
+  "TXB": 3232,
+  "RXP": 60,
+  "TXP": 26
+ },
+ "probe_before": {},
+ "probe_after": {}
+}

@@ -1,0 +1,202 @@
+{
+ "utc": "2026-12-06T01:44:17Z",
+ "checks": {
+  "external_lock_held": {
+   "ok": true,
+   "detail": "external holder"
+  },
+  "peer_mka_started": {
+   "ok": true,
+   "detail": "L: SUPP_BE entering state INITIALIZE\nEAP: EAP entering state DISABLED\neth4: Added interface eth4\neth4: State: DISCONNECTED -> DISCONNECTED\nDaemonize..\nroot@OpenWrt:/# ip -o link | grep -i macsec; echo MACSEC_NONE_OK\n28: macsec0@eth4: <BROADCAST,MULTICAST> mtu 1468 qdisc noop state DOWN mode DEFAULT group default qlen 1\\    link/ether a8:80:38:39:54:36 brd ff:ff:ff:ff:ff:ff\nMACSEC_NONE_OK\nroot@OpenWrt:/# echo MKAUP_END\nMKAUP_END\nroot@OpenWrt:/# [ 4030.666329] device eth4 entered promiscuous mode\n"
+  },
+  "cli_connected": {
+   "ok": true,
+   "detail": "10s"
+  },
+  "official_add_rc_ok": {
+   "ok": true,
+   "detail": "dt=0.2 err=None '<name=b51ms interface=ether3 cak=00112233445566778899aabbccddeeff ckn=01020304>\\n<3445566778899aabbccddeeff ckn=0102030405                                      \\n<3445566778899aabbccddeeff ckn=010203040'"
+  },
+  "macsec_module_loaded_by_dot1x": {
+   "ok": true,
+   "detail": "~ # 1\nMOD_END"
+  },
+  "official_status_open_encrypted": {
+   "ok": true,
+   "detail": "status='open-encrypted'"
+  },
+  "peer_kernel_macsec_netdev": {
+   "ok": true,
+   "detail": "iface='macsec0'"
+  },
+  "official_monitor_ok": {
+   "ok": true,
+   "detail": "    key-server: yes        \n  cipher-suite: aes-gcm-128"
+  },
+  "board_macsec_addr": {
+   "ok": true,
+   "detail": "0  ;;; b51-macsec\n   address=192.168.71.1/24 network=192.168.71.0 interface=b51ms\n   actual-interface=b51ms vrf=main"
+  },
+  "peer_macsec_addr": {
+   "ok": true,
+   "detail": "sec\n\n0 up; ip -4 addr show macsec0 | head -4\n28: macsec0@eth4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1468 qdisc noqueue state UP group default qlen 1\n    inet 192.168.71.2/24 scope global macsec0\n       valid_lft forever preferred_lft forever\nroot@OpenWrt:/# echo PADDR_END\nPADDR_END\nroot@OpenWrt:/# "
+  },
+  "official_ping_board_to_peer": {
+   "ok": true,
+   "detail": "dt=4.0 '                          56  64 850us     \\n    4 192.168.71.2                               56  64 863us     \\n    sent=5 received=5 packet-loss=0% min-rtt=850us avg-rtt=1ms225us \\n   max-rtt=1ms977us '"
+  },
+  "official_ping_peer_to_board": {
+   "ok": true,
+   "detail": "8.71.1: seq=3 ttl=64 time=1.483 ms\n64 bytes from 192.168.71.1: seq=4 ttl=64 time=1.158 ms\n\n--- 192.168.71.1 ping statistics ---\n5 packets transmitted, 5 packets received, 0% packet loss\nround-trip min/avg/max = 1.144/1.304/1.483 ms\nPPING_RC=0\nroot@OpenWrt:/# echo PPING_END\nPPING_END\nroot@OpenWrt:/# "
+  },
+  "official_stats_tx_growth": {
+   "ok": true,
+   "detail": "20 -> 44"
+  },
+  "official_stats_rx_growth": {
+   "ok": true,
+   "detail": "7 -> 19"
+  },
+  "peer_secy_tx_enc_growth": {
+   "ok": true,
+   "detail": "7 -> 19"
+  },
+  "peer_secy_rx_ok_growth": {
+   "ok": true,
+   "detail": "28 -> 48"
+  },
+  "peer_secy_rx_invalid_zero": {
+   "ok": true,
+   "detail": "0"
+  },
+  "peer_eth4_underlay_growth": {
+   "ok": true,
+   "detail": "{'RXB': 50712, 'TXB': 133392, 'RXP': 349, 'TXP': 454} -> {'RXB': 60006, 'TXB': 147330, 'RXP': 409, 'TXP': 520}"
+  },
+  "peer_macsec_plaintext_growth": {
+   "ok": true,
+   "detail": "{'RXB': 4929, 'TXB': 1924, 'RXP': 40, 'TXP': 14} -> {'RXB': 6977, 'TXB': 3232, 'RXP': 60, 'TXP': 26}"
+  },
+  "official_object_removed": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_mka_cleanup": {
+   "ok": true,
+   "detail": "s | grep wpa_supplicant_r11 | grep -v grep; echo WPA_GONE\nMKA_CLEAN_DONE\nroot@OpenWrt:/# sleep 1; ps | grep wpa_supplicant_r11 | grep -v grep; echo WPA_G\n\nONE\nWPA_GONE\nroot@OpenWrt:/# ip -o link | grep -i macsec; echo MACSEC_GONE\nMACSEC_GONE\nroot@OpenWrt:/# echo MDOWN_END\nMDOWN_END\nroot@OpenWrt:/# \n"
+  },
+  "MACSEC_OFFICIAL_VERDICT": {
+   "ok": true,
+   "detail": "PASS"
+  },
+  "peer_secy_dump_parsed": {
+   "ok": true,
+   "detail": "before={'tx_sa': 1, 'tx_enc': 7, 'rx_sa': 1, 'rx_ok': 28, 'rx_invalid': 0} after={'tx_sa': 1, 'tx_enc': 19, 'rx_sa': 1, 'rx_ok': 48, 'rx_invalid': 0} dev='macsec0'"
+  }
+ },
+ "phases": {
+  "peer_mka": "echo MKAUP_BEGIN\nMKAUP_BEGIN\nroot@OpenWrt:/# sh /tmp/peer_mka_up.sh\nMKA_STARTED pid=5390\nsleep 3; ps | grep wpa_supplicant_r11 | grep -v grep\ntail -15 /tmp/wpa_eth4.log 2>/dev/null\n28: macsec0@eth4: <BROADCAST,MULTICAST> mtu 1468 qdisc noop state DOWN mode DEFAULT group default qlen 1\\    link/ether a8:80:38:39:54:36 brd ff:ff:ff:ff:ff:ff\nroot@OpenWrt:/# sleep 3; ps | grep wpa_supplicant_r11 | grep -v grep\nip -o link | grep -i macsec; echo MACSEC_NONE_OK\n 5390 root      1404 S    /tmp/wpa_supplicant_r11 -D macsec_linux -i eth4 -c /\nroot@OpenWrt:/# tail -15 /tmp/wpa_eth4.log 2>/dev/null\nPriority group 0\n   id=0 ssid=''\ndriver_wired_init_common: Added multicast membership with packet socket\nAdd interface eth4 to a new radio N/A\neth4: Own MAC address: a8:80:38:39:54:36\neth4: RSN: flushing PMKID list in the driver\neth4: Setting scan request: 0.100000 sec\nEAPOL: SUPP_PAE entering state DISCONNECTED\nEAPOL: Supplicant port status: Unauthorized\nEAPOL: KEY_RX entering state NO_KEY_RECEIVE\nEAPOL: SUPP_BE entering state INITIALIZE\nEAP: EAP entering state DISABLED\neth4: Added interface eth4\neth4: State: DISCONNECTED -> DISCONNECTED\nDaemonize..\nroot@OpenWrt:/# ip -o link | grep -i macsec; echo MACSEC_NONE_OK\n28: macsec0@eth4: <BROADCAST,MULTICAST> mtu 1468 qdisc noop state DOWN mode DEFAULT group default qlen 1\\    link/ether a8:80:38:39:54:36 brd ff:ff:ff:ff:ff:ff\nMACSEC_NONE_OK\nroot@OpenWrt:/# echo MKAUP_END\nMKAUP_END\nroot@OpenWrt:/# [ 4030.666329] device eth4 entered promiscuous mode\n",
+  "add": {
+   "dt": 0.17,
+   "err": null,
+   "out": "<name=b51ms interface=ether3 cak=00112233445566778899aabbccddeeff ckn=01020304>\n<3445566778899aabbccddeeff ckn=0102030405                                      \n<3445566778899aabbccddeeff ckn=0102030405060708090a0b0c0d0e0f10\n<3445566778899aabbccddeeff ckn=0102030405060708090a0b0c0d0e0f10"
+  },
+  "status": "open-encrypted",
+  "peer_macsec_if": "macsec0",
+  "stats": {
+   "before": {
+    "tx": 20,
+    "rx": 7,
+    "lines": [
+     "tx-sc-encrypted-packet:    20",
+     "rx-sc-ok:     7"
+    ]
+   },
+   "after": {
+    "tx": 44,
+    "rx": 19,
+    "lines": [
+     "tx-sc-encrypted-packet:    44",
+     "rx-sc-ok:    19"
+    ]
+   }
+  },
+  "peer_eth4": {
+   "before": {
+    "RXB": 50712,
+    "TXB": 133392,
+    "RXP": 349,
+    "TXP": 454
+   },
+   "after": {
+    "RXB": 60006,
+    "TXB": 147330,
+    "RXP": 409,
+    "TXP": 520
+   }
+  },
+  "peer_macsec": {
+   "before": {
+    "RXB": 4929,
+    "TXB": 1924,
+    "RXP": 40,
+    "TXP": 14
+   },
+   "after": {
+    "RXB": 6977,
+    "TXB": 3232,
+    "RXP": 60,
+    "TXP": 26
+   }
+  },
+  "peer_probe": {
+   "before": {
+    "macsec0": {
+     "tx_sa": 1,
+     "tx_enc": 7,
+     "rx_sa": 1,
+     "rx_ok": 28,
+     "rx_invalid": 0
+    }
+   },
+   "after": {
+    "macsec0": {
+     "tx_sa": 1,
+     "tx_enc": 19,
+     "rx_sa": 1,
+     "rx_ok": 48,
+     "rx_invalid": 0
+    }
+   }
+  },
+  "official_verdict": "PASS"
+ },
+ "batch": "WP12S11R12",
+ "utc_last": "2026-12-06T01:48:12Z",
+ "reparse": {
+  "utc": "2026-12-06T01:48:12Z",
+  "reason": "first-run SecY-dump regex omitted the tx_prot field, so the three peer_secy_* checks saw empty parses; raw transcripts unchanged and re-parsed here",
+  "raw_before_sha256": "53f657a6ba53f110092c6a1ad40927a8665cd22f798a9c8a9199f51ddd1b2c8c",
+  "raw_after_sha256": "b4f6749453852cf937b2320b5a3f965a9f40803bb94c382437e7b034335c1e44",
+  "before": {
+   "macsec0": {
+    "tx_sa": 1,
+    "tx_enc": 7,
+    "rx_sa": 1,
+    "rx_ok": 28,
+    "rx_invalid": 0
+   }
+  },
+  "after": {
+   "macsec0": {
+    "tx_sa": 1,
+    "tx_enc": 19,
+    "rx_sa": 1,
+    "rx_ok": 48,
+    "rx_invalid": 0
+   }
+  },
+  "firstrun_preserved": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board33_wp12c51/30_macsec/macsec_result_firstrun.json",
+  "interop_note": "first hostap wpa_supplicant macsec_linux <-> RouterOS official dot1x standard-MKA wire interop on this project; board status open-encrypted, cipher aes-gcm-128, key-server yes"
+ }
+}

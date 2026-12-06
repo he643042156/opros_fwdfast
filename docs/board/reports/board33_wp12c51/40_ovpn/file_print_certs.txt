@@ -1,0 +1,5 @@
+Columns: NAME, TYPE, SIZE, LAST-MODIFIED
+# NAME        TYPE       SIZE  LAST-MODIFIED      
+0 client.key  .key file  1679  2026-11-18 12:41:06
+1 client.crt  .crt file   981  2026-11-18 12:40:46
+2 ca.crt      .crt file  1103  2026-11-18 12:40:26

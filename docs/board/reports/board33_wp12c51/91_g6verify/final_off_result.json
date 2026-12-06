@@ -1,0 +1,27 @@
+{
+ "utc": "2026-12-06T02:27:03Z",
+ "checks": {
+  "relay_off_hold_ge_32": {
+   "ok": true,
+   "detail": "32.3s"
+  },
+  "relay_state_c110_off": {
+   "ok": true,
+   "detail": "c1100000000100000000000000"
+  },
+  "board_ping_100pct_loss_off": {
+   "ok": true,
+   "detail": "['--- 192.168.50.136 ping statistics ---', '4 packets transmitted, 0 received, 100% packet loss, time 3054ms']"
+  },
+  "lock_released": {
+   "ok": false,
+   "detail": "holder_pid=3751057 flock_rc=1"
+  },
+  "FINAL_OFF_verdict": {
+   "ok": false,
+   "detail": "3/4"
+  }
+ },
+ "batch": "WP12S11R12",
+ "utc_last": "2026-12-06T02:27:43Z"
+}

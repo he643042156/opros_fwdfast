@@ -1,0 +1,30 @@
+echo SRV_BEGIN
+SRV_BEGIN
+root@OpenWrt:/tmp/b51pki# rm -f /tmp/b51_ovpn.log
+root@OpenWrt:/tmp/b51pki# /usr/sbin/openvpn --config /tmp/b51ovpn/b51srv.conf > 
+
+/tmp/b51_ovpn.log 2>&1 & echo OVPN_PID=$!
+OVPN_PID=5575
+root@OpenWrt:/tmp/b51pki# sleep 4; ps | grep /usr/sbin/openvpn | grep -v grep
+tail -25 /tmp/b51_ovpn.log
+echo SRV_END
+ 5575 root      3396 S    /usr/sbin/openvpn --config /tmp/b51ovpn/b51srv.conf
+root@OpenWrt:/tmp/b51pki# tail -25 /tmp/b51_ovpn.log
+Sat Dec  5 22:04:21 2026 us=120036 OpenVPN 2.4.7 arm-openwrt-linux-gnu [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD]
+Sat Dec  5 22:04:21 2026 us=120181 library versions: OpenSSL 1.1.1g  21 Apr 2020, LZO 2.10
+Sat Dec  5 22:04:21 2026 us=124026 TLS-Auth MTU parms [ L:1621 D:1212 EF:38 EB:0 ET:0 EL:3 ]
+Sat Dec  5 22:04:21 2026 us=125506 TUN/TAP device tun0 opened
+Sat Dec  5 22:04:21 2026 us=125715 TUN/TAP TX queue length set to 100
+Sat Dec  5 22:04:21 2026 us=125829 do_ifconfig, tt->did_ifconfig_ipv6_setup=0
+Sat Dec  5 22:04:21 2026 us=126032 /sbin/ifconfig tun0 192.168.98.1 netmask 255.255.255.0 mtu 1500 broadcast 192.168.98.255
+Sat Dec  5 22:04:21 2026 us=138935 Data Channel MTU parms [ L:1621 D:1450 EF:121 EB:406 ET:0 EL:3 ]
+Sat Dec  5 22:04:21 2026 us=139091 Could not determine IPv4/IPv6 protocol. Using AF_INET
+Sat Dec  5 22:04:21 2026 us=139252 Socket Buffers: R=[163840->163840] S=[163840->163840]
+Sat Dec  5 22:04:21 2026 us=139441 UDPv4 link local (bound): [AF_INET]192.168.70.2:1194
+Sat Dec  5 22:04:21 2026 us=139593 UDPv4 link remote: [AF_UNSPEC]
+Sat Dec  5 22:04:21 2026 us=139739 MULTI: multi_init called, r=256 v=256
+Sat Dec  5 22:04:21 2026 us=139958 IFCONFIG POOL: base=192.168.98.2 size=252, ipv6=0
+Sat Dec  5 22:04:21 2026 us=140218 Initialization Sequence Completed
+root@OpenWrt:/tmp/b51pki# echo SRV_END
+SRV_END
+root@OpenWrt:/tmp/b51pki# 

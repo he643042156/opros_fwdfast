@@ -1,0 +1,2 @@
+~ # crw-------    1 root     root       10, 251 Jan  1  1970 /ros/dev/ovpn
+NODE_END

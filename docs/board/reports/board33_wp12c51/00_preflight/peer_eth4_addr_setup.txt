@@ -1,0 +1,10 @@
+echo ETH4_BEGIN
+ETH4_BEGIN
+root@OpenWrt:/# ip addr add 192.168.70.2/24 dev eth4 2>/dev/null; ip link set et
+
+h4 up; ip -4 addr show dev eth4; echo ETH4_END
+7: eth4: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000
+    inet 192.168.70.2/24 scope global eth4
+       valid_lft forever preferred_lft forever
+ETH4_END
+root@OpenWrt:/# 

@@ -1,0 +1,20 @@
+echo IREST_BEGIN
+IREST_BEGIN
+root@OpenWrt:/tmp/b51pki# iptables -D INPUT -i eth4 -p udp --dport 1194 -j ACCEP
+
+T 2>/dev/null
+root@OpenWrt:/tmp/b51pki# iptables -D INPUT -i eth4 -p tcp --dport 8080 -j ACCEP
+
+T 2>/dev/null
+root@OpenWrt:/tmp/b51pki# iptables -D INPUT -i tun0 -j ACCEPT 2>/dev/null
+root@OpenWrt:/tmp/b51pki# iptables -S > /tmp/b51_iptables_after.txt; echo -n 'AF
+
+TER_LINES='; wc -l < /tmp/b51_iptables_after.txt
+AFTER_LINES=87
+root@OpenWrt:/tmp/b51pki# diff /tmp/b51_iptables_baseline.txt /tmp/b51_iptables_
+
+after.txt && echo IPT_DIFF_0
+/bin/ash: diff: not found
+root@OpenWrt:/tmp/b51pki# echo IREST_END
+IREST_END
+root@OpenWrt:/tmp/b51pki# 

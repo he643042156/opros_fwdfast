@@ -1,0 +1,3 @@
+       name: ether3 
+     status: link-ok
+  supported:        

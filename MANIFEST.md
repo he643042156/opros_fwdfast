@@ -2,8 +2,8 @@
 
 - 仓库名：`opros_fwdfast`（用户 2026-12-04 命名指令）
 - 交付快照时间：2026-12-06（CST，服务器 `ax3lab`）
-- 最新快照点：**Boot #51 备料（2026-12-06，服务器侧）**
-  （生产 FIT `e9b97f20…`/126,866,183 B；kernel **#147** `1d9d8c86…` 与 fdt `83ba0217…` 未重建；initrd `b6c836f2…`/109,750,828 B（1,178 成员，5.6.3 参考树 ×400 裁剪）；`/init` `a61e2478…`/847,120 B（compat init 静态创建 `/ros/dev/ovpn` 10:251，官方 ovpn add 根因修复）；ITS 装载基址 **0x87000000**；QEMU 三重验证 **30/30**、merge gate **12/12 0 FAIL**、loader-shim 整机 boot PASS；未上板）
+- 最新快照点：**Boot #51 三合一板级终验（2026-12-06，板级单飞）**
+  （FIT `e9b97f20…`/126,866,183 B；装载 0x87000000；G1 **84/84**、G2 **37/37**；rootfs 可用 **15992 KiB**、0 ENOSPC；macsec 官方 标准 MKA 互通 **PASS**、ovpn 官方 add/控制面 **PASS**/数据面 **E**（EBADMSG，待修）、mesh/桥回归 **PASS**；G6 `/export` 0/0、write-sect 0/0、板卡 OFF、锁 FREE；台账 → `f2b6963300da368eb931a8c442d8a9e0b30acae3425710dd08e0727ea5b84538`（+10 行，`WP12S11R12`）；报告 `docs/board/reports/board33_wp12c51/`）
 - 上一板级快照点：**Boot #50 上板验收（2026-12-06，板级单飞）**
   （FIT `c8986d49…`/138,042,735 B；kernel `#147`；实际装载 **0x87000000**（0x86000000 被 U-Boot LMB 拒绝）；G1 **91/91**、G2 **35/35**；mesh 真实 L2 + 0x9aaa **PASS**、0x89f1 **E**；macsec/ovpn 内核数据面 **PASS**、官方互通门 **E**（精确阶段留证）；G6 验证 boot **15/15**、write-sect 0/0、板卡 OFF、锁 FREE；台账 `8880507b…`→`139d74e4…`（+13 行，`WP12S11R10`）；报告 `docs/board/reports/board32_wp12c50/`）
 - 上一备料快照点（Boot #50 集成，服务器侧）
@@ -21,7 +21,7 @@
   （NOT-CLOSED）；B-02(b) 台账行追加；G6 验证 boot `/export` 0/0、
   write-sect 0/0、板卡 OFF、锁 FREE；台账 `9804500e…` → `4c6cb174…`）
 
-- 文件总数：**1862**；总字节：**37,488,016**（约 35.75 MiB）
+- 文件总数：**2266**；总字节：**40,109,156**（约 35.75 MiB）
   —— 统计 **不含本文件 `MANIFEST.md` 与各 `SHA256SUMS` 清单（顶层、`modules/`、报告目录）**（由交付流程生成）。`modules/` 的 233 个文件也不含其自身的 `SHA256SUMS.modules`。
 
 ## 1. 分节统计
@@ -34,11 +34,23 @@
 | `ponwrt/` | 6 | 612,092 |
 | `build/` | 39 | 316,240 |
 | `harness/` | 65 | 732,805 |
-| `docs/` | 1470 | 30,144,708 |
-| 顶层（`README.md`、`.gitignore`） | 2 | 16,492 |
-| **合计** | **1862** | **37,488,016** |
+| `docs/` | 1874 | 32,765,680 |
+| 顶层（`README.md`、`.gitignore`） | 2 | 16,660 |
+| **合计** | **2266** | **40,109,156** |
 
 文档分节（不含各 `SHA256SUMS` 清单）：`docs/notes` 88、`docs/board` 1290（含 board 报告）、`docs/campaign` 69、`docs/exemptions` 7、`docs/handoff` 5、`docs/recovery` 6、`docs/` 顶层 5。合计 1470 = `docs/` 表计 1470。
+
+### 1.0 本次追加快照（Boot #51 三合一终验，2026-12-06）
+
+| 文件 | 变更 | sha256 |
+|---|---|---|
+| `docs/board/reports/board33_wp12c51/wp12c51_board51_report.md` | **新增** Boot #51 三合一板级终验报告 | `1751960e4b2e275f078b80b8a4c3e702ab976c285896f8829054675a6c6ee49d` |
+| 同目录 `SHA256SUMS.board51` | **新增** 404 文件文本证据清单（排除 tools 二进制/构建产物；不含本清单） | `20c42622034f98806e9c34264c589ffe77827af675a657db62289dba4d93dc26` |
+| 同目录证据树（G0/G1/G2/macsec/ovpn/mesh/regress/G6 结果 JSON、串口、transcript、判据修正记录） | **新增** Boot #51 全量文本证据 | 见 `SHA256SUMS.board51` |
+| 凭据脱敏 | 证据中一次性 ovpn 测试口令替换为 `password=REDACTED` | — |
+| `docs/RESEARCH-STATE.md` | 更新 Boot #51 三合一终验判定/§5.3/§6 | 见 `SHA256SUMS` |
+| `docs/board/BOARD_BOOT_LEDGER.md` | 追加 Boot #51 条目 | 见 `SHA256SUMS` |
+| `docs/campaign/ledger/results.jsonl` | 台账副本（1475 行，batch `WP12S11R12`） | `f2b6963300da368eb931a8c442d8a9e0b30acae3425710dd08e0727ea5b84538` |
 
 ### 1.0 本次追加快照（Boot #51 备料，2026-12-06）
 

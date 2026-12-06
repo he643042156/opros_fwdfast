@@ -1,0 +1,2 @@
+path=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board17_wp12y/11_attrib_b28/g1/ros_export_baseline.txt
+bytes=792

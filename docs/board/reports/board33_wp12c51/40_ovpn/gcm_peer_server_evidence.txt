@@ -1,0 +1,59 @@
+echo SVC_BEGIN
+SVC_BEGIN
+root@OpenWrt:/tmp/b51pki# tail -40 /tmp/b51_ovpn.log
+Sat Dec  5 22:09:55 2026 us=221965 192.168.70.1:38781 Local Options String (VER=V4): 'V4,dev-type tun,link-mtu 1549,tun-mtu 1500,proto UDPv4,cipher AES-256-GCM,auth [null-digest],keysize 256,key-method 2,tls-server'
+Sat Dec  5 22:09:55 2026 us=222044 192.168.70.1:38781 Expected Remote Options String (VER=V4): 'V4,dev-type tun,link-mtu 1549,tun-mtu 1500,proto UDPv4,cipher AES-256-GCM,auth [null-digest],keysize 256,key-method 2,tls-client'
+Sat Dec  5 22:09:55 2026 us=222199 192.168.70.1:38781 TLS: Initial packet from [AF_INET]192.168.70.1:38781, sid=4b32c4d5 c9f68e3a
+Sat Dec  5 22:09:55 2026 us=350464 192.168.70.1:38781 VERIFY OK: depth=1, CN=b51ca
+Sat Dec  5 22:09:55 2026 us=352842 192.168.70.1:38781 VERIFY OK: depth=0, CN=b51cli
+Sat Dec  5 22:09:55 2026 us=356522 192.168.70.1:38781 peer info: IV_PROTO=2
+Sat Dec  5 22:09:55 2026 us=356741 192.168.70.1:38781 WARNING: 'link-mtu' is used inconsistently, local='link-mtu 1549', remote='link-mtu 1561'
+Sat Dec  5 22:09:55 2026 us=356941 192.168.70.1:38781 WARNING: 'auth' is used inconsistently, local='auth [null-digest]', remote='auth SHA256'
+Sat Dec  5 22:09:55 2026 us=358212 192.168.70.1:38781 Outgoing Data Channel: Cipher 'AES-256-GCM' initialized with 256 bit key
+Sat Dec  5 22:09:55 2026 us=358315 192.168.70.1:38781 Incoming Data Channel: Cipher 'AES-256-GCM' initialized with 256 bit key
+Sat Dec  5 22:09:55 2026 us=359593 192.168.70.1:38781 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, 2048 bit RSA
+Sat Dec  5 22:09:55 2026 us=359741 192.168.70.1:38781 [b51cli] Peer Connection Initiated with [AF_INET]192.168.70.1:38781
+Sat Dec  5 22:09:55 2026 us=359895 b51cli/192.168.70.1:38781 MULTI_sva: pool returned IPv4=192.168.98.2, IPv6=(Not enabled)
+Sat Dec  5 22:09:55 2026 us=360212 b51cli/192.168.70.1:38781 MULTI: Learn: 192.168.98.2 -> b51cli/192.168.70.1:38781
+Sat Dec  5 22:09:55 2026 us=360314 b51cli/192.168.70.1:38781 MULTI: primary virtual IP for b51cli/192.168.70.1:38781: 192.168.98.2
+Sat Dec  5 22:09:55 2026 us=361757 b51cli/192.168.70.1:38781 PUSH: Received control message: 'PUSH_REQUEST'
+Sat Dec  5 22:09:55 2026 us=361967 b51cli/192.168.70.1:38781 SENT CONTROL [b51cli]: 'PUSH_REPLY,route-gateway 192.168.98.1,topology subnet,ping 10,ping-restart 60,ifconfig 192.168.98.2 255.255.255.0,peer-id 0' (status=1)
+Sat Dec  5 22:10:05 2026 us=362279 b51cli/192.168.70.1:38781 SIGTERM[soft,remote-exit] received, client-instance exiting
+Sat Dec  5 22:10:05 2026 us=631115 MULTI: multi_create_instance called
+Sat Dec  5 22:10:05 2026 us=631261 MULTI: multi_create_instance called
+Sat Dec  5 22:10:05 2026 us=631423 192.168.70.1:41873 Re-using SSL/TLS context
+Sat Dec  5 22:10:05 2026 us=631787 192.168.70.1:41873 Control Channel MTU parms [ L:1621 D:1212 EF:38 EB:0 ET:0 EL:3 ]
+Sat Dec  5 22:10:05 2026 us=631887 192.168.70.1:41873 Data Channel MTU parms [ L:1621 D:1450 EF:121 EB:406 ET:0 EL:3 ]
+Sat Dec  5 22:10:05 2026 us=632113 192.168.70.1:41873 Local Options String (VER=V4): 'V4,dev-type tun,link-mtu 1549,tun-mtu 1500,proto UDPv4,cipher AES-256-GCM,auth [null-digest],keysize 256,key-method 2,tls-server'
+Sat Dec  5 22:10:05 2026 us=632207 192.168.70.1:41873 Expected Remote Options String (VER=V4): 'V4,dev-type tun,link-mtu 1549,tun-mtu 1500,proto UDPv4,cipher AES-256-GCM,auth [null-digest],keysize 256,key-method 2,tls-client'
+Sat Dec  5 22:10:05 2026 us=632365 192.168.70.1:41873 TLS: Initial packet from [AF_INET]192.168.70.1:41873, sid=cec9288b 038a0f5e
+Sat Dec  5 22:10:05 2026 us=759067 192.168.70.1:41873 VERIFY OK: depth=1, CN=b51ca
+Sat Dec  5 22:10:05 2026 us=761534 192.168.70.1:41873 VERIFY OK: depth=0, CN=b51cli
+Sat Dec  5 22:10:05 2026 us=765220 192.168.70.1:41873 peer info: IV_PROTO=2
+Sat Dec  5 22:10:05 2026 us=765450 192.168.70.1:41873 WARNING: 'link-mtu' is used inconsistently, local='link-mtu 1549', remote='link-mtu 1561'
+Sat Dec  5 22:10:05 2026 us=765651 192.168.70.1:41873 WARNING: 'auth' is used inconsistently, local='auth [null-digest]', remote='auth SHA256'
+Sat Dec  5 22:10:05 2026 us=766917 192.168.70.1:41873 Outgoing Data Channel: Cipher 'AES-256-GCM' initialized with 256 bit key
+Sat Dec  5 22:10:05 2026 us=767019 192.168.70.1:41873 Incoming Data Channel: Cipher 'AES-256-GCM' initialized with 256 bit key
+Sat Dec  5 22:10:05 2026 us=768294 192.168.70.1:41873 Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, 2048 bit RSA
+Sat Dec  5 22:10:05 2026 us=768442 192.168.70.1:41873 [b51cli] Peer Connection Initiated with [AF_INET]192.168.70.1:41873
+Sat Dec  5 22:10:05 2026 us=768595 b51cli/192.168.70.1:41873 MULTI_sva: pool returned IPv4=192.168.98.2, IPv6=(Not enabled)
+Sat Dec  5 22:10:05 2026 us=768899 b51cli/192.168.70.1:41873 MULTI: Learn: 192.168.98.2 -> b51cli/192.168.70.1:41873
+Sat Dec  5 22:10:05 2026 us=769000 b51cli/192.168.70.1:41873 MULTI: primary virtual IP for b51cli/192.168.70.1:41873: 192.168.98.2
+Sat Dec  5 22:10:05 2026 us=770495 b51cli/192.168.70.1:41873 PUSH: Received control message: 'PUSH_REQUEST'
+Sat Dec  5 22:10:05 2026 us=770701 b51cli/192.168.70.1:41873 SENT CONTROL [b51cli]: 'PUSH_REPLY,route-gateway 192.168.98.1,topology subnet,ping 10,ping-restart 60,ifconfig 192.168.98.2 255.255.255.0,peer-id 0' (status=1)
+root@OpenWrt:/tmp/b51pki# echo ---STATUS---
+---STATUS---
+root@OpenWrt:/tmp/b51pki# tail -15 /tmp/b51_ovpn_status.log 2>/dev/null
+OpenVPN CLIENT LIST
+Updated,Sat Dec  5 22:10:03 2026
+Common Name,Real Address,Bytes Received,Bytes Sent,Connected Since
+b51cli,192.168.70.1:38781,4368,2801,Sat Dec  5 22:09:55 2026
+ROUTING TABLE
+Virtual Address,Common Name,Real Address,Last Ref
+192.168.98.2,b51cli,192.168.70.1:38781,Sat Dec  5 22:09:55 2026
+GLOBAL STATS
+Max bcast/mcast queue length,0
+END
+root@OpenWrt:/tmp/b51pki# echo SVC_END
+SVC_END
+root@OpenWrt:/tmp/b51pki# 

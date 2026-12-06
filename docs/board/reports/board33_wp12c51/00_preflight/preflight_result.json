@@ -1,0 +1,208 @@
+{
+ "utc": "2026-12-06T01:25:36Z",
+ "checks": {
+  "external_lock_held": {
+   "ok": true,
+   "detail": "flock -n probe"
+  },
+  "external_lock_holder_alive": {
+   "ok": true,
+   "detail": "pid=3751057"
+  },
+  "board_136_powered_off_ping_loss": {
+   "ok": true,
+   "detail": "['--- 192.168.50.136 ping statistics ---', '2 packets transmitted, 0 received, 100% packet loss, time 1046ms']"
+  },
+  "uboot_135_powered_off_ping_loss": {
+   "ok": true,
+   "detail": "['--- 192.168.50.135 ping statistics ---', '2 packets transmitted, 0 received, 100% packet loss, time 1002ms']"
+  },
+  "relay_C001_reply_c1": {
+   "ok": true,
+   "detail": "action=query wrote=2 len=13 hex=c1100000000100000000000000"
+  },
+  "relay_reply_13b": {
+   "ok": true,
+   "detail": "c1100000000100000000000000"
+  },
+  "relay_state_powered_off": {
+   "ok": true,
+   "detail": "c1100000000100000000000000"
+  },
+  "itb_sha_e9b97f20": {
+   "ok": true,
+   "detail": "e9b97f202b37f81b6f60ff51f229b8cdca4df3a24496280580cc1b2922115c18 size=126866183"
+  },
+  "itb_size_126866183": {
+   "ok": true,
+   "detail": "126866183"
+  },
+  "itb_local_equals_tftp": {
+   "ok": true,
+   "detail": "/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/mom_impl/fit_rebuild/fit/xg-md-fwdfast-p0-wp12s11r12-boot51.itb"
+  },
+  "loadaddr_0x87000000_fit_below_fdt": {
+   "ok": true,
+   "detail": "fit_end=0x8E8FD307 fdt=0x8FC00000 margin=19934457"
+  },
+  "loadaddr_kernel_end_below_fit_base": {
+   "ok": true,
+   "detail": "kernel_end=0x84850000 base=0x87000000 margin=41615360"
+  },
+  "loadaddr_fit_within_boot50_proven": {
+   "ok": true,
+   "detail": "fit_end=0x8E8FD307 proven_end=0x8F3A5D6F"
+  },
+  "fit_members_kernel_1d9d8c86": {
+   "ok": true,
+   "detail": "{'size': 17089243, 'sha256': '1d9d8c86f71ce388c4511e8d8bf58f4e6eda9c73440a627c724d943cc1dc25a5', 'expected': '1d9d8c86f71ce388c4511e8d8bf58f4e6eda9c73440a627c724d943cc1dc25a5', 'match': True}"
+  },
+  "fit_members_fdt_83ba0217": {
+   "ok": true,
+   "detail": "{'size': 24293, 'sha256': '83ba0217c931c0115f9da549663cd678ee8fff9b0731c7c9ff303ab7d76f7d08', 'expected': '83ba0217c931c0115f9da549663cd678ee8fff9b0731c7c9ff303ab7d76f7d08', 'match': True}"
+  },
+  "fit_members_ramdisk_b6c836f2": {
+   "ok": true,
+   "detail": "{'size': 109750828, 'sha256': 'b6c836f26a597af49a601e7f4e38ef2b03178f33cb7fc7286297e40bc5ecc658', 'expected': 'b6c836f26a597af49a601e7f4e38ef2b03178f33cb7fc7286297e40bc5ecc658', 'match': True}"
+  },
+  "fit_member_proof_verdict": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "initrd_members_1178": {
+   "ok": true,
+   "detail": "members=1178 (order=1179 incl TRAILER)"
+  },
+  "initrd_init_a61e2478_847120": {
+   "ok": true,
+   "detail": "{'present': True, 'sha256': 'a61e2478c6b48bb354b24723f0bb065161e6437ba7da453c04f70261e53eef20', 'size': 847120, 'mode': '100775', 'match': True}"
+  },
+  "initrd_trim_5_6_3_absent": {
+   "ok": true,
+   "detail": "five63_members=0"
+  },
+  "initrd_19_insmod_members_present": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "initrd_member_proof_verdict": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "init_binary_contains_ros_dev_ovpn": {
+   "ok": true,
+   "detail": "literal present in initrd payload"
+  },
+  "host_image_k147": {
+   "ok": true,
+   "detail": "1d9d8c86f71ce388c4511e8d8bf58f4e6eda9c73440a627c724d943cc1dc25a5 size=17089243"
+  },
+  "host_image_size": {
+   "ok": true,
+   "detail": "17089243"
+  },
+  "host_symvers_b2d2f7c8": {
+   "ok": true,
+   "detail": "b2d2f7c81da1dc42e8ec57c07081a56504f136dcf1211a874a24f853e3b2754b size=565219"
+  },
+  "host_symvers_size_565219": {
+   "ok": true,
+   "detail": "565219"
+  },
+  "mesh_ko_src_sha": {
+   "ok": true,
+   "detail": "f12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4 size=320992"
+  },
+  "ovpn_ko_src_sha": {
+   "ok": true,
+   "detail": "e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141 size=511408"
+  },
+  "macsec_ko_src_sha": {
+   "ok": true,
+   "detail": "a985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd size=454456"
+  },
+  "bootargs_file_present": {
+   "ok": true,
+   "detail": "/home/free/real/wp11/wp12a_bootargs_b50.txt"
+  },
+  "bootargs_bridge2_after_switch": {
+   "ok": true,
+   "detail": "console=ttyS0,115200 ignore_loglevel rdinit=/init mtdram.total_size=8192 mtdparts=mtdram0:64k(boot),64k(p1),-(p2) ros.elf=/nova/bin/loader ros.keepinit=1 ros.bg=/nova/bin/sstore,/nova/bin/mode,/nova/bin/crossfig ros.boardname=xg-040g-md ros.nicup=1 ros.novirtiotest=1 ros.ueventinject=1 ros.netif=eth4 ros.cpuhide=1 ros.norename=1 ros.dbgsh=2222 ros.ip=192.168.50.136 ros.netmask=255.255.255.0 ros.gw"
+  },
+  "bootargs_insmod_19_modules": {
+   "ok": true,
+   "detail": "/packet_hook.ko,/phy_helper.ko,/switch.ko,/bridge2.ko,/air_en8811h.ko,/en7581_fp.ko,/xt_misc.ko,/cls_linear.ko,/cls_fw.ko,/ebtables.ko,/ebtable_filter.ko,/ebtable_nat.ko,/portinfo.ko,/ipip.ko,/sit.ko,/ip6_tunnel.ko,/ip6_gre.ko,/sch_htb.ko,/imq.ko ros.kroute=192.168.70.0/24,192.168.77.0/24,192.168.99"
+  },
+  "bootargs_loadaddr_note": {
+   "ok": true,
+   "detail": "load base documented"
+  },
+  "no_competing_boot_driver": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_eth4_addr_added_recorded": {
+   "ok": true,
+   "detail": "4 dev eth4 2>/dev/null; ip link set et\n\nh4 up; ip -4 addr show dev eth4; echo ETH4_END\n7: eth4: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN group default qlen 1000\n    inet 192.168.70.2/24 scope global eth4\n       valid_lft forever preferred_lft forever\nETH4_END\nroot@OpenWrt:/# "
+  },
+  "peer_console_responds": {
+   "ok": true,
+   "detail": "rc=0"
+  },
+  "peer_uname_4_4_60": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_openssl": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_openvpn_247": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_nc_sha_ip": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_no_tcpdump_recorded": {
+   "ok": true,
+   "detail": "instrument limit: no tcpdump/timeout on peer (Boot #50 record)"
+  },
+  "peer_macsec_assets_present": {
+   "ok": true,
+   "detail": "['root@OpenWrt:/# ls -l /tmp/macsec1155.ko /tmp/wpa_supplicant_r11 /tmp/wpa_eth4.c', 'onf /tmp/peer_mka_up.sh /tmp/peer_mka_down.sh /tmp/macsec_probe_r11 /tmp/ttyrecv', '_r11 /tmp/noecho_r11 2>&1; echo ASSETS_DONE', '-rw-r--r--    1 root     root         34648 Dec  5 20:48 \\x1b[0;0m/tmp/macsec1155.ko\\x1b[m', '-rwxr-xr-x    1 root     root         19851 Dec  5 20:49 \\x1b[1;32m/tmp/macsec_probe_r11\\x1b[m', '-rwxr-xr-x    1 root     root          3196 Dec  5 21:01 \\x1b[1;32m/tmp/noecho_r11\\x1b[m', '-rwxr-xr-x    1 root     root           278 Dec  5 21:18 \\x1b[1;32m/tmp/peer_mka_down.sh\\x1b[m', '-rwxr-xr-x    1 root     root           493 Dec  5 21:18 \\x1b[1;32m/tmp/peer_mka_up.sh\\x1b[m']"
+  },
+  "peer_macsec_asset_hashes_staged": {
+   "ok": true,
+   "detail": "['root@OpenWrt:/# ls -l /tmp/macsec1155.ko /tmp/wpa_supplicant_r11 /tmp/wpa_eth4.c', 'onf /tmp/peer_mka_up.sh /tmp/peer_mka_down.sh /tmp/macsec_probe_r11 /tmp/ttyrecv', '_r11 /tmp/noecho_r11 2>&1; echo ASSETS_DONE', 'root@OpenWrt:/# sha256sum /tmp/macsec1155.ko /tmp/wpa_supplicant_r11 /tmp/macsec', '_probe_r11 /tmp/ttyrecv_r11 /tmp/noecho_r11 2>&1; echo HASH_DONE', '2ff346c5ae70683a65342369cb48e54bdaeb1df42ad0a159d331803273bdcc05  /tmp/macsec1155.ko']"
+  },
+  "peer_eth4_192_168_70_2": {
+   "ok": true,
+   "detail": ""
+  },
+  "peer_no_test_service_running_pre": {
+   "ok": true,
+   "detail": "[\"root@OpenWrt:/# ps > /tmp/b51_ps_pre.txt; echo -n 'PROC_OVPN='; grep -c '/usr/sb\", \"in/openvpn' /tmp/b51_ps_pre.txt; echo -n 'PROC_WPA_MKA='; grep -c 'wpa_supplican\", \"t_r11' /tmp/b51_ps_pre.txt; echo -n 'PROC_WPA_SYS='; grep -c 'wpa_supplicant -g'\", 'PROC_OVPN=0', 'PROC_WPA_MKA=0', 'PROC_WPA_SYS=1']"
+  },
+  "peer_pki_pristine_boot50_restored": {
+   "ok": true,
+   "detail": "[\"root@OpenWrt:/# echo -n 'PKI_INDEX_BYTES='; wc -c < /etc/easy-rsa/keys/index.txt\", \"; echo -n 'PKI_SERIAL='; cat /etc/easy-rsa/keys/serial; echo -n 'PKI_FILES='; ls\", 'PKI_INDEX_BYTES=0', 'PKI_SERIAL=01', 'PKI_FILES=2']"
+  },
+  "peer_iptables_baseline_saved": {
+   "ok": true,
+   "detail": "[\"root@OpenWrt:/# iptables -S > /tmp/b51_iptables_baseline.txt; echo -n 'IPT_LINES\", 'IPT_LINES=87']"
+  },
+  "baseline_export_present": {
+   "ok": true,
+   "detail": "792 bytes"
+  },
+  "G0_verdict": {
+   "ok": true,
+   "detail": "49/49"
+  }
+ },
+ "batch": "WP12S11R12",
+ "peer_rc": 0,
+ "utc_last": "2026-12-06T01:26:22Z"
+}

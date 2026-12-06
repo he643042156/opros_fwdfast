@@ -1,0 +1,7 @@
+echo PL_BEGIN
+PL_BEGIN
+root@OpenWrt:/# ip -o link | grep -i macsec
+28: macsec0@eth4: <BROADCAST,MULTICAST> mtu 1468 qdisc noqueue state DOWN mode DEFAULT group default qlen 1\    link/ether a8:80:38:39:54:36 brd ff:ff:ff:ff:ff:ff
+root@OpenWrt:/# echo PL_DONE
+PL_DONE
+root@OpenWrt:/# 

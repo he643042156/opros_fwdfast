@@ -1,0 +1,2 @@
+~ #  1854 root      2312 S    /pckg/ppp/nova/bin/ppp
+PPP_END

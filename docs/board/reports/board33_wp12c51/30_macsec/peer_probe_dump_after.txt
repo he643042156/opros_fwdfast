@@ -1,0 +1,8 @@
+echo DUMP_BEGIN
+DUMP_BEGIN
+root@OpenWrt:/# /tmp/macsec_probe_r11 dump
+DUMP before ndevs=1
+DEV macsec0 idx=28 sci=0x01003654393880a8 tx_sa=1 active=1 pn=49 tx_prot=0 tx_enc=19 rx_sa=1 rx_ok=48 rx_invalid=0 rx_sci=0x0100f8b6d457dd02
+root@OpenWrt:/# echo DUMP_END
+DUMP_END
+root@OpenWrt:/# 

@@ -1,0 +1,19 @@
+Flags: I - INVALID; D - DYNAMIC
+0  I  ;;; lab
+      address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2
+      vrf=main
+ 
+1     ;;; b51-oob
+      address=192.168.70.1/24 network=192.168.70.0 interface=ether3
+      actual-interface=ether3 vrf=main
+ 
+2     ;;; b51-mesh
+      address=192.168.111.1/24 network=192.168.111.0 interface=b51ma
+      actual-interface=b51ma vrf=main
+ 
+3     ;;; b51-mesh
+      address=192.168.111.2/24 network=192.168.111.0 interface=b51mb
+      actual-interface=b51mb vrf=main
+ 
+4   D address=192.168.111.110/24 network=192.168.111.0 interface=b51ma
+      actual-interface=b51ma vrf=main

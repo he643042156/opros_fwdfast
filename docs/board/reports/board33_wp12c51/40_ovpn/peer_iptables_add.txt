@@ -1,0 +1,22 @@
+echo IPT_BEGIN
+IPT_BEGIN
+root@OpenWrt:/tmp/b51pki# iptables -C INPUT -i eth4 -p udp --dport 1194 -j ACCEP
+
+T 2>/dev/null || iptables -I INPUT 1 -i eth4 -p udp --dport 1194 -j ACCEPT
+root@OpenWrt:/tmp/b51pki# iptables -C INPUT -i eth4 -p tcp --dport 8080 -j ACCEP
+
+T 2>/dev/null || iptables -I INPUT 1 -i eth4 -p tcp --dport 8080 -j ACCEPT
+root@OpenWrt:/tmp/b51pki# iptables -C INPUT -i tun0 -j ACCEPT 2>/dev/null || ipt
+
+ables -I INPUT 1 -i tun0 -j ACCEPT
+root@OpenWrt:/tmp/b51pki# iptables -S | head -6; iptables -S | wc -l
+-P INPUT ACCEPT
+-P FORWARD DROP
+-P OUTPUT ACCEPT
+-N MINIUPNPD
+-N delegate_forward
+-N delegate_input
+90
+root@OpenWrt:/tmp/b51pki# echo IPT_END
+IPT_END
+root@OpenWrt:/tmp/b51pki# 

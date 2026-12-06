@@ -1,0 +1,340 @@
+{
+ "utc": "2026-12-06T01:28:11Z",
+ "checks": {
+  "external_lock_held": {
+   "ok": true,
+   "detail": "external holder"
+  },
+  "boot_reached_cli": {
+   "ok": true,
+   "detail": "elapsed=0s"
+  },
+  "ev_relay_C001_pre": {
+   "ok": false,
+   "detail": "missing"
+  },
+  "ev_power_off_hold_ge_30": {
+   "ok": false,
+   "detail": "missing"
+  },
+  "ev_tftp_bytes_boot51": {
+   "ok": false,
+   "detail": "missing"
+  },
+  "ev_loadaddr_0x87000000": {
+   "ok": false,
+   "detail": "[]"
+  },
+  "ev_phy10_readback": {
+   "ok": false,
+   "detail": "[]"
+  },
+  "compat_kernel_147": {
+   "ok": true,
+   "detail": "~ # Linux ax3-lab 6.18.60 #147 SMP Sat Dec  5 23:41:18 CST 2026 aarch64 GNU/Linux"
+  },
+  "init_sha_a61e2478": {
+   "ok": true,
+   "detail": "~ # a61e2478c6b48bb354b24723f0bb065161e6437ba7da453c04f70261e53eef20  /init\n-rwxrwxr-x    1 root     root        847120 Jan  1  1970 /init\nINIT_END"
+  },
+  "ros_dev_ovpn_node_10_251": {
+   "ok": true,
+   "detail": "~ # crw-------    1 root     root       10, 251 Jan  1  1970 /ros/dev/ovpn\nNODE_END"
+  },
+  "modules_insmod_all_live": {
+   "ok": true,
+   "detail": "20 live missing=[]"
+  },
+  "modules_live_count_ge_19": {
+   "ok": true,
+   "detail": "20"
+  },
+  "order_packet_hook_phy_switch_bridge2": {
+   "ok": true,
+   "detail": "packet_hook=18 phy_helper=17 switch=16 bridge2=15"
+  },
+  "order_bridge2_before_air_fp": {
+   "ok": true,
+   "detail": "bridge2=15 air=14 fp=13"
+  },
+  "identity_call_clean": {
+   "ok": true,
+   "detail": "err=None dt=0.2"
+  },
+  "en7581_fp_sha_9b87d899": {
+   "ok": true,
+   "detail": "~ # 9b87d899dc4f8bf8e383cb7db14ea0dd5f8aa4edf1cc3c73599b973f1eaa6450  /ros/en7581_fp.ko\n678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039  /ros/switch.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/bridge2.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/lib/modules/6.18.60/net/bridge/bridge2.ko\n-rw-r--r--    1 root     root       3241824 Jan  1  1970 /ros/bridge2.ko\n-rw-rw-r--    1 root     root       1359848 Jan  1  1970 /ros/en7581_fp.ko\n-rw-r--r--    1 root     root       3241824 Jan  1  1970 /ros/lib/modules/6.18.60/net/br"
+  },
+  "switch_sha_678f0e0d": {
+   "ok": true,
+   "detail": "~ # 9b87d899dc4f8bf8e383cb7db14ea0dd5f8aa4edf1cc3c73599b973f1eaa6450  /ros/en7581_fp.ko\n678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039  /ros/switch.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/bridge2.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/lib/modules/6.18.60/net/bridge/bridge2.ko\n-rw-r--r--    1 root     root       3241824 Jan  1  1970 /ros/bridge2.ko\n-rw-rw-r--    1 root     root       1359848 Jan  1  1970 /ros/en7581_fp.ko\n-rw-r--r--    1 root     root       3241824 Jan  1  1970 /ros/lib/modules/6.18.60/net/br"
+  },
+  "bridge2_sha_1937f186_both": {
+   "ok": true,
+   "detail": "~ # 9b87d899dc4f8bf8e383cb7db14ea0dd5f8aa4edf1cc3c73599b973f1eaa6450  /ros/en7581_fp.ko\n678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039  /ros/switch.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/bridge2.ko\n1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027  /ros/lib/modules/6.18.60/net/bridge/bridge2.ko\n-rw-r--r--    1 root     root       3241824 Jan  1  1970 /ros/bridge2.ko\n-rw-rw-r--    1 root     root       1359848 Jan  1  1970 /ros/en7581_fp.ko\n-rw-r--r--    1 root     root       3241824 Jan  1  1970 /ros/lib/modules/6.18.60/net/bridge/bridge2.ko\n-rw-rw-r--    1 root     root        549336 Jan  1  1970 /ros/switch.ko\nID_END"
+  },
+  "bonding_identity_call_clean": {
+   "ok": true,
+   "detail": "None"
+  },
+  "bonding_61860_patched_sha_f684d450": {
+   "ok": true,
+   "detail": "~ # f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac  /ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko\n-rw-rw-r--    1 root     root       1280216 Jan  1  1970 /ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko\nBOND_PATH=/ros/lib/modules/6.18.60/kernel/drivers/net/bonding/bonding.ko\nBOND_END"
+  },
+  "board_5_6_3_trees_absent": {
+   "ok": true,
+   "detail": "absent_on_board=True initrd_proof=True"
+  },
+  "packet_hook_identity_call_clean": {
+   "ok": true,
+   "detail": "None"
+  },
+  "packet_hook_sha_315586dc_both": {
+   "ok": true,
+   "detail": "~ # 315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e  /ros/packet_hook.ko\n315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e  /ros/lib/modules/6.18.60/drivers/net/packet_hook.ko\n-rw-rw-r--    1 root     root       1308744 Jan  1  1970 /ros/lib/modules/6.18.60/drivers/net/packet_hook.ko\n-rw-rw-r--    1 root     root       1308744 Jan  1  1970 /ros/packet_hook.ko\nPH_END"
+  },
+  "ppp_identity_call_clean": {
+   "ok": true,
+   "detail": "None"
+  },
+  "ppp_generic_k1_sha_both": {
+   "ok": true,
+   "detail": "~ # 6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb  /ros/lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb  /lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n-rw-r--r--    1 root     root        556816 Jan  1  1970 /lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\n-rw-rw-r--    1 root     root        556816 Jan  1  1970 /ros/lib/modules/6.18.60/kernel/drivers/net/ppp/ppp_generic.ko\nPPP_END"
+  },
+  "new_modules_identity_call_clean": {
+   "ok": true,
+   "detail": "None"
+  },
+  "mesh_both_paths": {
+   "ok": true,
+   "detail": "~ # f12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4  /ros/lib/modules/6.18.60/mesh.ko\nf12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4  /lib/modules/6.18.60/mesh.ko\ne59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141  /ros/lib/modules/6.18.60/misc/ovpn.ko\ne59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141  /lib/modules/6.18.60/misc/ovpn.ko\na985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd  /ros/lib/modules/6.18.60/kernel/drivers/net/macsec.ko\na985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd  /lib/modules/6.18.60/kernel/drivers/net/macsec.ko\na985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd  /ros/macsec.ko\n-rw-r--r--    1 root     root        454456 Jan  1  1970 /lib/modules/6.18.60/kernel/drivers/net/macsec.ko\n-rw-r--r--    1 root     root        320992 Jan  1  1970 /lib/modules/6.18"
+  },
+  "ovpn_both_paths": {
+   "ok": true,
+   "detail": "~ # f12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4  /ros/lib/modules/6.18.60/mesh.ko\nf12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4  /lib/modules/6.18.60/mesh.ko\ne59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141  /ros/lib/modules/6.18.60/misc/ovpn.ko\ne59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141  /lib/modules/6.18.60/misc/ovpn.ko\na985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd  /ros/lib/modules/6.18.60/kernel/drivers/net/macsec.ko\na985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd  /lib/modules/6.18.60/kernel/drivers/net/macsec.ko\na985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd  /ros/macsec.ko\n-rw-r--r--    1 root     root        454456 Jan  1  1970 /lib/modules/6.18.60/kernel/drivers/net/macsec.ko\n-rw-r--r--    1 root     root        320992 Jan  1  1970 /lib/modules/6.18"
+  },
+  "macsec_three_paths": {
+   "ok": true,
+   "detail": "~ # f12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4  /ros/lib/modules/6.18.60/mesh.ko\nf12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4  /lib/modules/6.18.60/mesh.ko\ne59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141  /ros/lib/modules/6.18.60/misc/ovpn.ko\ne59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141  /lib/modules/6.18.60/misc/ovpn.ko\na985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd  /ros/lib/modules/6.18.60/kernel/drivers/net/macsec.ko\na985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd  /lib/modules/6.18.60/kernel/drivers/net/macsec.ko\na985c919bcc5280a61f370a0913d2b72d4b836423618387d77fd13e7fc5943dd  /ros/macsec.ko\n-rw-r--r--    1 root     root        454456 Jan  1  1970 /lib/modules/6.18.60/kernel/drivers/net/macsec.ko\n-rw-r--r--    1 root     root        320992 Jan  1  1970 /lib/modules/6.18"
+  },
+  "helpers_hashes": {
+   "ok": true,
+   "detail": "    root        454456 Jan  1  1970 /lib/modules/6.18.60/kernel/drivers/net/macsec.ko\n-rw-r--r--    1 root     root        320992 Jan  1  1970 /lib/modules/6.18.60/mesh.ko\n-rw-r--r--    1 root     root        511408 Jan  1  1970 /lib/modules/6.18.60/misc/ovpn.ko\n-rw-r--r--    1 root     root        454456 Jan  1  1970 /ros/lib/modules/6.18.60/kernel/drivers/net/macsec.ko\n-rw-r--r--    1 root     root        320992 Jan  1  1970 /ros/lib/modules/6.18.60/mesh.ko\n-rw-r--r--    1 root     root        511408 Jan  1  1970 /ros/lib/modules/6.18.60/misc/ovpn.ko\n-rw-r--r--    1 root     root        454456 Jan  1  1970 /ros/macsec.ko\nc68031567b1a86f8477a5e6271daa419861da56b1973899e5c9f4f2e584e432d  /ros/lib/mesh_probe\ne5fc4a6ecc46cfff39207073a5253c90fda0d382ceff96aa7719dc0153691389  /ros/lib/ovpn_selftest\n12caae0dc19204d2d8932817ce701290a463c6d0a2575cb8f4db3785fad685c9  /ros/lib/macsec_probe\nNM_END"
+  },
+  "load_ovpn_insmod_rc0": {
+   "ok": true,
+   "detail": "~ # INS_RC=0\ncrw-------    1 root     root       10, 251 Nov 18 12:13 /dev/ovpn\n251 ovpn\nSIG_END\nRMM_RC=0\n0\nAFTER_RM"
+  },
+  "load_ovpn_signature": {
+   "ok": true,
+   "detail": "~ # INS_RC=0\ncrw-------    1 root     root       10, 251 Nov 18 12:13 /dev/ovpn\n251 ovpn\nSIG_END\nRMM_RC=0\n0\nAFTER_RM"
+  },
+  "load_ovpn_rmmod_rc0": {
+   "ok": true,
+   "detail": "~ # INS_RC=0\ncrw-------    1 root     root       10, 251 Nov 18 12:13 /dev/ovpn\n251 ovpn\nSIG_END\nRMM_RC=0\n0\nAFTER_RM"
+  },
+  "load_ovpn_gone_after_rmmod": {
+   "ok": true,
+   "detail": "~ # INS_RC=0\ncrw-------    1 root     root       10, 251 Nov 18 12:13 /dev/ovpn\n251 ovpn\nSIG_END\nRMM_RC=0\n0\nAFTER_RM"
+  },
+  "load_macsec_insmod_rc0": {
+   "ok": true,
+   "detail": "~ # INS_RC=0\n1\n[   17.763610] platform fitblk: deferred probe pending: (reason unknown)\n[   32.483475] usb-5v: disabling\n[   32.775552] MACsec IEEE 802.1AE\nSIG_END\nRMM_RC=0\n0\nAFTER_RM"
+  },
+  "load_macsec_signature": {
+   "ok": true,
+   "detail": "~ # INS_RC=0\n1\n[   17.763610] platform fitblk: deferred probe pending: (reason unknown)\n[   32.483475] usb-5v: disabling\n[   32.775552] MACsec IEEE 802.1AE\nSIG_END\nRMM_RC=0\n0\nAFTER_RM"
+  },
+  "load_macsec_rmmod_rc0": {
+   "ok": true,
+   "detail": "~ # INS_RC=0\n1\n[   17.763610] platform fitblk: deferred probe pending: (reason unknown)\n[   32.483475] usb-5v: disabling\n[   32.775552] MACsec IEEE 802.1AE\nSIG_END\nRMM_RC=0\n0\nAFTER_RM"
+  },
+  "load_macsec_gone_after_rmmod": {
+   "ok": true,
+   "detail": "~ # INS_RC=0\n1\n[   17.763610] platform fitblk: deferred probe pending: (reason unknown)\n[   32.483475] usb-5v: disabling\n[   32.775552] MACsec IEEE 802.1AE\nSIG_END\nRMM_RC=0\n0\nAFTER_RM"
+  },
+  "load_mesh_insmod_rc0": {
+   "ok": true,
+   "detail": "~ # INS_RC=0\nlrwxrwxrwx    1 root     root             0 Nov 18 12:13 /sys/class/net/mesh -> ../../devices/virtual/net/mesh\nmesh 24576 0 - Live 0xffffffc07a88e000 (O)\npacket_hook 102400 19 mesh,xt_misc,en7581_fp,switch, Live 0xffffffc07a869000 (O)\nSIG_END\nRMM_RC=0\n0\nAFTER_RM"
+  },
+  "load_mesh_signature": {
+   "ok": true,
+   "detail": "~ # INS_RC=0\nlrwxrwxrwx    1 root     root             0 Nov 18 12:13 /sys/class/net/mesh -> ../../devices/virtual/net/mesh\nmesh 24576 0 - Live 0xffffffc07a88e000 (O)\npacket_hook 102400 19 mesh,xt_misc,en7581_fp,switch, Live 0xffffffc07a869000 (O)\nSIG_END\nRMM_RC=0\n0\nAFTER_RM"
+  },
+  "load_mesh_rmmod_rc0": {
+   "ok": true,
+   "detail": "~ # INS_RC=0\nlrwxrwxrwx    1 root     root             0 Nov 18 12:13 /sys/class/net/mesh -> ../../devices/virtual/net/mesh\nmesh 24576 0 - Live 0xffffffc07a88e000 (O)\npacket_hook 102400 19 mesh,xt_misc,en7581_fp,switch, Live 0xffffffc07a869000 (O)\nSIG_END\nRMM_RC=0\n0\nAFTER_RM"
+  },
+  "load_mesh_gone_after_rmmod": {
+   "ok": true,
+   "detail": "~ # INS_RC=0\nlrwxrwxrwx    1 root     root             0 Nov 18 12:13 /sys/class/net/mesh -> ../../devices/virtual/net/mesh\nmesh 24576 0 - Live 0xffffffc07a88e000 (O)\npacket_hook 102400 19 mesh,xt_misc,en7581_fp,switch, Live 0xffffffc07a869000 (O)\nSIG_END\nRMM_RC=0\n0\nAFTER_RM"
+  },
+  "params_dir_listed": {
+   "ok": true,
+   "detail": "t          4096 Nov 18 12:13 block_qos_win\n-rw-r--r--    1 root     root          4096 Nov 18 12:13 lag_enable\n-r--r--r--    1 root     root          4096 Nov 18 12:13 lag_port_a\n-r--r--r--    1 root     root          4096 Nov 18 12:13 lag_port_b\n-rw-r--r--    1 root     root          4096 Nov 18 12:13 probe_radius\n-rw-r--r--    1 root     root          4096 Nov 18 12:13 probe_write_enable\nDIR_END"
+  },
+  "block_music_win_default_Y": {
+   "ok": true,
+   "detail": "Y"
+  },
+  "probe_write_enable_default_N": {
+   "ok": true,
+   "detail": "N"
+  },
+  "probe_radius_default_Y": {
+   "ok": true,
+   "detail": "Y"
+  },
+  "block_aclq_win_default_Y": {
+   "ok": true,
+   "detail": "Y"
+  },
+  "block_qos_win_default_Y": {
+   "ok": true,
+   "detail": "Y"
+  },
+  "lag_enable_default_Y": {
+   "ok": true,
+   "detail": "Y"
+  },
+  "lag_port_a_default_3": {
+   "ok": true,
+   "detail": "3"
+  },
+  "lag_port_b_default_4": {
+   "ok": true,
+   "detail": "4"
+  },
+  "console_mem_sha_5a566ab8": {
+   "ok": true,
+   "detail": "~ # 5a566ab8d959db12f317ed55a3b80462d2e18b94ac044a50f45b2f7619200b13  /ros/nova/lib/console/1073741824.mem\n-rwxr-xr-x    1 root     root       2162712 Jan  1  1970 /ros/nova/lib/console/1073741824.mem"
+  },
+  "debugfs_en7581_gsw_dir": {
+   "ok": true,
+   "detail": "~ # drwxr-xr-x    2 root     root             0 Jan  1  1970 .\ndrwx------   26 root     root             0 Jan  1  1970 ..\n-r--r--r--    1 root     root             0 Jan  1  1970 atu\n-r--r--r--    1 root     root             0 Jan  1  1970 matrix\n-rw-------    1 root     root             0 Jan  1  1970 probe\n-r--r--r--    1 root     root             0 Jan  1  1970 vtu\nLS_END"
+  },
+  "dmesg_symbol_get_failures_zero": {
+   "ok": true,
+   "detail": ""
+  },
+  "dmesg_no_symbol_get_warn": {
+   "ok": true,
+   "detail": ""
+  },
+  "dmesg_no_unknown_symbol": {
+   "ok": true,
+   "detail": ""
+  },
+  "dmesg_no_exported_twice": {
+   "ok": true,
+   "detail": ""
+  },
+  "dmesg_no_oops": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "dmesg_en7581_fp_loaded": {
+   "ok": true,
+   "detail": ""
+  },
+  "dmesg_switch0_ready": {
+   "ok": true,
+   "detail": ""
+  },
+  "dmesg_lag_ready_pair_3_4": {
+   "ok": true,
+   "detail": ""
+  },
+  "dmesg_no_crash": {
+   "ok": true,
+   "detail": "[]"
+  },
+  "fp_bridge_active_sysfs_present": {
+   "ok": true,
+   "detail": "~ # 1\nFPA_END\n0 0 0 0\nFPC_END\n1 0\nFPA14_END"
+  },
+  "fp_bridge_counter_sysfs_present": {
+   "ok": true,
+   "detail": ""
+  },
+  "fp_allowed14_is_1": {
+   "ok": true,
+   "detail": "\n1 0\nFPA14_END"
+  },
+  "capacity_df_avail_ge_11760": {
+   "ok": false,
+   "detail": "df_avail=None KiB (expected >= 11760)"
+  },
+  "capacity_no_enospc_serial": {
+   "ok": true,
+   "detail": "hits=0"
+  },
+  "cli_login_ok": {
+   "ok": false,
+   "detail": "elapsed=184s"
+  }
+ },
+ "serial_counts": {},
+ "itb_sha": "e9b97f202b37f81b6f60ff51f229b8cdca4df3a24496280580cc1b2922115c18",
+ "batch": "WP12S11R12",
+ "modules_live": [
+  "air_en8811h",
+  "bridge2",
+  "cls_fw",
+  "cls_linear",
+  "ebtable_filter",
+  "ebtable_nat",
+  "ebtables",
+  "en7581_fp",
+  "imq",
+  "ip6_gre",
+  "ip6_tunnel",
+  "ipip",
+  "packet_hook",
+  "phy_helper",
+  "portinfo_eth5",
+  "roscompat",
+  "sch_htb",
+  "sit",
+  "switch",
+  "xt_misc"
+ ],
+ "modules_missing": [],
+ "params": {
+  "block_music_win": "Y",
+  "probe_write_enable": "N",
+  "probe_radius": "Y",
+  "block_aclq_win": "Y",
+  "block_qos_win": "Y",
+  "lag_enable": "Y",
+  "lag_port_a": "3",
+  "lag_port_b": "4"
+ },
+ "df_avail_kib": null,
+ "connect_errors": [
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')",
+  "RosError('no SSHPASS/ROS_PASSWORD in environment')"
+ ],
+ "utc_last": "2026-12-06T01:31:27Z"
+}

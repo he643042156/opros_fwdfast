@@ -1,0 +1,32 @@
+echo MKAUP_BEGIN
+MKAUP_BEGIN
+root@OpenWrt:/# sh /tmp/peer_mka_up.sh
+MKA_STARTED pid=5390
+sleep 3; ps | grep wpa_supplicant_r11 | grep -v grep
+tail -15 /tmp/wpa_eth4.log 2>/dev/null
+28: macsec0@eth4: <BROADCAST,MULTICAST> mtu 1468 qdisc noop state DOWN mode DEFAULT group default qlen 1\    link/ether a8:80:38:39:54:36 brd ff:ff:ff:ff:ff:ff
+root@OpenWrt:/# sleep 3; ps | grep wpa_supplicant_r11 | grep -v grep
+ip -o link | grep -i macsec; echo MACSEC_NONE_OK
+ 5390 root      1404 S    /tmp/wpa_supplicant_r11 -D macsec_linux -i eth4 -c /
+root@OpenWrt:/# tail -15 /tmp/wpa_eth4.log 2>/dev/null
+Priority group 0
+   id=0 ssid=''
+driver_wired_init_common: Added multicast membership with packet socket
+Add interface eth4 to a new radio N/A
+eth4: Own MAC address: a8:80:38:39:54:36
+eth4: RSN: flushing PMKID list in the driver
+eth4: Setting scan request: 0.100000 sec
+EAPOL: SUPP_PAE entering state DISCONNECTED
+EAPOL: Supplicant port status: Unauthorized
+EAPOL: KEY_RX entering state NO_KEY_RECEIVE
+EAPOL: SUPP_BE entering state INITIALIZE
+EAP: EAP entering state DISABLED
+eth4: Added interface eth4
+eth4: State: DISCONNECTED -> DISCONNECTED
+Daemonize..
+root@OpenWrt:/# ip -o link | grep -i macsec; echo MACSEC_NONE_OK
+28: macsec0@eth4: <BROADCAST,MULTICAST> mtu 1468 qdisc noop state DOWN mode DEFAULT group default qlen 1\    link/ether a8:80:38:39:54:36 brd ff:ff:ff:ff:ff:ff
+MACSEC_NONE_OK
+root@OpenWrt:/# echo MKAUP_END
+MKAUP_END
+root@OpenWrt:/# [ 4030.666329] device eth4 entered promiscuous mode

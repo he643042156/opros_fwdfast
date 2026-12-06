@@ -1,0 +1,13 @@
+echo CNT_BEGIN
+CNT_BEGIN
+root@OpenWrt:/# echo -n RXB=; cat /sys/class/net/macsec0/statistics/rx_bytes
+RXB=6977
+root@OpenWrt:/# echo -n TXB=; cat /sys/class/net/macsec0/statistics/tx_bytes
+TXB=3232
+root@OpenWrt:/# echo -n RXP=; cat /sys/class/net/macsec0/statistics/rx_packets
+RXP=60
+root@OpenWrt:/# echo -n TXP=; cat /sys/class/net/macsec0/statistics/tx_packets
+TXP=26
+root@OpenWrt:/# echo CNT_END
+CNT_END
+root@OpenWrt:/# 

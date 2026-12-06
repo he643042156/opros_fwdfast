@@ -1,0 +1,24 @@
+NG)peer(8,ffffffff,,BADID)  SETUP timeout to:1000
+read failed (EOF)
+request to reply with error to NON-REQUEST message [1062]->[133]
+could not find destination 1062
+request to reply with error to NON-REQUEST message [13, 4]->[1062]
+static(sshd pid=2782)local(RUNNING)peer(8,ffffffff,,BADID)  SETUP timeout to:0
+user:1 wr 165
+login:1 wr 10
+static(user pid=2783)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:1000
+user:1 wr 194
+static(user pid=2783)local(RUNNING)peer(13,ffffffff,,BADID)  SETUP timeout to:0
+building dynamic peer
+dynamic(14)local(READY)peer(1063,ffffffff,,BADID)  sending READY_CONFIRM message
+dynamic(14)local(READY)peer(1063,ffffffff,,BADID)  flushing queue
+static(detnet pid=3708)local(RUNNING)peer(132,ffffffff,,BADID)  trying to terminate, entering TRYTERM
+static(detnet pid=3708)local(RUNNING)peer(132,ffffffff,,BADID)  entering TRYTERM
+static(detnet pid=3708)local(TRYTERM)peer(132,ffffffff,,BADID)  sending TERM message
+read failed (EOF)
+static(detnet pid=3708)local(TRYTERM)peer(132,ffffffff,,BADID)  entering WAITSIG
+static(detnet)local(WAITSIG)peer(132,ffffffff,,BADID)  SIGCHLD, status 0x0
+static(detnet)local(WAITSIG)peer(84,ffffffff,,BADID)  entering DEAD
+static(parser pid=2786)local(RUNNING)peer(48,ffffffff,,BADID)  SETUP timeout to:0
+command/sysnote:0 wr 34
+command/sysnote:0 wr 15

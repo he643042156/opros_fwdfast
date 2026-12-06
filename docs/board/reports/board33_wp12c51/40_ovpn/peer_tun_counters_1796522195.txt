@@ -1,0 +1,21 @@
+echo TCNT_BEGIN
+TCNT_BEGIN
+root@OpenWrt:/tmp/b51pki# echo -n RXP=; cat /sys/class/net/tun0/statistics/rx_pa
+
+ckets
+RXP=0
+root@OpenWrt:/tmp/b51pki# echo -n TXP=; cat /sys/class/net/tun0/statistics/tx_pa
+
+ckets
+TXP=0
+root@OpenWrt:/tmp/b51pki# echo -n RXB=; cat /sys/class/net/tun0/statistics/rx_by
+
+tes
+RXB=0
+root@OpenWrt:/tmp/b51pki# echo -n TXB=; cat /sys/class/net/tun0/statistics/tx_by
+
+tes
+TXB=0
+root@OpenWrt:/tmp/b51pki# echo TCNT_END
+TCNT_END
+root@OpenWrt:/tmp/b51pki# 

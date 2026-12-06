@@ -1,0 +1,1 @@
+base=0x87000000 fit_size=126866183 fit_end=0x8E8FD307 fdt=0x8FC00000 fdt_margin=19934457 kernel_end=0x84850000 kernel_margin=41615360 proven_end=0x8F3A5D6F

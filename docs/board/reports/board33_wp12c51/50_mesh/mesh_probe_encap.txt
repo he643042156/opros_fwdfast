@@ -1,0 +1,9 @@
+PASS: IFACE_ADD s11k ret=0 errno=0
+INFO: s11k ifindex=81 port=eth1 pidx=8
+PASS: PORT_ADD (cfg 0x23a02) ret=0 errno=0
+PASS: PORT_SETCFG 0x23a02 ret=0 errno=0
+PASS: FDB_ADD src flags 0x20400 ret=0 errno=0
+PASS: REXMIT broadcast ret=0 errno=0
+INFO: expect wire dst=ff:ff:ff:ff:ff:ff src=02:11:22:33:44:55 ethertype=9aaa inner=88b5 payload=B51-MESH-9AAA-PROBE
+RESULT PASS: 0 failure(s)
+TOOL_RC=0

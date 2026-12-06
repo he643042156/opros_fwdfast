@@ -40,3 +40,7 @@ __pycache__/
 # Boot #50 board evidence logs are tracked (report + SHA256SUMS reference them)
 !docs/board/reports/board32_wp12c50/*.log
 !docs/board/reports/board32_wp12c50/**/*.log
+
+# Boot #51 board evidence logs are tracked (report + SHA256SUMS reference them)
+!docs/board/reports/board33_wp12c51/*.log
+!docs/board/reports/board33_wp12c51/**/*.log
