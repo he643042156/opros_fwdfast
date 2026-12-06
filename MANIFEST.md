@@ -21,7 +21,7 @@
 - 保留自单仓的 tracked 内容：**270**（modules 188 + docs 82）；另加仓内移动后的 bridge2 README 2 篇。
 - 拆分支持新增：**7**（README/MANIFEST/SPLIT/.gitignore + `modules/bridge2/README.md` + `modules/bridge2/baseline/README.md` + SHA256SUMS）。
 - 拆分后功能新增：**2**（`modules/ovpn/tools/ovpn_realpeer.c`、`docs/recovery/wp12s11r13_ovpn_dataplane.md`，wp12s11r13）。
-- 内容字节数（278 个内容文件，不含 `.git` 与 `SHA256SUMS`）：**4,648,792 B**。
+- 内容字节数（278 个内容文件，不含 `.git` 与 `SHA256SUMS`）：**4,648,888 B**。
 
 ## 校验
 

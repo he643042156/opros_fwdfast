@@ -5,7 +5,8 @@
 - 角色：实现代理；本报告即验收记录（S-3）。**零上板、零 flock、零板卡访问**（板卡按任务书处于 OFF）。
 - 边界：REA 为二进制分析唯一依据。仓库提交：拆分波次完成后按协调者通知落入
   `opros_fwdfast` 新结构（`modules/ovpn/`），代码修复提交
-  `a5ec5d8450ac8f1425e3bf2609ff368f25b8a3c7`；本报告随其后的文档提交入库并双远端推送。
+  `a5ec5d8450ac8f1425e3bf2609ff368f25b8a3c7`；本报告随文档提交
+  `46e657e2ca233da4d8281291214e77f9109f7a42` 入库并双远端推送。
 - 路径别名：
   - `$S = /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12`
   - `$R = /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod`
@@ -29,7 +30,7 @@
 | QEMU 真实密文验证 | 修复前（e59b61cf）：null PASS、CBC TX 首块损坏、CBC/GCM RX 全 EBADMSG、GCM TX PASS、交付 selftest PASS（23 项真实密文失败）；修复后（ea47284c）：**8 轮 134 项检查全 PASS**，含 null-crypto selftest | 第 5 节；`logs/prefix_run.log`、`logs/fixed_run.log` |
 | 生产 initrd QEMU 复核 | 以 Boot #51 initrd 仅替换两个 `ovpn.ko` 成员生成复测 initrd（`a1e80016…`），QEMU #147 启动成功；`insmod` rc=0；`/dev/ovpn` 10:251；`/ros/lib/ovpn_selftest` RESULT PASS | 第 5.4 节；`logs/prod_qemu_retest.txt` |
 | 板级复测门 | 已备好 Boot #52 类复测 initrd + 成员规格 + FIT 重建配方 + 判据；板卡 OFF，复测随下一窗口 | 第 6 节；`stage/` |
-| 仓库 | 已按拆分后新结构落库：修复提交 `a5ec5d84…`（`modules/ovpn/ovpn_crypto.c` + `tools/ovpn_realpeer.c`）；本报告随文档提交入库，双远端推送 | 第 8 节 |
+| 仓库 | 已按拆分后新结构落库：修复提交 `a5ec5d84…`（`modules/ovpn/ovpn_crypto.c` + `tools/ovpn_realpeer.c`）；本报告随文档提交 `46e657e2…` 入库，双远端推送 | 第 8 节 |
 
 ---
 
@@ -375,7 +376,8 @@ SHA256SUMS                                      全目录清单（自校验）
     `modules/ovpn/ovpn_crypto.c`（`dc00f8cc…`→`289ea7fb…`）、新增
     `modules/ovpn/tools/ovpn_realpeer.c`（`3c922c56…`），并同步
     `modules/README.md`、`modules/SHA256SUMS.modules`、根 `SHA256SUMS`；
-  - 本报告入库路径 `docs/recovery/wp12s11r13_ovpn_dataplane.md`（随文档提交）；
+  - 本报告入库路径 `docs/recovery/wp12s11r13_ovpn_dataplane.md`（文档提交
+    `46e657e2ca233da4d8281291214e77f9109f7a42`）；
   - 双远端（origin GitLab + github）推送，并以 `git ls-remote` 复核。
 
 ### 验收声明
