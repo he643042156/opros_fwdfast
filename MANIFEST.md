@@ -21,7 +21,7 @@
   （NOT-CLOSED）；B-02(b) 台账行追加；G6 验证 boot `/export` 0/0、
   write-sect 0/0、板卡 OFF、锁 FREE；台账 `9804500e…` → `4c6cb174…`）
 
-- 文件总数：**1862**；总字节：**37,488,018**（约 35.75 MiB）
+- 文件总数：**1862**；总字节：**37,488,016**（约 35.75 MiB）
   —— 统计 **不含本文件 `MANIFEST.md` 与各 `SHA256SUMS` 清单（顶层、`modules/`、报告目录）**（由交付流程生成）。`modules/` 的 233 个文件也不含其自身的 `SHA256SUMS.modules`。
 
 ## 1. 分节统计
@@ -34,9 +34,9 @@
 | `ponwrt/` | 6 | 612,092 |
 | `build/` | 39 | 316,240 |
 | `harness/` | 65 | 732,805 |
-| `docs/` | 1470 | 30,144,710 |
+| `docs/` | 1470 | 30,144,708 |
 | 顶层（`README.md`、`.gitignore`） | 2 | 16,492 |
-| **合计** | **1862** | **37,488,018** |
+| **合计** | **1862** | **37,488,016** |
 
 文档分节（不含各 `SHA256SUMS` 清单）：`docs/notes` 88、`docs/board` 1290（含 board 报告）、`docs/campaign` 69、`docs/exemptions` 7、`docs/handoff` 5、`docs/recovery` 6、`docs/` 顶层 5。合计 1470 = `docs/` 表计 1470。
 
