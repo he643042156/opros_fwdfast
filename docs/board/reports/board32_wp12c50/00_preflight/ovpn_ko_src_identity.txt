@@ -1,3 +1,0 @@
-path=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/ovpn/ovpn.ko
-sha256=e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141
-size=511408

@@ -1,9 +1,0 @@
-PASS E1_inst01_setup_ok | lan2 port+addr+arp
-PASS E1_inst01_fp_bridge_active_1 | active=1
-[E1] inst 1 frame 0 warm=True hop=delivered_slowpath punt=1 wire=1 fp=1 cpu_mib=0
-[E1] inst 1 frame 1 warm=False hop=delivered_slowpath punt=1 wire=1 fp=1 cpu_mib=0
-[E1] inst 1 frame 2 warm=False hop=delivered_slowpath punt=1 wire=1 fp=1 cpu_mib=0
-[E1] inst 1 frame 3 warm=False hop=delivered_slowpath punt=1 wire=1 fp=1 cpu_mib=0
-PASS E1_inst01_burst_3_of_3 | delivered_slowpath,delivered_slowpath,delivered_slowpath
-E1_DONE frames=4/4 burst=3/3
-B48-e1_DONE checks_fail=0 rows=0

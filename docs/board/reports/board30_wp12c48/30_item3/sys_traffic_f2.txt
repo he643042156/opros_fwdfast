@@ -1,4 +1,0 @@
-~ # ACT=1
-CTR=3 318 0 0
-FPA14=1 0
-SYS_END

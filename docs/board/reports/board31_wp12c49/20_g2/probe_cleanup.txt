@@ -1,3 +1,0 @@
-~ # ls: /tmp/b41_atu: No such file or directory
-ls: /tmp/b41_learn: No such file or directory
-ls: /tmp/b41_wp12v: No such file or directory

@@ -1,6 +1,0 @@
-killall openvpn 2>/dev/null; sleep 1; ps | grep '/us
-
-r/sbin/openvpn' | grep -v grep; echo FINAL_STOP
-FINAL_STOP
-[6]+  Done                       /usr/sbin/openvpn --config /etc/openvpn/b50/b50srv.conf 1>/tmp/b50_ovpn.log 2>&1
-root@OpenWrt:/etc/easy-rsa# 

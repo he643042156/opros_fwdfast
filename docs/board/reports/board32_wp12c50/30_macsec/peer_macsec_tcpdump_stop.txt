@@ -1,8 +1,0 @@
-sleep 3; killall tcpdump 2>/dev/null; sleep 1; ls -l
-
- /tmp/b50_macsec_wire.pcap
-echo TD_STOP_END
-ls: /tmp/b50_macsec_wire.pcap: No such file or directory
-root@OpenWrt:/etc/easy-rsa# echo TD_STOP_END
-TD_STOP_END
-root@OpenWrt:/etc/easy-rsa# 

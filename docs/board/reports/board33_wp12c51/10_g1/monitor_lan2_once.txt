@@ -1,3 +1,0 @@
-       name: lan2   
-     status: link-ok
-  supported:        

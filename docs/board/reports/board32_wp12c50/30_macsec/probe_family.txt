@@ -1,2 +1,0 @@
-~ # FAMILY macsec NOT_FOUND err=-2
-FAM_END

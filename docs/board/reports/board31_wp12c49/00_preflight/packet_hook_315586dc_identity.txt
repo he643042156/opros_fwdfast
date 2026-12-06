@@ -1,3 +1,0 @@
-path=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/packet_hook/packet_hook.ko
-sha256=315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e
-size=1308744

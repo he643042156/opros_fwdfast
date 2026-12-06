@@ -1,4 +1,0 @@
-{
- "raw": "Flags: R - RUNNING\nColumns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, \n         TX-QUEUE-DROP, RX-ERROR, TX-ERROR\n#   NAME   RX-BYTE  TX-BYTE  R  TX-PACKET  RX-DROP  TX-DROP  T  RX-ERROR  T\n1 R b51oc        0    6 968  0         67        0        0  0         0  0",
- "nums": []
-}

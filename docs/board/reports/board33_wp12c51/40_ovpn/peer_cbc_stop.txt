@@ -1,8 +1,0 @@
-echo SRVSTOP_BEGIN
-SRVSTOP_BEGIN
-root@OpenWrt:/tmp/b51pki# killall openvpn 2>/dev/null; sleep 1
-root@OpenWrt:/tmp/b51pki# ps | grep /usr/sbin/openvpn | grep -v grep; echo SRVST
-
-OP_END
-SRVSTOP_END
-root@OpenWrt:/tmp/b51pki# 

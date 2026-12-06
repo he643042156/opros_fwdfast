@@ -1,3 +1,0 @@
-path=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/wp12c19t/bonding.ko
-sha256=f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac
-size=1280216

@@ -1,3 +1,0 @@
-~ # FLAG eth3 0x1003
-FLAG eth4 0x1003
-FLAGS_END

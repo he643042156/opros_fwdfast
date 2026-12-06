@@ -1,3 +1,0 @@
-path=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/bridge2_ko/qemu/initrd-fp-p0-wp12s11r7-br2.cpio
-sha256=c3d878e301293eb7469bf39cae320330a3be84a384ecf63e6cad42e2f00d6968
-size=116771640

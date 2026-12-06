@@ -1,4 +1,0 @@
-path=/srv/tftp/xg-md/xg-md-fwdfast-p0-wp12s11r12-boot51.itb
-sha256=e9b97f202b37f81b6f60ff51f229b8cdca4df3a24496280580cc1b2922115c18
-size=126866183
-local=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/mom_impl/fit_rebuild/fit/xg-md-fwdfast-p0-wp12s11r12-boot51.itb

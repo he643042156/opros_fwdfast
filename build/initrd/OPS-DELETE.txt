@@ -1,5 +1,0 @@
-ros/fwdfast.ko
-ros/fwdfast_virtio_test.ko
-ros/ffsw_core.ko
-ros/xt_fastpath.ko
-ros/lib/modules/6.18.60/net/netfilter/xt_fastpath.ko

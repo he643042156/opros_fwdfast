@@ -1,3 +1,0 @@
-path=/home/free/real/wp11/wp12c49-boot49.log
-size=365599
-sha256=6c74cfac3ed44d88eb4ba585d6e545ccfb63481c7460baa7a1fcf3430607dd96

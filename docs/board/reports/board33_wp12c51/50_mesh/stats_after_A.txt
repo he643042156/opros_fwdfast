@@ -1,4 +1,0 @@
-{
- "raw": "Flags: R - RUNNING\nColumns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, \n         TX-QUEUE-DROP, RX-ERROR, TX-ERROR\n#   NAME   RX-BYTE  TX-BYTE  R  TX-PACKET  RX-DROP  TX-DROP  T  RX-ERROR  T\n;;; same mac-address as lan2\n0 R b51ma    1 112    1 362  7         11        0        0  0         0  0",
- "nums": []
-}

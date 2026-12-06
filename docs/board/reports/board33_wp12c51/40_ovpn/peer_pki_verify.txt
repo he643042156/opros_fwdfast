@@ -1,9 +1,0 @@
-echo VF_BEGIN
-VF_BEGIN
-root@OpenWrt:/tmp/b51pki# cd /tmp/b51pki
-root@OpenWrt:/tmp/b51pki# openssl verify -CAfile ca.crt b51srv.crt b51cli.crt
-b51srv.crt: OK
-b51cli.crt: OK
-root@OpenWrt:/tmp/b51pki# echo VF_END
-VF_END
-root@OpenWrt:/tmp/b51pki# 

@@ -1,8 +1,0 @@
-~ # eth2.rx_packets=799
-eth2.tx_packets=1412
-eth2.rx_bytes=345043
-eth2.tx_bytes=79402
-eth3.rx_packets=829
-eth3.tx_packets=1352
-eth3.rx_bytes=123364
-eth3.tx_bytes=301193

@@ -1,5 +1,0 @@
-         status: connected         
-         uptime: 4s                
-       encoding: AES-256-CBC/SHA256
-            mtu: 1500              
-  local-address: 192.168.98.2      

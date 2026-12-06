@@ -1,2 +1,0 @@
-    key-server: no       
-  cipher-suite: (unknown)

@@ -1,3 +1,0 @@
-~ # mesh 24576 2 - Live 0xffffffc07a975000 (O)
-lrwxrwxrwx    1 root     root             0 Nov 18 12:50 /sys/class/net/mesh -> ../../devices/virtual/net/mesh
-MOD_END

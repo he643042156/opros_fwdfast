@@ -1,2 +1,0 @@
-~ # 5a566ab8d959db12f317ed55a3b80462d2e18b94ac044a50f45b2f7619200b13  /ros/nova/lib/console/1073741824.mem
--rwxr-xr-x    1 root     root       2162712 Jan  1  1970 /ros/nova/lib/console/1073741824.mem

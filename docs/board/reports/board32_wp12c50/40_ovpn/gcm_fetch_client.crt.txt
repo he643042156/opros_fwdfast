@@ -1,8 +1,0 @@
-  status: connecting
--- [Q quit|D dump|C-z pause]
-
-      status: finished
-        code: 200     
-  downloaded: 5KiB    
-       total: 5KiB    
-    duration: 1s      

@@ -1,3 +1,0 @@
-path=/srv/tftp/xg-md/xg-md-fwdfast-p0-wp12s11r5-fpba-cpumib-diag.itb
-sha256=216acc09b77bdcbbd4637e7dcdef4ecb15b56af64a782ecd1be46b82c481a2ab
-size=127537011

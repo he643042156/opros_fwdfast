@@ -1,8 +1,0 @@
-add=''
-port=''
-addr=''
-set=''('AttributeError("\'RosSession\' object has no attribute \'run_confirm\'")')
-bridge='Flags: R - RUNNING\n0 R ;;; b47-v\n    name="s11v" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled\n    arp-timeout=auto mac-address=02:DD:57:D4:B6:F8 protocol-mode=none\n    fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m\n    vlan-filtering=no dhcp-snooping=no dhcpv6-snooping=no ra-guard=no\n    port-cost-mode=long forward-reserved-addresses=no max-learned-entries=auto\n    mlag-peer-port=none mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m\n    mlag-lacp-fallback=yes'
-addrprint='Flags: I - INVALID; S - SLAVE\n0  I  ;;; lab\n      address=10.0.2.15/24 network=10.0.2.0 interface=*2 actual-interface=*2\n      vrf=main\n \n1   S ;;; b46-eth3\n      address=192.168.70.1/24 network=192.168.70.0 interface=ether3\n      actual-interface=s11v vrf=main\n \n2     ;;; b47-v\n      address=192.168.181.1/24 network=192.168.181.0 interface=s11v\n      actual-interface=s11v vrf=main'
-route='Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT\nDAc dst-address=192.168.181.0/24 routing-table=main gateway=s11v\n    immediate-gw=s11v distance=0 scope=10 target-scope=5\n    local-address=192.168.181.1%s11v'
-peer='ip addr replace 192.168.181.2/24 dev eth4; ping -c 2 -W 1 192.16\n\n8.181.1; echo PEER_PING_END\nPING 192.168.181.1 (192.168.181.1): 56 data bytes\n64 bytes from 192.168.181.1: seq=0 ttl=64 time=1.865 ms\n64 bytes from 192.168.181.1: seq=1 ttl=64 time=0.810 ms\n\n--- 192.168.181.1 ping statistics ---\n2 packets transmitted, 2 packets received, 0% packet loss\nround-trip min/avg/max = 0.810/1.337/1.865 ms\nPEER_PING_END\nroot@OpenWrt:/# '

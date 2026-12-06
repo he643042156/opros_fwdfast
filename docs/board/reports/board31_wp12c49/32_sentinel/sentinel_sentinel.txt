@@ -1,4 +1,0 @@
-group=0xffff learned=False br0_delta=0
-peer="ip neigh flush dev eth4.100 2>/dev/null; ping -c 5 -W 1 192.168.\n\n74.1; echo PEER_PING_END\n[1252303.459987] netlink: 12 bytes leftover after parsing attributes in process `ip'.\n[1252303.460059] netlink: 12 bytes leftover after parsing attributes in process `ip'.\nPING 192.168.74.1 (192.168.74.1): 56 data bytes\n\n--- 192.168.74.1 ping statistics ---\n5 packets transmitted, 0 packets received, 100% packet loss\nPEER_PING_END\nroot@OpenWrt:/# "
-fdb='~ # 02:de:ad:be:ef:07 dev eth1 vlan 1 master br0 \nFDB_Q_END'
-ioctl='~ # BR=br0 PORT=eth1\nOK bridge=br0 port=eth1 ifindex=8 group=0xffff flag=0\nASG_RC=0\nASG_END'

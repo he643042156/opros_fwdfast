@@ -1,3 +1,0 @@
-EV pre_relay_query state=powered_expected
-EV relay_C001 wrote=2 reply_len=13 hex=c1100000000100000000000000
-EV power_off

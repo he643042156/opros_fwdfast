@@ -1,8 +1,0 @@
-Flags: I - INVALID
-Columns: ADDRESS, NETWORK, INTERFACE, VRF
-#   ADDRESS       NETWORK   INTERFACE  VRF 
-;;; lab
-0 I 10.0.2.15/24  10.0.2.0  *2         mainFlags: D - DYNAMIC; C - COMPLETE
-Columns: ADDRESS, MAC-ADDRESS, INTERFACE, VRF, STATUS
-#    ADDRESS         MAC-ADDRESS        INTERFACE  VRF   STATUS   
-0 DC 192.168.50.112  12:83:18:64:A3:50  lan4       main  reachable

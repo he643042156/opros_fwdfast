@@ -1,4 +1,0 @@
-<t add name=b49ppp interface=lan3 service-name=b49-none user=b49u password=<REDACTED>
-<e-name=b49-none user=b49u password=<REDACTED>                                      
-<e-name=b49-none user=b49u password=<REDACTED> disabled=no
-<e-name=b49-none user=b49u password=<REDACTED> disabled=no

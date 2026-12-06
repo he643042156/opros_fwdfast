@@ -1,5 +1,0 @@
-1  name="b51oc" mac-address=FE:06:F1:DA:93:17 max-mtu=1500
-   connect-to=192.168.70.2 port=1194 mode=ip protocol=udp user="b51u"
-   profile=default certificate=client.crt_0 verify-server-certificate=no
-   tls-version=any auth=sha256 cipher=aes256-gcm use-peer-dns=yes
-   add-default-route=no route-nopull=no disconnect-notify=yes

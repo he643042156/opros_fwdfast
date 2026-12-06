@@ -1,8 +1,0 @@
-== churn N=30
-CHURN_RC=0
-== steady N=20
-STEADY_RC=0
-[churn] iter 30/30 ok=True frames=delivered,delivered,delivered,delivered
-summary: /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board30_wp12c48/phase2/harness_churn/summary.md
-[steady] iter 20/20 ok=True frames=delivered,delivered,delivered,delivered
-summary: /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/realdevice_merge/staging/wp12/board30_wp12c48/phase2/harness_steady/summary.md

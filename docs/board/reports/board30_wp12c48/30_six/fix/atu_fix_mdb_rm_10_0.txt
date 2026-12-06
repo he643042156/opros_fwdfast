@@ -1,5 +1,0 @@
-~ # count=3 table=2048 truncated=0 seq=21
-MAC               VID  port_mask aging static
-d0:d3:e0:c0:18:6c    0 0x10 144 0
-b0:4a:39:db:8e:c1    0 0x10 143 0
-3c:6a:48:13:80:03    0 0x10 140 0

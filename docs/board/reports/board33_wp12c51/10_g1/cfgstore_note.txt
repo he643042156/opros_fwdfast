@@ -1,3 +1,0 @@
-before='      show-at-login: yes\n  show-at-cli-login: no \n               note:    '
-after_set='      show-at-login: yes                \n  show-at-cli-login: no                 \n               note: xg040g-b51-cfgstore'
-after_clear='      show-at-login: yes\n  show-at-cli-login: no \n               note:    '

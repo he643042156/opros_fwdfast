@@ -1,9 +1,0 @@
-rm -f /tmp/b50_9aaa.pcap /tmp/b50_9aaa_td.log
-root@OpenWrt:/etc/easy-rsa# timeout 25 tcpdump -i eth4 -e -n -s 160 -w /tmp/b50_
-
-9aaa.pcap 'ether proto 0x9aaa' > /tmp/b50_9aaa_td.log 2>&1 & echo TD=$!
-TD=25690
-root@OpenWrt:/etc/easy-rsa# echo TD9_START
-TD9_START
-[6]+  Done(127)                  timeout 25 tcpdump -i eth4 -e -n -s 160 -w /tmp/b50_9aaa.pcap "ether proto 0x9aaa" 1>/tmp/b50_9aaa_td.log 2>&1
-root@OpenWrt:/etc/easy-rsa# 

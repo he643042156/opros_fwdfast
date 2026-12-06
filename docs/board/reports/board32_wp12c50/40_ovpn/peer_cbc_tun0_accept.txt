@@ -1,8 +1,0 @@
-iptables -C INPUT -i tun0 -j ACCEPT 2>/dev/null || i
-
-ptables -I INPUT 1 -i tun0 -j ACCEPT; iptables -S | head -3; echo TUN0_RULE_END
--P INPUT ACCEPT
--P FORWARD DROP
--P OUTPUT ACCEPT
-TUN0_RULE_END
-root@OpenWrt:/etc/easy-rsa# 

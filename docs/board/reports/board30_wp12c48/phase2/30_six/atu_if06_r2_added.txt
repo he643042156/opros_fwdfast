@@ -1,3 +1,0 @@
-~ # count=1 table=2048 truncated=0 seq=7
-MAC               VID  port_mask aging static
-02:dd:57:38:c6:11    1 0x04 255 1

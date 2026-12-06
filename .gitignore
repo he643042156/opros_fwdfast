@@ -15,32 +15,9 @@ Module.symvers
 *.itb
 *.cpio
 *.log
-# Verification proofs referenced by the docs must be tracked
-!kernel/patches/*.log
-!ponwrt/evidence/*.log
+# bridge2 moduleization evidence logs are tracked
+!docs/campaign/bridge2_fidelity/wp12s11r7_evidence/**/*.log
 __pycache__/
 *.pyc
 .cache.mk
 .tmp_*
-
-# Fixture exception: the QEMU DTB is a checked-in test fixture with a pinned sha256
-*.dtb
-!harness/fixtures/virt-qemu-2g2c.dtb
-
-# Boot #48 board evidence logs are tracked (report + SHA256SUMS reference them)
-!docs/board/reports/board30_wp12c48/*.log
-!docs/board/reports/board30_wp12c48/**/*.log
-
-# Boot #49 board evidence logs are tracked (report + SHA256SUMS reference them)
-!docs/board/reports/board31_wp12c49/*.log
-!docs/board/reports/board31_wp12c49/**/*.log
-# Boot #49 bridge2 moduleization QEMU/console evidence logs
-!docs/campaign/bridge2_fidelity/wp12s11r7_evidence/**/*.log
-
-# Boot #50 board evidence logs are tracked (report + SHA256SUMS reference them)
-!docs/board/reports/board32_wp12c50/*.log
-!docs/board/reports/board32_wp12c50/**/*.log
-
-# Boot #51 board evidence logs are tracked (report + SHA256SUMS reference them)
-!docs/board/reports/board33_wp12c51/*.log
-!docs/board/reports/board33_wp12c51/**/*.log

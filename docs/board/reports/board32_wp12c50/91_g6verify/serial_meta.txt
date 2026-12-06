@@ -1,3 +1,0 @@
-path=/home/free/real/wp11/wp12c50-verify-combined.log
-size=86299
-sha256=f94fd61b606b93ce87861980f26f5d656dd819a172ef5e35e29ee982ff8a8b22

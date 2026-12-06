@@ -1,2 +1,0 @@
-~ # ovpn 40960 1 - Live 0xffffffc07a9cc000 (O)
-OV_END

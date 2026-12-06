@@ -1,8 +1,0 @@
-killall wpa_supplicant-macsec 2>/dev/null; sleep 1; 
-
-ps | grep wpa_supplicant-macsec | grep -v grep; rm -f /var/run/wpa_supplicant-ma
-
-csec-eth4.conf; echo MACSEC_CLEAN_DONE
-MACSEC_CLEAN_DONE
-[7]+  Done                       /usr/sbin/wpa_supplicant-macsec -D macsec_qca -i eth4 -c /var/run/wpa_supplicant-macsec-eth4.conf 1>/tmp/b50_wpa_macsec.log 2>&1
-root@OpenWrt:/etc/easy-rsa# 

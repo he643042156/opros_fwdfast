@@ -1,8 +1,0 @@
-err=None
-~ # INS_RC=0
-crw-------    1 root     root       10, 251 Nov 18 12:23 /dev/ovpn
-251 ovpn
-SIG_END
-RMM_RC=0
-0
-AFTER_RM

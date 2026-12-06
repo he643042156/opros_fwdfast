@@ -1,2 +1,0 @@
-~ # HEXFILE /tmp/macsec_wire.pcap OPEN_ERR No such file or directory
-HEX_END

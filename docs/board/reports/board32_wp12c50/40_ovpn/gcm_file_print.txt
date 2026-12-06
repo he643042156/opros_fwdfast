@@ -1,4 +1,0 @@
-Columns: NAME, TYPE, SIZE, LAST-MODIFIED
-# NAME        TYPE       SIZE    LAST-MODIFIED      
-0 client.crt  .crt file  5.4KiB  2026-11-18 12:56:35
-1 ca.crt      .crt file  1809    2026-11-18 12:56:15

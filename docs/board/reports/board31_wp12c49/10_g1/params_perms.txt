@@ -1,7 +1,0 @@
-err=None dt=0.0
-~ # -r--r--r--    1 root     root          4096 Nov 18 12:13 /sys/module/en7581_fp/parameters/block_aclq_win
--r--r--r--    1 root     root          4096 Nov 18 12:13 /sys/module/en7581_fp/parameters/block_music_win
--r--r--r--    1 root     root          4096 Nov 18 12:13 /sys/module/en7581_fp/parameters/block_qos_win
--rw-r--r--    1 root     root          4096 Nov 18 12:13 /sys/module/en7581_fp/parameters/lag_enable
--rw-r--r--    1 root     root          4096 Nov 18 12:13 /sys/module/en7581_fp/parameters/probe_write_enable
-PERM_END

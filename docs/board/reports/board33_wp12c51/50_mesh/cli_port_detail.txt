@@ -1,5 +1,0 @@
-0  interface=lan2 mesh=b51ma path-cost=10 hello-interval=10s port-type=auto
-   active-port-type=ethernet-bridge
- 
-1  interface=lan3 mesh=b51mb path-cost=10 hello-interval=10s port-type=auto
-   active-port-type=ethernet-bridge

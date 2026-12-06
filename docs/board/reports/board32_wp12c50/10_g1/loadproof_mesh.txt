@@ -1,9 +1,0 @@
-err=None
-~ # INS_RC=0
-lrwxrwxrwx    1 root     root             0 Nov 18 12:20 /sys/class/net/mesh -> ../../devices/virtual/net/mesh
-mesh 24576 0 - Live 0xffffffc07a911000 (O)
-packet_hook 102400 20 mesh,traffic_gen,xt_misc,en7581_fp,switch, Live 0xffffffc07a869000 (O)
-SIG_END
-RMM_RC=0
-0
-AFTER_RM

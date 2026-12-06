@@ -1,6 +1,0 @@
-chmod 644 /www/b50/client.key; ls -l /www/b50/client
-
-.key; echo CHMOD_DONE
--rw-r--r--    1 root     root          1708 Dec  5 20:01 [0;0m/www/b50/client.key[m
-CHMOD_DONE
-root@OpenWrt:/etc/easy-rsa# 

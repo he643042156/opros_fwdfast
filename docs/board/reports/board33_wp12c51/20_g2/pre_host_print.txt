@@ -1,4 +1,0 @@
-Flags: D - DYNAMIC
-Columns: SWITCH, MAC-ADDRESS, TIMEOUT, VLAN-ID
-#   SWITCH   MAC-ADDRESS        TIMEOUT  VLAN-ID
-0 D switch1  00:00:00:00:00:00  0s             0

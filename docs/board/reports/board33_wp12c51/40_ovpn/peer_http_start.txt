@@ -1,9 +1,0 @@
-echo HTTP_BEGIN
-HTTP_BEGIN
-root@OpenWrt:/tmp/b51pki# uhttpd -f -p 192.168.70.2:8080 -h /tmp/b51www > /tmp/b
-
-51_http8080.log 2>&1 & echo HTTP8080_PID=$!
-HTTP8080_PID=5547
-root@OpenWrt:/tmp/b51pki# sleep 1; cat /tmp/b51_http8080.log; echo HTTP_END
-HTTP_END
-root@OpenWrt:/tmp/b51pki# 

@@ -1,4 +1,0 @@
-  SEQ HOST                                     SIZE TTL TIME       STATUS      
-    0 192.168.50.1                               56  64 363us     
-    sent=1 received=1 packet-loss=0% min-rtt=363us avg-rtt=363us 
-   max-rtt=363us 

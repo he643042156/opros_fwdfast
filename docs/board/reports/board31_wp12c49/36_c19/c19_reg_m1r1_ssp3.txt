@@ -1,5 +1,0 @@
-
-~ # [ 2287.724000] eth4: phy link up (1000/full)
-[ 2301.171893] en7581_fp: probe read 0x2300 = 0x0000ffff
-REG_END
-~ # 

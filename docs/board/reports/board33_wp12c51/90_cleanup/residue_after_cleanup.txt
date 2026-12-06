@@ -1,9 +1,0 @@
-
-
-
-
-Flags: I - INVALID
-Columns: ADDRESS, NETWORK, INTERFACE, VRF
-#   ADDRESS       NETWORK   INTERFACE  VRF 
-;;; lab
-0 I 10.0.2.15/24  10.0.2.0  *2         main

@@ -1,5 +1,0 @@
-printf 'echo OOB_ARMED\n' | nc 192.168.70.1 2222
-sh: can't access tty; job control turned off
-~ # OOB_ARMED
-~ # 
-root@OpenWrt:/# 

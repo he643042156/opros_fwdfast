@@ -1,3 +1,0 @@
-host=171d10c5aa14965453845f5dc81918379d150eb3e50044f365f4b502b6fd8044
-ramdisk_member=6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb
-note=host tree rebuilt by #146; delivered ramdisk member is authoritative

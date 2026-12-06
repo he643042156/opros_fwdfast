@@ -1,5 +1,0 @@
-killall openvpn 2>/dev/null; sleep 1; ps | grep '/us
-
-r/sbin/openvpn' | grep -v grep; echo SRVSTOP_END
-SRVSTOP_END
-root@OpenWrt:/etc/easy-rsa# 

@@ -1,5 +1,0 @@
-
-~ # [ 2228.179064] en7581_fp: probe read 0x2400 = 0x0000ffff
-[ 2236.169502] en7581_fp: probe read 0x2404 = 0x00400000
-REG_END
-~ # 

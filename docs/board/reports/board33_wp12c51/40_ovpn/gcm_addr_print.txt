@@ -1,3 +1,0 @@
-Flags: D - DYNAMIC
-1 D address=192.168.98.2/24 network=192.168.98.0 interface=b51oc
-    actual-interface=b51oc vrf=main

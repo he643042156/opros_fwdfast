@@ -1,6 +1,0 @@
-~ # br0.rx_packets=19
-br0.tx_packets=14
-br0.rx_bytes=4516
-br0.tx_bytes=1060
-br0.rx_dropped=0
-br0.tx_dropped=0

@@ -1,6 +1,0 @@
-~ # atu
-cpu_mib
-matrix
-probe
-vtu
-__GSW_DONE__

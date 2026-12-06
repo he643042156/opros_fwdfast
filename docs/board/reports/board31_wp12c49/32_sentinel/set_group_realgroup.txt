@@ -1,4 +1,0 @@
-~ # BR=br0 PORT=eth1
-OK bridge=br0 port=eth1 ifindex=8 group=0x0 flag=0
-ASG_RC=0
-ASG_END

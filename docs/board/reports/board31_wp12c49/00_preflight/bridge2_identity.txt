@@ -1,3 +1,0 @@
-path=/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/bridge2/bridge2.ko
-sha256=1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027
-size=3241824

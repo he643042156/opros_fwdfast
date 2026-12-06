@@ -1,3 +1,0 @@
-Columns: NAME, TYPE, SIZE, LAST-MODIFIED
-# NAME                TYPE        SIZE  LAST-MODIFIED      
-0 b50m_discover.pcap  .pcap file    28  2026-11-18 13:21:14
