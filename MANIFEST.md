@@ -44,8 +44,8 @@
 
 | 文件 | 变更 | sha256 |
 |---|---|---|
-| `docs/board/reports/board33_wp12c51/wp12c51_board51_report.md` | **新增** Boot #51 三合一板级终验报告 | `1751960e4b2e275f078b80b8a4c3e702ab976c285896f8829054675a6c6ee49d` |
-| 同目录 `SHA256SUMS.board51` | **新增** 404 文件文本证据清单（排除 tools 二进制/构建产物；不含本清单） | `20c42622034f98806e9c34264c589ffe77827af675a657db62289dba4d93dc26` |
+| `docs/board/reports/board33_wp12c51/wp12c51_board51_report.md` | **新增** Boot #51 三合一板级终验报告 | `ca7998b1545a308085f76aacd9cdb190fc8de75e991c15701932eb94e98b358e` |
+| 同目录 `SHA256SUMS.board51` | **新增** 404 文件文本证据清单（排除 tools 二进制/构建产物；不含本清单） | `553e47500dbbab90d6c62fbb00e1aa86ec35b79e1809a63aa71e532bd226881d` |
 | 同目录证据树（G0/G1/G2/macsec/ovpn/mesh/regress/G6 结果 JSON、串口、transcript、判据修正记录） | **新增** Boot #51 全量文本证据 | 见 `SHA256SUMS.board51` |
 | 凭据脱敏 | 证据中一次性 ovpn 测试口令替换为 `password=REDACTED` | — |
 | `docs/RESEARCH-STATE.md` | 更新 Boot #51 三合一终验判定/§5.3/§6 | 见 `SHA256SUMS` |

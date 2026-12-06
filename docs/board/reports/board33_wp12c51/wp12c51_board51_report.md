@@ -1,7 +1,7 @@
 # wp12c51 — Boot #51 三合一板级终验：macsec 标准 MKA 首次互通 / ovpn 官方 add 修复与数据面首检 / 容量裁剪复核
 
 - 文档 ID：`WP12S11R12-BOARD51-20261206`
-- 日期：2026-12-06 10:29（CST，服务器 `ax3lab`）；波次 wp12s11r12（板级单飞 Boot #51）
+- 日期：2026-12-06 10:34（CST，服务器 `ax3lab`）；波次 wp12s11r12（板级单飞 Boot #51）
 - 角色：板级验收代理；本报告即验收记录。所有判定按门禁原文与原始证据给出，
   未强判；异常与待证见第 12 节。
 - 路径别名：`$S = /home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/
@@ -264,7 +264,8 @@ Boot #50 的 compat 修复目标（官方 `/interface ovpn-client add` 不再超
    解析；原始 dump 未变，重算后 PASS（首跑结果保留）。
 4. **ovpn HTTP 交付被 WAN zone REJECT**：eth4 属 WAN zone，默认对 TCP 发
    tcp-reset；首跑 fetch 因此 `Connection refused`，与本门修复无关。补
-   `tcp/8080` 临时放行后重跑；门内已删除并 diff 还原基线。
+   `tcp/8080` 临时放行后重跑；门内已删除并以 sha256 逐字节还原基线
+   （peer busybox 无 diff）。
 5. **peer 无 tcpdump/timeout**：ovpn/macsec/mesh 的线上证据改用对端
    SecY/接口计数器、OpenVPN 状态与隧道内 TCP 内容；RouterOS sniffer pcap
    仅 28 B 头（0 帧），不作为证据。
