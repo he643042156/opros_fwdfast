@@ -531,9 +531,20 @@ static int ovpn_xmit_prep_cbc(struct ovpn_socket *s, struct sk_buff *skb,
 	 * Logical SG stream: [IV aad][pid+plaintext][front tag].
 	 * assoclen = ivlen, cryptlen = plain+4.  authenc writes the tag into
 	 * sg[1], which physically sits before the IV (OpenVPN wire format).
+	 *
+	 * The cipher IV argument MUST be the per-CPU scratch buffer @iv, not
+	 * the on-wire copy @dst: skcipher_walk aliases walk->iv to req->iv
+	 * (kernel 6.18 crypto/skcipher.c:50,81) and cbc writes the final
+	 * chaining value back into it (crypto/cbc.c:22-24,47).  Passing @dst
+	 * would clobber the transmitted IV after it was copied, so the peer
+	 * would decrypt with a different IV and corrupt the first plaintext
+	 * block (observed at Boot #51: pid garbage + unknown IP version).
+	 * The vendor does exactly this: REA xmit_prep_cbc 0x102770 copies the
+	 * per-CPU buffer to the wire, then passes the buffer pointer (uVar13)
+	 * as the transform IV, not __dest.
 	 */
 	len = ivlen + plain + 4;
-	ret = ovpn_transform(d, sg, ivlen, plain + 4, dst, true);
+	ret = ovpn_transform(d, sg, ivlen, plain + 4, iv, true);
 	if (ret) {
 		if (net_ratelimit())
 			pr_info("ovpn xmit_prep: encrypt error %d %s\n", ret,
@@ -717,8 +728,18 @@ int ovpn_decrypt_one(struct ovpn_socket *s, struct sk_buff *skb)
 			ovpn_sg_set(&sg[1], data + 4 + authsize,
 				    len - 4 - authsize);
 			ovpn_sg_set(&sg[2], data + 4, authsize);
-			ret = ovpn_transform(d, sg, 4, len - 4 - authsize,
-					     iv, false);
+			/*
+			 * aead cryptlen includes the authentication tag: the
+			 * SG stream is [pid aad][ciphertext][tag] and the API
+			 * expects assoclen + cryptlen to cover the whole
+			 * stream (include/crypto/aead.h:507-510).  The vendor
+			 * passes param_3-assoclen with param_3 = skb->len
+			 * (REA FUN_001016ec 0x1016ec V1 branch), i.e. tag
+			 * included.  The previous len-4-authsize made authenc/
+			 * gcm look for the tag inside the ciphertext, which
+			 * always yields -EBADMSG.
+			 */
+			ret = ovpn_transform(d, sg, 4, len - 4, iv, false);
 		} else {
 			aadlen = 8;
 			sg_init_table(sg, 3);
@@ -726,8 +747,8 @@ int ovpn_decrypt_one(struct ovpn_socket *s, struct sk_buff *skb)
 			ovpn_sg_set(&sg[1], data + 8 + authsize,
 				    len - 8 - authsize);
 			ovpn_sg_set(&sg[2], data + 8, authsize);
-			ret = ovpn_transform(d, sg, 8, len - 8 - authsize,
-					     iv, false);
+			/* tag included, see comment above; REA 0x1016ec V2 */
+			ret = ovpn_transform(d, sg, 8, len - 8, iv, false);
 		}
 		if (ret) {
 			if (net_ratelimit())
@@ -758,8 +779,17 @@ int ovpn_decrypt_one(struct ovpn_socket *s, struct sk_buff *skb)
 		ovpn_sg_set(&sg[0], ct, len - hdr - authsize);
 		ovpn_sg_set(&sg[1], tagp, authsize);
 
+		/*
+		 * CBC: SG stream is [IV aad][pid+ciphertext+pad][tag];
+		 * aead cryptlen includes the tag (API), and the vendor's
+		 * crypto_transform receives param_3 = len-hdr and
+		 * assoclen = blocksize (REA 0x1016ec CBC branch), hence
+		 * cryptlen = len - hdr - ivlen.  Passing one authsize less
+		 * made authenc read the tag from inside the ciphertext and
+		 * return -EBADMSG on every frame (Boot #51).
+		 */
 		ret = ovpn_transform(d, sg, ivlen,
-				     len - hdr - authsize - ivlen,
+				     len - hdr - ivlen,
 				     ct, false);
 		if (ret) {
 			if (net_ratelimit())

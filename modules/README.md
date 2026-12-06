@@ -25,7 +25,7 @@
 | `dot1x/` | `dot1x.ko` | 2 | 802.1X |
 | `romon/` | `romon.ko` | 2 | RoMON |
 | `mesh/` | `mesh.ko` | 10 | mesh 恢复模块；依赖 packet_hook |
-| `ovpn/` | `ovpn.ko` | 10 | ovpn 恢复模块（/dev/ovpn + 每会话 netdev） |
+| `ovpn/` | `ovpn.ko` | 11 | ovpn 恢复模块（/dev/ovpn + 每会话 netdev）；tools/ 含 UAPI selftest 与真实密文 QEMU harness |
 | `include/` | `fwdfast.h` | 1 | 公共 ABI 头 |
 | `kernel/` | `ros_fastpath.h` | 2 | 内核 ABI 头参考（权威版在 opros_dev 主补丁） |
 | 根 | — | 5 | `build_all.sh`、`verify.sh`、本 README、`INTEGRATION_TODO.md`、`SHA256SUMS.modules` |
@@ -68,12 +68,15 @@ CHECK_ONLY=1 ./build_all.sh    # 只校验路径/打印 make 命令（多仓 lay
 | `bridge2.ko` | `1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027` | 3,241,824 B |
 | `switch.ko` | `678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039` | 549,336 B |
 | `mesh.ko` | `f12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4` | 320,992 B |
-| `ovpn.ko` | `e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141` | 511,408 B |
+| `ovpn.ko` | `ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f` | 511,376 B |
+
+> `ovpn.ko` `e59b61cf…` / 511,408 B 为 Boot #51 板级（修复前）产物；wp12s11r13 修复 RX aead cryptlen
+> 与 CBC TX IV 别名后为当前值（QEMU #147 真实密文 8 轮 134 项 PASS）。
 
 ## 5. 相关文档
 
 - `../docs/campaign/bridge2_fidelity/`：bridge2 语义/模块化/官方 21 导出奇偶；
 - `../docs/notes/`：switch 框架、PPP、分类器/IMQ；
-- `../docs/recovery/`：mesh/ovpn 源码恢复 dossier；
+- `../docs/recovery/`：mesh/ovpn 源码恢复 dossier、ovpn add REA、wp12s11r13 真实密文修复报告；
 - `bridge2/README.md`：bridge2 模块结构与 baseline/sentinel 说明；
 - `INTEGRATION_TODO.md`：历史实现遗留清单。
