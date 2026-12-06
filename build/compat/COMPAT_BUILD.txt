@@ -1,0 +1,18 @@
+compat component rebuild (Boot #51 image)
+
+source : /home/free/xg-ros/tools/compat_init.c
+         sha256 99d90545350a1e8fe1e13783b3b1d0f150eb89b12f9f2393c29a57b52bbf24de
+         (= ros-compat/tools/compat_init.c, CRLF, +6 lines vs abb8b933...)
+helper : /home/free/ros-fwd/tools/roscli.c
+         sha256 8750bb9cd20c8fd78d9262061a835d1f87a722acc542cf4d6a96defa511d094b
+toolchain: aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+command:
+  aarch64-linux-gnu-gcc -static -O2 -Wall -I/home/free/ros-fwd/tools \
+    -o init /home/free/xg-ros/tools/compat_init.c /home/free/ros-fwd/tools/roscli.c
+
+result : init-ovpnfix-crlf  sha256 a61e2478c6b48bb354b24723f0bb065161e6437ba7da453c04f70261e53eef20
+         size 847120 B  (old 7ea51b7a... / 847224 B)
+control: rebuild of the unpatched source with the same command =
+         7ea51b7a0d38220dad8e909f249ec13940f09c6f0678d96a3ae7375e9501347a
+         (byte-identical to the Boot #50 initrd /init)

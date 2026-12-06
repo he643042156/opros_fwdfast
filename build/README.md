@@ -11,6 +11,9 @@
 | `xg-md-fwdfast-p0-mem.its.template` | Boot #39/#40 使用的 `-mem` 变体模板（Lever B `.mem` 数据面） |
 | `ITB-LISTING.txt` | FIT 成员清单快照 |
 | `pon_powerboot_fp.py` | PON 电源/启动辅助脚本 |
+| `xg-md-fwdfast-p0-wp12s11r12-boot51.its` | Boot #51 生产 ITS（装载基址 **0x87000000**；6 区内存映射注释） |
+| `fit_layout_check_boot51.py` | Boot #51 六区布局/重叠/裕量检查（含 Boot #50 已证明区间包含判定） |
+| `validate_boot51_qemu.py` | Boot #51 生产镜像 QEMU 三重验证（ovpn 修复/容量/19 模块/mesh/macsec） |
 
 组装（在实验服务器上由 `mkimage` 完成）：
 
@@ -38,6 +41,9 @@ mkimage -f xg-md-fwdfast-p0-mem.its.template xg-md-fwdfast-p0-mem.itb
 | `mkinitrd2.py` | 单成员替换的早期实现（保留作交叉复核） |
 | `OPS-*.txt` | initrd 增/删/替换/加目录的操作记录 |
 | `ROS_INSMOD_RESOLUTION.txt` | `ros.insmod` 列表与模块解析规则 |
+| `mkinitrd_trim_ovpn.py` | 生产 initrd 裁剪工具：移除 `*/lib/modules/5.6.3` 成员 + 替换 `/init`，逐字节保留其余成员 |
+| `verify_initrd_boot51.py` | 独立成员证明（保留成员 raw-identical / 移除集合精确 / 载荷哈希） |
+| `TRIM_563_CONVENTION.md` | **构建约定**：生产 initrd 必须排除 5.6.3 参考模块树（依据/安全性/校验） |
 
 用法：
 
@@ -54,6 +60,11 @@ python3 b18_verify_initrd.py <base.cpio> <out.cpio> verify.txt
 - 基线 initrd 必须来自用户自己的官方 RouterOS 7.26beta7 rootfs 转制；
 - 替换是 **增量** 的：只改指定成员，其他成员 raw-identical；
 - `b18_verify_initrd.py` 会列出差异成员并给出逐成员哈希。
+
+> **5.6.3 裁剪约定（2026-12-06 起，强制）**：生产 initrd 构建必须排除 `*/lib/modules/5.6.3`
+> 参考模块树（Boot #50 板级 ENOSPC 根因处置；400 成员 / 11,111,437 B）。详见
+> `initrd/TRIM_563_CONVENTION.md`。官方 loader 只解析 `/lib/modules/6.18.60/…`，5.6.3 树
+> 从不加载。
 
 ## 3. `memtool/` — console `.mem` 结构分析工具（Lever B）
 

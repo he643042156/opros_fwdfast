@@ -1,0 +1,67 @@
+/dts-v1/;
+/ {
+    description = "xg-md-fwdfast-p0-wp12s11r12-boot51-ovpnfix-trim563";
+    #address-cells = <1>;
+
+    /*
+     * Boot #51 memory map (must match tools/fit_layout_check_boot51.py).
+     * DRAM: [0x80000000, 0xA0000000) 512 MiB (board).
+     *
+     *  [0x80000000, 0x82000000)  U-Boot low reserve (kernel load base is 0x82000000)
+     *  [0x82000000, 0x84850000)  kernel runtime footprint (arm64 Image header
+     *                            image_size = 42,270,720 B; the on-disk Image is
+     *                            41,879,560 B; Image.gz is 17,089,243 B)
+     *  [0x87000000, 0x8E8FD307)  FIT source buffer, loaded by U-Boot tftpboot.
+     *                            *** 0x86000000 is FORBIDDEN: Boot #50 attempt 1
+     *                            was rejected by U-Boot LMB (reserved memory);
+     *                            Boot #50 attempt B booted from 0x87000000. ***
+     *                            New FIT is 126,866,183 B and ends 0x8E8FD307,
+     *                            entirely inside the Boot #50 proven range
+     *                            [0x87000000, 0x8F3A5D6F); the 5.6.3 trim grew
+     *                            the FIT->fdt margin from 8,757,905 B to
+     *                            19,934,457 B.
+     *  [0x8FC00000, 0x8FC05EE5)  fdt (24,293 B, sha256 83ba0217...)
+     *  [0x90000000, 0x968AAA2C)  ramdisk (uncompressed newc cpio, 109,750,828 B)
+     *
+     * Margins: kernel end -> FIT base 41,615,360 B; FIT end -> fdt 19,934,457 B;
+     * fdt end -> ramdisk base 4,170,011 B; ramdisk end -> DRAM top 158,684,628 B.
+     * Verified after every ITS change by tools/fit_layout_check_boot51.py.
+     */
+    images {
+        kernel {
+            description = "k";
+            data = /incbin/("Image.gz-k147");
+            type = "kernel";
+            arch = "arm64";
+            os = "linux";
+            compression = "gzip";
+            load = <0x82000000>;
+            entry = <0x82000000>;
+        };
+        fdt {
+            description = "d";
+            data = /incbin/("dtb-k146-br2.dtb");
+            type = "flat_dt";
+            arch = "arm64";
+            compression = "none";
+            load = <0x8fc00000>;
+        };
+        ramdisk {
+            description = "r";
+            data = /incbin/("initrd-boot51-k147-ovpnfix-trim563.cpio");
+            type = "ramdisk";
+            arch = "arm64";
+            os = "linux";
+            compression = "none";
+            load = <0x90000000>;
+        };
+    };
+    configurations {
+        default = "conf";
+        conf {
+            kernel = "kernel";
+            fdt = "fdt";
+            ramdisk = "ramdisk";
+        };
+    };
+};

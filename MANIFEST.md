@@ -2,7 +2,9 @@
 
 - 仓库名：`opros_fwdfast`（用户 2026-12-04 命名指令）
 - 交付快照时间：2026-12-06（CST，服务器 `ax3lab`）
-- 快照点：**Boot #50 上板验收（2026-12-06，板级单飞）**
+- 最新快照点：**Boot #51 备料（2026-12-06，服务器侧）**
+  （生产 FIT `e9b97f20…`/126,866,183 B；kernel **#147** `1d9d8c86…` 与 fdt `83ba0217…` 未重建；initrd `b6c836f2…`/109,750,828 B（1,178 成员，5.6.3 参考树 ×400 裁剪）；`/init` `a61e2478…`/847,120 B（compat init 静态创建 `/ros/dev/ovpn` 10:251，官方 ovpn add 根因修复）；ITS 装载基址 **0x87000000**；QEMU 三重验证 **30/30**、merge gate **12/12 0 FAIL**、loader-shim 整机 boot PASS；未上板）
+- 上一板级快照点：**Boot #50 上板验收（2026-12-06，板级单飞）**
   （FIT `c8986d49…`/138,042,735 B；kernel `#147`；实际装载 **0x87000000**（0x86000000 被 U-Boot LMB 拒绝）；G1 **91/91**、G2 **35/35**；mesh 真实 L2 + 0x9aaa **PASS**、0x89f1 **E**；macsec/ovpn 内核数据面 **PASS**、官方互通门 **E**（精确阶段留证）；G6 验证 boot **15/15**、write-sect 0/0、板卡 OFF、锁 FREE；台账 `8880507b…`→`139d74e4…`（+13 行，`WP12S11R10`）；报告 `docs/board/reports/board32_wp12c50/`）
 - 上一备料快照点（Boot #50 集成，服务器侧）
   （内核 `#147` `1d9d8c86…`/17,089,243 B + `mesh.ko` `f12cb6d7…`/320,992 B + `ovpn.ko` `e59b61cf…`/511,408 B + macsec `a985c919…`/454,456 B；组合 initrd `3383bcd4…`/120,927,380 B（1,578 成员）；FIT `c8986d49…`/138,042,735 B，装载基址 0x86000000；QEMU：模块顺序 12/12 + 0 符号错误、mesh 双客机数据面 4/5+5/5 + 0x9aaa 内核探针、ovpn selftest PASS、macsec open-encrypted + 0x88E5/0x88B5、merge gate 123/123 0 FAIL、最终 FIT loader-shim 精确地址整机 boot；`Module.symvers` 基线 `b2d2f7c8…`/565,219 B；零上板、板卡 OFF）
@@ -19,7 +21,7 @@
   （NOT-CLOSED）；B-02(b) 台账行追加；G6 验证 boot `/export` 0/0、
   write-sect 0/0、板卡 OFF、锁 FREE；台账 `9804500e…` → `4c6cb174…`）
 
-- 文件总数：**1557**；总字节：**36,180,279**（约 34.50 MiB）
+- 文件总数：**1862**；总字节：**37,488,018**（约 35.75 MiB）
   —— 统计 **不含本文件 `MANIFEST.md` 与各 `SHA256SUMS` 清单（顶层、`modules/`、报告目录）**（由交付流程生成）。`modules/` 的 233 个文件也不含其自身的 `SHA256SUMS.modules`。
 
 ## 1. 分节统计
@@ -30,13 +32,28 @@
 | `kernel/` | 45 | 1,653,214 |
 | `modules/` | 233 | 4,009,428 |
 | `ponwrt/` | 6 | 612,092 |
-| `build/` | 30 | 180,558 |
+| `build/` | 39 | 316,240 |
 | `harness/` | 65 | 732,805 |
-| `docs/` | 1174 | 28,972,821 |
-| 顶层（`README.md`、`.gitignore`） | 2 | 16,324 |
-| **合计** | **1557** | **36,180,279** |
+| `docs/` | 1470 | 30,144,710 |
+| 顶层（`README.md`、`.gitignore`） | 2 | 16,492 |
+| **合计** | **1862** | **37,488,018** |
 
-文档分节：`docs/notes` 88、`docs/board` 997（含 board 报告）、`docs/campaign` 69、`docs/exemptions` 7、`docs/handoff` 4、`docs/recovery` 4、`docs/` 顶层 5。
+文档分节（不含各 `SHA256SUMS` 清单）：`docs/notes` 88、`docs/board` 1290（含 board 报告）、`docs/campaign` 69、`docs/exemptions` 7、`docs/handoff` 5、`docs/recovery` 6、`docs/` 顶层 5。合计 1470 = `docs/` 表计 1470。
+
+### 1.0 本次追加快照（Boot #51 备料，2026-12-06）
+
+| 文件 | 变更 | sha256 |
+|---|---|---|
+| `build/compat/compat_init.c` | **新增** 修复后 compat init 源快照（新增 `/ros/dev/ovpn` 10:251 节点） | `99d90545350a1e8fe1e13783b3b1d0f150eb89b12f9f2393c29a57b52bbf24de` |
+| `build/compat/compat_init_ovpn_node.patch`、`COMPAT_BUILD.txt` | **新增** 6 行补丁与可复现构建记录（改前/改后/对照二进制哈希） | 见 `SHA256SUMS` |
+| `build/fit/xg-md-fwdfast-p0-wp12s11r12-boot51.its` | **新增** Boot #51 ITS（装载基址 **0x87000000**；6 区内存映射注释） | 见 `SHA256SUMS` |
+| `build/fit/fit_layout_check_boot51.py`、`validate_boot51_qemu.py` | **新增** 6 区布局检查与 QEMU 三重验证脚本 | 见 `SHA256SUMS` |
+| `build/initrd/mkinitrd_trim_ovpn.py`、`verify_initrd_boot51.py`、`TRIM_563_CONVENTION.md` | **新增** 5.6.3 裁剪工具、独立成员证明、强制构建约定 | 见 `SHA256SUMS` |
+| `docs/recovery/wp12s11r11_ovpn_add_rea.md` | **新增** ovpn add 超时 REA 根因报告（ppp `0x43c60` exit(1)） | `ffce6eed1e0f4afd3e99282f71cffbf54e45f1a9a7e972878cc7ac80a14b07a8` |
+| `docs/recovery/wp12s11r12_fit_rebuild.md` | **新增** 本波验收报告（三变更、QEMU 30/30、merge gate、待证） | 见 `SHA256SUMS` |
+| `docs/handoff/wp12s11r12_boot51_stage.md` | **新增** Boot #51 装载输入与板级判据 | 见 `SHA256SUMS` |
+| `build/README.md`、`docs/RESEARCH-STATE.md`、`MANIFEST.md` | 更新工具索引 / 状态快照 / 统计与 credscan | 见 `SHA256SUMS` |
+| 排除 | FIT/initrd 成品（含官方 rootfs）与 QEMU 日志/证据不入库（红线 + 体积；`.gitignore` 防护） | — |
 
 ### 1.0 本次追加快照（Boot #50 上板验收，2026-12-06）
 
@@ -315,6 +332,13 @@ QEMU initrd = `59376287…`/113,585,792 B。
 - 结果：**0 条真实凭据命中**（共 9 行说明性术语/占位符：集成报告与 ovpn 恢复报告中的 `password=<一次性>`、扫描模式自身的文字、MANIFEST 假阳性说明；均不含任何值）；`-----BEGIN` 私钥块 **0**。
 - 证据：`build/fit` 仅含脚本/ITS；未提交 FIT/initrd/日志/二进制（`.gitignore` 排除）。
 
+
+### 4.6 本波增量（Boot #51 备料，2026-12-06）
+
+- 范围：`build/compat/`、`build/fit/*boot51*`、`build/initrd/{mkinitrd_trim_ovpn.py,verify_initrd_boot51.py,TRIM_563_CONVENTION.md}`、`docs/recovery/wp12s11r11_ovpn_add_rea.md`、`docs/recovery/wp12s11r12_fit_rebuild.md`、`docs/handoff/wp12s11r12_boot51_stage.md`、`build/README.md`、`docs/RESEARCH-STATE.md`。
+- 弱模式（`password|passwd|token|secret|credential|SSHPASS|ROS_PASSWORD|BEGIN.*PRIVATE KEY`，大小写不敏感）：**1 行**命中为 `validate_boot51_qemu.py` 的 `OVPN_TEST_PASSWORD` **环境变量名**（默认占位 `testonly`，无真实值）；REA 报告中 1 行为字段名列表（`user/password`），无值。
+- 强模式 `(password|passwd|secret|token)[[:space:]]*[:=][[:space:]]*[A-Za-z0-9_./+-]{12,}`：**0**；实际 PEM 材料：**0**（`-----BEGIN` 仅出现在本 MANIFEST 的模式说明行）；`*.pem`/`*.key`/`id_rsa*`：**0**。
+- 结论：本次增量 **0 真实凭据（零容忍通过）**。
 
 ## 5. 明确排除的内容及原因
 

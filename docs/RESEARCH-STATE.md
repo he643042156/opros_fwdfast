@@ -1,10 +1,11 @@
-# RESEARCH-STATE — 交付后终态（S-11 + 短接线 + B-02/竞态统计 + bridge2 模块化 + mesh/ovpn/macsec，Boot #44–#50，2026-12-06）
+# RESEARCH-STATE — 交付后终态（S-11 + 短接线 + B-02/竞态统计 + bridge2 模块化 + mesh/ovpn/macsec，Boot #44–#51 备料，2026-12-06）
 
 本文件是仓库的“当前状态快照”，优先级高于各历史报告中的旧结论。历史文档保留原样，
 以保留审计链；冲突时以本文件 + 最新 Boot 记录（`docs/board/BOARD_BOOT_LEDGER.md`）
 为准。
 
-- **Boot #50 上板验收快照点（2026-12-06，板级单飞；最新）**：生产 FIT `c8986d49…`/138,042,735 B（kernel **#147** `1d9d8c86…` + mesh/ovpn/macsec 组合 initrd `3383bcd4…`/120,927,380 B）。装载：0x86000000 被 U-Boot LMB 拒绝（trying to overwrite reserved memory）→ 同一 FIT 从 **0x87000000** 装载成功。Boot #50 initrd 使 147.3 MiB rootfs 满载（GC/cfg-store 错误、mode/crossfig 退出、/ipv6 菜单缺失；#49 无此问题）：以 RAM-only `rdinit=/bin/sh` 在 userspace 前删除未使用 5.6.3 参考模块树（+11.7 MiB）后 `exec /init`，userspace 全功能（export 0/0）。板级判定：**mesh** daemon A/B + DHCP 跨 lan2↔lan3 真实 L2 **PASS**（lease 192.168.111.110；stats/FDB 增长）、0x9aaa 内核封装 50/50 探针 + 对端 eth4 RX +≈50 帧 **PASS**、0x89f1 **E**（后端未实现）；**macsec** 内核 SecY `prove lan2/lan3` **PASS**（0x88E5 密文/0x88B5 解密、双向计数 +24/+24）、官方 dot1x↔peer `macsec_qca` MKA **E**（peer QCA SecY 初始化失败，status=negotiating）；**ovpn** 内核 UAPI selftest 板上 **PASS**（ADD/TX/RX/计数/控制/DEL）、官方 `/interface ovpn-client` add **E**（RouterOS 配置动作超时，无 ppp/netdev/UDP 活动）；peer OpenVPN 2.4.7 服务端与证书交付/导入 **PASS**。G1 **91/91**、G2 **35/35**、G6 验证 boot **15/15**（export 0/0、write-sect 0/0）；板卡 OFF、锁 FREE；台账 +13 → `139d74e4…`。详见 `docs/board/reports/board32_wp12c50/`。
+- **Boot #51 备料快照点（2026-12-06，服务器侧；最新）**：生产 FIT `e9b97f20…`/126,866,183 B（kernel **#147** `1d9d8c86…` 与 fdt `83ba0217…` 均未重建 + 新 initrd `b6c836f2…`/109,750,828 B/1,178 成员）；ITS 装载基址 **0x87000000**（0x86000000 被 U-Boot LMB 拒绝；新 FIT 源区 `[0x87000000,0x8E8FD307)` 严格位于 Boot #50 已证明区间 `[0x87000000,0x8F3A5D6F)` 内）。三变更：(1) **compat init 新增 `/ros/dev/ovpn` 10:251 静态节点**——官方 ppp `0x43c60` 打开失败 `exit(1)` 的根因修复，新 `/init` `a61e2478…`/847,120 B；(2) **initrd 永久排除 5.6.3 参考模块树**（400 成员 / 11,111,437 B；其余成员逐字节不变；182 个 `.ko` 全为 6.18.60 vermagic）；(3) ITS/FIT 0x87000000 与完整内存映射。QEMU（S-5）**三重验证 30/30 PASS**：官方 ovpn add **0.40 s** 成功（client 对象/ppp 存活/refcount 1/双视角节点）、无 ENOSPC + `/ipv6` 菜单 + cfg-store 写读回、19 模块按序 + 21 Live、mesh 0x9aaa 双 hub 口抓包、macsec 双 `open-encrypted` + `aes-gcm-128`；merge gate **12/12，0 FAIL**；loader-shim 整机 boot（banner #147；FIT@0x87000000 内存内总长 `0x078FD307` 完好）。**本波未上板**；Boot #51 板级（含官方 ovpn CBC/GCM）待执行。报告 `docs/recovery/wp12s11r12_fit_rebuild.md`、staging `docs/handoff/wp12s11r12_boot51_stage.md`。
+- **Boot #50 上板验收快照点（2026-12-06，板级单飞）**：生产 FIT `c8986d49…`/138,042,735 B（kernel **#147** `1d9d8c86…` + mesh/ovpn/macsec 组合 initrd `3383bcd4…`/120,927,380 B）。装载：0x86000000 被 U-Boot LMB 拒绝（trying to overwrite reserved memory）→ 同一 FIT 从 **0x87000000** 装载成功。Boot #50 initrd 使 147.3 MiB rootfs 满载（GC/cfg-store 错误、mode/crossfig 退出、/ipv6 菜单缺失；#49 无此问题）：以 RAM-only `rdinit=/bin/sh` 在 userspace 前删除未使用 5.6.3 参考模块树（+11.7 MiB）后 `exec /init`，userspace 全功能（export 0/0）。板级判定：**mesh** daemon A/B + DHCP 跨 lan2↔lan3 真实 L2 **PASS**（lease 192.168.111.110；stats/FDB 增长）、0x9aaa 内核封装 50/50 探针 + 对端 eth4 RX +≈50 帧 **PASS**、0x89f1 **E**（后端未实现）；**macsec** 内核 SecY `prove lan2/lan3` **PASS**（0x88E5 密文/0x88B5 解密、双向计数 +24/+24）、官方 dot1x↔peer `macsec_qca` MKA **E**（peer QCA SecY 初始化失败，status=negotiating）；**ovpn** 内核 UAPI selftest 板上 **PASS**（ADD/TX/RX/计数/控制/DEL）、官方 `/interface ovpn-client` add **E**（RouterOS 配置动作超时，无 ppp/netdev/UDP 活动）；peer OpenVPN 2.4.7 服务端与证书交付/导入 **PASS**。G1 **91/91**、G2 **35/35**、G6 验证 boot **15/15**（export 0/0、write-sect 0/0）；板卡 OFF、锁 FREE；台账 +13 → `139d74e4…`。详见 `docs/board/reports/board32_wp12c50/`。
 - **Boot #49 快照点（2026-12-05，bridge2 模块化上板）**：生产 FIT `b4729890…`/133,886,483 B（kernel `#146` `b73a1054…` + 独立 `bridge2.ko` `1937f186…`/3,241,824 B）；**bridge2 以模块装载在 switch 之后**（有效 `ros.insmod=` 顺序 packet_hook→phy_helper→switch→bridge2→air_en8811h→en7581_fp；`/proc/modules` LIFO 复核），导出面 21/21 对齐官方；宿主 `Module.symvers` 新基线 `00124fcf…`/565,007 B（旧 `8d6da9db…`）；G0 34/34、G1 **83/83**（含 verdict；banner `#146`；bridge2 `1937f186…` 两处且位于 switch 之后；dmesg 0 `Unknown symbol`/`exported twice`/`failing symbol_get`；宿主 `Module.symvers` `00124fcf…`）、G2 官方奇偶 **36/36**；B-02 frame-types 矩阵 **22/22**（PVC ACC_FRM 0x2210 三态）、回归 B-01/IF-07/SW-11/IT-BR-02 V **65/65**；C1/C2/C5、fp_bridge_active=1（counter [12, 1272, 0, 0]）、PPP/monitor、C19（mode-0 silent + mode-1×2）PASS；G6 验证 boot 14/14：`/export` 0/0、write-sect 0/0、板卡 OFF、锁 FREE；台账 +11 行 → `8880507b9e40…`。详见 §12 与 `docs/board/reports/board31_wp12c49/`。
 - **Boot #48 快照点（2026-12-05）**：生产 FIT `6cd30b70…`/127,523,887 B
   （kernel `#142` `44b7a414…` + packet_hook `315586dc…`（两处，GPL 导出
@@ -49,6 +50,7 @@
 | 短接线闭环（Boot #46） | 报告 `docs/board/reports/board28_wp12c46/`；六 E 项关闭、IT-BR-01 NOT-CLOSED（(c) 扩展）、B-01/B-05 PASS、SW-07 parity PASS、B-02 FAIL；IP6-04 PASS；台账 `9f83d44f458…` → `5eab6aa67b708891…`（1,409→1,424 行；+15，batch `WP12S11R2`）；Boot #46c G6 export 0/0、write-sect 0/0、板卡 OFF |
 | Boot #47 | 内核 `#142`（`44b7a414…`/17,210,099 B；`kernel/patches/0003-ros-bridge2-switch-group-16bit-sentinel.patch`）；`en7581_fp` `9b87d899…`/1,359,848 B（PVC ACC_FRM）；FIT `6a61f872…`/127,523,887 B；initrd `64961af3…`/110,287,708 B；`Module.symvers` 仍 `8d6da9db…`；报告 `docs/board/reports/board29_wp12c47/` |
 | Boot #50（2026-12-06，上板验收） | 内核 `#147`（`1d9d8c86…`/17,089,243 B）；`mesh.ko` `f12cb6d7…`/320,992 B；`ovpn.ko` `e59b61cf…`/511,408 B；`macsec.ko` `a985c919…`/454,456 B；`Module.symvers` `b2d2f7c8…`/565,219 B；FIT `c8986d49…`/138,042,735 B（实际装载 **0x87000000**；0x86000000 被 U-Boot LMB 拒绝）；G1 91/91、G2 35/35；mesh 真实 L2/0x9aaa **PASS**、0x89f1 E；macsec/ovpn 内核数据面 **PASS**、两个官方互通门 **E**（精确阶段留证）；G6 验证 boot 15/15；报告 `docs/board/reports/board32_wp12c50/` |
+| Boot #51 备料（2026-12-06，服务器侧） | 内核 `#147`（`1d9d8c86…`/17,089,243 B，未重建）；fdt `83ba0217…`/24,293 B；initrd `b6c836f2…`/109,750,828 B（1,178 成员，裁剪 5.6.3 ×400）；`/init` `a61e2478…`/847,120 B；FIT `e9b97f20…`/126,866,183 B（装载基址 **0x87000000**；6 区映射 PASS）；QEMU 三重验证 30/30、merge gate 12/12 0 FAIL、loader-shim PASS；未上板 |
 | Boot #49 | 内核 `#146`（`b73a1054…`/17,088,750 B；`CONFIG_BRIDGE=n` + `bridge2.ko` 模块化）；`bridge2.ko` `1937f186…`/3,241,824 B；`Module.symvers` `00124fcf…`/565,007 B；FIT `b4729890…`/133,886,483 B；initrd `c3d878e3…`/116,771,640 B；报告 `docs/board/reports/board31_wp12c49/` |
 | Boot #48 | 内核 `#142`（`44b7a414…`/17,210,099 B，未重建）；`packet_hook` `315586dc…`/1,308,744 B（GPL 导出修复，两处）；`en7581_fp` `9b87d899…`/1,359,848 B；FIT `6cd30b70…`/127,523,887 B；initrd `7b90f779…`/110,287,708 B；诊断 FIT `216acc09…` + cpu_mib `eee3c881…`（仅 phase 2）；`Module.symvers` `8d6da9db…`；报告 `docs/board/reports/board30_wp12c48/` |
 
@@ -63,6 +65,15 @@ Boot #42 起基线内核为 **`#141`**，唯一增量是 IT-BR-02 的 S-1 对齐
 补丁把 `rtmsg_ifinfo_build_skb()` 的 `ext_filter_mask` 由 0 改为 `0x80000000u`，仅影响
 通知路径（dump 不变），与官方 5.6.3 实测一致。`#140` 的 `Image.gz` 已从 Boot #41 FIT
 逐字节提取保存，可随时回退（反向应用补丁并换回内核成员）。
+
+### 1.2 initrd 5.6.3 参考树裁剪约定（2026-12-06 起，强制）
+
+生产 initrd 构建必须排除 `*/lib/modules/5.6.3` 参考模块树（Boot #50 initrd 中 400 成员 /
+11,111,437 B；板级 147.3 MiB rootfs ENOSPC 的根因处置）。官方 libumsg `insmod` 只解析
+`/lib/modules/6.18.60/…`，182 个生产 `.ko` 的 vermagic 全为 6.18.60，5.6.3 树从不加载；
+剩余成员中无 5.6.3 路径引用（唯一字面量为 `probe/probe_ctl.sh` 的 API 漂移注释）。
+工具 `build/initrd/mkinitrd_trim_ovpn.py` + 约定 `build/initrd/TRIM_563_CONVENTION.md`；
+Boot #51 initrd `b6c836f2…` 已按此约定构建（1,178 成员，Δ −11,176,552 B）。
 
 ## 2. S-10 PARTIAL 闭环战役 — 终态
 
