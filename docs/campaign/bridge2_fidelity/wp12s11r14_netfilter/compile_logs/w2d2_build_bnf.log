@@ -1,0 +1,11 @@
+make: Entering directory '/home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-149-src'
+make[1]: Entering directory '/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/bridge2_netfilter'
+  CC [M]  br_netfilter_hooks.o
+  LD [M]  bridge2_netfilter.o
+  MODPOST Module.symvers
+WARNING: modpost: missing MODULE_DESCRIPTION() in bridge2_netfilter.o
+  CC [M]  bridge2_netfilter.mod.o
+  CC [M]  .module-common.o
+  LD [M]  bridge2_netfilter.ko
+make[1]: Leaving directory '/home/free/xg-040g-md/fwdfast_rea/work/fwdfast_kmod/bridge2_netfilter'
+make: Leaving directory '/home/free/xg-040g-md/fwdfast_rea/work/kernel149/linux-6.18.60-149-src'

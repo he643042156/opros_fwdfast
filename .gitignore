@@ -17,6 +17,8 @@ Module.symvers
 *.log
 # bridge2 moduleization evidence logs are tracked
 !docs/campaign/bridge2_fidelity/wp12s11r7_evidence/**/*.log
+# wp12s11r14 bridge2_netfilter compile/evidence logs are tracked
+!docs/campaign/bridge2_fidelity/wp12s11r14_netfilter/**/*.log
 __pycache__/
 *.pyc
 .cache.mk

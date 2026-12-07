@@ -11,7 +11,8 @@
 | `packet_hook/` | `packet_hook.ko` | 24 | 内核静态键 hook / fast-path ABI（含 patches/）；无依赖 |
 | `phy_helper/` | `phy_helper.ko` | 21 | PHY 抽象；Marvell 仅 ops stubs；依赖 packet_hook |
 | `switch_work_c6/` | `switch.ko` | 9 | 冻结 switch 框架 + C6 FDB 删除修复；依赖 phy_helper/packet_hook |
-| `bridge2/` | `bridge2.ko` | 43 + baseline 27 + patches 1 | 官方 5.6.3 bridge2 对齐的独立模块；依赖 packet_hook（官方位置在 switch 之后） |
+| `bridge2/` | `bridge2.ko` | 43 + baseline 27 + patches 2 | 官方 5.6.3 bridge2 对齐的独立模块；依赖 packet_hook（官方位置在 switch 之后）；`patches/` 含 br_nf_core 条件链接回滚件 |
+| `bridge2_netfilter/` | `bridge2_netfilter.ko` | 3 | 官方 5.6.3 br_netfilter 对齐（桥 iptables/arp/ip6 hooks、D-B 懒注册）；依赖 bridge2 |
 | `cls_linear/` | `cls_linear.ko` | 2 | 分类器 linear |
 | `cls_fw/` | `cls_fw.ko` | 2 | 分类器 fw |
 | `imq/` | `imq.ko` | 2 | IMQ engine；依赖 cls_fw/cls_linear |
@@ -25,7 +26,7 @@
 | `dot1x/` | `dot1x.ko` | 2 | 802.1X |
 | `romon/` | `romon.ko` | 2 | RoMON |
 | `mesh/` | `mesh.ko` | 10 | mesh 恢复模块；依赖 packet_hook |
-| `ovpn/` | `ovpn.ko` | 11 | ovpn 恢复模块（/dev/ovpn + 每会话 netdev）；tools/ 含 UAPI selftest 与真实密文 QEMU harness |
+| `ovpn/` | `ovpn.ko` | 13 | ovpn 恢复模块（/dev/ovpn + 每会话 netdev）；tools/ 含 UAPI selftest 与真实密文 QEMU harness；`patches/` 含 V1/TCP 两条修复回滚件 |
 | `include/` | `fwdfast.h` | 1 | 公共 ABI 头 |
 | `kernel/` | `ros_fastpath.h` | 2 | 内核 ABI 头参考（权威版在 opros_dev 主补丁） |
 | 根 | — | 5 | `build_all.sh`、`verify.sh`、本 README、`INTEGRATION_TODO.md`、`SHA256SUMS.modules` |
@@ -60,23 +61,29 @@ CHECK_ONLY=1 ./build_all.sh    # 只校验路径/打印 make 命令（多仓 lay
 - `en7581_fp`/`alder_eth` **不在本目录**；平台后端构建见
   `opros_dev/modules/build_backend.sh`。
 
-## 4. #147 基线产物
+## 4. 基线产物
+
+### 4.1 #149 晋级（Boot #55 真机 PASS，2026-12-07）
 
 | 产物 | sha256 | 大小 |
 |---|---|---|
-| `packet_hook.ko` | `315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e` | 1,308,744 B |
-| `bridge2.ko` | `1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027` | 3,241,824 B |
-| `switch.ko` | `678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039` | 549,336 B |
-| `mesh.ko` | `f12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4` | 320,992 B |
-| `ovpn.ko` | `ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f` | 511,376 B |
+| `packet_hook.ko` | `10d7909bd17cda1fcb313991a52434121c80fc67341ef7b96e1f8aa86d184fd7` | 1,309,512 B |
+| `bridge2.ko` | `adfb1157956619a243652c6b86defcb1350df6f64752d671ea48454200c177ba` | 3,282,392 B |
+| `bridge2_netfilter.ko` | `630e08786e50e69a639143a5b7b01309332c21ef0e8c80d0144119a808d9417e` | 250,736 B |
+| `switch.ko` | `eb1b254aabbe280f2038ec618b2f78c1faacd682a1da6af2d0fc0c9c3c63be2d` | 549,736 B |
+| `mesh.ko` | `10eb30b5501b28f4aa3dcc56909b4f141bfbef83b45235f128f58ebc0f49d80c` | 321,248 B |
+| `ovpn.ko` | `32b82f5f3e714bf08ec73218a8c00b0aa056609767b9d66f8c54abad24cecd9e` | 511,840 B |
 
-> `ovpn.ko` `e59b61cf…` / 511,408 B 为 Boot #51 板级（修复前）产物；wp12s11r13 修复 RX aead cryptlen
-> 与 CBC TX IV 别名后为当前值（QEMU #147 真实密文 8 轮 134 项 PASS）。
+> #147 历史基线：`packet_hook 315586dc…`、`bridge2 1937f186…`（Boot #49）、
+> `switch 678f0e0d…`、`mesh f12cb6d7…`、`ovpn ea47284c…`（Boot #50–#52）。
+> #149 重建件的差异与验收见 `docs/campaign/bridge2_fidelity/wp12s11r14_netfilter/`
+> 与 `docs/recovery/wp12s11r14_ovpn_v1tcp_fix.md`。
 
 ## 5. 相关文档
 
 - `../docs/campaign/bridge2_fidelity/`：bridge2 语义/模块化/官方 21 导出奇偶；
+  `wp12s11r14_netfilter/`：br_nf_core 链接、bridge2_netfilter 恢复、#149 集成/QEMU、metrics S-1 裁定；
 - `../docs/notes/`：switch 框架、PPP、分类器/IMQ；
-- `../docs/recovery/`：mesh/ovpn 源码恢复 dossier、ovpn add REA、wp12s11r13 真实密文修复报告；
+- `../docs/recovery/`：mesh/ovpn 源码恢复 dossier、ovpn add REA、wp12s11r13/wp12s11r14 真实密文与 V1/TCP 修复报告；
 - `bridge2/README.md`：bridge2 模块结构与 baseline/sentinel 说明；
 - `INTEGRATION_TODO.md`：历史实现遗留清单。

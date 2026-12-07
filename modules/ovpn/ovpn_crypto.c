@@ -592,7 +592,13 @@ static int ovpn_xmit_prep_gcm(struct ovpn_socket *s, struct sk_buff *skb,
 	memcpy(iv + 4, d->salt, 8);
 
 	if (s->iv_proto & 2) {
-		aad = pkt;		/* header + pid */
+		/*
+		 * EX-OVPN-TCP-GCM-AAD-02: exclude the 2-byte TCP length
+		 * prefix from the AEAD AAD (REA 0x102998: for V2 the vendor
+		 * computes aad = skb->data + (prefix - hop) = skb->data + tcp
+		 * and SG0 length 8).
+		 */
+		aad = pkt + tcp;	/* header + pid, after TCP framing */
 		aadlen = 8;
 	} else {
 		aad = pkt + prefix;	/* pid only (vendor quirk, see 待证) */

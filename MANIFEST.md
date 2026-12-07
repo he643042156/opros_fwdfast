@@ -11,17 +11,19 @@
 
 | 目录 | 文件数 |
 |---|---:|
-| `modules/`（通用模块 90 + bridge2 43 + mesh 10 + ovpn 11 + kernel 2 + 根 5 + baseline 28 + patches 1 + bridge2 README） | 191 |
-| `docs/campaign/bridge2_fidelity/` | 52 |
+| `modules/`（通用模块 89 + bridge2 44 + baseline 28 + bridge2/patches 2 + bridge2_netfilter 3 + mesh 10 + ovpn 13 + kernel 2 + include 1 + 根 5） | 197 |
+| `docs/campaign/bridge2_fidelity/` | 82 |
 | `docs/notes/` | 27 |
-| `docs/recovery/` | 4 |
+| `docs/recovery/` | 6 |
 | 顶层（README/MANIFEST/SPLIT/.gitignore/SHA256SUMS） | 5 |
-| **合计（tracked）** | **279** |
+| **合计（tracked）** | **317** |
 
 - 保留自单仓的 tracked 内容：**270**（modules 188 + docs 82）；另加仓内移动后的 bridge2 README 2 篇。
 - 拆分支持新增：**7**（README/MANIFEST/SPLIT/.gitignore + `modules/bridge2/README.md` + `modules/bridge2/baseline/README.md` + SHA256SUMS）。
-- 拆分后功能新增：**2**（`modules/ovpn/tools/ovpn_realpeer.c`、`docs/recovery/wp12s11r13_ovpn_dataplane.md`，wp12s11r13）。
-- 内容字节数（278 个内容文件，不含 `.git` 与 `SHA256SUMS`）：**4,648,888 B**。
+- 拆分后功能新增：wp12s11r13 **2**（`modules/ovpn/tools/ovpn_realpeer.c`、`docs/recovery/wp12s11r13_ovpn_dataplane.md`）；
+  wp12s11r14 **38**（bridge2_netfilter 3 源文件 + bridge2 链接补丁 1 + ovpn 回滚补丁 2 +
+  `wp12s11r14_netfilter` 报告/REA 证据 30 + V1/TCP 修复报告 2）。
+- 内容字节数（316 个内容文件，不含 `.git` 与 `SHA256SUMS`）：**5,007,430 B**。
 
 ## 校验
 
@@ -29,14 +31,28 @@
 - `modules/SHA256SUMS.modules`：模块源码逐文件哈希（本波按拆分后模块集重生成）。
 - credscan（2026-12-06）：**PASS** —— 高信号模式（glpat/私钥/SSH 公钥/ROS_PASSWORD/SSHPASS）与赋值型 secret 扫描 0 命中；本仓无硬编码凭据。
 
-## 最近变更（2026-12-06 wp12s11r13）
+## 最近变更（2026-12-07 wp12s11r14 / 内核 #149 晋级）
 
-- ovpn 真实密文数据通道修复（代码提交 `a5ec5d8450ac8f1425e3bf2609ff368f25b8a3c7`）：
-  RX aead cryptlen 补回 auth tag（CBC/GCM 的 `-EBADMSG` 根因）；CBC TX 改用 per-CPU
-  IV scratch（线上 IV 被内核 CBC 链值写回的根因）。QEMU #147 8 轮 134 项 PASS。
-  报告：`docs/recovery/wp12s11r13_ovpn_dataplane.md`；新增
-  `modules/ovpn/tools/ovpn_realpeer.c`（OpenVPN 2.4.7 语义真实密文 harness）。
-- `#147 基线`：`ovpn.ko` 更新为 `ea47284c…` / 511,376 B（Boot #51 的 `e59b61cf…` 为修复前）。
+- **bridge2**：`Makefile` 在 `CONFIG_BRIDGE_NETFILTER=y`（#149）时条件链入 `br_nf_core.o`
+  （`4d49966b…`）；源码本身已是 6.18 上游宏内实现，故 S-1 豁免仅限 Makefile
+  （证据与豁免条目见 `docs/campaign/bridge2_fidelity/wp12s11r14_netfilter/module_recovery_20261207.md` §7）；
+  回滚补丁 `modules/bridge2/patches/0001-bridge2-link-br_nf_core-when-CONFIG_BRIDGE_NETFILTER.patch`
+  （`497ff4c0…`）。21 导出与 `Module.symvers` 逐字节不变（`2362c43f…`）。
+- **bridge2_netfilter**：新增官方 5.6.3 br_netfilter 对齐模块——
+  `br_netfilter_hooks.c` `826e3e2b…`、`br_netfilter_ipv6.c` `b751975b…`、`Makefile` `bea57483…`；
+  与官方 `bridge2_netfilter.ko`（`e492c37e…` 同源）对齐，依赖 bridge2。
+- **ovpn V1/TCP**：两条修复——`ovpn_socket.c` `72181154…`（过早 `return` 不 drain RX ring）、
+  `ovpn_crypto.c` `881c1f84…`（GCM/TCP AAD 跳过 2 B 长度前缀）；回滚补丁
+  `modules/ovpn/patches/ex-ovpn-tcp-{rx-drain-01,gcm-aad-02}.patch`；豁免登记
+  `opros_build/docs/exemptions/wp12s11r14_ovpn_v1tcp_exemptions.md`（`5857afd4…`）。
+- **验收**：#149（`Image.gz 5402b2ba…`、config `0e24335f…`）Boot #55 真机 PASS
+  （G1 28/28、硬件数据面 56/56、spot 13/13、ovpn 18/18）；板级证据
+  `opros_build/docs/board/reports/board36_wp12s11r14_wave5b/`。
+- **报告**：`docs/campaign/bridge2_fidelity/wp12s11r14_netfilter/`（recon `4959d99f…`、
+  module_recovery `250dc0e1…`、integration_qemu `54919995…`、metrics_packaging `0d620cb1…`、
+  S1_DECISION `31008078…`）；`docs/recovery/wp12s11r14_ovpn_v1tcp_{fix,qemu}.md`。
+- #149 基线产物见下节；#147 历史值：packet_hook `315586dc…`、bridge2 `1937f186…`、
+  switch `678f0e0d…`、mesh `f12cb6d7…`、ovpn `ea47284c…`。
 
 ## 关键去向（拆分后）
 
@@ -44,17 +60,19 @@
 |---|---|
 | K1 PPP ABI `0002-…` | `opros_dev/kernel/patches/`（D1 裁定） |
 | 内核 reduced 0001（98 文件） | `opros_dev/kernel/patches/` |
-| bridge2 sentinel `0003-…` | `modules/bridge2/patches/`（D2 裁定；语义已折叠） |
+| bridge2 sentinel `0003-…` / br_nf_core 链接 `0001-…` | `modules/bridge2/patches/`（D2 裁定；sentinel 语义已折叠；链接补丁为 S-1 回滚件） |
+| bridge2_netfilter 模块 | `modules/bridge2_netfilter/`（wp12s11r14） |
 | bridge2 源码基线（27 文件） | `modules/bridge2/baseline/`（历史，不构建） |
 | `en7581_fp` 后端 | `opros_dev/modules/en7581_fp/` |
 | 构建 runbook | `opros_build/README.md` |
 
-## #147 基线产物
+## #149 晋级基线产物（Boot #55 真机 PASS，2026-12-07）
 
-| 产物 | sha256 |
-|---|---|
-| `packet_hook.ko` | `315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e` |
-| `bridge2.ko` | `1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027` |
-| `switch.ko` | `678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039` |
-| `mesh.ko` | `f12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4` |
-| `ovpn.ko` | `ea47284c0c77d74b0b71c4da5ac93868b5945a5505550b001db3286c5bbcde5f` |
+| 产物 | sha256 | 大小 |
+|---|---|---|
+| `packet_hook.ko` | `10d7909bd17cda1fcb313991a52434121c80fc67341ef7b96e1f8aa86d184fd7` | 1,309,512 B |
+| `bridge2.ko` | `adfb1157956619a243652c6b86defcb1350df6f64752d671ea48454200c177ba` | 3,282,392 B |
+| `bridge2_netfilter.ko` | `630e08786e50e69a639143a5b7b01309332c21ef0e8c80d0144119a808d9417e` | 250,736 B |
+| `switch.ko` | `eb1b254aabbe280f2038ec618b2f78c1faacd682a1da6af2d0fc0c9c3c63be2d` | 549,736 B |
+| `mesh.ko` | `10eb30b5501b28f4aa3dcc56909b4f141bfbef83b45235f128f58ebc0f49d80c` | 321,248 B |
+| `ovpn.ko` | `32b82f5f3e714bf08ec73218a8c00b0aa056609767b9d66f8c54abad24cecd9e` | 511,840 B |

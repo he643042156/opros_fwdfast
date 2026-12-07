@@ -28,7 +28,8 @@
 | `packet_hook/` | `packet_hook.ko` | 内核静态键 hook / fast-path ABI（含 patches/） | — |
 | `phy_helper/` | `phy_helper.ko` | PHY 抽象层；Marvell 仅 ops stubs（用户裁定） | packet_hook |
 | `switch_work_c6/` | `switch.ko` | 冻结 switch 框架 + C6 FDB 删除修复（保留目录名，D8） | phy_helper, packet_hook |
-| `bridge2/` | `bridge2.ko` | 官方 5.6.3 `bridge2.ko` 对齐的独立桥模块（导出面 21/21）；含 `baseline/` 历史基线与 `patches/` sentinel 原件 | packet_hook（官方位置在 switch 之后） |
+| `bridge2/` | `bridge2.ko` | 官方 5.6.3 `bridge2.ko` 对齐的独立桥模块（导出面 21/21）；含 `baseline/` 历史基线与 `patches/` sentinel/br_nf_core 链接原件 | packet_hook（官方位置在 switch 之后） |
+| `bridge2_netfilter/` | `bridge2_netfilter.ko` | 官方 5.6.3 br_netfilter 对齐（桥 iptables/arp/ipv6 hooks、D-B 懒注册） | bridge2 |
 | `cls_linear/` | `cls_linear.ko` | 分类器 linear | — |
 | `cls_fw/` | `cls_fw.ko` | 分类器 fw | — |
 | `imq/` | `imq.ko` | IMQ engine | cls_fw, cls_linear |
@@ -76,26 +77,31 @@ en7581_fp → xt_misc → …`（bridge2 链接期导入 packet_hook 13 个符�
 `CHECK_ONLY=1 ./modules/build_all.sh` 只解析路径并打印 make 命令，不调用编译器
 （多仓 layout 冒烟用）。
 
-### 3.2 #147 时代产品哈希（实验服务器基线）
+### 3.2 #149 晋级产品哈希（Boot #55 真机 PASS，2026-12-07）
 
 | 产物 | sha256 | 大小 |
 |---|---|---|
-| `packet_hook.ko` | `315586dcec081f900657ea30405604c4345f3965ad45fe92e4719858a3899a4e` | 1,308,744 B |
-| `bridge2.ko` | `1937f1866a72da31bea012890a0eedaaafa2270d958717803a369b11ec5b6027` | 3,241,824 B |
-| `switch.ko`（`switch_work_c6`） | `678f0e0d5a411cc49843566a5879099691b66d1dbcebfee0603ebe727aa9f039` | 549,336 B |
-| `mesh.ko` | `f12cb6d77b031159719c316db7a661ae95a527717f913dc310657d69a5f861b4` | 320,992 B |
-| `ovpn.ko` | `e59b61cf3e29d11a9bd20cd7d9b2dd846b85a302cb5c27da6166a9b094aeb141` | 511,408 B |
-| `en7581_fp.ko`（dev） | `9b87d899dc4f8bf8e383cb7db14ea0dd5f8aa4edf1cc3c73599b973f1eaa6450` | 1,359,848 B |
-| `bonding.ko`（dev build-time） | `f684d450bb3f2853adb200fbb96e25c0836951f2f418972beafa527fbd372dac` | 1,280,216 B |
-| `ppp_generic.ko`（dev K1） | `6f9851ace2f1bc3a6c1c304cbcb1c8f1e8c4cd65a20e991859981829695420cb` | 556,816 B |
+| `packet_hook.ko` | `10d7909bd17cda1fcb313991a52434121c80fc67341ef7b96e1f8aa86d184fd7` | 1,309,512 B |
+| `bridge2.ko` | `adfb1157956619a243652c6b86defcb1350df6f64752d671ea48454200c177ba` | 3,282,392 B |
+| `bridge2_netfilter.ko` | `630e08786e50e69a639143a5b7b01309332c21ef0e8c80d0144119a808d9417e` | 250,736 B |
+| `switch.ko`（`switch_work_c6`） | `eb1b254aabbe280f2038ec618b2f78c1faacd682a1da6af2d0fc0c9c3c63be2d` | 549,736 B |
+| `mesh.ko` | `10eb30b5501b28f4aa3dcc56909b4f141bfbef83b45235f128f58ebc0f49d80c` | 321,248 B |
+| `ovpn.ko` | `32b82f5f3e714bf08ec73218a8c00b0aa056609767b9d66f8c54abad24cecd9e` | 511,840 B |
+| `en7581_fp.ko`（dev） | `5718d9c4432f1ab9d2e3738d346962ea751f24326173ec2b5592de0d95a52091` | 1,360,416 B |
+| `bonding.ko`（dev build-time） | `f063fdd3609403f8dfec722fce2abb61cd216f173ba89b0c858a5689cb27d950` | 1,282,456 B |
+| `ppp_generic.ko`（dev K1） | `912134929a6c73fed4e577dca6b76e984c8896b30109a61d193c7ccc78195bf1` | 558,360 B |
+
+> #147 历史基线：packet_hook `315586dc…`、bridge2 `1937f186…`、switch `678f0e0d…`、
+> mesh `f12cb6d7…`、ovpn `ea47284c…`。`.config` #149 = `0e24335f…`；
+> `Module.symvers` 维持 `b2d2f7c8…`（导出面零变化）。
 
 ## 4. 文档
 
 | 路径 | 内容 |
 |---|---|
-| `docs/campaign/bridge2_fidelity/` | bridge2 模块化/语义/官方奇偶验收（52 文件，含 wp12s11r7 证据） |
+| `docs/campaign/bridge2_fidelity/` | bridge2 模块化/语义/官方奇偶验收（含 wp12s11r7 证据与 wp12s11r14 br_nf_core/bridge2_netfilter 报告） |
 | `docs/notes/`（27） | switch 框架 9、PPP 9、cls_fw 2、cls_linear 1、imq 1、pppoefp 1、根 4 |
-| `docs/recovery/`（3） | mesh/ovpn 源码恢复与 ovpn add 根因 dossier |
+| `docs/recovery/`（6） | mesh/ovpn 源码恢复、ovpn add 根因、wp12s11r13 真实密文与 wp12s11r14 V1/TCP 修复 dossier |
 | `modules/README.md` | 模块清单与构建说明 |
 | `modules/INTEGRATION_TODO.md` | 模块实现遗留（历史） |
 | `modules/bridge2/README.md` | bridge2 模块结构、官方对齐、sentinel 去向 |

@@ -847,6 +847,8 @@ static int ovpn_read_udp(struct ovpn_socket *s, int budget, int *budgetp)
  */
 static int ovpn_read_stream(struct ovpn_socket *s, int budget, int *budgetp)
 {
+	int rc = 1;
+
 	while (budget > 0 && *budgetp > 0) {
 		struct msghdr msg = { .msg_flags = MSG_DONTWAIT };
 		struct kvec iov;
@@ -857,19 +859,24 @@ static int ovpn_read_stream(struct ovpn_socket *s, int budget, int *budgetp)
 		u32 len;
 		int n, ret;
 
-		if (!test_bit(OVPN_SOCK_F_ACTIVE, &s->flags))
-			return -1;
+		if (!test_bit(OVPN_SOCK_F_ACTIVE, &s->flags)) {
+			rc = -1;
+			goto out;
+		}
 
 		/* read the 3-byte frame header: 2-byte length + opcode */
 		iov.iov_base = hdr;
 		iov.iov_len = sizeof(hdr);
 		n = kernel_recvmsg(s->sock, &msg, &iov, 1, sizeof(hdr),
 				   MSG_DONTWAIT);
-		if (n < 0)
-			return n;
+		if (n < 0) {
+			rc = n;
+			goto out;
+		}
 		if (n == 0) {
 			ovpn_send_event(s);
-			return 0;
+			rc = 0;
+			goto out;
 		}
 		if (n < 3) {
 			/* 待证: vendor stores partial header state */
@@ -881,7 +888,8 @@ static int ovpn_read_stream(struct ovpn_socket *s, int budget, int *budgetp)
 		if (!flen) {
 			pr_info("ovpn read_switch: recvd packet with bad len=0\n");
 			ovpn_send_event(s);
-			return 0;
+			rc = 0;
+			goto out;
 		}
 
 		len = flen - 1;		/* bytes after the opcode */
@@ -889,7 +897,8 @@ static int ovpn_read_stream(struct ovpn_socket *s, int budget, int *budgetp)
 			pr_info("ovpn read_switch: recvd P_DATA_V2 packet with bad len=%u\n",
 				flen);
 			ovpn_send_event(s);
-			return 0;
+			rc = 0;
+			goto out;
 		}
 
 		(*budgetp)--;
@@ -899,7 +908,8 @@ static int ovpn_read_stream(struct ovpn_socket *s, int budget, int *budgetp)
 			skb = alloc_skb(6 + 1 + len, GFP_ATOMIC);
 			if (!skb) {
 				ovpn_send_event(s);
-				return 1;
+				rc = 1;
+				goto out;
 			}
 			skb_put_u8(skb, hdr[2]);
 			if (len) {
@@ -911,7 +921,8 @@ static int ovpn_read_stream(struct ovpn_socket *s, int budget, int *budgetp)
 						     len, MSG_DONTWAIT);
 				if (ret < 0) {
 					kfree_skb(skb);
-					return ret;
+					rc = ret;
+					goto out;
 				}
 				skb_trim(skb, 1 + ret);
 			}
@@ -923,12 +934,15 @@ static int ovpn_read_stream(struct ovpn_socket *s, int budget, int *budgetp)
 
 		if (!s->cryptos || !s->cryptos->cur) {
 			pr_info("ovpn read_switch: no cryptos, dropping\n");
-			return 0;
+			rc = 0;
+			goto out;
 		}
 
 		skb = alloc_skb((op == 9 ? 4 : 0) + len, GFP_ATOMIC);
-		if (!skb)
-			return 1;
+		if (!skb) {
+			rc = 1;
+			goto out;
+		}
 
 		if (op == 9) {
 			u8 v2[4];
@@ -941,7 +955,8 @@ static int ovpn_read_stream(struct ovpn_socket *s, int budget, int *budgetp)
 					     MSG_DONTWAIT);
 			if (ret < 3) {
 				kfree_skb(skb);
-				return ret < 0 ? ret : 0;
+				rc = ret < 0 ? ret : 0;
+				goto out;
 			}
 			skb_put_data(skb, v2, 4);
 			len -= 3;
@@ -952,7 +967,8 @@ static int ovpn_read_stream(struct ovpn_socket *s, int budget, int *budgetp)
 					     MSG_DONTWAIT);
 			if (ret < 0) {
 				kfree_skb(skb);
-				return ret;
+				rc = ret;
+				goto out;
 			}
 			skb_trim(skb, 4 + ret);
 			OVPN_SKB_CB(skb)->rx_key_id = v2[0] & 7;
@@ -964,7 +980,8 @@ static int ovpn_read_stream(struct ovpn_socket *s, int budget, int *budgetp)
 					     MSG_DONTWAIT);
 			if (ret < 0) {
 				kfree_skb(skb);
-				return ret;
+				rc = ret;
+				goto out;
 			}
 			skb_trim(skb, ret);
 			OVPN_SKB_CB(skb)->rx_key_id = hdr[2] & 7;
@@ -978,8 +995,14 @@ static int ovpn_read_stream(struct ovpn_socket *s, int budget, int *budgetp)
 		ovpn_queue_rx(s, skb);
 	}
 
+out:
+	/*
+	 * EX-OVPN-TCP-RX-DRAIN-01: the vendor TCP branch decrypts and
+	 * delivers inline (REA 0x102e80 state==1 -> 0x1016ec + 0x1014e0);
+	 * this port queues to a workqueue, so drain on every exit path.
+	 */
 	ovpn_socket_drain_rx(s);
-	return 1;
+	return rc;
 }
 
 /* REA ovpn_socket_read 0x102e80 */
