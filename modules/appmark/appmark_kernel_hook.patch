@@ -1,0 +1,44 @@
+--- a/include/linux/ros_fastpath.h
++++ b/include/linux/ros_fastpath.h
+@@ -153,6 +153,14 @@
+  */
+ extern void (*trafflow_destroy_conntrack)(struct nf_conn *ct);
+ 
++/*
++ * Conntrack destructor callback installed by appmark.ko.  The official
++ * 5.6.3 RouterOS kernel exports the same hook (destroy_conntrack at image
++ * address 0x662e00 calls connlimit/appmark/trafflow in that order); our
++ * 6.18.60 port keeps the identical rendezvous-point semantics.
++ */
++extern void (*appmark_destroy_conntrack)(struct nf_conn *ct);
++
+ extern struct static_key_false rx_handler_jump;
+ extern struct static_key_false tx_handler_jump;
+ 
+--- a/net/netfilter/nf_conntrack_core.c
++++ b/net/netfilter/nf_conntrack_core.c
+@@ -71,6 +71,11 @@
+ void (*trafflow_destroy_conntrack)(struct nf_conn *ct) __read_mostly;
+ EXPORT_SYMBOL_GPL(trafflow_destroy_conntrack);
+ 
++/* appmark.ko installs its accounting callback here; official ordering is
++ * connlimit -> appmark -> trafflow in destroy_conntrack(). */
++void (*appmark_destroy_conntrack)(struct nf_conn *ct) __read_mostly;
++EXPORT_SYMBOL_GPL(appmark_destroy_conntrack);
++
+ 
+ struct conntrack_gc_work {
+ 	struct delayed_work	dwork;
+@@ -618,6 +623,12 @@
+ 	if (ct->master)
+ 		nf_ct_put(ct->master);
+ 
++	/* ROS_FASTPATH_HOOKS_CT_DESTROY: appmark.ko's application-id
++	 * statistics; official destroy_conntrack() calls it before trafflow.
++	 */
++	if (appmark_destroy_conntrack)
++		appmark_destroy_conntrack(ct);
++
+ 	/* ROS_FASTPATH_HOOKS_CT_DESTROY: packet_hook's trafflow state; the
+ 	 * conntrack and its tuples are still valid here.
+ 	 */

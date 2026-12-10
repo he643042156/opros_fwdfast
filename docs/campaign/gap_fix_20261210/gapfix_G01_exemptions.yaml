@@ -1,0 +1,66 @@
+# GAPFIX G01 - S-1 exemption entry (frozen module packet_hook amendment)
+id: G01-TUNNEL-MANAGER
+wave: W-G01
+date: 2026-12-10
+module: packet_hook
+freeze_rules: [R-03, S-1]
+changed_files:
+  - path: work/fwdfast_kmod/packet_hook/tunnel.c
+    baseline_sha256: 1effc4d155bbaff8a97fd58212cc7f8e98354eee9d324443c0647fa961d66472
+    amended_sha256: 61d0501273a8c3b931ad9518e29f9dd41578b4914a7c833bd1a60a81f4062652
+reason: |
+  Official nova/bin/net has exactly one control path for the 7 tunnel
+  interface kinds: nv::ifreqDataIoctl("tunnel", desc, 0x89f1/0x89f2/0x89f3)
+  handled by packet_hook's ndo_ioctl (tunnel_manag_ioctl@0x10d020).  The
+  official packet_hook.ko creates the "tunnel" netdev at init
+  (tunnel_init@0x1230a0) and allocates the real tunnel netdevs itself;
+  net never falls back to rtnetlink.  Without this manager every EoIP/
+  EoGRE add fails with "failed to add tunnel" (7 DIFF rows in
+  cli_test_726/results.jsonl, reproduced in the QEMU negative control).
+impact: |
+  tunnel.c only: new tunnel-manager section plus init/exit hooks.
+  No change to the existing GRE/IPIP fast-path data plane, no change to
+  shared ABI headers (fwdfast.h), no change to other modules, no new
+  kernel CONFIG.  The module now registers one internal netdev named
+  "tunnel" and creates/destroys per-tunnel netdevs on demand, exactly as
+  the official binary does.
+evidence:
+  ko_sha256: 84ec3b4b4437d97240d80beba73a12ac8793f9b2063f0ae41960963b6ff83111
+  rea_functions:
+    - 0x1230a0 tunnel_init
+    - 0x109e20 tunnel_manag_init
+    - 0x10d020 tunnel_manag_ioctl
+    - 0x10a3cc FUN_0010a3cc (apply descriptor)
+    - 0x10a868 FUN_0010a868 (dst/route refresh)
+    - 0x109804/0x109770/0x1097e8 gre_peer_handle_get/put/rcu_free
+    - 0x109b88/0x109be0/0x109b08/0x109b48 gre proto registry
+    - 0x109d00/0x109d40/0x109de0/0x109d68 per-type hashes
+    - 0x109d0c/0x109dac/0x10b020/0x10b048/0x109d70 per-type init
+    - 0x109e80/0x109e00/0x109e60/0x109e0c netdev ops
+    - 0x10b880/0x10c780/0x10d648/0x1035e0/0x109e40/0x10aca0 data plane
+  userspace:
+    - nova/bin/net 0x24238 ("tunnel" base class)
+    - nova/bin/net 0xcea84 (0x58 descriptor builder)
+    - nova/bin/net 0x4bad8 (add -> 0x89f1, "failed to add tunnel")
+    - nova/bin/net 0xcec88 (modify -> 0x89f3)
+    - libumsg.so 0x5e7c4 (ifreqDataIoctl)
+  evidence_dir: work/fwdfast_kmod/realdevice_merge/staging/wp12/pon_campaign/gap_fix_20261210_work/G01/rea/
+verification:
+  build: packet_hook.ko 5c11f063d0bbf60d007e402059fbab53f74df4518ff153f4d6c68d65d5f7a639
+  vermagic: 6.18.60 SMP mod_unload aarch64
+  module_symvers: b2d2f7c81da1dc42e8ec57c07081a56504f136dcf1211a874a24f853e3b2754b (0-diff before/after)
+  qemu_negative_control: "old .ko 10d7909b -> /interface eoip add -> failure: failed to add tunnel"
+  qemu_matrix: "official CLI, 7/7 types add OK; modify GRE 1476->1400; delete IPIP; 0 oops/WARN"
+  qemu_artifacts: gap_fix_20261210_work/G01/qemu/evidence/
+rollback:
+  patch: gap_fix_20261210_work/G01/build/packet_hook_tunnel_manager_g01.patch
+  patch_sha256: 23441d3ee89b7c3a49012598e5033c971cd87c60d56f37b2ec10ed714684f9b6
+  reverse_apply_verified: true
+  restores_sha256: 1effc4d155bbaff8a97fd58212cc7f8e98354eee9d324443c0647fa961d66472
+deviations:
+  - "NETIF_F_LLTX / NETIF_F_NETNS_LOCAL removed in 6.18 (dropped, no equivalent)"
+  - "dev->dev_addr is const in 6.18 -> dev_addr_mod() used (shadow consistent)"
+  - "SIOCDEVPRIVATE routed to ndo_siocdevprivate in 6.18 (also keep ndo_do_ioctl)"
+  - "data-plane xmit/fast-xmit/keepalive/route-MTU-refresh deferred (ADAPTED stubs)"
+  - "gre/xfrm/inet6 protocol registration deferred; existing fast_path_register_ipproto(47/4) kept at init"
+  - "fp_tun_is_ours() hardening added on del/modify"
