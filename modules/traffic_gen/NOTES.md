@@ -46,7 +46,7 @@
 - worker 遍历已配置端口，`tg_build()` 填帧后经
   `fast_path_tx(dev, &fpb)` 发出（走 packet_hook 快路径）。
 - `init_module` 读 `cntfrq_el0` 推 `ns_per_cycle`（与厂商同式
-  `0x3b9aca00000000 / freq`），`skb_bin_request()` 保证共享缓冲够大。
+  `0x3b9aca00000000 / freq`）。
 
 ### 每端口 TX 环（`traffic_gen_tx_task` 0x100b10）
 
@@ -90,3 +90,30 @@ dev 引用并 `dev_put`，重新武装 TX；RX 模式仍开启时 handler 保持
 0x3d00 CPU 块的丢包计数 `+0x3cf0`/`+0x3cf4`；footer 18 字节、
 magic 0x3512、stream 字节 7；`GET_STATS` 的 key/gen 在 0x40/0x44、
 slot 表 0x48、总计 0x3d30/0x3d34。
+
+## skb_bin 契约修正（2026-12-10，S-1 豁免）
+
+**根因**：旧移植版在 `tg_init()` 无条件 `skb_bin_request(TG_NAME, 65536)`，
+把 packet_hook 全局 skb_bin 从 0x840（2112 B）抬到 0x10180（65920 B，128 KiB
+类）；en7581_fp 的 QDMA RX refill 逐槽换新为 128 KiB 缓冲，ring0
+（1024 槽）约 +129 MB 不可回收 slab（Boot #77–#79 已实测定量）。
+
+**官方契约（REA）**：
+
+- `traffic_gen init_module 0x1024f8`：**无** `skb_bin_request`；
+- `traffic_gen_ioctl 0x101430`（set-stream）：仅当配置帧超过当前
+  skb_bin 帧容量/设备 dummy MTU，且设备 MTU 大于已记录值时：
+  `rtnl_lock; if (DAT_001034a8) skb_bin_release("traffic_gen");
+  DAT_001034a8 = dev->mtu; skb_bin_request("traffic_gen", mtu + 0xe);
+  rtnl_unlock`；超过设备 MTU+0xe 则 `-EINVAL`（too big packet）；
+- `packet_hook skb_bin_request 0x108028`：32 槽注册表，按设备记录长度，
+  取注册最大值；`skb_bin_update_max_len 0x107d00` 只增不减（新值不大于
+  当前类时提前返回），增长时关闭/重开其它已注册设备并重建 per-CPU bin；
+- `skb_bin_release 0x108140`：清除注册项后重算，但**不缩小**全局类。
+
+**本移植实现**：`tg_bin_prepare()` 复刻 set-stream 的 RTNL release-first
+grow/reject；`tg_init` 删除无条件请求；退出仅释放本模块实际建立的请求。
+packet_hook `skb_bin.c` 增加 32 槽按名注册表与真实 release（只清项、
+不降类）；重复 request 容忍更新、未知 release 告警而不 BUG（安全性偏差，
+见波次豁免条目）。未复刻“增长时关闭/重开其它设备 + per-CPU bin 重建”
+（本移植无 per-CPU 池；消费者每次从当前全局类分配），列为残余项。

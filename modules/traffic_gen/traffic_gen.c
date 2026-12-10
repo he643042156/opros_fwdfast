@@ -60,12 +60,19 @@
  * --------------------------------------
  * The vendor registers a fast-path handler at priority 4
  * (FP_PRIO_TRAFFIC_GEN) and a raw rx handler with
- * register_rx_handler_ignorefastpath(); it also calls skb_bin_request() so
- * the shared buffer bins are big enough for generated frames.  Registration
- * is lazy: a non-zero SET_GLOBAL interval registers the pair (the field-2
- * ifindex selects the device used for reinjection) and a zero interval
- * unregisters it, because packet_hook allows one handler per priority
- * value.
+ * register_rx_handler_ignorefastpath().  Registration is lazy: a non-zero
+ * SET_GLOBAL interval registers the pair (the field-2 ifindex selects the
+ * device used for reinjection) and a zero interval unregisters it, because
+ * packet_hook allows one handler per priority value.
+ *
+ * skb_bin contract (official traffic_gen.ko): init_module (0x1024f8) makes
+ * NO skb_bin_request().  Only the set-stream ioctl path (0x101430) grows
+ * the shared bins: when the configured frame no longer fits and the
+ * attached device dummy MTU is larger than the recorded request, it takes
+ * rtnl_lock(), releases the previous request (when one was made), records
+ * dev->mtu and requests dev->mtu + 0xe.  This port reconstructs exactly
+ * that path in tg_bin_prepare(); loading the module therefore leaves the
+ * global skb_bin class untouched.
  */
 #include <linux/module.h>
 #include <linux/kernel.h>
@@ -623,6 +630,13 @@ static struct tg_builder tg_builders[TG_MAX_PORTS];
 
 /* The vendor's counter-frequency scale (init_module, 0x1024f8). */
 static u32 tg_ns_per_cycle;
+
+/*
+ * Vendor DAT_001034a8: the dummy frame length last requested from
+ * packet_hook, or 0 when no request is outstanding.  Written only by the
+ * set-stream grow path, under RTNL.
+ */
+static u32 tg_bin_len;
 
 /* --------------------------------------------------------------------- */
 /* measurement runtime (vendor ctx and per-dev_state state)              */
@@ -1450,6 +1464,88 @@ static int tg_port_cfg_from_user(struct tg_port_cfg *cfg,
 	return 0;
 }
 
+/*
+ * tg_rx_dev_get - take a reference on the SET_GLOBAL attach device.
+ *
+ * tg_rx_dev is RCU-published and cleared by the netdevice notifier; holding
+ * a reference keeps the device alive across the RTNL section below.
+ */
+static struct net_device *tg_rx_dev_get(void)
+{
+	struct net_device *dev;
+
+	rcu_read_lock();
+	dev = rcu_dereference(tg_rx_dev);
+	if (dev)
+		dev_hold(dev);
+	rcu_read_unlock();
+	return dev;
+}
+
+/*
+ * tg_bin_prepare - vendor traffic_gen_ioctl 0x101430 set-stream bin growth.
+ *
+ * Official behavior: a stream config whose frame does not fit the current
+ * skb_bin frame capacity, or exceeds the attached device dummy MTU + 0xe,
+ * first grows the shared bins when dev->mtu is larger than the recorded
+ * request: rtnl_lock(); release the previous request; record dev->mtu;
+ * request dev->mtu + 0xe; rtnl_unlock().  A frame that still does not fit
+ * afterwards is rejected with -EINVAL ("too big packet for %s"), exactly
+ * like the vendor.
+ *
+ * ADAPTED: the vendor compares the frame length against the per-CPU
+ * per_cpu_skb_bin.max_len (per_cpu_skb_bin+0x2034); this port has one
+ * global class, so skb_bin_state.max_len is the equivalent capacity.  With
+ * no SET_GLOBAL device attached the vendor skips both checks; this port
+ * grows the class for the frame itself so tg_build() can never write past
+ * the bin.
+ */
+static int tg_bin_prepare(u32 frame_len)
+{
+	struct net_device *dev = tg_rx_dev_get();
+	u32 cap = READ_ONCE(skb_bin_state.max_len);
+	int ret = 0;
+
+	if (!dev) {
+		if (frame_len <= cap)
+			goto out;
+		rtnl_lock();
+		if (tg_bin_len)
+			skb_bin_release(TG_NAME);
+		tg_bin_len = frame_len;
+		pr_info("traffic_gen_set_stream: bigger dummy mtu %u\n",
+			tg_bin_len);
+		skb_bin_request(TG_NAME, (int)tg_bin_len + 0xe);
+		rtnl_unlock();
+		goto out;
+	}
+
+	if (frame_len <= cap && frame_len <= READ_ONCE(dev->mtu) + 0xe)
+		goto out;
+
+	if (READ_ONCE(dev->mtu) > tg_bin_len) {
+		rtnl_lock();
+		if (tg_bin_len)
+			skb_bin_release(TG_NAME);
+		tg_bin_len = READ_ONCE(dev->mtu);
+		pr_info("traffic_gen_set_stream: bigger dummy mtu %u\n",
+			tg_bin_len);
+		skb_bin_request(TG_NAME, (int)tg_bin_len + 0xe);
+		rtnl_unlock();
+		cap = READ_ONCE(skb_bin_state.max_len);
+	}
+
+	if (frame_len > cap || frame_len > READ_ONCE(dev->mtu) + 0xe) {
+		pr_info("traffic_gen_set_stream: too big packet for %s\n",
+			dev->name);
+		ret = -EINVAL;
+	}
+out:
+	if (dev)
+		dev_put(dev);
+	return ret;
+}
+
 static long tg_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 {
 	void __user *uarg = (void __user *)arg;
@@ -1507,6 +1603,10 @@ static long tg_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 		if (idx < 0 || idx >= TG_MAX_PORTS)
 			return -EINVAL;
 		ret = tg_port_cfg_from_user(&cfg, uarg);
+		if (ret)
+			return ret;
+		/* vendor 0x101430: grow/reject before the stream is stored */
+		ret = tg_bin_prepare(cfg.frame_len);
 		if (ret)
 			return ret;
 
@@ -1793,8 +1893,10 @@ static int __init tg_init(void)
 		return err;
 	}
 
-	/* make sure the shared bins can hold our frames */
-	skb_bin_request(TG_NAME, 65536);
+	/*
+	 * Official init_module (0x1024f8) performs no skb_bin_request();
+	 * the set-stream path grows the bins on demand (tg_bin_prepare).
+	 */
 
 	pr_info("traffic_gen: loaded (%u CPUs)\n", nr_cpu_ids);
 	return 0;
@@ -1841,7 +1943,15 @@ static void __exit tg_exit(void)
 		ps->rings[0] = NULL;
 		ps->rings[1] = NULL;
 	}
-	skb_bin_release(TG_NAME);
+	/*
+	 * Official cleanup_module (0x1025a0) leaves its dummy request
+	 * registered; that would keep a pointer into this module rodata after
+	 * unload.  Release only a request this module actually made.
+	 */
+	if (tg_bin_len) {
+		skb_bin_release(TG_NAME);
+		tg_bin_len = 0;
+	}
 }
 
 module_init(tg_init);

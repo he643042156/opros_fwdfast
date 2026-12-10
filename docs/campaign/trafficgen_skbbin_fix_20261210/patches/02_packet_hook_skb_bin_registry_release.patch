@@ -1,0 +1,166 @@
+diff --git a/modules/packet_hook/skb_bin.c b/modules/packet_hook/skb_bin.c
+index d160f77..2d826a9 100644
+--- a/modules/packet_hook/skb_bin.c
++++ b/modules/packet_hook/skb_bin.c
+@@ -81,6 +81,58 @@
+  */
+ #define SKB_BIN_MAX_REQ_LEN	0xffffU
+ 
++/*
++ * Per-name request registry (vendor skb_bin_state.iface[] semantics).
++ *
++ * The vendor's 32-entry table is keyed by struct net_device pointer:
++ * skb_bin_request() records {dev, len}, skb_bin_release() clears the entry,
++ * and skb_bin_update_max_len() (0x107d00) recomputes the maximum, closes
++ * every *other* registered device while it rebuilds the per-CPU bins and
++ * opens it again afterwards.  The recomputation is grow-only: when the new
++ * maximum does not exceed the current class the function returns early, so
++ * a release never lowers the global class.
++ *
++ * This port's public ABI (fwdfast.h) passes interface names, and its
++ * skb_bin has no per-CPU pool (every caller allocates from the current
++ * global class), so the table is keyed by a copied name and the close/open
++ * bounce is not reproduced.  The observable request/release/grow semantics
++ * are kept:
++ *
++ *   request(name, len): register or refresh len; grow the class if the
++ *                       maximum of all registered lengths needs it
++ *   release(name):      drop the entry; the class is never lowered
++ *
++ * Deliberate safety deviations from the vendor (which BUG_ONs at 0x800):
++ *   - a repeated request for a registered name updates the entry instead
++ *     of trapping: this tree's en7581 MTU-change paths legitimately ask
++ *     again with a new size
++ *   - releasing an unknown name warns and returns
++ */
++#define SKB_BIN_IFACES		32
++#define SKB_BIN_NAME_LEN	IFNAMSIZ
++
++struct skb_bin_req {
++	char	name[SKB_BIN_NAME_LEN];
++	u32	len;
++};
++
++static DEFINE_MUTEX(skb_bin_lock);
++static struct skb_bin_req skb_bin_reqs[SKB_BIN_IFACES];
++
++static unsigned int skb_bin_req_max_locked(void)
++{
++	unsigned int max = 0x5ee;	/* vendor floor (update_max_len) */
++	int i;
++
++	for (i = 0; i < SKB_BIN_IFACES; i++) {
++		if (!skb_bin_reqs[i].name[0])
++			continue;
++		if (skb_bin_reqs[i].len > max)
++			max = skb_bin_reqs[i].len;
++	}
++	return max;
++}
++
+ static unsigned int skb_bin_max_len = SKB_BIN_MIN_LEN;
+ 
+ /*
+@@ -117,7 +169,8 @@ EXPORT_SYMBOL_GPL(skb_bin_free_buffer);
+ 
+ void skb_bin_request(const char *ifname, int len)
+ {
+-	unsigned int want;
++	unsigned int want, max;
++	int i;
+ 
+ 	/* fp_buf length is 16 bits; reject hostile/overflowing MTUs. */
+ 	if (len < 0)
+@@ -125,17 +178,78 @@ void skb_bin_request(const char *ifname, int len)
+ 	if (len > (int)SKB_BIN_MAX_REQ_LEN)
+ 		len = SKB_BIN_MAX_REQ_LEN;
+ 
+-	want = (unsigned int)len + 0x180;
+-	if (want <= skb_bin_max_len)
+-		return;
+-	skb_bin_max_len = round_up(want, 64);
+-	skb_bin_state.max_len = skb_bin_max_len - 0x180;
+-	pr_info("skb_bin: max frame length %u\n", skb_bin_max_len);
++	mutex_lock(&skb_bin_lock);
++
++	/* vendor request: refresh a matching entry or take a free slot */
++	for (i = 0; i < SKB_BIN_IFACES; i++) {
++		if (skb_bin_reqs[i].name[0] &&
++		    !strcmp(skb_bin_reqs[i].name, ifname))
++			break;
++	}
++	if (i == SKB_BIN_IFACES) {
++		for (i = 0; i < SKB_BIN_IFACES; i++) {
++			if (!skb_bin_reqs[i].name[0])
++				break;
++		}
++	}
++	if (i == SKB_BIN_IFACES) {
++		/*
++		 * Vendor table is fixed at 32 entries; keep the class correct
++		 * for this request even when it cannot be recorded.
++		 */
++		pr_warn("skb_bin_request: %s iface table full\n", ifname);
++		max = (unsigned int)len;
++	} else {
++		if (skb_bin_reqs[i].name[0] &&
++		    skb_bin_reqs[i].len != (u32)len)
++			pr_info("skb_bin_request: %s %u->%u (update)\n",
++				ifname, skb_bin_reqs[i].len, len);
++		strscpy(skb_bin_reqs[i].name, ifname, SKB_BIN_NAME_LEN);
++		skb_bin_reqs[i].len = len;
++		max = skb_bin_req_max_locked();
++	}
++	if ((unsigned int)len > max)
++		max = (unsigned int)len;
++
++	want = max + 0x180;
++	if (want > skb_bin_max_len) {
++		skb_bin_max_len = round_up(want, 64);
++		skb_bin_state.max_len = skb_bin_max_len - 0x180;
++		pr_info("skb_bin: max frame length %u\n", skb_bin_max_len);
++	}
++
++	mutex_unlock(&skb_bin_lock);
+ }
+ EXPORT_SYMBOL_GPL(skb_bin_request);
+ 
++/*
++ * skb_bin_release - vendor skb_bin_release 0x108140.
++ *
++ * Unregister the caller's request.  The vendor then calls
++ * skb_bin_update_max_len(0), which recomputes the maximum but never lowers
++ * the class (the function returns early when the probe does not exceed the
++ * current size), so this path only forgets the entry.
++ */
+ void skb_bin_release(const char *ifname)
+ {
++	int i;
++
++	mutex_lock(&skb_bin_lock);
++	for (i = 0; i < SKB_BIN_IFACES; i++) {
++		if (skb_bin_reqs[i].name[0] &&
++		    !strcmp(skb_bin_reqs[i].name, ifname))
++			break;
++	}
++	if (i == SKB_BIN_IFACES) {
++		/* vendor: printk + BUG_ON; keep the port tolerant */
++		pr_info("skb_bin_release: %s iface not found\n", ifname);
++	} else {
++		skb_bin_reqs[i].name[0] = '\0';
++		skb_bin_reqs[i].len = 0;
++		/* vendor recompute; grow-only, therefore a no-op here */
++		(void)skb_bin_req_max_locked();
++	}
++	mutex_unlock(&skb_bin_lock);
+ }
+ EXPORT_SYMBOL_GPL(skb_bin_release);
+ 
+@@ -149,6 +263,7 @@ int skb_bin_init(void)
+ 	BUILD_BUG_ON(SKB_BIN_MIN_LEN <= 0x400);
+ 	BUILD_BUG_ON(SKB_BIN_GRANULE & SKB_BIN_MASK);
+ 
++	memset(skb_bin_reqs, 0, sizeof(skb_bin_reqs));
+ 	skb_bin_max_len = SKB_BIN_MIN_LEN;
+ 	skb_bin_state.max_len = skb_bin_max_len - 0x180;
+ 	skb_bin_state.mask = SKB_BIN_MASK;

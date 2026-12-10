@@ -1,0 +1,119 @@
+# TRAFFICGEN-SKB-BIN - S-1 exemption entries (frozen module amendments)
+# Wave: trafficgen_skbbin_fix_20261210 (boot #81)
+# Base evidence: boot77_conntrack_slab_20261210.md (P0-2 root cause)
+entries:
+  - id: TG-SKB-BIN-GROW
+    wave: trafficgen_skbbin_fix_20261210
+    date: 2026-12-10
+    module: traffic_gen
+    freeze_rules: [R-03, S-1]
+    changed_files:
+      - path: work/fwdfast_kmod/traffic_gen/traffic_gen.c
+        baseline_sha256: 989e692e2dd2b43411339c06552aefc358a432ee0fd9c2d54b8c64fd5bb6193d
+        amended_sha256: 0411ca09780b0d22d5246bd30bebc94c413c891c83d5601657a3fba3286cf2fb
+      - path: work/fwdfast_kmod/traffic_gen/NOTES.md
+        amended_sha256: 04775aa34e2cf57379796fe9e3a4462373793ff6ca2e7b7b76438caa40755cac
+    reason: |
+      官方 traffic_gen.ko (sha256 432fc542...)：init_module 0x1024f8 完全没有
+      skb_bin_request；只有 set-stream ioctl 0x101430 在配置帧超过当前
+      skb_bin 帧容量/设备 dummy MTU 时，才在 RTNL 下先 skb_bin_release
+      再 skb_bin_request(dev->mtu + 0xe)，并在仍超限时返回 -EINVAL
+      (too big packet)。我方旧移植在 tg_init 无条件
+      skb_bin_request(TG_NAME, 65536)，把 packet_hook 全局 skb_bin 从
+      0x840 抬到 0x10180 (128 KiB 类)，en7581 QDMA RX refill 逐槽换新，
+      ring0 约 +129 MB 不可回收 slab (Boot #77-#79 实测)。
+      本豁免把 traffic_gen 对齐官方二进制行为。
+    impact: |
+      仅 traffic_gen.c 的 init/exit 与 SET_PORT 路径；新增 tg_bin_len
+      (官方 DAT_001034a8) 与 tg_bin_prepare()。不改 ioctl 编号、结构体
+      偏移、报文构造器、统计环、handler 注册或共享 ABI。副作用：模块加载
+      不再改变全局 skb_bin 尺寸；只有真实配置大帧流时才按官方语义增长
+      (受设备 MTU 限制)。无新内核 CONFIG、无其它模块改动。
+    evidence:
+      ko_sha256_official: 432fc5429640c20660dfc8baee1c20ad38d142ea629fdd4ad8be73a9a3527366
+      rea_functions:
+        - 0x1024f8 init_module (无 skb_bin_request)
+        - 0x101430 traffic_gen_ioctl (set-stream grow/release/request/reject)
+        - 0x1025a0 cleanup_module (官方不 release；本移植按安全性退出释放)
+      rea_corpus: rea/traffic_gen_0x1024f8_init.corpus.c, rea/traffic_gen_0x101430_ioctl.corpus.c, rea/traffic_gen_0x1025a0_cleanup.corpus.c
+      evidence_dir: trafficgen_skbbin_fix_20261210_work/rea/
+      boot77_report: boot77_conntrack_slab_20261210.md
+    verification:
+      build: traffic_gen.ko e599eda52aa37a725442bcf3ae68ab40869fec96147ea0c3f179508dbee21875 (222,656 B)
+      build_kernel: "6.18.60 #150 (work/kernel149/linux-6.18.60-150-src + build150)"
+      module_symvers: d2af9a22e33ced2d2ba1e5b3e7fd20851feff35819e6df5268ed16b4cd196530 (0-diff before/after)
+      qemu_baseline: "insmod traffic_gen -> no skb_bin max-frame-length line; 65920 count 0"
+      qemu_grow: "SET_PORT frame 4000 @ mtu 9000 -> bigger dummy mtu 9000 + skb_bin max frame length 9408; SET_PORT frame 9500 @ mtu 16000 -> bigger dummy mtu 16000 + max frame length 16448, no registry-update log (release ran first)"
+      qemu_stream: "ALL_CTL start 3 s -> GET_COUNTERS PKTS=600 BYTES=5700000 (600 x 9500); GET_STATS identical"
+      qemu_negative_control: "old traffic_gen f40c0447 -> skb_bin max frame length 65920 at insmod (count 1)"
+      board: "Boot #81 (/export trigger): no 65920; memory gates per report"
+    rollback:
+      patch: trafficgen_skbbin_fix_20261210_work/patches/01_traffic_gen_skb_bin_official_grow.patch
+      patch_sha256: 1a12934334930b4d5473ed8905834bea065405423bbe4653322c15355cb7fc9b
+      reverse_apply_verified: true
+      restores_sha256: 989e692e2dd2b43411339c06552aefc358a432ee0fd9c2d54b8c64fd5bb6193d
+    deviations:
+      - "rxdev==NULL 时官方跳过 grow/reject；本移植为防 tg_build 越界按 frame_len 自身增长 (安全扩展，报告残余项)"
+      - "exit 时官方不 release (会把模块 rodata 名指针留在 packet_hook 注册表)；本移植仅在本模块实际建立请求时 release (安全偏差)"
+      - "官方用 per_cpu_skb_bin+0x2034 (per-CPU 帧容量) 做门槛；本移植用 skb_bin_state.max_len (单一全局类，等价容量)"
+  - id: PH-SKB-BIN-RELEASE
+    wave: trafficgen_skbbin_fix_20261210
+    date: 2026-12-10
+    module: packet_hook
+    freeze_rules: [R-03, S-1]
+    changed_files:
+      - path: work/fwdfast_kmod/packet_hook/skb_bin.c
+        baseline_sha256: 39bf5cfd02817965b938f885893ccaed42ce395449d5938a22a4da6a10e2917c
+        amended_sha256: 8f79a8c62f738ea2a98baee7a30391daaaacae87d34149c3a6cbe24404da7a8a
+    reason: |
+      官方 packet_hook skb_bin 契约 (REA)：
+        - skb_bin_request 0x108028：32 槽注册表，按设备记录 {dev,len}；
+          取注册长度的最大值；重复请求同尺寸/不同尺寸时 printk 后
+          BUG_ON(0x800) (resize 进行中则静默返回)。
+        - skb_bin_update_max_len 0x107d00：只增不减；新最大值不大于当前
+          类时提前返回；增长时关闭所有其它已注册设备，更新 max_len/mask，
+          在每 CPU 上 purge/重建 bin，再重新打开被关闭的设备。
+        - skb_bin_release 0x108140：清除注册项 + 重算；未知 iface
+          printk 后 BUG_ON；重算不会缩小全局类。
+      我方旧移植 release 为空桩、request 不登记调用方，导致官方
+      release-first 再 request 的 set-stream 路径在移植中失去语义；
+      Boot #77 报告把该空桩列为保真缺口。
+    impact: |
+      仅 packet_hook/skb_bin.c：新增 32 槽按名注册表、真实 release、
+      request 最大值计算与增长日志。导出符号与 ABI 不变
+      (skb_bin_request/release 签名、skb_bin_state 布局、max_len/mask
+      语义不变；消费者仍只读 skb_bin_state.max_len)。增长数学与旧实现
+      完全相同 (请求=round_up(len+0x180,64)，max_len=请求-0x180)，
+      因此 en7581 QDMA 缓冲类选择不受影响。release 不降类。
+    evidence:
+      rea_functions:
+        - 0x108028 skb_bin_request
+        - 0x108140 skb_bin_release
+        - 0x107d00 skb_bin_update_max_len
+        - 0x1082a0 skb_bin_update_max_len_cpu
+        - 0x1081f0 skb_bin_purge_cpu
+        - 0x108448 skb_bin_alloc_buffer
+      rea_evidence_ids:
+        - ev_f74aacf7fa55d3325245da5c37f9492ceb5e0c79be8cc0915e494e95f33d82a2
+        - ev_64c568bd66a3af44f14ab30f40397f9f7f3a9c4450a510a0cf4f31f8a8dca802
+        - ev_28f96c3aaa4522fa73bfc3d51a82d5ed34054abc21966ab0743decce9d2210a9
+        - ev_7c9ca1cb7825e61276be839cb8f012e7e9cc0928643ef05fc3a232ba45b73a00
+      rea_corpus: rea/packet_hook_0x107d00.corpus.c, rea/packet_hook_0x108028.corpus.c, rea/packet_hook_0x108140.corpus.c
+      evidence_dir: trafficgen_skbbin_fix_20261210_work/rea/
+    verification:
+      build: packet_hook.ko fd41b219c614210ec6be232f23abe1b2c1a3162306a8e7f6169fd740931d05c5 (1,389,320 B)
+      build_kernel: "6.18.60 #150 (work/kernel149/linux-6.18.60-150-src + build150)"
+      module_symvers: d2af9a22e33ced2d2ba1e5b3e7fd20851feff35819e6df5268ed16b4cd196530 (0-diff before/after)
+      qemu_matrix: "insmod OK; SET_PORT grow path exercises release+request; second grow logs no update (entry removed); streaming 600 packets"
+      qemu_negative_control: "old packet_hook 2d6febbb + old traffic_gen f40c0447 -> 65920 bump reproduced"
+      board: "Boot #81: /export no 65920; 64 modules load; management alive; write-sect 0/0"
+    rollback:
+      patch: trafficgen_skbbin_fix_20261210_work/patches/02_packet_hook_skb_bin_registry_release.patch
+      patch_sha256: 35e3532c0a192b5268b0657336f2aff66a18c47ccc7c453b0101b915dcfecd54
+      reverse_apply_verified: true
+      restores_sha256: 39bf5cfd02817965b938f885893ccaed42ce395449d5938a22a4da6a10e2917c
+    deviations:
+      - "重复 request (同名不同长) 官方 BUG_ON；本移植更新注册项并告警日志 (en7581 MTU change 路径需要，避免板级 BUG)"
+      - "未知 name release 官方 BUG_ON；本移植 pr_info 后返回"
+      - "增长时关闭/重开其它已注册设备 + per-CPU bin purge/重建未复刻 (本移植无 per-CPU 池，消费者每次按当前全局类分配；列为残余项)"
+      - "官方按 struct net_device* 键控；本移植 ABI 以名字传参 (fwdfast.h)，注册表存名字副本，避免 netdev 释放后悬空"
