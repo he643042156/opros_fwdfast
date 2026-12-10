@@ -67,6 +67,6 @@
 - QEMU（自有实例，已清理）：**24 PASS / 0 FAIL / 1 PENDING-CREDENTIALS**（官方 CLI 隧道门；无 `QEMU_ROS_PASSWORD`）。
 - 板级（RAM-only，单飞，xg_boot.sh）：**Boot #74** 功能/机器门全绿（banner #150、64 模块、PON 三标记、0 crash），但脚本 26 模块死阈值误报 FAIL；**Boot #75** 同 FIT、`--expect-modules 64`，脚本判定 **PASS**；板卡 RUNNING Boot #75。`write-sect` 与官方 CLI/WinBox 业务门 PENDING-CREDENTIALS。
 - 逐缺口：**G01–G20 全部 PASS**（模块/QEMU/板级机器门），业务级 CLI/WinBox 行按凭据如实挂账。
-- 闭环报告：`gapfix_integ_20261210.md` sha256 `514faa30ae87de3a993e8e5511d3890e5959c0a14a5e77af2014c68847d67140`（350 行）。
+- 闭环报告：`gapfix_integ_20261210.md` sha256 `82487d4aada24dad1d07dc8fb9d96131a3054fa09d21e09eace75fc848715663`（350 行）。
 - 证据：`opros_build/docs/board/reports/board74_gapfix_20261210/`；`results.jsonl` 追加 6 行（`XG040G-GAPFIX-*`）。
 - 提交：`opros_dev`、`opros_fwdfast`、`opros_build` 三仓提交（commit id 见各仓 git log，提交信息前缀 `gapfix: W-INTEG`），未 push。
