@@ -11,12 +11,12 @@
 
 | 目录 | 文件数 |
 |---|---:|
-| `modules/`（通用模块 89 + bridge2 44 + baseline 28 + bridge2/patches 2 + bridge2_netfilter 3 + mesh 10 + ovpn 13 + kernel 2 + include 1 + 根 5） | 197 |
-| `docs/campaign/bridge2_fidelity/` | 82 |
+| `modules/`（通用模块 89 + bridge2 44 + baseline 28 + bridge2/patches 3 + bridge2_netfilter 3 + mesh 10 + ovpn 13 + kernel 2 + include 1 + 根 5） | 198 |
+| `docs/campaign/bridge2_fidelity/` | 88 |
 | `docs/notes/` | 27 |
 | `docs/recovery/` | 6 |
 | 顶层（README/MANIFEST/SPLIT/.gitignore/SHA256SUMS） | 5 |
-| **合计（tracked）** | **317** |
+| **合计（tracked）** | **324** |
 
 - 保留自单仓的 tracked 内容：**270**（modules 188 + docs 82）；另加仓内移动后的 bridge2 README 2 篇。
 - 拆分支持新增：**7**（README/MANIFEST/SPLIT/.gitignore + `modules/bridge2/README.md` + `modules/bridge2/baseline/README.md` + SHA256SUMS）。
@@ -76,3 +76,27 @@
 | `switch.ko` | `eb1b254aabbe280f2038ec618b2f78c1faacd682a1da6af2d0fc0c9c3c63be2d` | 549,736 B |
 | `mesh.ko` | `10eb30b5501b28f4aa3dcc56909b4f141bfbef83b45235f128f58ebc0f49d80c` | 321,248 B |
 | `ovpn.ko` | `32b82f5f3e714bf08ec73218a8c00b0aa056609767b9d66f8c54abad24cecd9e` | 511,840 B |
+
+## 最近变更（2026-12-10 IGMP 0x73 私有 ABI / S-7 第②–⑤步）
+
+- **bridge2 RTM_NEWIGMP(0x73) 移植**：官方 7.26beta7 双向私有 ABI——内核
+  `br_igmp_notify`（RTNLGRP_BRIGMP=34，nested MDBA_IGMP，PCKT=完整以太帧、
+  PORT=端口 ifindex、VID）与 `(PF_BRIDGE,0x73)` flat 注入 doit
+  `br_igmp_add`（BH disabled 调用 `br_multicast_rcv(..., inject=true)`，
+  注入抑制再通知）。6.18 事实：0x73 空闲（msgindex 99<108）、组 34 可用
+  （MCTP=n），无需 UAPI/core 改动。
+- **源码 delta**：6 文件 **+236/−27**——`br_private.h`（`479d9443…`）、
+  `br_mdb.c`（`acdd667a…`）、`br_multicast.c`（`3fb1c7fd…`）、
+  `br_input.c`（`6ffed197…`）、`br_device.c`（`6d196c1b…`）、
+  `br_netlink.c`（`c5b7310b…`）。
+- **回滚补丁**：`modules/bridge2/patches/0002-bridge2-rtm-newigmp-abi.patch`
+  （`c4c89f810e266dbbfec657f9855db5945ee584a90721493df7e2b469db18f36c`）；
+  `git apply -R` 后六文件逐字节回到 §1 基线（B7 源码级 PASS）。
+- **证据/报告**：`docs/campaign/bridge2_fidelity/igmp_rtm_newigmp_20261210/`
+  —— 契约 `f611c2fc…`、实现/QEMU `924e394a…`、真机 Board #70
+  `5e9a3656…`、S-1 豁免 `2560250b…`（原样保存）+ 板级状态 addendum。
+- **验证**：QEMU 19/19 PASS（S-5）；真机 Boot #70（FIT `c5e0f463…`，
+  initrd 仅换 `bridge2.ko` `adfb1157…`→`de5f646f…`，成员 diff=1）
+  **PARTIAL**：B1 PASS；B2/B3/B4 PENDING-CREDENTIALS（板上无 ROS 桥、
+  官方 bridge2 daemon 未运行、无 ROS_*）；B5/B6/B7 PARTIAL；官方二进制零改动；
+  Q-USER-1 PENDING-USER。详见板级报告。

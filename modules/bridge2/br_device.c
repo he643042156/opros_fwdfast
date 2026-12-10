@@ -102,7 +102,8 @@ netdev_tx_t br_dev_xmit(struct sk_buff *skb, struct net_device *dev)
 				 BR_NOHORIZON, BR_NOSWITCH);
 			goto out;
 		}
-		if (br_multicast_rcv(&brmctx, &pmctx_null, vlan, skb, vid)) {
+		if (br_multicast_rcv(&brmctx, &pmctx_null, vlan, skb, vid,
+				     false)) {
 			kfree_skb(skb);
 			goto out;
 		}

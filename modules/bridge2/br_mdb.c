@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
+#include <linux/bottom_half.h>
 #include <linux/err.h>
 #include <linux/igmp.h>
 #include <linux/kernel.h>
@@ -8,6 +9,7 @@
 #include <linux/if_ether.h>
 #include <net/ip.h>
 #include <net/netlink.h>
+#include <net/rtnetlink.h>
 #include <net/switchdev.h>
 #if IS_ENABLED(CONFIG_IPV6)
 #include <net/ipv6.h>
@@ -1721,4 +1723,185 @@ free:
 unlock:
 	spin_unlock_bh(&br->multicast_lock);
 	return err;
+}
+
+/* RouterOS private RTM_NEWIGMP (0x73) IGMP/MLD mirror ABI.
+ *
+ * Emit side: br_igmp_notify() broadcasts one RTM_NEWIGMP per snooped
+ * IGMP/MLD frame on multicast group 34 (RTNLGRP_BRIGMP) with an outer
+ * MDBA_IGMP(3) nest holding PCKT(1)/PORT(2)/VID(3).  Restored from official
+ * 7.26beta7 br_igmp_notify@0x123a80; vendor GPL source gpl/bridge2/br_mdb.c
+ * has the same layout.
+ *
+ * Inject side: br_igmp_add() is registered as (PF_BRIDGE, 0x73) and parses
+ * the flat attribute layout produced by /nova/bin/bridge2 (FUN_00042468).
+ * All three attributes are mandatory; a missing VID is rejected with
+ * -EOPNOTSUPP exactly like the official kernel (the official userspace omits
+ * attr 3 for vid == 0, so untagged injections fail by design).
+ */
+static int nlmsg_populate_igmp_fill(struct net_device *dev,
+				    struct sk_buff *skb, int ifindex,
+				    struct sk_buff *in_skb, u16 vid)
+{
+	struct br_port_msg *bpm;
+	struct nlmsghdr *nlh;
+	struct nlattr *nest;
+
+	nlh = nlmsg_put(skb, 0, 0, RTM_NEWIGMP, sizeof(*bpm), 0);
+	if (!nlh)
+		return -EMSGSIZE;
+
+	bpm = nlmsg_data(nlh);
+	memset(bpm, 0, sizeof(*bpm));
+	bpm->family = AF_BRIDGE;
+	bpm->ifindex = dev->ifindex;
+
+	nest = nla_nest_start_noflag(skb, MDBA_IGMP);
+	if (!nest)
+		goto cancel;
+
+	if (nla_put(skb, MDBA_IGMP_PCKT, in_skb->len + ETH_HLEN,
+		    in_skb->data - ETH_HLEN))
+		goto end;
+
+	if (nla_put_u32(skb, MDBA_IGMP_PORT, ifindex))
+		goto end;
+
+	if (nla_put_u16(skb, MDBA_IGMP_VID, vid))
+		goto end;
+
+	nla_nest_end(skb, nest);
+	nlmsg_end(skb, nlh);
+	return 0;
+
+end:
+	nla_nest_end(skb, nest);
+cancel:
+	nlmsg_cancel(skb, nlh);
+	return -EMSGSIZE;
+}
+
+static inline size_t rtnl_igmp_nlmsg_size(unsigned int pckt_len)
+{
+	return NLMSG_ALIGN(sizeof(struct br_port_msg))
+		+ nla_total_size(pckt_len)
+		+ nla_total_size(sizeof(u32))
+		+ nla_total_size(sizeof(u16));
+}
+
+void br_igmp_notify(struct net_bridge_port *port, struct sk_buff *in_skb,
+		    u16 vid)
+{
+	struct net *net = dev_net(port->br->dev);
+	struct sk_buff *skb;
+	int err = -ENOBUFS;
+	int ifindex;
+
+	ifindex = port->dev->ifindex;
+	skb = nlmsg_new(rtnl_igmp_nlmsg_size(in_skb->len + ETH_HLEN),
+			GFP_ATOMIC);
+	if (!skb)
+		goto errout;
+
+	err = nlmsg_populate_igmp_fill(port->br->dev, skb, ifindex, in_skb,
+				       vid);
+	if (err < 0) {
+		kfree_skb(skb);
+		goto errout;
+	}
+
+	rtnl_notify(skb, net, 0, RTNLGRP_BRIGMP, NULL, GFP_ATOMIC);
+	return;
+
+errout:
+	rtnl_set_sk_err(net, RTNLGRP_BRIGMP, err);
+}
+
+static int br_igmp_add(struct sk_buff *skb, struct nlmsghdr *nlh,
+		       struct netlink_ext_ack *extack)
+{
+	struct net *net = sock_net(skb->sk);
+	struct net_bridge_mcast *brmctx;
+	struct net_bridge_mcast_port *pmctx;
+	struct net_bridge_port *p;
+	struct net_device *dev;
+	struct nlattr *tb[MDBA_IGMP_MAX + 1];
+	unsigned int pckt_len;
+	u16 vid, lidx;
+	int err;
+
+	/* Official 7.26beta7 passes no policy and no extack (__nla_parse at
+	 * 0x121fb8: maxtype 3, policy NULL, extack NULL).
+	 */
+	err = nlmsg_parse_deprecated(nlh, sizeof(struct br_port_msg), tb,
+				     MDBA_IGMP_MAX, NULL, NULL);
+	if (err < 0)
+		return err;
+
+	if (!tb[MDBA_IGMP_PCKT] || !tb[MDBA_IGMP_PORT] ||
+	    !tb[MDBA_IGMP_VID]) {
+		pr_info("PF_BRIDGE: br_igmp_add() missing params\n");
+		return -EOPNOTSUPP;
+	}
+
+	vid = nla_get_u16(tb[MDBA_IGMP_VID]);
+	/* The official binary loads the port ifindex with a 16-bit load
+	 * (ldrh at 0x122010); only the low 16 bits are honoured.
+	 */
+	lidx = nla_get_u16(tb[MDBA_IGMP_PORT]);
+
+	dev = __dev_get_by_index(net, lidx);
+	if (!dev) {
+		pr_info("PF_BRIDGE: br_igmp_add() with unknown port\n");
+		return -ENODEV;
+	}
+
+	if (!netif_is_bridge_port(dev)) {
+		pr_info("PF_BRIDGE: br_igmp_add() not a bridge port\n");
+		return -EINVAL;
+	}
+
+	pckt_len = nla_len(tb[MDBA_IGMP_PCKT]);
+	skb = alloc_skb(pckt_len, GFP_ATOMIC);
+	if (!skb)
+		return -ENOMEM;
+
+	memcpy(skb_put(skb, pckt_len), nla_data(tb[MDBA_IGMP_PCKT]),
+	       pckt_len);
+	skb->protocol = eth_type_trans(skb, dev);
+	skb_reset_network_header(skb);
+
+	p = br_port_get_rcu(skb->dev);
+	brmctx = &p->br->multicast_ctx;
+	pmctx = &p->multicast_ctx;
+	/* The official bridge2.ko disables BH around the receive path
+	 * (preempt_count += SOFTIRQ_DISABLE_OFFSET at 0x1220d0,
+	 * __local_bh_enable_ip at 0x1220f8); br_multicast_rcv() takes the
+	 * plain multicast_lock spinlock and assumes a BH-disabled caller.
+	 */
+	local_bh_disable();
+	err = br_multicast_rcv(&brmctx, &pmctx, NULL, skb, vid, true);
+	local_bh_enable();
+	kfree_skb(skb);
+
+	return err;
+}
+
+static const struct rtnl_msg_handler br_igmp_rtnl_msg_handlers[] = {
+	{THIS_MODULE, PF_BRIDGE, RTM_NEWIGMP, br_igmp_add, NULL, 0},
+};
+
+int br_igmp_rtnl_init(void)
+{
+	/* RTM_NEWIGMP must fit the 6.18 PF_BRIDGE handler table
+	 * (rtm_msgindex() BUG_ON in net/core/rtnetlink.c).
+	 */
+	BUILD_BUG_ON(RTM_NEWIGMP - RTM_BASE >= RTM_NR_MSGTYPES);
+
+	return rtnl_register_many(br_igmp_rtnl_msg_handlers);
+}
+
+void br_igmp_rtnl_uninit(void)
+{
+	rtnl_unregister_many(br_igmp_rtnl_msg_handlers);
 }

@@ -1,0 +1,15 @@
+# S-1 record IGMP-ABI-20261210 - board status addendum (S-7 step 4, Boot #70)
+record: IGMP-ABI-20261210
+board_wave: IGMP 0x73 bridge2 board validation (Boot #70, kernel 6.18.60 #149, RAM-only)
+date: 2026-12-10
+status_after_board: PARTIAL
+gates:
+  B1_load_static: PASS
+  B2_emit: PENDING-CREDENTIALS   # no ROS bridge; official CLI unavailable; official bridge2 daemon not running
+  B3_mdb: PENDING-CREDENTIALS
+  B4_inject_official_hop: PENDING-CREDENTIALS  # Q-USER-1 PENDING-USER
+  B5_no_loop_storm: PARTIAL      # baseline kprobe 20s notify=0/add=0; positive test needs B4
+  B6_regression: PARTIAL         # boot health + official hashes PASS; CLI-configured checks pending
+  B7_rollback: PARTIAL           # source rollback exact; baseline rebuild ok; behavior no-op needs CLI
+evidence: igmp_board_20261210.md (sha256 5e9a36563a82108bf61ac918bfe84c5586fc7596538e0f427181105e31540313)
+yaml_sha_note: the authoritative impl-wave exemption yaml (2560250b...) is preserved unchanged next to this addendum.

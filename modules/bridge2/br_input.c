@@ -190,7 +190,8 @@ int br_handle_frame_finish(struct net *net, struct sock *sk, struct sk_buff *skb
 			local_rcv = true;
 		} else {
 			pkt_type = BR_PKT_MULTICAST;
-			if (br_multicast_rcv(&brmctx, &pmctx, vlan, skb, vid))
+			if (br_multicast_rcv(&brmctx, &pmctx, vlan, skb, vid,
+					     false))
 				goto drop;
 		}
 	}

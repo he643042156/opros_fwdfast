@@ -1043,26 +1043,42 @@ int br_ioctl_stub(struct net *net, unsigned int cmd, void __user *uarg);
 /* br_multicast.c (RouterOS additions) */
 void br_multicast_offload(struct net_bridge_port *port, bool offload);
 
-/* TODO(br2): the vendor mirrored every snooped IGMP/MLD packet to the control
- * plane as a private RTM_NEWIGMP (0x73) netlink message on RTNLGRP_BRIGMP (34)
- * so /routing/igmp-proxy could see them.  This 6.18 tree has no RTM_NEWIGMP,
- * no MDBA_IGMP_* attributes and no RTNLGRP_BRIGMP (group 34 is
- * RTNLGRP_MCTP_IFADDR here), and the constant block lives in the frozen
- * uapi header, so the notification is not emitted.  br_igmp_notify() keeps
- * the call sites meaningful and is a no-op until the ABI is reproduced
- * alongside the RouterOS control-plane consumers.
+/* RouterOS private RTM_NEWIGMP netlink ABI (vendor 5.6.3; official 7.26beta7).
+ *
+ * The official bridge2.ko mirrors every snooped IGMP/MLD packet to the control
+ * plane as RTM_NEWIGMP (0x73) on multicast group 34 (RTNLGRP_BRIGMP):
+ * br_igmp_notify@0x123a80 broadcasts a br_port_msg{AF_BRIDGE} carrying an
+ * outer MDBA_IGMP(3) nest with PCKT(1) = full Ethernet frame, PORT(2) = port
+ * ifindex and VID(3); br_igmp_add@0x121f68 (registered by br_mdb_init@0x123ca4
+ * as (PF_BRIDGE, 0x73)) parses the flat attributes 1/2/3 and feeds the frame
+ * back through br_multicast_rcv(..., inject=1).  The consumer is
+ * /nova/bin/bridge2 (NETLINK_ADD_MEMBERSHIP of raw group 34 at 0x33194).
+ *
+ * 6.18 facts: RTM 0x73 is unused (between RTM_GETVLAN=114 and
+ * RTM_NEWNEXTHOPBUCKET=116; rtm_msgindex=99 < RTM_NR_MSGTYPES=108) and group
+ * 34 exists but is nominally RTNLGRP_MCTP_IFADDR; CONFIG_MCTP is not set and
+ * the two are demuxed by nlmsg type / nest structure, so the constants live
+ * here instead of the frozen uapi header and no core code is touched.
  */
-static inline void br_igmp_notify(struct net_bridge_port *port,
-				  struct sk_buff *in_skb, u16 vid)
-{
-}
+#define RTM_NEWIGMP		0x73
+#define RTNLGRP_BRIGMP		34
+#define MDBA_IGMP		3	/* outer nest attr; same value as VID */
+#define MDBA_IGMP_PCKT		1
+#define MDBA_IGMP_PORT		2
+#define MDBA_IGMP_VID		3
+#define MDBA_IGMP_MAX		MDBA_IGMP_VID
+
+void br_igmp_notify(struct net_bridge_port *port, struct sk_buff *in_skb,
+		    u16 vid);
+int br_igmp_rtnl_init(void);
+void br_igmp_rtnl_uninit(void);
 
 /* br_multicast.c */
 #ifdef CONFIG_BRIDGE_IGMP_SNOOPING
 int br_multicast_rcv(struct net_bridge_mcast **brmctx,
 		     struct net_bridge_mcast_port **pmctx,
 		     struct net_bridge_vlan *vlan,
-		     struct sk_buff *skb, u16 vid);
+		     struct sk_buff *skb, u16 vid, bool inject);
 struct net_bridge_mdb_entry *
 br_mdb_entry_skb_get(struct net_bridge_mcast *brmctx, struct sk_buff *skb,
 		     u16 vid);
@@ -1473,7 +1489,7 @@ static inline int br_multicast_rcv(struct net_bridge_mcast **brmctx,
 				   struct net_bridge_mcast_port **pmctx,
 				   struct net_bridge_vlan *vlan,
 				   struct sk_buff *skb,
-				   u16 vid)
+				   u16 vid, bool inject)
 {
 	return 0;
 }

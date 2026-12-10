@@ -1,0 +1,76 @@
+# S-1 exemption record - IGMP 0x73 private netlink ABI (bridge2 frozen module)
+# Wave: IGMP 0x73 implementation + QEMU validation (S-7 steps 2+3), 2026-12-10.
+records:
+- id: IGMP-ABI-20261210
+  rule: R-03 / S-1
+  user_order: 'User ruling 2026-12-10 (verbatim): "IGMP 0x73 缺口立项完成实现". Executed per S-7.'
+  reason: |
+    Official RouterOS 7.26beta7 bridge2.ko and /nova/bin/bridge2 use a private
+    RTM_NEWIGMP (0x73) ABI in both directions:
+    - kernel br_igmp_notify@0x123a80 broadcasts on RTNLGRP_BRIGMP (34) a
+      br_port_msg{AF_BRIDGE} whose outer nest MDBA_IGMP(3) holds PCKT(1) =
+      full Ethernet frame (data-ETH_HLEN, len+ETH_HLEN), PORT(2) = port
+      ifindex u32 and VID(3) = u16; GFP_ATOMIC, one message per valid
+      IGMP/MLD packet, only when port && !inject.
+    - kernel br_igmp_add@0x121f68 (registered as (PF_BRIDGE, 0x73) by
+      br_mdb_init@0x123ca4) parses FLAT attrs 1/2/3 (all mandatory, port
+      ifindex low 16 bits via ldrh, parse with NULL policy/extack), rebuilds
+      the skb, disables BH and calls br_multicast_rcv(..., inject=1).
+    - userspace /nova/bin/bridge2 joins raw group 34 via
+      NETLINK_ADD_MEMBERSHIP (0x29564 from 0x33194), parses the nested form
+      (0x32b90) and re-injects flat 0x73 from case 5 (0x35998 -> 0x42468,
+      unique caller 0x36668). VID==0 omits attr 3, which the kernel rejects
+      with -EOPNOTSUPP: an intentional official quirk.
+    Our port previously had a no-op br_igmp_notify, no 0x73 registration and
+    no inject parameter, so official userspace could not receive snooped
+    IGMP/MLD mirrors and injection was rejected. 6.18 facts: RTM 0x73 is
+    unused (msgindex 99 < RTM_NR_MSGTYPES 108) and RTNLGRP group 34 exists
+    (nominal RTNLGRP_MCTP_IFADDR; CONFIG_MCTP=n), so no UAPI/core change is
+    needed (contract section 5.3 option (i)).
+  implementation_surfaces:
+  - 'br_private.h: private RTM_NEWIGMP/MDBA_IGMP*/RTNLGRP_BRIGMP constants; real br_igmp_notify/rtnl prototypes; bool inject on br_multicast_rcv (both declaration and !CONFIG_BRIDGE_IGMP_SNOOPING stub).'
+  - 'br_mdb.c: nlmsg_populate_igmp_fill/rtnl_igmp_nlmsg_size/br_igmp_notify/br_igmp_add; rtnl_msg_handler table + rtnl_register_many/rtnl_unregister_many; BUILD_BUG_ON(msgindex bounds).'
+  - 'br_multicast.c: inject parameter through br_multicast_rcv and the static IPv4/IPv6 receivers; notify condition !inject && p.'
+  - 'br_input.c / br_device.c: pass inject=false at the two RX call sites.'
+  - 'br_netlink.c: br_igmp_rtnl_init/uninit wired into br_netlink_init/fini with rollback chain.'
+  impact: |
+    Frozen module bridge2 delta limited to 6 files (+236/-27). No UAPI header,
+    Makefile, net/core or other module changes; no new compilation unit.
+    Behaviour: one 0x73 broadcast per snooped IGMP/MLD packet on group 34 and
+    a new (PF_BRIDGE, 0x73) doit. The doit disables BH around
+    br_multicast_rcv exactly like the official binary (preempt_count += 0x200
+    at 0x1220d0, __local_bh_enable_ip at 0x1220f8) because 6.18 multicast
+    code takes the plain multicast_lock and assumes a BH-disabled caller.
+    IGMP version defaults/fallback semantics and net/ipv4/igmp.c are not
+    touched. Group 34 is demultiplexed by nlmsg type/structure; CONFIG_MCTP=n.
+  evidence:
+  - 'Contract report: igmp_abi_contract_20261210.md sha256 f611c2fcee110b74b0109ee9a0d30e5cfacd5c583a047c1d518250ba734a3248'
+  - 'Contract evidence: igmp_abi_contract_20261210_work/SHA256SUMS sha256 723327ae56ea3c9c910bb9baab659779f50a81043f3e9da53652d5069a4cc754'
+  - 'REA pseudocode: work/pseudocode/lib__modules__5.6.3__net__bridge__bridge2/functions/{0x123a80,0x121f68,0x123ca4,0x1132a4}.c'
+  - 'REA instructions: igmp_abi_contract_20261210_work/rea_logs/instr_ko_{0x123a80,0x121f68}.json'
+  - 'Patch: igmp_impl_20261210_work/patch/bridge2_rtm_newigmp.patch sha256 c4c89f810e266dbbfec657f9855db5945ee584a90721493df7e2b469db18f36c'
+  - 'Rebuilt module: bridge2.ko sha256 de5f646f7401f1573f0365b90380886883c17f5d1e9c74b765171a1c4b9e53a3 (3297992 B)'
+  - 'Build log: igmp_impl_20261210_work/build/build_bridge2_igmp.log sha256 c3ebe9d1573dbf51b59903351d8d18429104e716ce8291a60b440258b183c83f'
+  - 'QEMU final matrix: igmp_impl_20261210_work/qemu/igmp_matrix_final.log sha256 ff8206358561bd18548510c258cd8d4617e612208b2b72a9ca00a5b3bc7d7c13 (19/19 PASS, 24 raw group-34 captures)'
+  - 'QEMU kprobe evidence: igmp_impl_20261210_work/qemu/igmp_probe_run.log sha256 c056be71a43bd4b7dd1ccfa135aac1202aedab485f3f2a79ea1ac4fccfc4c4a8'
+  validation: |
+    S-5 QEMU (kernel 6.18.60 #149, official 7.26beta7 userspace initrd):
+    - EMIT: IGMP query/v1/v2/v3 report/leave + MLDv1 report each produce
+      exactly one nested 0x73 on group 34 with byte-identical full frame,
+      bridge ifindex, port ifindex and VID; non-IGMP multicast is silent.
+    - INJECT: flat 0x73 with attrs 1/2/3 ACKs 0 and the MDB entry is
+      confirmed both by RTM_GETMDB dump and RTM_NEWMDB group-26 notification;
+      no notification is re-emitted (inject suppression); VID=0 with attr 3
+      accepted; missing attr 3 -> -EOPNOTSUPP; lo port -> -EINVAL; unknown
+      ifindex -> -ENODEV; family 0 -> -EOPNOTSUPP; only low 16 bits of the
+      port attribute are honoured; VLAN-filtering geometry and 6.18
+      multicast-vlan-snooping injection observed and documented.
+    - dmesg clean (no BUG/WARN/Oops/Unknown symbol); guest loaded
+      /ros/bridge2.ko with the rebuilt sha256.
+    Board (step 4, RAM-only) still owns: real ITV multicast, MDB, official
+    /nova/bin/bridge2 inject path (no [ERR] inject igmp / tx nl:), no dmesg
+    WARN, write-sect=0, and rollback-to-baseline check. Q-USER-1 is recorded
+    as DEFERRED-TO-BOARD because the QEMU guest has no RouterOS-managed
+    bridge and synthetic tap ports are not RouterOS interface objects.
+  rollback: 'git apply -R -p1 bridge2_rtm_newigmp.patch in the bridge2 source tree; rebuild/replace bridge2.ko; source returns to the six baseline hashes in the report section 1.'
+  status: IMPLEMENTED-QEMU-PASS (2026-12-10); board B1-B7 pending step 4.

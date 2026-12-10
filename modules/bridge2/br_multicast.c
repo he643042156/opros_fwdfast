@@ -3896,7 +3896,7 @@ static int br_ip4_multicast_mrd_rcv(struct net_bridge_mcast *brmctx,
 static int br_multicast_ipv4_rcv(struct net_bridge_mcast *brmctx,
 				 struct net_bridge_mcast_port *pmctx,
 				 struct sk_buff *skb,
-				 u16 vid)
+				 u16 vid, bool inject)
 {
 	struct net_bridge_port *p = pmctx ? pmctx->port : NULL;
 	const unsigned char *src;
@@ -3954,10 +3954,11 @@ static int br_multicast_ipv4_rcv(struct net_bridge_mcast *brmctx,
 			   BR_MCAST_DIR_RX);
 
 	/* RouterOS bridge2: mirror the snooped IGMP packet to the control
-	 * plane.  TODO(br2): currently a no-op, see br_igmp_notify() in
-	 * br_private.h for the missing private RTM_NEWIGMP ABI.
+	 * plane.  An injected frame (inject=1, br_igmp_add) is not mirrored
+	 * again, matching official 7.26beta7 br_multicast_rcv so the
+	 * userspace mirror/reinject loop terminates after one extra pass.
 	 */
-	if (p)
+	if (!inject && p)
 		br_igmp_notify(p, skb, vid);
 
 	return err;
@@ -3979,7 +3980,7 @@ static void br_ip6_multicast_mrd_rcv(struct net_bridge_mcast *brmctx,
 static int br_multicast_ipv6_rcv(struct net_bridge_mcast *brmctx,
 				 struct net_bridge_mcast_port *pmctx,
 				 struct sk_buff *skb,
-				 u16 vid)
+				 u16 vid, bool inject)
 {
 	struct net_bridge_port *p = pmctx ? pmctx->port : NULL;
 	const unsigned char *src;
@@ -4034,9 +4035,9 @@ static int br_multicast_ipv6_rcv(struct net_bridge_mcast *brmctx,
 			   BR_MCAST_DIR_RX);
 
 	/* RouterOS bridge2: mirror the snooped MLD packet to the control
-	 * plane (no-op, see br_igmp_notify()).
+	 * plane unless this is an injected frame (see the IPv4 path above).
 	 */
-	if (p)
+	if (!inject && p)
 		br_igmp_notify(p, skb, vid);
 
 	return err;
@@ -4046,7 +4047,7 @@ static int br_multicast_ipv6_rcv(struct net_bridge_mcast *brmctx,
 int br_multicast_rcv(struct net_bridge_mcast **brmctx,
 		     struct net_bridge_mcast_port **pmctx,
 		     struct net_bridge_vlan *vlan,
-		     struct sk_buff *skb, u16 vid)
+		     struct sk_buff *skb, u16 vid, bool inject)
 {
 	int ret = 0;
 
@@ -4078,11 +4079,11 @@ int br_multicast_rcv(struct net_bridge_mcast **brmctx,
 
 	switch (skb->protocol) {
 	case htons(ETH_P_IP):
-		ret = br_multicast_ipv4_rcv(*brmctx, *pmctx, skb, vid);
+		ret = br_multicast_ipv4_rcv(*brmctx, *pmctx, skb, vid, inject);
 		break;
 #if IS_ENABLED(CONFIG_IPV6)
 	case htons(ETH_P_IPV6):
-		ret = br_multicast_ipv6_rcv(*brmctx, *pmctx, skb, vid);
+		ret = br_multicast_ipv6_rcv(*brmctx, *pmctx, skb, vid, inject);
 		break;
 #endif
 	}

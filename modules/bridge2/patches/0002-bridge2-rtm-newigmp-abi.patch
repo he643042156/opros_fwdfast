@@ -1,0 +1,409 @@
+diff --git a/br_device.c b/br_device.c
+index 148fcd7..9f0bea8 100644
+--- a/br_device.c
++++ b/br_device.c
+@@ -102,7 +102,8 @@ netdev_tx_t br_dev_xmit(struct sk_buff *skb, struct net_device *dev)
+ 				 BR_NOHORIZON, BR_NOSWITCH);
+ 			goto out;
+ 		}
+-		if (br_multicast_rcv(&brmctx, &pmctx_null, vlan, skb, vid)) {
++		if (br_multicast_rcv(&brmctx, &pmctx_null, vlan, skb, vid,
++				     false)) {
+ 			kfree_skb(skb);
+ 			goto out;
+ 		}
+diff --git a/br_input.c b/br_input.c
+index ffadf34..e9a6156 100644
+--- a/br_input.c
++++ b/br_input.c
+@@ -190,7 +190,8 @@ int br_handle_frame_finish(struct net *net, struct sock *sk, struct sk_buff *skb
+ 			local_rcv = true;
+ 		} else {
+ 			pkt_type = BR_PKT_MULTICAST;
+-			if (br_multicast_rcv(&brmctx, &pmctx, vlan, skb, vid))
++			if (br_multicast_rcv(&brmctx, &pmctx, vlan, skb, vid,
++					     false))
+ 				goto drop;
+ 		}
+ 	}
+diff --git a/br_mdb.c b/br_mdb.c
+index a80ec51..063b8bb 100644
+--- a/br_mdb.c
++++ b/br_mdb.c
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: GPL-2.0
++#include <linux/bottom_half.h>
+ #include <linux/err.h>
+ #include <linux/igmp.h>
+ #include <linux/kernel.h>
+@@ -8,6 +9,7 @@
+ #include <linux/if_ether.h>
+ #include <net/ip.h>
+ #include <net/netlink.h>
++#include <net/rtnetlink.h>
+ #include <net/switchdev.h>
+ #if IS_ENABLED(CONFIG_IPV6)
+ #include <net/ipv6.h>
+@@ -1722,3 +1724,184 @@ unlock:
+ 	spin_unlock_bh(&br->multicast_lock);
+ 	return err;
+ }
++
++/* RouterOS private RTM_NEWIGMP (0x73) IGMP/MLD mirror ABI.
++ *
++ * Emit side: br_igmp_notify() broadcasts one RTM_NEWIGMP per snooped
++ * IGMP/MLD frame on multicast group 34 (RTNLGRP_BRIGMP) with an outer
++ * MDBA_IGMP(3) nest holding PCKT(1)/PORT(2)/VID(3).  Restored from official
++ * 7.26beta7 br_igmp_notify@0x123a80; vendor GPL source gpl/bridge2/br_mdb.c
++ * has the same layout.
++ *
++ * Inject side: br_igmp_add() is registered as (PF_BRIDGE, 0x73) and parses
++ * the flat attribute layout produced by /nova/bin/bridge2 (FUN_00042468).
++ * All three attributes are mandatory; a missing VID is rejected with
++ * -EOPNOTSUPP exactly like the official kernel (the official userspace omits
++ * attr 3 for vid == 0, so untagged injections fail by design).
++ */
++static int nlmsg_populate_igmp_fill(struct net_device *dev,
++				    struct sk_buff *skb, int ifindex,
++				    struct sk_buff *in_skb, u16 vid)
++{
++	struct br_port_msg *bpm;
++	struct nlmsghdr *nlh;
++	struct nlattr *nest;
++
++	nlh = nlmsg_put(skb, 0, 0, RTM_NEWIGMP, sizeof(*bpm), 0);
++	if (!nlh)
++		return -EMSGSIZE;
++
++	bpm = nlmsg_data(nlh);
++	memset(bpm, 0, sizeof(*bpm));
++	bpm->family = AF_BRIDGE;
++	bpm->ifindex = dev->ifindex;
++
++	nest = nla_nest_start_noflag(skb, MDBA_IGMP);
++	if (!nest)
++		goto cancel;
++
++	if (nla_put(skb, MDBA_IGMP_PCKT, in_skb->len + ETH_HLEN,
++		    in_skb->data - ETH_HLEN))
++		goto end;
++
++	if (nla_put_u32(skb, MDBA_IGMP_PORT, ifindex))
++		goto end;
++
++	if (nla_put_u16(skb, MDBA_IGMP_VID, vid))
++		goto end;
++
++	nla_nest_end(skb, nest);
++	nlmsg_end(skb, nlh);
++	return 0;
++
++end:
++	nla_nest_end(skb, nest);
++cancel:
++	nlmsg_cancel(skb, nlh);
++	return -EMSGSIZE;
++}
++
++static inline size_t rtnl_igmp_nlmsg_size(unsigned int pckt_len)
++{
++	return NLMSG_ALIGN(sizeof(struct br_port_msg))
++		+ nla_total_size(pckt_len)
++		+ nla_total_size(sizeof(u32))
++		+ nla_total_size(sizeof(u16));
++}
++
++void br_igmp_notify(struct net_bridge_port *port, struct sk_buff *in_skb,
++		    u16 vid)
++{
++	struct net *net = dev_net(port->br->dev);
++	struct sk_buff *skb;
++	int err = -ENOBUFS;
++	int ifindex;
++
++	ifindex = port->dev->ifindex;
++	skb = nlmsg_new(rtnl_igmp_nlmsg_size(in_skb->len + ETH_HLEN),
++			GFP_ATOMIC);
++	if (!skb)
++		goto errout;
++
++	err = nlmsg_populate_igmp_fill(port->br->dev, skb, ifindex, in_skb,
++				       vid);
++	if (err < 0) {
++		kfree_skb(skb);
++		goto errout;
++	}
++
++	rtnl_notify(skb, net, 0, RTNLGRP_BRIGMP, NULL, GFP_ATOMIC);
++	return;
++
++errout:
++	rtnl_set_sk_err(net, RTNLGRP_BRIGMP, err);
++}
++
++static int br_igmp_add(struct sk_buff *skb, struct nlmsghdr *nlh,
++		       struct netlink_ext_ack *extack)
++{
++	struct net *net = sock_net(skb->sk);
++	struct net_bridge_mcast *brmctx;
++	struct net_bridge_mcast_port *pmctx;
++	struct net_bridge_port *p;
++	struct net_device *dev;
++	struct nlattr *tb[MDBA_IGMP_MAX + 1];
++	unsigned int pckt_len;
++	u16 vid, lidx;
++	int err;
++
++	/* Official 7.26beta7 passes no policy and no extack (__nla_parse at
++	 * 0x121fb8: maxtype 3, policy NULL, extack NULL).
++	 */
++	err = nlmsg_parse_deprecated(nlh, sizeof(struct br_port_msg), tb,
++				     MDBA_IGMP_MAX, NULL, NULL);
++	if (err < 0)
++		return err;
++
++	if (!tb[MDBA_IGMP_PCKT] || !tb[MDBA_IGMP_PORT] ||
++	    !tb[MDBA_IGMP_VID]) {
++		pr_info("PF_BRIDGE: br_igmp_add() missing params\n");
++		return -EOPNOTSUPP;
++	}
++
++	vid = nla_get_u16(tb[MDBA_IGMP_VID]);
++	/* The official binary loads the port ifindex with a 16-bit load
++	 * (ldrh at 0x122010); only the low 16 bits are honoured.
++	 */
++	lidx = nla_get_u16(tb[MDBA_IGMP_PORT]);
++
++	dev = __dev_get_by_index(net, lidx);
++	if (!dev) {
++		pr_info("PF_BRIDGE: br_igmp_add() with unknown port\n");
++		return -ENODEV;
++	}
++
++	if (!netif_is_bridge_port(dev)) {
++		pr_info("PF_BRIDGE: br_igmp_add() not a bridge port\n");
++		return -EINVAL;
++	}
++
++	pckt_len = nla_len(tb[MDBA_IGMP_PCKT]);
++	skb = alloc_skb(pckt_len, GFP_ATOMIC);
++	if (!skb)
++		return -ENOMEM;
++
++	memcpy(skb_put(skb, pckt_len), nla_data(tb[MDBA_IGMP_PCKT]),
++	       pckt_len);
++	skb->protocol = eth_type_trans(skb, dev);
++	skb_reset_network_header(skb);
++
++	p = br_port_get_rcu(skb->dev);
++	brmctx = &p->br->multicast_ctx;
++	pmctx = &p->multicast_ctx;
++	/* The official bridge2.ko disables BH around the receive path
++	 * (preempt_count += SOFTIRQ_DISABLE_OFFSET at 0x1220d0,
++	 * __local_bh_enable_ip at 0x1220f8); br_multicast_rcv() takes the
++	 * plain multicast_lock spinlock and assumes a BH-disabled caller.
++	 */
++	local_bh_disable();
++	err = br_multicast_rcv(&brmctx, &pmctx, NULL, skb, vid, true);
++	local_bh_enable();
++	kfree_skb(skb);
++
++	return err;
++}
++
++static const struct rtnl_msg_handler br_igmp_rtnl_msg_handlers[] = {
++	{THIS_MODULE, PF_BRIDGE, RTM_NEWIGMP, br_igmp_add, NULL, 0},
++};
++
++int br_igmp_rtnl_init(void)
++{
++	/* RTM_NEWIGMP must fit the 6.18 PF_BRIDGE handler table
++	 * (rtm_msgindex() BUG_ON in net/core/rtnetlink.c).
++	 */
++	BUILD_BUG_ON(RTM_NEWIGMP - RTM_BASE >= RTM_NR_MSGTYPES);
++
++	return rtnl_register_many(br_igmp_rtnl_msg_handlers);
++}
++
++void br_igmp_rtnl_uninit(void)
++{
++	rtnl_unregister_many(br_igmp_rtnl_msg_handlers);
++}
+diff --git a/br_multicast.c b/br_multicast.c
+index 7286fd8..835c840 100644
+--- a/br_multicast.c
++++ b/br_multicast.c
+@@ -3896,7 +3896,7 @@ static int br_ip4_multicast_mrd_rcv(struct net_bridge_mcast *brmctx,
+ static int br_multicast_ipv4_rcv(struct net_bridge_mcast *brmctx,
+ 				 struct net_bridge_mcast_port *pmctx,
+ 				 struct sk_buff *skb,
+-				 u16 vid)
++				 u16 vid, bool inject)
+ {
+ 	struct net_bridge_port *p = pmctx ? pmctx->port : NULL;
+ 	const unsigned char *src;
+@@ -3954,10 +3954,11 @@ static int br_multicast_ipv4_rcv(struct net_bridge_mcast *brmctx,
+ 			   BR_MCAST_DIR_RX);
+ 
+ 	/* RouterOS bridge2: mirror the snooped IGMP packet to the control
+-	 * plane.  TODO(br2): currently a no-op, see br_igmp_notify() in
+-	 * br_private.h for the missing private RTM_NEWIGMP ABI.
++	 * plane.  An injected frame (inject=1, br_igmp_add) is not mirrored
++	 * again, matching official 7.26beta7 br_multicast_rcv so the
++	 * userspace mirror/reinject loop terminates after one extra pass.
+ 	 */
+-	if (p)
++	if (!inject && p)
+ 		br_igmp_notify(p, skb, vid);
+ 
+ 	return err;
+@@ -3979,7 +3980,7 @@ static void br_ip6_multicast_mrd_rcv(struct net_bridge_mcast *brmctx,
+ static int br_multicast_ipv6_rcv(struct net_bridge_mcast *brmctx,
+ 				 struct net_bridge_mcast_port *pmctx,
+ 				 struct sk_buff *skb,
+-				 u16 vid)
++				 u16 vid, bool inject)
+ {
+ 	struct net_bridge_port *p = pmctx ? pmctx->port : NULL;
+ 	const unsigned char *src;
+@@ -4034,9 +4035,9 @@ static int br_multicast_ipv6_rcv(struct net_bridge_mcast *brmctx,
+ 			   BR_MCAST_DIR_RX);
+ 
+ 	/* RouterOS bridge2: mirror the snooped MLD packet to the control
+-	 * plane (no-op, see br_igmp_notify()).
++	 * plane unless this is an injected frame (see the IPv4 path above).
+ 	 */
+-	if (p)
++	if (!inject && p)
+ 		br_igmp_notify(p, skb, vid);
+ 
+ 	return err;
+@@ -4046,7 +4047,7 @@ static int br_multicast_ipv6_rcv(struct net_bridge_mcast *brmctx,
+ int br_multicast_rcv(struct net_bridge_mcast **brmctx,
+ 		     struct net_bridge_mcast_port **pmctx,
+ 		     struct net_bridge_vlan *vlan,
+-		     struct sk_buff *skb, u16 vid)
++		     struct sk_buff *skb, u16 vid, bool inject)
+ {
+ 	int ret = 0;
+ 
+@@ -4078,11 +4079,11 @@ int br_multicast_rcv(struct net_bridge_mcast **brmctx,
+ 
+ 	switch (skb->protocol) {
+ 	case htons(ETH_P_IP):
+-		ret = br_multicast_ipv4_rcv(*brmctx, *pmctx, skb, vid);
++		ret = br_multicast_ipv4_rcv(*brmctx, *pmctx, skb, vid, inject);
+ 		break;
+ #if IS_ENABLED(CONFIG_IPV6)
+ 	case htons(ETH_P_IPV6):
+-		ret = br_multicast_ipv6_rcv(*brmctx, *pmctx, skb, vid);
++		ret = br_multicast_ipv6_rcv(*brmctx, *pmctx, skb, vid, inject);
+ 		break;
+ #endif
+ 	}
+diff --git a/br_netlink.c b/br_netlink.c
+index c7c8c7a..487b7c6 100644
+--- a/br_netlink.c
++++ b/br_netlink.c
+@@ -1934,10 +1934,14 @@ int __init br_netlink_init(void)
+ 	if (err)
+ 		goto out;
+ 
+-	err = rtnl_af_register(&br_af_ops);
++	err = br_igmp_rtnl_init();
+ 	if (err)
+ 		goto out_vlan;
+ 
++	err = rtnl_af_register(&br_af_ops);
++	if (err)
++		goto out_igmp;
++
+ 	err = rtnl_link_register(&br_link_ops);
+ 	if (err)
+ 		goto out_af;
+@@ -1946,6 +1950,8 @@ int __init br_netlink_init(void)
+ 
+ out_af:
+ 	rtnl_af_unregister(&br_af_ops);
++out_igmp:
++	br_igmp_rtnl_uninit();
+ out_vlan:
+ 	br_vlan_rtnl_uninit();
+ out:
+@@ -1954,6 +1960,7 @@ out:
+ 
+ void br_netlink_fini(void)
+ {
++	br_igmp_rtnl_uninit();
+ 	br_vlan_rtnl_uninit();
+ 	rtnl_af_unregister(&br_af_ops);
+ 	rtnl_link_unregister(&br_link_ops);
+diff --git a/br_private.h b/br_private.h
+index b3d469a..b8630ff 100644
+--- a/br_private.h
++++ b/br_private.h
+@@ -1043,26 +1043,42 @@ int br_ioctl_stub(struct net *net, unsigned int cmd, void __user *uarg);
+ /* br_multicast.c (RouterOS additions) */
+ void br_multicast_offload(struct net_bridge_port *port, bool offload);
+ 
+-/* TODO(br2): the vendor mirrored every snooped IGMP/MLD packet to the control
+- * plane as a private RTM_NEWIGMP (0x73) netlink message on RTNLGRP_BRIGMP (34)
+- * so /routing/igmp-proxy could see them.  This 6.18 tree has no RTM_NEWIGMP,
+- * no MDBA_IGMP_* attributes and no RTNLGRP_BRIGMP (group 34 is
+- * RTNLGRP_MCTP_IFADDR here), and the constant block lives in the frozen
+- * uapi header, so the notification is not emitted.  br_igmp_notify() keeps
+- * the call sites meaningful and is a no-op until the ABI is reproduced
+- * alongside the RouterOS control-plane consumers.
++/* RouterOS private RTM_NEWIGMP netlink ABI (vendor 5.6.3; official 7.26beta7).
++ *
++ * The official bridge2.ko mirrors every snooped IGMP/MLD packet to the control
++ * plane as RTM_NEWIGMP (0x73) on multicast group 34 (RTNLGRP_BRIGMP):
++ * br_igmp_notify@0x123a80 broadcasts a br_port_msg{AF_BRIDGE} carrying an
++ * outer MDBA_IGMP(3) nest with PCKT(1) = full Ethernet frame, PORT(2) = port
++ * ifindex and VID(3); br_igmp_add@0x121f68 (registered by br_mdb_init@0x123ca4
++ * as (PF_BRIDGE, 0x73)) parses the flat attributes 1/2/3 and feeds the frame
++ * back through br_multicast_rcv(..., inject=1).  The consumer is
++ * /nova/bin/bridge2 (NETLINK_ADD_MEMBERSHIP of raw group 34 at 0x33194).
++ *
++ * 6.18 facts: RTM 0x73 is unused (between RTM_GETVLAN=114 and
++ * RTM_NEWNEXTHOPBUCKET=116; rtm_msgindex=99 < RTM_NR_MSGTYPES=108) and group
++ * 34 exists but is nominally RTNLGRP_MCTP_IFADDR; CONFIG_MCTP is not set and
++ * the two are demuxed by nlmsg type / nest structure, so the constants live
++ * here instead of the frozen uapi header and no core code is touched.
+  */
+-static inline void br_igmp_notify(struct net_bridge_port *port,
+-				  struct sk_buff *in_skb, u16 vid)
+-{
+-}
++#define RTM_NEWIGMP		0x73
++#define RTNLGRP_BRIGMP		34
++#define MDBA_IGMP		3	/* outer nest attr; same value as VID */
++#define MDBA_IGMP_PCKT		1
++#define MDBA_IGMP_PORT		2
++#define MDBA_IGMP_VID		3
++#define MDBA_IGMP_MAX		MDBA_IGMP_VID
++
++void br_igmp_notify(struct net_bridge_port *port, struct sk_buff *in_skb,
++		    u16 vid);
++int br_igmp_rtnl_init(void);
++void br_igmp_rtnl_uninit(void);
+ 
+ /* br_multicast.c */
+ #ifdef CONFIG_BRIDGE_IGMP_SNOOPING
+ int br_multicast_rcv(struct net_bridge_mcast **brmctx,
+ 		     struct net_bridge_mcast_port **pmctx,
+ 		     struct net_bridge_vlan *vlan,
+-		     struct sk_buff *skb, u16 vid);
++		     struct sk_buff *skb, u16 vid, bool inject);
+ struct net_bridge_mdb_entry *
+ br_mdb_entry_skb_get(struct net_bridge_mcast *brmctx, struct sk_buff *skb,
+ 		     u16 vid);
+@@ -1473,7 +1489,7 @@ static inline int br_multicast_rcv(struct net_bridge_mcast **brmctx,
+ 				   struct net_bridge_mcast_port **pmctx,
+ 				   struct net_bridge_vlan *vlan,
+ 				   struct sk_buff *skb,
+-				   u16 vid)
++				   u16 vid, bool inject)
+ {
+ 	return 0;
+ }

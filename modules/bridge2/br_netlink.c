@@ -1934,9 +1934,13 @@ int __init br_netlink_init(void)
 	if (err)
 		goto out;
 
-	err = rtnl_af_register(&br_af_ops);
+	err = br_igmp_rtnl_init();
 	if (err)
 		goto out_vlan;
+
+	err = rtnl_af_register(&br_af_ops);
+	if (err)
+		goto out_igmp;
 
 	err = rtnl_link_register(&br_link_ops);
 	if (err)
@@ -1946,6 +1950,8 @@ int __init br_netlink_init(void)
 
 out_af:
 	rtnl_af_unregister(&br_af_ops);
+out_igmp:
+	br_igmp_rtnl_uninit();
 out_vlan:
 	br_vlan_rtnl_uninit();
 out:
@@ -1954,6 +1960,7 @@ out:
 
 void br_netlink_fini(void)
 {
+	br_igmp_rtnl_uninit();
 	br_vlan_rtnl_uninit();
 	rtnl_af_unregister(&br_af_ops);
 	rtnl_link_unregister(&br_link_ops);
