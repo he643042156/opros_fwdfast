@@ -516,8 +516,17 @@ static int packet_hook_rx(struct sk_buff *skb, struct net_device *dev,
 {
 	/* ETH_P_ALL observer: the fast path itself is driven by drivers or
 	 * by netif_receive_try_fp (when the kernel provides a call site).
-	 * Vendor 0x101488 also runs the NETLINK 27 userspace packet tap. */
+	 * Vendor 0x101488 also runs the NETLINK 27 userspace packet tap.
+	 *
+	 * deliver_skb() hands this packet_type handler its own reference
+	 * (refcount_inc before the call), so it must be consumed here.
+	 * Vendor 0x101488 balances it with refcount_dec(&skb->users) after
+	 * custom_packet_hook_rx(); our copy-only tap takes no extra
+	 * reference, so consume_skb() drops exactly the delivered one.
+	 * Do not drop a reference in custom_packet_hook_rx(): that caller
+	 * (bridge2) owns and frees its own reference. */
 	fp_packet_hook_udp_tap(skb);
+	consume_skb(skb);
 	return 0;
 }
 

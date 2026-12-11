@@ -38,12 +38,25 @@
  * base is therefore 0x800-aligned, masking with ~0x7ff is the identity on
  * an exact base, and an interior offset below 0x800 (the driver tag plus
  * the L2/L3 header pulls) rounds back to the base.
+ *
+ * The vendor grow path (update_max_len 0x107d00) is reproduced: when a
+ * request raises the global class, every other registered netdev is
+ * closed, the new class is installed, each online CPU purges and replays
+ * its bin, and the closed devices are opened again.  The vendor order is
+ * close -> set class -> per-CPU rebuild -> open; the device being
+ * requested is never bounced.  dev_close()/dev_open() require RTNL, and
+ * every request site in this tree (ndo_open/ndo_stop/ndo_change_l2mtu and
+ * traffic_gen's SET_PORT ioctl) holds it.
  */
 #include <linux/module.h>
 #include <linux/slab.h>
 #include <linux/skbuff.h>
 #include <linux/netdevice.h>
+#include <linux/workqueue.h>
+#include <linux/irqflags.h>
+#include <linux/sched.h>
 #include <linux/string.h>
+#include <net/net_namespace.h>
 #include "packet_hook.h"
 
 /* Maximum frame the bin will allocate (jumbo frame plus headroom). */
@@ -64,10 +77,11 @@
  * Free-path rounding granule.  The vendor's mask is ksize - 1 and the
  * arithmetic below is only valid for pointers inside an allocation that is
  * aligned to the granule.  Keep the mask fixed at the smallest allowed
- * class: the reconstruction does not close interfaces and drain the bins
- * when max_len grows (the vendor does), so buffers from several size
- * classes can be live at once and only the smallest granule is correct for
- * all of them.
+ * class: even though the grow path now bounces the registered netdevs,
+ * the port's ABI also carries name-only requests (traffic_gen) that have
+ * no net_device to bounce, and in-flight buffers of an older class can
+ * survive the transition, so only the smallest granule is correct for all
+ * of them.
  */
 #define SKB_BIN_GRANULE		0x800UL
 #define SKB_BIN_MASK		(SKB_BIN_GRANULE - 1)
@@ -93,10 +107,13 @@
  * a release never lowers the global class.
  *
  * This port's public ABI (fwdfast.h) passes interface names, and its
- * skb_bin has no per-CPU pool (every caller allocates from the current
- * global class), so the table is keyed by a copied name and the close/open
- * bounce is not reproduced.  The observable request/release/grow semantics
- * are kept:
+ * skb_bin has no allocation pool (every caller allocates from the current
+ * global class), so the table is keyed by a copied name.  Growth still
+ * reproduces the vendor close/rebuild/open order: a registered name is
+ * resolved back to its net_device with dev_get_by_name() and bounced.
+ * Name-only requests (traffic_gen) have no net_device and are skipped
+ * with the same tolerance as an unknown release.  The observable
+ * request/release/grow semantics are kept:
  *
  *   request(name, len): register or refresh len; grow the class if the
  *                       maximum of all registered lengths needs it
@@ -107,6 +124,11 @@
  *     of trapping: this tree's en7581 MTU-change paths legitimately ask
  *     again with a new size
  *   - releasing an unknown name warns and returns
+ *   - a name-only registration (traffic_gen) has no net_device, so the
+ *     grow path skips its close/open bounce
+ *   - a request that arrives re-entrantly while a bounce is running is
+ *     handled tolerantly (an equal-size request returns silently like the
+ *     vendor; a different size is logged and recorded, not BUG_ON)
  */
 #define SKB_BIN_IFACES		32
 #define SKB_BIN_NAME_LEN	IFNAMSIZ
@@ -134,6 +156,18 @@ static unsigned int skb_bin_req_max_locked(void)
 }
 
 static unsigned int skb_bin_max_len = SKB_BIN_MIN_LEN;
+
+/*
+ * Vendor resize guard (DAT_0011c7b8) and the per-CPU update work items
+ * queued by update_max_len 0x107d00.  skb_bin_resize_owner lets the
+ * recursive ndo_stop()/ndo_open() calls made by dev_close()/dev_open()
+ * during a bounce take the vendor resize path without re-taking
+ * skb_bin_lock (the vendor keys that path off its plain counter; this
+ * port serializes with a mutex, so it also records the owner).
+ */
+static int skb_bin_resize;
+static struct task_struct *skb_bin_resize_owner;
+static DEFINE_PER_CPU(struct work_struct, skb_bin_max_len_work);
 
 /*
  * Vendor layout (528 bytes): 32 x {dev, len}, max_len at +0x200 and the
@@ -167,6 +201,112 @@ void skb_bin_free_buffer(void *addr)
 }
 EXPORT_SYMBOL_GPL(skb_bin_free_buffer);
 
+/*
+ * skb_bin_purge_pcpu - vendor skb_bin_purge_cpu 0x1081f0 for this port's
+ * bin layout: drop the per-CPU recycle list.  The port allocates plain
+ * kmalloc buffers, so the list is only populated by ABI consumers such as
+ * alder_eth; it is still emptied so a class change never leaves buffers
+ * of the old class behind.
+ */
+static void skb_bin_purge_pcpu(void)
+{
+	struct skb_bin_pcpu *bin = this_cpu_ptr(&per_cpu_skb_bin);
+	u32 i, count = READ_ONCE(bin->count);
+
+	for (i = 0; i < count && i < ARRAY_SIZE(bin->free); i++)
+		kfree((void *)(unsigned long)READ_ONCE(bin->free[i]));
+	WRITE_ONCE(bin->count, 0);
+}
+
+/*
+ * skb_bin_update_max_len_cpu - vendor skb_bin_update_max_len_cpu 0x1082a0:
+ * purge the CPU bin, then adopt the new global class (+0x2034).
+ */
+static void skb_bin_update_max_len_cpu(struct work_struct *work)
+{
+	unsigned long flags;
+
+	local_irq_save(flags);
+	skb_bin_purge_pcpu();
+	WRITE_ONCE(this_cpu_ptr(&per_cpu_skb_bin)->max_len,
+		   READ_ONCE(skb_bin_state.max_len));
+	local_irq_restore(flags);
+}
+
+/* True when the current task is the one running a class change. */
+static bool skb_bin_resize_reentrant(void)
+{
+	return READ_ONCE(skb_bin_resize) &&
+	       READ_ONCE(skb_bin_resize_owner) == current;
+}
+
+/*
+ * skb_bin_grow_locked - vendor skb_bin_update_max_len 0x107d00 growth
+ * path, in the vendor order:
+ *
+ *   1. raise the resize guard and print the new class
+ *   2. close every *other* registered netdev (dev_close)
+ *   3. install the new class (the fixed 0x7ff mask is kept, see above)
+ *   4. queue + flush skb_bin_update_max_len_cpu on every online CPU
+ *      (purge the per-CPU bin, adopt the new class)
+ *   5. open the devices closed in step 2 (dev_open)
+ *   6. drop the resize guard
+ *
+ * Skipped devices: the requester itself (vendor param_1) and names with
+ * no net_device (traffic_gen).  dev_close()/dev_open() require RTNL; every
+ * request site in this tree holds it.  The caller holds skb_bin_lock.
+ */
+static void skb_bin_grow_locked(const char *requester, unsigned int want)
+{
+	struct net_device *closed[SKB_BIN_IFACES];
+	unsigned int new_len = round_up(want, 64);
+	int i, cpu, nclosed = 0;
+
+	WRITE_ONCE(skb_bin_resize_owner, current);
+	WRITE_ONCE(skb_bin_resize, 1);
+
+	pr_info("skb_bin: max frame length %u\n", new_len);
+
+	/* vendor: close the other registered devices first */
+	for (i = 0; i < SKB_BIN_IFACES; i++) {
+		struct net_device *dev;
+
+		if (!skb_bin_reqs[i].name[0] ||
+		    !strcmp(skb_bin_reqs[i].name, requester))
+			continue;
+		dev = dev_get_by_name(&init_net, skb_bin_reqs[i].name);
+		if (!dev)
+			continue;
+		pr_info("skb_bin_update_max_len: close %s\n", dev->name);
+		dev_close(dev);
+		closed[nclosed++] = dev;
+	}
+
+	skb_bin_max_len = new_len;
+	skb_bin_state.max_len = new_len - 0x180;
+
+	/* vendor: purge and rebuild every online CPU's bin */
+	for_each_online_cpu(cpu) {
+		struct work_struct *work =
+			per_cpu_ptr(&skb_bin_max_len_work, cpu);
+
+		INIT_WORK(work, skb_bin_update_max_len_cpu);
+		queue_work_on(cpu, system_wq, work);
+	}
+	for_each_online_cpu(cpu)
+		flush_work(per_cpu_ptr(&skb_bin_max_len_work, cpu));
+
+	/* vendor: reopen what was closed once the bins are consistent */
+	for (i = 0; i < nclosed; i++) {
+		pr_info("skb_bin_update_max_len: open %s\n", closed[i]->name);
+		dev_open(closed[i], NULL);
+		dev_put(closed[i]);
+	}
+
+	WRITE_ONCE(skb_bin_resize, 0);
+	WRITE_ONCE(skb_bin_resize_owner, NULL);
+}
+
 void skb_bin_request(const char *ifname, int len)
 {
 	unsigned int want, max;
@@ -177,6 +317,33 @@ void skb_bin_request(const char *ifname, int len)
 		len = 0;
 	if (len > (int)SKB_BIN_MAX_REQ_LEN)
 		len = SKB_BIN_MAX_REQ_LEN;
+
+	if (skb_bin_resize_reentrant()) {
+		/*
+		 * Recursive call from ndo_stop()/ndo_open() inside a bounce.
+		 * The vendor returns silently for an equal-size request while
+		 * a resize is in progress and BUGs otherwise; keep the
+		 * tolerant equivalent.  The registry is safe to touch: every
+		 * request site holds RTNL, so the resize owner is the only
+		 * task inside this function.
+		 */
+		for (i = 0; i < SKB_BIN_IFACES; i++) {
+			if (skb_bin_reqs[i].name[0] &&
+			    !strcmp(skb_bin_reqs[i].name, ifname))
+				break;
+		}
+		if (i < SKB_BIN_IFACES) {
+			if (skb_bin_reqs[i].len == (u32)len)
+				return;
+			pr_info("skb_bin_request: %s %u->%u during resize\n",
+				ifname, skb_bin_reqs[i].len, len);
+			skb_bin_reqs[i].len = len;
+			return;
+		}
+		pr_info("skb_bin_request: %s ignored during resize\n",
+			ifname);
+		return;
+	}
 
 	mutex_lock(&skb_bin_lock);
 
@@ -212,11 +379,8 @@ void skb_bin_request(const char *ifname, int len)
 		max = (unsigned int)len;
 
 	want = max + 0x180;
-	if (want > skb_bin_max_len) {
-		skb_bin_max_len = round_up(want, 64);
-		skb_bin_state.max_len = skb_bin_max_len - 0x180;
-		pr_info("skb_bin: max frame length %u\n", skb_bin_max_len);
-	}
+	if (want > skb_bin_max_len)
+		skb_bin_grow_locked(ifname, want);
 
 	mutex_unlock(&skb_bin_lock);
 }
@@ -233,6 +397,14 @@ EXPORT_SYMBOL_GPL(skb_bin_request);
 void skb_bin_release(const char *ifname)
 {
 	int i;
+
+	/*
+	 * Vendor: a resize in progress ignores releases.  The slot must
+	 * survive the close/open bounce so the requester's own ndo_stop()
+	 * does not unregister the device that is being put back.
+	 */
+	if (skb_bin_resize_reentrant())
+		return;
 
 	mutex_lock(&skb_bin_lock);
 	for (i = 0; i < SKB_BIN_IFACES; i++) {
@@ -264,6 +436,8 @@ int skb_bin_init(void)
 	BUILD_BUG_ON(SKB_BIN_GRANULE & SKB_BIN_MASK);
 
 	memset(skb_bin_reqs, 0, sizeof(skb_bin_reqs));
+	WRITE_ONCE(skb_bin_resize, 0);
+	WRITE_ONCE(skb_bin_resize_owner, NULL);
 	skb_bin_max_len = SKB_BIN_MIN_LEN;
 	skb_bin_state.max_len = skb_bin_max_len - 0x180;
 	skb_bin_state.mask = SKB_BIN_MASK;
