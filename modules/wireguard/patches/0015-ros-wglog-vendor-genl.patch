@@ -1,0 +1,382 @@
+diff -ruN patch_old/drivers/net/wireguard/device.c patch_new/drivers/net/wireguard/device.c
+--- patch_old/drivers/net/wireguard/device.c	2026-10-30 20:06:41.000000000 +0800
++++ patch_new/drivers/net/wireguard/device.c	2026-12-11 17:32:13.842013454 +0800
+@@ -7,6 +7,7 @@
+ #include "socket.h"
+ #include "timers.h"
+ #include "device.h"
++#include "logger.h"
+ #include "ratelimiter.h"
+ #include "peer.h"
+ #include "messages.h"
+@@ -266,6 +267,7 @@
+ 	mutex_unlock(&wg->device_update_lock);
+ 
+ 	pr_debug("%s: Interface destroyed\n", dev->name);
++	wg_log(WGLOG_LEVEL_DEBUG, dev, NULL, "Interface deleted");
+ 	free_netdev(dev);
+ }
+ 
+@@ -381,6 +383,7 @@
+ 	dev->priv_destructor = wg_destruct;
+ 
+ 	pr_debug("%s: Interface created\n", dev->name);
++	wg_log(WGLOG_LEVEL_DEBUG, dev, NULL, "Interface created");
+ 	return ret;
+ 
+ err_uninit_ratelimiter:
+diff -ruN patch_old/drivers/net/wireguard/logger.c patch_new/drivers/net/wireguard/logger.c
+--- patch_old/drivers/net/wireguard/logger.c	1970-01-01 08:00:00.000000000 +0800
++++ patch_new/drivers/net/wireguard/logger.c	2026-12-11 17:28:44.000000000 +0800
+@@ -0,0 +1,122 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * RouterOS 7.26beta7 private WireGuard logging generic-netlink family.
++ *
++ * Recovered from the MikroTik GPL 7.25.1 source drop (linux-5.6.3.patch
++ * creates drivers/net/wireguard/logger.c; the patched tree is
++ * /home/free/ros-work/linux-5.6.3-mtk) and cross-checked against the official
++ * 7.26beta7 wireguard.ko ("wglog" family, two "wglog" strings: family name
++ * and multicast-group name).
++ *
++ * Official contract:
++ *   genl family  : name "wglog", version 1, maxattr WGLOG_A_MAX (5),
++ *                  hdrsize 0, one multicast group named "wglog"; no ops.
++ *   attributes   : WGLOG_A_MESSAGE (string), WGLOG_A_DEV_IFNAME (string),
++ *                  WGLOG_A_DEV_IFINDEX (s32), WGLOG_A_PEER_PUBLIC_KEY (raw
++ *                  NOISE_PUBLIC_KEY_LEN bytes), WGLOG_A_LEVEL (s32).
++ *   levels       : WGLOG_LEVEL_DEBUG=0, WGLOG_LEVEL_ERROR=1.
++ * RouterOS net (0xdc5d4) resolves the family and joins multicast group 1;
++ * every wg_log() emits one multicast message to that group.
++ *
++ * Upstream wireguard has no such family.  This file is integrated into the
++ * 6.18 wireguard module at the same points the official 5.6.3 module logs
++ * (device/peer/socket/timers).  The official failure-path skb leak after a
++ * failed genlmsg_put() is preserved verbatim.
++ */
++#include "messages.h"
++#include "peer.h"
++
++#include <uapi/linux/wireguard.h>
++#include "wglog_uapi.h"
++
++#include <linux/netdevice.h>
++#include <net/genetlink.h>
++
++static spinlock_t wglog_lock;
++
++static const struct genl_multicast_group wglog_mcgrps[] = {
++	{ .name = WGLOG_GENL_NAME, },
++};
++
++static struct genl_family wglog_genl_family = {
++	.hdrsize	= 0,
++	.name		= WGLOG_GENL_NAME,
++	.version	= WGLOG_GENL_VERSION,
++	.maxattr	= WGLOG_A_MAX,
++	.mcgrps		= wglog_mcgrps,
++	.n_mcgrps	= ARRAY_SIZE(wglog_mcgrps),
++};
++
++void wg_log(int level, const struct net_device *dev,
++	    const struct wg_peer *peer, const char *fmt, ...)
++{
++	struct sk_buff *skb;
++	void *hdr;
++	int ret;
++	char msg[512];
++	va_list args;
++
++	spin_lock_bh(&wglog_lock);
++
++	va_start(args, fmt);
++	vsnprintf(msg, sizeof(msg), fmt, args);
++	va_end(args);
++
++	skb = genlmsg_new(NLMSG_GOODSIZE, GFP_ATOMIC);
++	if (!skb) {
++		pr_info("error: genlmsg_new\n");
++		goto end;
++	}
++
++	hdr = genlmsg_put(skb, 0, 0, &wglog_genl_family, 0, 0);
++	if (!hdr) {
++		pr_info("error: genlmsg_put\n");
++		goto end;
++	}
++
++	ret = nla_put_s32(skb, WGLOG_A_LEVEL, level);
++	if (ret)
++		pr_info("error: nla_put_s32\n");
++
++	ret = nla_put_string(skb, WGLOG_A_MESSAGE, msg);
++	if (ret)
++		pr_info("error: nla_put_string\n");
++
++	if (dev) {
++		ret = nla_put_string(skb, WGLOG_A_DEV_IFNAME, dev->name);
++		if (ret)
++			pr_info("error: nla_put_string\n");
++
++		ret = nla_put_s32(skb, WGLOG_A_DEV_IFINDEX, dev->ifindex);
++		if (ret)
++			pr_info("error: nla_put_s32\n");
++	}
++
++	if (peer) {
++		ret = nla_put(skb, WGLOG_A_PEER_PUBLIC_KEY,
++			      NOISE_PUBLIC_KEY_LEN,
++			      peer->handshake.remote_static);
++		if (ret)
++			pr_info("error: nla_put\n");
++	}
++
++	genlmsg_end(skb, hdr);
++
++	ret = genlmsg_multicast(&wglog_genl_family, skb, 0, 0, GFP_ATOMIC);
++	if (ret)
++		pr_info("error: genlmsg_multicast\n");
++
++end:
++	spin_unlock_bh(&wglog_lock);
++}
++
++int __init wg_logger_init(void)
++{
++	spin_lock_init(&wglog_lock);
++	return genl_register_family(&wglog_genl_family);
++}
++
++void __exit wg_logger_uninit(void)
++{
++	genl_unregister_family(&wglog_genl_family);
++}
+diff -ruN patch_old/drivers/net/wireguard/logger.h patch_new/drivers/net/wireguard/logger.h
+--- patch_old/drivers/net/wireguard/logger.h	1970-01-01 08:00:00.000000000 +0800
++++ patch_new/drivers/net/wireguard/logger.h	2026-12-11 17:30:54.000000000 +0800
+@@ -0,0 +1,20 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/* RouterOS wglog logger declarations (official logger.h + init hooks). */
++#ifndef _WG_LOGGER_H
++#define _WG_LOGGER_H
++
++#include <linux/types.h>
++#include <uapi/linux/wireguard.h>
++#include "wglog_uapi.h"
++
++struct net_device;
++struct wg_peer;
++
++void wg_log(int level, const struct net_device *dev,
++	    const struct wg_peer *peer, const char *fmt, ...)
++	__printf(4, 5);
++
++int wg_logger_init(void);
++void wg_logger_uninit(void);
++
++#endif /* _WG_LOGGER_H */
+diff -ruN patch_old/drivers/net/wireguard/main.c patch_new/drivers/net/wireguard/main.c
+--- patch_old/drivers/net/wireguard/main.c	2026-10-30 20:06:41.000000000 +0800
++++ patch_new/drivers/net/wireguard/main.c	2026-12-11 17:32:13.843013472 +0800
+@@ -4,6 +4,7 @@
+  */
+ 
+ #include "version.h"
++#include "logger.h"
+ #include "device.h"
+ #include "noise.h"
+ #include "queueing.h"
+@@ -31,6 +32,7 @@
+ 	    !wg_ratelimiter_selftest())
+ 		goto err_peer;
+ #endif
++	wg_logger_init();
+ 	wg_noise_init();
+ 
+ 	ret = wg_peer_init();
+@@ -64,6 +66,7 @@
+ {
+ 	wg_genetlink_uninit();
+ 	wg_device_uninit();
++	wg_logger_uninit();
+ 	wg_peer_uninit();
+ 	wg_allowedips_slab_uninit();
+ }
+diff -ruN patch_old/drivers/net/wireguard/Makefile patch_new/drivers/net/wireguard/Makefile
+--- patch_old/drivers/net/wireguard/Makefile	2026-10-30 20:06:41.000000000 +0800
++++ patch_new/drivers/net/wireguard/Makefile	2026-12-11 17:32:13.843013472 +0800
+@@ -14,4 +14,5 @@
+ wireguard-y += ratelimiter.o
+ wireguard-y += cookie.o
+ wireguard-y += netlink.o
++wireguard-y += logger.o
+ obj-$(CONFIG_WIREGUARD) := wireguard.o
+diff -ruN patch_old/drivers/net/wireguard/peer.c patch_new/drivers/net/wireguard/peer.c
+--- patch_old/drivers/net/wireguard/peer.c	2026-10-30 20:06:41.000000000 +0800
++++ patch_new/drivers/net/wireguard/peer.c	2026-12-11 17:32:13.842013454 +0800
+@@ -4,6 +4,7 @@
+  */
+ 
+ #include "peer.h"
++#include "logger.h"
+ #include "device.h"
+ #include "queueing.h"
+ #include "timers.h"
+@@ -61,6 +62,7 @@
+ 	wg_pubkey_hashtable_add(wg->peer_hashtable, peer);
+ 	++wg->num_peers;
+ 	pr_debug("%s: Peer %llu created\n", wg->dev->name, peer->internal_id);
++	wg_log(WGLOG_LEVEL_DEBUG, wg->dev, peer, "Peer created");
+ 	return peer;
+ 
+ err:
+@@ -204,6 +206,7 @@
+ 	pr_debug("%s: Peer %llu (%pISpfsc) destroyed\n",
+ 		 peer->device->dev->name, peer->internal_id,
+ 		 &peer->endpoint.addr);
++	wg_log(WGLOG_LEVEL_DEBUG, peer->device->dev, peer, "Peer destroyed");
+ 
+ 	/* Remove ourself from dynamic runtime lookup structures, now that the
+ 	 * last reference is gone.
+diff -ruN patch_old/drivers/net/wireguard/socket.c patch_new/drivers/net/wireguard/socket.c
+--- patch_old/drivers/net/wireguard/socket.c	2026-12-01 10:33:15.028253928 +0800
++++ patch_new/drivers/net/wireguard/socket.c	2026-12-11 17:32:13.842013454 +0800
+@@ -6,6 +6,7 @@
+ #include "device.h"
+ #include "peer.h"
+ #include "socket.h"
++#include "logger.h"
+ #include "queueing.h"
+ #include "messages.h"
+ 
+@@ -397,6 +398,7 @@
+ 	ret = udp_sock_create(net, &port4, &new4);
+ 	if (ret < 0) {
+ 		pr_err("%s: Could not create IPv4 socket\n", wg->dev->name);
++		wg_log(WGLOG_LEVEL_ERROR, wg->dev, NULL, "Could not create IPv4 socket");
+ 		goto out;
+ 	}
+ 	set_sock_opts(new4);
+@@ -412,6 +414,7 @@
+ 				goto retry;
+ 			pr_err("%s: Could not create IPv6 socket\n",
+ 			       wg->dev->name);
++			wg_log(WGLOG_LEVEL_ERROR, wg->dev, NULL, "Could not create IPv6 socket");
+ 			goto out;
+ 		}
+ 		set_sock_opts(new6);
+diff -ruN patch_old/drivers/net/wireguard/timers.c patch_new/drivers/net/wireguard/timers.c
+--- patch_old/drivers/net/wireguard/timers.c	2026-10-30 20:06:41.000000000 +0800
++++ patch_new/drivers/net/wireguard/timers.c	2026-12-11 17:32:13.843013472 +0800
+@@ -4,6 +4,7 @@
+  */
+ 
+ #include "timers.h"
++#include "logger.h"
+ #include "device.h"
+ #include "peer.h"
+ #include "queueing.h"
+@@ -47,6 +48,9 @@
+ 		pr_debug("%s: Handshake for peer %llu (%pISpfsc) did not complete after %d attempts, giving up\n",
+ 			 peer->device->dev->name, peer->internal_id,
+ 			 &peer->endpoint.addr, (int)MAX_TIMER_HANDSHAKES + 2);
++		wg_log(WGLOG_LEVEL_DEBUG, peer->device->dev, peer,
++			 "Handshake for peer did not complete after %d attempts, giving up",
++			 MAX_TIMER_HANDSHAKES + 2);
+ 
+ 		timer_delete(&peer->timer_send_keepalive);
+ 		/* We drop all packets without a keypair and don't try again,
+@@ -66,6 +70,9 @@
+ 			 peer->device->dev->name, peer->internal_id,
+ 			 &peer->endpoint.addr, (int)REKEY_TIMEOUT,
+ 			 peer->timer_handshake_attempts + 1);
++		wg_log(WGLOG_LEVEL_DEBUG, peer->device->dev, peer,
++			 "Handshake for peer did not complete after %d seconds, retrying (try %d)",
++			 REKEY_TIMEOUT, peer->timer_handshake_attempts + 1);
+ 
+ 		/* We clear the endpoint address src address, in case this is
+ 		 * the cause of trouble.
+@@ -97,6 +104,9 @@
+ 	pr_debug("%s: Retrying handshake with peer %llu (%pISpfsc) because we stopped hearing back after %d seconds\n",
+ 		 peer->device->dev->name, peer->internal_id,
+ 		 &peer->endpoint.addr, (int)(KEEPALIVE_TIMEOUT + REKEY_TIMEOUT));
++	wg_log(WGLOG_LEVEL_DEBUG, peer->device->dev, peer,
++		 "Retrying handshake with peer because we stopped hearing back after %d seconds",
++		 KEEPALIVE_TIMEOUT + REKEY_TIMEOUT);
+ 	/* We clear the endpoint address src address, in case this is the cause
+ 	 * of trouble.
+ 	 */
+@@ -130,6 +140,9 @@
+ 	pr_debug("%s: Zeroing out all keys for peer %llu (%pISpfsc), since we haven't received a new one in %d seconds\n",
+ 		 peer->device->dev->name, peer->internal_id,
+ 		 &peer->endpoint.addr, (int)REJECT_AFTER_TIME * 3);
++	wg_log(WGLOG_LEVEL_DEBUG, peer->device->dev, peer,
++		 "Zeroing out all keys for peer, since we haven't received a new one in %d seconds",
++		 REJECT_AFTER_TIME * 3);
+ 	wg_noise_handshake_clear(&peer->handshake);
+ 	wg_noise_keypairs_clear(&peer->keypairs);
+ 	wg_peer_put(peer);
+diff -ruN patch_old/drivers/net/wireguard/wglog_uapi.h patch_new/drivers/net/wireguard/wglog_uapi.h
+--- patch_old/drivers/net/wireguard/wglog_uapi.h	1970-01-01 08:00:00.000000000 +0800
++++ patch_new/drivers/net/wireguard/wglog_uapi.h	2026-12-11 17:28:30.000000000 +0800
+@@ -0,0 +1,32 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * RouterOS wglog generic-netlink UAPI supplement.
++ *
++ * The official 7.26beta7 wireguard.ko carries the WGLOG block in
++ * include/uapi/linux/wireguard.h (recovered verbatim from the MikroTik GPL
++ * 7.25.1 patch, line 736728..736751).  The out-of-tree build uses the
++ * unmodified 6.18 uapi header, so this header supplies the same definitions
++ * when the uapi header does not provide them.  When the kernel patch that
++ * adds the block to include/uapi/linux/wireguard.h is applied, the guard
++ * makes this header a no-op.
++ */
++#ifndef WGLOG_GENL_NAME
++#define WGLOG_GENL_NAME "wglog"
++#define WGLOG_GENL_VERSION 1
++
++enum wglog_attribute {
++	WGLOG_A_UNSPEC,
++	WGLOG_A_MESSAGE,
++	WGLOG_A_DEV_IFNAME,
++	WGLOG_A_DEV_IFINDEX,
++	WGLOG_A_PEER_PUBLIC_KEY,
++	WGLOG_A_LEVEL,
++	__WGLOG_A_MAX
++};
++#define WGLOG_A_MAX (__WGLOG_A_MAX - 1)
++
++enum wglog_level {
++	WGLOG_LEVEL_DEBUG,
++	WGLOG_LEVEL_ERROR
++};
++#endif /* WGLOG_GENL_NAME */
+diff -ruN patch_old/include/uapi/linux/wireguard.h patch_new/include/uapi/linux/wireguard.h
+--- patch_old/include/uapi/linux/wireguard.h	2026-12-11 17:32:13.843013472 +0800
++++ patch_new/include/uapi/linux/wireguard.h	2026-12-11 17:32:13.843013472 +0800
+@@ -202,4 +202,24 @@
+ };
+ #define WGALLOWEDIP_A_MAX (__WGALLOWEDIP_A_LAST - 1)
+ 
++
++#define WGLOG_GENL_NAME "wglog"
++#define WGLOG_GENL_VERSION 1
++
++enum wglog_attribute {
++	WGLOG_A_UNSPEC,
++	WGLOG_A_MESSAGE,
++	WGLOG_A_DEV_IFNAME,
++	WGLOG_A_DEV_IFINDEX,
++	WGLOG_A_PEER_PUBLIC_KEY,
++	WGLOG_A_LEVEL,
++	__WGLOG_A_MAX
++};
++#define WGLOG_A_MAX (__WGLOG_A_MAX - 1)
++
++enum wglog_level {
++	WGLOG_LEVEL_DEBUG,
++	WGLOG_LEVEL_ERROR
++};
++
+ #endif /* _WG_UAPI_WIREGUARD_H */
