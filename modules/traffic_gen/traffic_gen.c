@@ -124,6 +124,11 @@
 #define TG_IOC_GET_COUNTERS	0xc8087807
 
 #define TG_NAME			"traffic_gen"
+/*
+ * Vendor skb_bin request name: REA 0x103280 rodata string, referenced by
+ * traffic_gen_ioctl 0x1017a0.  The misc device keeps TG_NAME.
+ */
+#define TG_BIN_NAME		"trafficgen"
 #define TG_MAX_PORTS		64
 #define TG_CFG_SIZE		0x3d0
 #define TG_STATS_SIZE		0x3d40
@@ -235,7 +240,16 @@ struct tg_footer {
  */
 /* Set by the per-port config, read by the stages. */
 struct tg_port_cfg {
+	/*
+	 * Vendor traffic_gen_ioctl 0x101430 request prefix (32-bit fields):
+	 *	+0x00	mode (0 removes the slot; nonzero stores it)
+	 *	+0x04	ifindex (ldr w1,[x23,#0x4] @0x1016b0)
+	 *	+0x08	slot, must be < 0x32 (ldr w21,[x23,#0x8] @0x1016c0)
+	 *	+0x10	frame_len (ldr w2,[x23,#0x10] @0x101724)
+	 */
+	__u32	mode;
 	__s32	ifindex;
+	__u32	slot;
 	__u32	frame_len;
 	__u16	ethertype;
 	__u8	smac[ETH_ALEN];
@@ -1419,6 +1433,8 @@ static int tg_port_cfg_from_user(struct tg_port_cfg *cfg,
 {
 	u8 *raw;
 
+	memset(cfg, 0, sizeof(*cfg));
+
 	raw = kzalloc(TG_CFG_SIZE, GFP_KERNEL);
 	if (!raw)
 		return -ENOMEM;
@@ -1427,22 +1443,20 @@ static int tg_port_cfg_from_user(struct tg_port_cfg *cfg,
 		return -EFAULT;
 	}
 
-	/* offsets recovered from the vendor builder chain and ioctl paths */
-	cfg->ifindex		= *(s32 *)(raw + 0x00);
-	cfg->frame_len		= *(u32 *)(raw + 0x04);
-	cfg->ethertype		= *(u16 *)(raw + 0x08);
-	memcpy(cfg->smac, raw + 0x0a, ETH_ALEN);
-	memcpy(cfg->dmac, raw + 0x10, ETH_ALEN);
-	cfg->saddr		= *(u32 *)(raw + 0x16);
-	cfg->daddr		= *(u32 *)(raw + 0x1a);
-	cfg->tos		= raw[0x1e];
-	cfg->ttl		= raw[0x1f];
-	cfg->protocol		= raw[0x20];
-	cfg->ipv6		= raw[0x21];
-	cfg->sport		= *(u16 *)(raw + 0x22);
-	cfg->dport		= *(u16 *)(raw + 0x24);
-	cfg->fill_pattern	= *(u32 *)(raw + 0x26);
-	cfg->random_seed	= *(u32 *)(raw + 0x2a);
+	/*
+	 * Vendor request prefix (REA instruction evidence, 0x101430):
+	 *	0x1016b0 ldr w1,[x23,#0x4]	ifindex
+	 *	0x1016c0 ldr w21,[x23,#0x8]	slot
+	 *	0x1016e0 ldr w1,[x23,#0x0]	mode
+	 *	0x101724 ldr w2,[x23,#0x10]	frame_len
+	 * The previous decode used a non-vendor layout here; the builder
+	 * header-template mapping (vendor cfg+0x28/+0x2c) stays a recorded
+	 * residual, so the remaining L2/L3 builder fields are zeroed.
+	 */
+	cfg->mode		= *(u32 *)(raw + 0x00);
+	cfg->ifindex		= *(s32 *)(raw + 0x04);
+	cfg->slot		= *(u32 *)(raw + 0x08);
+	cfg->frame_len		= *(u32 *)(raw + 0x10);
 
 	cfg->set_random_bytes	= *(u32 *)(raw + 0x12c) != 0;
 	cfg->set_random_u8s	= *(u32 *)(raw + 0x150) != 0;
@@ -1504,38 +1518,55 @@ static int tg_bin_prepare(u32 frame_len)
 {
 	struct net_device *dev = tg_rx_dev_get();
 	u32 cap = READ_ONCE(skb_bin_state.max_len);
+	u32 l2mtu, mtu;
 	int ret = 0;
 
 	if (!dev) {
+		/* adaptation: vendor skips all checks without a dev_state */
 		if (frame_len <= cap)
 			goto out;
 		rtnl_lock();
 		if (tg_bin_len)
-			skb_bin_release(TG_NAME);
+			skb_bin_release(TG_BIN_NAME);
 		tg_bin_len = frame_len;
 		pr_info("traffic_gen_set_stream: bigger dummy mtu %u\n",
 			tg_bin_len);
-		skb_bin_request(TG_NAME, (int)tg_bin_len + 0xe);
+		skb_bin_request(TG_BIN_NAME, (int)tg_bin_len + 0xe);
 		rtnl_unlock();
 		goto out;
 	}
 
-	if (frame_len <= cap && frame_len <= READ_ONCE(dev->mtu) + 0xe)
+	/* vendor 0x101720/0x10172c: l2mtu short-circuits the mtu growth */
+	l2mtu = READ_ONCE(dev->l2mtu);
+	if (l2mtu) {
+		if (l2mtu + 0xe < frame_len) {
+			pr_info("traffic_gen_set_stream: too big packet for %s\n",
+				dev->name);
+			ret = -EINVAL;
+		}
+		goto out;
+	}
+
+	mtu = READ_ONCE(dev->mtu);
+	/* vendor 0x101748/0x101758/0x101764: within bin and mtu+0xe */
+	if (frame_len <= cap && frame_len <= mtu + 0xe)
 		goto out;
 
-	if (READ_ONCE(dev->mtu) > tg_bin_len) {
+	/* vendor 0x101768: grow only when dev->mtu exceeds the record */
+	if (mtu > tg_bin_len) {
 		rtnl_lock();
 		if (tg_bin_len)
-			skb_bin_release(TG_NAME);
-		tg_bin_len = READ_ONCE(dev->mtu);
+			skb_bin_release(TG_BIN_NAME);
+		tg_bin_len = mtu;
 		pr_info("traffic_gen_set_stream: bigger dummy mtu %u\n",
 			tg_bin_len);
-		skb_bin_request(TG_NAME, (int)tg_bin_len + 0xe);
+		skb_bin_request(TG_BIN_NAME, (int)tg_bin_len + 0xe);
 		rtnl_unlock();
 		cap = READ_ONCE(skb_bin_state.max_len);
 	}
 
-	if (frame_len > cap || frame_len > READ_ONCE(dev->mtu) + 0xe) {
+	/* vendor 0x1017b0/0x1017c0: still too big -> -EINVAL (0xffffffea) */
+	if (frame_len > cap || frame_len > mtu + 0xe) {
 		pr_info("traffic_gen_set_stream: too big packet for %s\n",
 			dev->name);
 		ret = -EINVAL;
@@ -1595,40 +1626,62 @@ static long tg_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 		struct tg_port_cfg cfg;
 		struct tg_builder *b;
 		struct tg_port_state *ps;
-		int idx;
+		u32 slot;
 
-		/* vendor: the 0x3d0 config carries its own slot index */
-		if (get_user(idx, (s32 __user *)uarg) < 0)
-			return -EFAULT;
-		if (idx < 0 || idx >= TG_MAX_PORTS)
-			return -EINVAL;
+		/* vendor 0x101430: the 0x3d0 request carries mode/ifindex/slot */
 		ret = tg_port_cfg_from_user(&cfg, uarg);
 		if (ret)
 			return ret;
+		/* vendor 0x1016c4: slot must be < 0x32, else -EINVAL */
+		slot = cfg.slot;
+		if (slot >= TG_STREAM_SLOTS)
+			return -EINVAL;
+
+		/* vendor 0x1016f4: mode 0 removes the slot, no size checks */
+		if (!cfg.mode) {
+			mutex_lock(&tg_lock);
+			ps = &tg_port_states[slot];
+			memset(&tg_ports[slot], 0, sizeof(tg_ports[slot]));
+			tg_builder_init(&tg_builders[slot], &tg_ports[slot]);
+			ps->slot = 0xff;
+			ps->expected_seq = 0;
+			mutex_unlock(&tg_lock);
+			tg_port_set_dev(ps, 0);
+			tg_rearm();
+			return 0;
+		}
+
+		/* vendor 0x1016fc: an already valid slot is rejected */
+		mutex_lock(&tg_lock);
+		if (tg_ports[slot].mode) {
+			mutex_unlock(&tg_lock);
+			pr_info("traffic_gen_set_stream: already valid\n");
+			return -EINVAL;
+		}
+		mutex_unlock(&tg_lock);
+
 		/* vendor 0x101430: grow/reject before the stream is stored */
 		ret = tg_bin_prepare(cfg.frame_len);
 		if (ret)
 			return ret;
 
 		mutex_lock(&tg_lock);
-		ps = &tg_port_states[idx];
-		if (idx < TG_STREAM_SLOTS) {
-			ret = tg_ring_alloc(ps);
-			if (ret) {
-				mutex_unlock(&tg_lock);
-				return ret;
-			}
+		ps = &tg_port_states[slot];
+		ret = tg_ring_alloc(ps);
+		if (ret) {
+			mutex_unlock(&tg_lock);
+			return ret;
 		}
-		tg_ports[idx] = cfg;
-		b = &tg_builders[idx];
+		tg_ports[slot] = cfg;
+		b = &tg_builders[slot];
 		tg_builder_init(b, &cfg);
-		ps->slot = idx < TG_STREAM_SLOTS ? (u8)idx : 0xff;
+		ps->slot = (u8)slot;
 		ps->expected_seq = 0;
 		/* vendor builder+0x08 / +0x43c */
 		b->stream = ps->slot;
 		b->seq = 1;
-		if (idx + 1 > tg_nr_ports)
-			tg_nr_ports = idx + 1;
+		if ((int)slot + 1 > tg_nr_ports)
+			tg_nr_ports = slot + 1;
 		mutex_unlock(&tg_lock);
 
 		tg_port_set_dev(ps, cfg.ifindex);
@@ -1949,7 +2002,7 @@ static void __exit tg_exit(void)
 	 * unload.  Release only a request this module actually made.
 	 */
 	if (tg_bin_len) {
-		skb_bin_release(TG_NAME);
+		skb_bin_release(TG_BIN_NAME);
 		tg_bin_len = 0;
 	}
 }
